@@ -50,7 +50,7 @@ const PRECACHE_ASSETS = [
   // precached. The 95 other locales live in /js/locales/<code>.js and are
   // fetched on demand by ensureLocale(); the network-first handler below caches
   // them on first use, so a language used once stays available offline. Listing
-  // all of them here would move ~210KB of gzip back into the install step,
+  // all of them here would move ~530KB of gzip back into the install step,
   // which is exactly what the split removed from the first visit.
   '/js/translations.js',
   '/js/dom.js',

@@ -2,7 +2,7 @@
  * Multi-language translation infrastructure
  *
  * The `en` baseline lives here and is always available. Every other locale
- * ships as js/locales/<code>.js (~5KB gzipped) and is registered on demand by
+ * ships as js/locales/<code>.js (~6KB gzipped) and is registered on demand by
  * ensureLocale(), so the home page no longer downloads all 96 languages to
  * show one of them.
  *
