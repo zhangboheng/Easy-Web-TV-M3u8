@@ -94,16 +94,27 @@
     }
 
     function bindToggleFallback(side) {
-        document.addEventListener('click', function(event) {
+        function isToggleClick(event) {
             var btn = toggle();
-            if (!btn || (event.target !== btn && !btn.contains(event.target))) return;
-            // Capture phase: snapshot before the page's own click handler runs.
-            var before = drawerState(side);
-            Promise.resolve().then(function() {
-                // Microtask: every listener for this click has run by now.
-                if (drawerState(side) === before) fallbackToggle(side);
-            });
+            return !!btn && (event.target === btn || btn.contains(event.target));
+        }
+        // Capture phase: snapshot before the page's own click listener runs.
+        document.addEventListener('click', function(event) {
+            if (isToggleClick(event)) event.ewtvDrawerBefore = drawerState(side);
         }, true);
+        // Document bubble phase: every listener of this click has run by now, in
+        // particular the page handler that sits on the button itself.
+        //
+        // This must stay synchronous inside the same dispatch. A Promise or
+        // setTimeout would be wrong for a native click: the browser performs a
+        // microtask checkpoint after EVERY listener callback, so a microtask
+        // scheduled from the capture listener fires before the page handler -
+        // both toggles then cancel out and the drawer never moves.
+        document.addEventListener('click', function(event) {
+            if (!isToggleClick(event)) return;
+            if (event.ewtvDrawerBefore === undefined) return;
+            if (drawerState(side) === event.ewtvDrawerBefore) fallbackToggle(side);
+        }, false);
     }
 
     // The handle is a plain <div> in the page markup: make it a real button so

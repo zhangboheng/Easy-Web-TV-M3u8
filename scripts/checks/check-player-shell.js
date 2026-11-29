@@ -53,6 +53,17 @@ check(/stopPropagation\(\)/.test(js),
 // drawer handle.
 check(/bindToggleFallback/.test(js) && /fallbackToggle/.test(js),
     'player-shell.js must toggle the drawer when the page never bound the handle');
+// ...and that snapshot check has to stay synchronous inside the click dispatch.
+// For a native click the browser runs a microtask checkpoint after EVERY
+// listener callback, so a Promise (or setTimeout) scheduled in the capture
+// phase fires BEFORE the page's own listener: its toggle and ours cancel out
+// and the drawer never opens. That is the v8.6.4 regression this guards.
+check(!/Promise\.resolve\(\)/.test(js) && !/setTimeout\(/.test(js),
+    'player-shell.js must decide the drawer fallback synchronously, not in a microtask/timeout');
+check(/document\.addEventListener\('click', function\(event\) \{\s*if \(isToggleClick\(event\)\) event\.ewtvDrawerBefore/.test(js),
+    'player-shell.js must snapshot the drawer state in the document capture phase');
+check(/if \(drawerState\(side\) === event\.ewtvDrawerBefore\) fallbackToggle\(side\);/.test(js),
+    'player-shell.js must compare the snapshot in the document bubble phase (after the page handler)');
 check(/visibility:\s*hidden/.test(css) && /\.sidebar\.show-mobile \.sidebar-content[\s\S]*?visibility:\s*visible/.test(css),
     'player-shell.css must keep the closed drawer content out of the tab order');
 
