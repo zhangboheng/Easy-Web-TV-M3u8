@@ -89,12 +89,12 @@ check(/data-category=\"favorites\"/.test(gameHtml), 'game sidebar has no favorit
 check(/fa-star/.test(gameHtml), 'favorites sidebar entry lacks a star icon');
 check(/currentCategory === 'favorites'/.test(togame), 'togame.js has no dedicated favorites view');
 check(/favoriteGamesHtml/.test(togame), 'togame.js has no favorites renderer');
-check(/noFavs:\s*'No favorite games yet/.test(togame), 'favorites view has no empty state message');
+check(/tgT\('noFavs'\)/.test(togame), 'favorites view has no shared empty state message');
 check(/game\.name\.toLowerCase\(\).indexOf\(q\).*game\.platform/.test(togame) ||
       /game\.platform[\s\S]{0,120}toLowerCase/.test(togame), 'game search does not match platform names');
 check(!/recent-row/.test(gameHtml), 'game.html still styles the recent shelf');
 check(/currentCategory === 'recent'/.test(togame), 'togame.js has no dedicated recent view');
-check(/noRecent:\s*'No recently played games/.test(togame), 'recent view has no empty state message');
+check(/tgT\('noRecent'\)/.test(togame), 'recent view has no shared empty state message');
 check(/recent-empty/.test(gameHtml), 'recent empty state has no centering rule');
 check(/\.recent-empty[\s\S]*?min-height:\s*60vh/.test(gameHtml), 'recent empty state is not vertically centered');
 
@@ -381,27 +381,12 @@ check(/function loadYouTubeRssVideo/.test(comp) && /yt-rss:/.test(comp),
     'comprehensive.js has no YouTube RSS playback branch');
 check(/getEnabled\('youtube'\)/.test(toComp), 'Theater does not merge user-added YouTube channel sources');
 check(/Blender Foundation Open Movies/.test(readme), 'README has no Blender open movies credit');
-// Theater source-picker copy must be translated into the same 8 UI languages.
-const tcHead = toComp.split('function tcLang')[0];
-const tcI18n = new Function('localStorage', 'navigator', tcHead + '; return TC_I18N;')(
-    { getItem: () => null }, { language: 'en' });
-const tcLangs = ['en', 'zh', 'ja', 'ko', 'fr', 'de', 'es', 'ru'];
-const tcKeys = Object.keys(tcI18n.en);
-check(tcLangs.every((l) => tcI18n[l]), 'Theater i18n is missing one of the 8 UI languages');
-tcLangs.forEach((l) => {
-    check(Object.keys(tcI18n[l] || {}).length === tcKeys.length,
-        'Theater i18n ' + l + ' has a different key count than en');
-    tcKeys.forEach((k) => check(typeof (tcI18n[l] || {})[k] === 'string' && (tcI18n[l] || {})[k].length > 0,
-        'Theater i18n ' + l + '.' + k + ' is missing'));
-});
-check(/var uiLangs = \['ja', 'ko', 'fr', 'de', 'es', 'ru'\]/.test(toComp),
-    'tcLang() does not recognise all 8 UI languages');
-// Every language's source-picker description must mention the YouTube source,
-// not just the old CMS + archive.org copy.
-tcLangs.forEach((l) => {
-    check(/YouTube/i.test(tcI18n[l].dlgDesc),
-        'Theater i18n ' + l + '.dlgDesc does not mention the YouTube source');
-});
+// Theater source-picker copy is now in the shared 96-locale dictionary; the
+// static checks validate key parity in check-language-selector.js.
+check(/function tcT\(key\) \{ return ewtvT\(key\); \}/.test(toComp),
+    'Theater must read UI strings from the shared dictionary');
+check(/data-tc="dlgDesc"/.test(read('routes/comprehensive.html')),
+    'Theater source dialog copy must use shared keys');
 
 // Recomp cards must label a real platform, not repeat the game title.
 const recompCards = games.filter((g) => g.category === 'recomp');
@@ -720,12 +705,17 @@ check(/id="toggleSidebar"[^>]*role="button"/.test(gameHtml),
 check(/getAttribute\('role'\) === 'button'/.test(togame),
     'Enter/Space does not activate the role=button sidebar rows and header buttons');
 
-// 14. Every data-i18n key on the page must exist in the page's own i18n table,
-// otherwise that string keeps rendering in English for the other 7 languages.
+// 14. Every data-i18n key on the page must exist in the shared dictionary
+// (js/translations.js + js/locales/*.js), so all 96 languages render the label.
+const sharedTranslationSource = read('js/translations.js');
 const domI18nKeys = [...new Set([...gameHtml.matchAll(/data-i18n(?:-title)?="([^"]+)"/g)].map((m) => m[1]))];
-const missingI18nKeys = domI18nKeys.filter((k) => !new RegExp('(^|[\\s,{])' + k + '\\s*:').test(togame));
+const missingI18nKeys = domI18nKeys.filter((k) => {
+    const defined = new RegExp('(^|\s|[\{,])\s*' + k + '\s*:').test(sharedTranslationSource)
+        || sharedTranslationSource.indexOf(k + ": '") >= 0;
+    return !defined;
+});
 check(!missingI18nKeys.length,
-    'routes/game.html uses i18n keys missing from togame.js: ' + missingI18nKeys.join(', '));
+    'routes/game.html uses i18n keys missing from the shared dictionary: ' + missingI18nKeys.join(', '));
 
 // 15. Document language and disclosure state. <html> must declare a language
 // before the script runs (screen readers guess otherwise), and the two sidebar
@@ -736,8 +726,8 @@ check(/id="menuBtn"[^>]*aria-expanded/.test(gameHtml) && /id="toggleSidebar"[^>]
     'sidebar toggles do not expose aria-expanded');
 check(/setAttribute\('aria-expanded'/.test(togame),
     'aria-expanded is never kept in sync when the sidebar opens or closes');
-check(/try \{[\s\S]{0,160}localStorage\.getItem\('ewtv-lang'\)[\s\S]{0,160}\} catch/.test(togame),
-    'the stored language is read without a storage guard - blocked storage would abort the page');
+check(/function t\(key\) \{ return ewtvT\(key\); \}/.test(togame),
+    'the games page must read UI strings from the shared dictionary');
 check(/document\.title = t\('pageTitle'\)/.test(togame),
     'the games page keeps an English <title> after a language switch');
 check(/setAttribute\('aria-current'/.test(togame),

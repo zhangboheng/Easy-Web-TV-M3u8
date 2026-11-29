@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', function() {
         playLinkBtn.addEventListener('click', function() {
             var link = document.getElementById('linkInput').value;
             if (link) {
-                playStation(link, 'Custom URL', '');
+                playStation(link, pt('play_custom_url'), '');
             }
         });
     }
@@ -249,7 +249,7 @@ function loadStations(tab, endpoint) {
                                 <i class="fas fa-radio"></i>
                             </div>
                             <span class="station-name" title="${escapeHtml(station.name)}">${escapeHtml(station.name)}</span>
-                            <i class="fas fa-heart favorite-btn ${favoriteClass}" title="Add to favorites"></i>
+                            <i class="fas fa-heart favorite-btn ${favoriteClass}" title="Add to favorites" data-pt-title="play_add_favorite"></i>
                         </div>
                     `;
                     stationList.insertAdjacentHTML('beforeend', itemHtml);
@@ -274,7 +274,7 @@ function loadStations(tab, endpoint) {
                 stationList.innerHTML = `
                     <div class="no-stations">
                         <i class="fas fa-broadcast-tower"></i>
-                        <p>No stations found</p>
+                        <p data-pt="play_no_stations">No stations found</p>
                     </div>
                 `;
             }
@@ -283,7 +283,7 @@ function loadStations(tab, endpoint) {
             document.getElementById('stationList').innerHTML = `
                 <div class="no-stations">
                     <i class="fas fa-exclamation-triangle"></i>
-                    <p>Failed to load stations. Please check your internet connection.</p>
+                    <p data-pt="play_failed_stations">Failed to load stations. Please check your internet connection.</p>
                 </div>
             `;
         });
@@ -364,7 +364,7 @@ function loadFavorites() {
                 <div class="favorite-item" data-url="${fav.url}">
                     <i class="fas fa-heart"></i>
                     <span>${escapeHtml(fav.name)}</span>
-                    <i class="fas fa-times delete-btn" title="Remove from favorites"></i>
+                    <i class="fas fa-times delete-btn" title="Remove from favorites" data-pt-title="play_remove_favorite"></i>
                 </div>
             `;
             favoriteContent.insertAdjacentHTML('beforeend', itemHtml);
@@ -392,7 +392,7 @@ function loadFavorites() {
                         favoriteContent.innerHTML = `
                             <div class="no-stations" style="padding: 20px;">
                                 <i class="fas fa-heart-broken" style="font-size: 24px;"></i>
-                                <span style="font-size: 12px;">No favorites yet</span>
+                                <span style="font-size: 12px;" data-pt="play_no_favorites">No favorites yet</span>
                             </div>
                         `;
                     }
@@ -407,7 +407,7 @@ function loadFavorites() {
         favoriteContent.innerHTML = `
             <div class="no-stations" style="padding: 20px;">
                 <i class="fas fa-heart-broken" style="font-size: 24px;"></i>
-                <span style="font-size: 12px;">No favorites yet</span>
+                <span style="font-size: 12px;" data-pt="play_no_favorites">No favorites yet</span>
             </div>
         `;
     }

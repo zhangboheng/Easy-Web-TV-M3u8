@@ -39,7 +39,9 @@
     <script src="js/version.js"></script>
     <script src="js/source-config.js"></script>
     <script src="js/settings-probe.js"></script>
+    <script src="js/local-media-core.js"></script>
     <script src="js/dom.js"></script>
+    <script src="js/changelog.js"></script>
     <script src="js/index.js"></script>
 </head>
 
@@ -48,9 +50,9 @@
     <canvas id="matrix-canvas"></canvas>
 
     <!-- Loading Overlay -->
-    <div id="loading-overlay" class="loading-overlay" role="status" aria-label="Loading">
+    <div id="loading-overlay" class="loading-overlay" role="status" aria-label="Loading" data-i18n-aria-label="aria_loading">
         <div class="loading-spinner"></div>
-        <span class="loading-text">Loading...</span>
+        <span class="loading-text" data-i18n="loading_text">Loading...</span>
     </div>
 
     <!-- Settings Modal Overlay -->
@@ -62,13 +64,22 @@
             <!-- Sidebar (navigation) -->
             <aside class="settings-sidebar">
                 <header class="settings-header">
-                    <button class="close-btn" aria-label="Close settings">
+                    <button class="close-btn" aria-label="Close settings" data-i18n-aria-label="aria_close_settings">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="18" y1="6" x2="6" y2="18"></line>
                             <line x1="6" y1="6" x2="18" y2="18"></line>
                         </svg>
                     </button>
                     <h2 id="settings-title" data-i18n="settings_title">Settings</h2>
+                    <!-- Search is part of the sticky header: as a sibling it scrolled
+                         underneath and became unreachable on short viewports. -->
+                    <div class="settings-search">
+                        <input type="search" id="settings-search" class="settings-search-input"
+                               placeholder="Search settings" data-i18n-placeholder="settings_search_placeholder"
+                               aria-label="Search settings" data-i18n-aria-label="settings_search_placeholder" autocomplete="off">
+                        <p class="settings-search-empty" id="settings-search-empty" hidden
+                           data-i18n="settings_search_empty">No matching settings</p>
+                    </div>
                 </header>
                 <nav class="settings-nav">
                     <div class="settings-nav-item" data-target="basic">
@@ -79,7 +90,6 @@
                             </svg>
                         </span>
                         <span class="nav-title" data-i18n="settings_basic">Basic Settings</span>
-                        <span class="nav-badge">2</span>
                         <span class="nav-arrow">›</span>
                     </div>
                     <div class="settings-nav-item" data-target="advanced">
@@ -90,7 +100,6 @@
                             </svg>
                         </span>
                         <span class="nav-title" data-i18n="settings_advanced">Advanced</span>
-                        <span class="nav-badge">3</span>
                         <span class="nav-arrow">›</span>
                     </div>
                     <div class="settings-nav-item" data-target="appearance">
@@ -101,7 +110,6 @@
                             </svg>
                         </span>
                         <span class="nav-title" data-i18n="settings_appearance">Appearance</span>
-                        <span class="nav-badge">1</span>
                         <span class="nav-arrow">›</span>
                     </div>
                     <div class="settings-nav-item" data-target="source">
@@ -141,7 +149,7 @@
                         </div>
                         <div class="item-control">
                             <label class="switch">
-                                <input type="checkbox" id="adultban" aria-label="Toggle sensitive content">
+                                <input type="checkbox" id="adultban" aria-label="Toggle sensitive content" data-i18n-aria-label="aria_toggle_sensitive">
                                 <span class="slider round"></span>
                             </label>
                         </div>
@@ -152,7 +160,7 @@
                             <div class="item-description" data-i18n="settings_language_desc">Select your preferred language</div>
                         </div>
                         <div class="item-control">
-                            <select id="settings-languages" class="settings-select" aria-label="Select language">
+                            <select id="settings-languages" class="settings-select" aria-label="Select language" data-i18n-aria-label="aria_select_language">
                             </select>
                         </div>
                     </div>
@@ -171,18 +179,55 @@
                             <div class="item-description" data-i18n="settings_data_desc">Export or import your favorites and history</div>
                         </div>
                         <div class="item-control" style="display: flex; gap: 8px;">
-                            <button class="settings-btn" id="export-data-btn" aria-label="Export data" data-i18n="settings_data_btn_export">Export</button>
-                            <button class="settings-btn" id="import-data-btn" aria-label="Import data" data-i18n="settings_data_btn_import">Import</button>
+                            <button class="settings-btn" id="export-data-btn" data-i18n="settings_data_btn_export">Export</button>
+                            <button class="settings-btn" id="import-data-btn" data-i18n="settings_data_btn_import">Import</button>
                             <input type="file" id="import-data-input" accept=".json" hidden>
                         </div>
                     </div>
                     <div class="settings-item">
                         <div>
-                            <div class="item-label" data-i18n="settings_cache_label">Clear Cache</div>
-                            <div class="item-description" data-i18n="settings_cache_desc">Clear all cached data</div>
+                            <div class="item-label" data-i18n="settings_cache_label">Clear Network Cache</div>
+                            <div class="item-description" data-i18n="settings_cache_desc">Remove cached pages, scripts and game images. Favorites and settings are kept.</div>
+                            <div class="item-description settings-stat" id="cache-network-size"></div>
                         </div>
                         <div class="item-control">
-                            <button class="settings-btn" id="clear-cache-btn" aria-label="Clear all cache" data-i18n="settings_cache_btn">Clear</button>
+                            <button class="settings-btn" id="clear-network-cache-btn" data-i18n="settings_cache_btn">Clear</button>
+                        </div>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <div class="item-label" data-i18n="settings_userdata_label">Clear History &amp; Favorites</div>
+                            <div class="item-description" data-i18n="settings_userdata_desc">Delete favorites, recently played entries and local-media reading positions. Sources, proxies and settings are kept.</div>
+                            <div class="item-description settings-stat" id="userdata-size"></div>
+                        </div>
+                        <div class="item-control">
+                            <button class="settings-btn settings-btn-danger" id="clear-userdata-btn" data-i18n="settings_userdata_btn">Clear</button>
+                        </div>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <div class="item-label" data-i18n="settings_reset_label">Reset Everything</div>
+                            <div class="item-description" data-i18n="settings_reset_desc">Erase all local data, settings, sources, proxies and cached files, then reload the app.</div>
+                            <div class="item-description settings-stat" id="site-total-size"></div>
+                        </div>
+                        <div class="item-control">
+                            <button class="settings-btn settings-btn-danger" id="reset-all-btn" data-i18n="settings_reset_btn">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-item">
+                        <div>
+                            <div class="item-label" data-i18n="settings_proxy_health_label">Proxy Health</div>
+                            <!-- No data-i18n here: the text reports live cooldown state
+                                 and is rebuilt by ProxySettings.renderHealthSummary(), so a
+                                 language switch must not overwrite it with the "all healthy"
+                                 default. -->
+                            <div class="item-description" id="proxy-health-summary">All proxies are healthy.</div>
+                        </div>
+                        <div class="item-control" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button class="settings-btn" id="proxy-test-all-btn" data-i18n="settings_proxy_health_test_all">Test all</button>
+                            <button class="settings-btn" id="proxy-health-reorder-btn" data-i18n="settings_proxy_health_reorder">Reorder</button>
+                            <button class="settings-btn" id="proxy-health-reset-btn" data-i18n="settings_proxy_health_reset">Reset</button>
                         </div>
                     </div>
 
@@ -224,9 +269,22 @@
                         </div>
                         <div class="item-control">
                             <label class="switch">
-                                <input type="checkbox" id="settings-theme-toggle" aria-label="Toggle dark theme">
+                                <input type="checkbox" id="settings-theme-toggle" aria-label="Toggle dark theme" data-i18n-aria-label="aria_toggle_dark_theme">
                                 <span class="slider round"></span>
                             </label>
+                        </div>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <div class="item-label" data-i18n="settings_theme_mode_label">Theme Mode</div>
+                            <div class="item-description" data-i18n="settings_theme_mode_desc">Follow system, or always use light/dark</div>
+                        </div>
+                        <div class="item-control">
+                            <select id="theme-mode-select" class="settings-select" aria-label="Theme mode" data-i18n-aria-label="settings_theme_mode_label">
+                                <option value="light" data-i18n="settings_theme_mode_light">Light</option>
+                                <option value="dark" data-i18n="settings_theme_mode_dark">Dark</option>
+                                <option value="system" data-i18n="settings_theme_mode_system">Follow system</option>
+                            </select>
                         </div>
                     </div>
                 </div>
@@ -273,12 +331,24 @@
                 <div class="settings-content">
                     <div class="settings-item">
                         <div>
+                            <div class="item-label" data-i18n="settings_update_label">App Update</div>
+                            <!-- Label and value are separate nodes: the label is
+                                 translated by the markup table (so it also matches the
+                                 settings search), the value is filled from sw.js. -->
+                            <div class="item-description" id="sw-version-line"><span data-i18n="settings_update_desc">Cached version</span>: <span id="sw-version-value">—</span></div>
+                        </div>
+                        <div class="item-control">
+                            <button class="settings-btn" id="check-update-btn" data-i18n="settings_update_btn">Check update</button>
+                        </div>
+                    </div>
+                    <div class="settings-item">
+                        <div>
                             <div class="item-label" data-i18n="settings_version_label">Version</div>
                             <div class="item-description" data-i18n="settings_version_desc">Current application version</div>
                         </div>
                         <div class="item-control">
                             <button type="button" id="version-history-btn" class="settings-version version-history-btn" aria-haspopup="dialog" title="View version history">
-                                <span id="app-version">8.6.3</span>
+                                <span id="app-version">8.6.4</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </button>
                         </div>
@@ -324,10 +394,10 @@
     <!-- Menu Toggle Button with Settings Buttons Below -->
     <header id="main">
         <div class="header-buttons">
-            <button id="menu-toggle-btn" tabindex="0" aria-label="Open menu" aria-expanded="false" aria-controls="mySidenav">
+            <button id="menu-toggle-btn" tabindex="0" aria-label="Open menu" data-i18n-aria-label="aria_open_menu" aria-expanded="false" aria-controls="mySidenav">
                 <img src="images/menuicon.png" alt="Menu" loading="lazy">
             </button>
-            <button id="theme-toggle" class="icon-btn" tabindex="0" aria-label="Toggle dark/light mode">
+            <button id="theme-toggle" class="icon-btn" tabindex="0" aria-label="Toggle dark/light mode" data-i18n-aria-label="aria_toggle_theme_mode">
                 <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="5"></circle>
                     <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -343,7 +413,7 @@
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                 </svg>
             </button>
-            <button id="share-btn" class="icon-btn" tabindex="0" aria-label="Share this app">
+            <button id="share-btn" class="icon-btn" tabindex="0" aria-label="Share this app" data-i18n-aria-label="aria_share_app">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="18" cy="5" r="3"></circle>
                     <circle cx="6" cy="12" r="3"></circle>
@@ -352,7 +422,7 @@
                     <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
                 </svg>
             </button>
-            <button id="keyboard-help-btn" class="icon-btn" tabindex="0" aria-label="Show keyboard shortcuts">
+            <button id="keyboard-help-btn" class="icon-btn" tabindex="0" aria-label="Show keyboard shortcuts" data-i18n-aria-label="aria_keyboard_shortcuts">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="10"></circle>
                     <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
@@ -367,7 +437,7 @@
     <div id="version-history-modal" class="version-history-modal" role="dialog" aria-modal="true" aria-labelledby="version-history-title">
         <header class="version-history-header">
             <h2 id="version-history-title" data-i18n="version_history_title">Version History</h2>
-            <button type="button" class="version-history-close" aria-label="Close version history">&times;</button>
+            <button type="button" class="version-history-close" aria-label="Close version history" data-i18n-aria-label="version_history_close">&times;</button>
         </header>
         <div id="version-history-content" class="version-history-content"></div>
     </div>
@@ -375,8 +445,8 @@
     <!-- Version Log Dialog -->
     <div id="logbox" role="dialog" aria-modal="true" aria-labelledby="logbox-title">
         <div id="logboxitem" class="log-modal">
-            <a href="#" class="close-log-modal" aria-label="Close dialog">×</a>
-            <h2 id="logbox-title" class="visually-hidden">Version History</h2>
+            <a href="#" class="close-log-modal" aria-label="Close dialog" data-i18n-aria-label="aria_close_dialog">×</a>
+            <h2 id="logbox-title" class="visually-hidden" data-i18n="version_history_title">Version History</h2>
             <div class="scrollidbar" style="text-align: left;">
             </div>
         </div>
@@ -385,11 +455,11 @@
     <!-- About Dialog -->
     <div id="infobox" role="dialog" aria-modal="true" aria-labelledby="infobox-title">
         <div id="infoboxitem" class="log-modal">
-            <a href="#" class="close-log-modal" aria-label="Close dialog">×</a>
-            <h2 id="infobox-title" class="visually-hidden">About</h2>
+            <a href="#" class="close-log-modal" aria-label="Close dialog" data-i18n-aria-label="aria_close_dialog">×</a>
+            <h2 id="infobox-title" class="visually-hidden" data-i18n="sidenav_5">About</h2>
             <div class="scrollappbar" style="text-align: left;">
-                <p>App Will Publish 2022 or later.</p>
-                <p>Developer: Zhang Boheng</p>
+                <p data-i18n="about_publish">App Will Publish 2022 or later.</p>
+                <p data-i18n="about_developer">Developer: Zhang Boheng</p>
                 <div class="circlescon" style="display:flex;">
                     <ul>
                         <li>
@@ -402,7 +472,7 @@
                             <a target="_blank" href="https://t.me/Luckydesignerspace" aria-label="Telegram Channel"><img src="images/telegram.svg" alt="Telegram"></a>
                         </li>
                         <li>
-                            <button style="background: none; border: none; padding: 0; cursor: pointer;" aria-label="WeChat QR Code">
+                            <button style="background: none; border: none; padding: 0; cursor: pointer;" aria-label="WeChat QR Code" data-i18n-aria-label="aria_wechat_qr">
                                 <img src="images/wechat.svg" alt="WeChat">
                             </button>
                             <div class="qrcode">
@@ -418,14 +488,14 @@
 
     <!-- Main Content Section -->
     <main class="bodyCon08">
-        <section class="students" aria-label="Entertainment Categories">
+        <section class="students" aria-label="Entertainment Categories" data-i18n-aria-label="aria_entertainment_categories">
             <div id="four_flash">
                 <div class="flashBg">
                     <ul class="mobile">
                         <li class="fade-in" tabindex="0">
                             <img src="images/tv.svg" alt="TV Channels" loading="lazy" />
                             <dd>
-                                <a href="routes/tv.html"><button class="stylebtn" tabindex="0" aria-label="Enter TV channels">Enter</button></a>
+                                <a href="routes/tv.html"><button class="stylebtn" tabindex="0" aria-label="Enter TV channels" data-i18n-aria-label="aria_enter_tv">Enter</button></a>
                             </dd>
                             <p>Watch 6000+ TV Channels...</p>
                         </li>
@@ -433,42 +503,42 @@
                         <li class="fade-in" tabindex="0">
                             <img src="images/comprehensive.svg" alt="Movies and Series" loading="lazy" />
                             <dd>
-                                <a href="routes/comprehensive.html"><button class="stylebtn" tabindex="0" aria-label="Enter movies and series">Enter</button></a>
+                                <a href="routes/comprehensive.html"><button class="stylebtn" tabindex="0" aria-label="Enter movies and series" data-i18n-aria-label="aria_enter_movies">Enter</button></a>
                             </dd>
                             <p>Watch Movies, Series, Animes...</p>
                         </li>
                         <li class="fade-in" tabindex="0">
                             <img src="images/radio.svg" alt="Radio Stations" loading="lazy" />
                             <dd>
-                                <a href="routes/radio.html"><button class="stylebtn" tabindex="0" aria-label="Enter radio stations">Enter</button></a>
+                                <a href="routes/radio.html"><button class="stylebtn" tabindex="0" aria-label="Enter radio stations" data-i18n-aria-label="aria_enter_radio">Enter</button></a>
                             </dd>
                             <p>Listen 28000+ Radio Stations...</p>
                         </li>
                         <li class="fade-in" tabindex="0">
                             <img src="images/reading.svg" alt="Novels" loading="lazy" />
                             <dd>
-                                <a href="routes/novel.html"><button class="stylebtn" tabindex="0" aria-label="Enter novels">Enter</button></a>
+                                <a href="routes/novel.html"><button class="stylebtn" tabindex="0" aria-label="Enter novels" data-i18n-aria-label="aria_enter_novels">Enter</button></a>
                             </dd>
                             <p>Reading More Than 100000+ Books...</p>
                         </li>
                         <li class="fade-in" tabindex="0">
                             <img src="images/manga.svg" alt="Manga" loading="lazy" />
                             <dd>
-                                <a href="routes/manga.html"><button class="stylebtn" tabindex="0" aria-label="Enter manga">Enter</button></a>
+                                <a href="routes/manga.html"><button class="stylebtn" tabindex="0" aria-label="Enter manga" data-i18n-aria-label="aria_enter_manga">Enter</button></a>
                             </dd>
                             <p>Reading Lots of Manga Books...</p>
                         </li>
                         <li class="fade-in" tabindex="0">
                             <img src="images/music.svg" alt="Music" loading="lazy" />
                             <dd>
-                                <a href="routes/music.html"><button class="stylebtn" tabindex="0" aria-label="Enter music">Enter</button></a>
+                                <a href="routes/music.html"><button class="stylebtn" tabindex="0" aria-label="Enter music" data-i18n-aria-label="aria_enter_music">Enter</button></a>
                             </dd>
                             <p>Listen to The World Music...</p>
                         </li>
                         <li class="fade-in" tabindex="0">
                             <img src="images/game.svg" alt="Games" loading="lazy" />
                             <dd>
-                                <a href="routes/game.html"><button class="stylebtn" tabindex="0" aria-label="Enter games">Enter</button></a>
+                                <a href="routes/game.html"><button class="stylebtn" tabindex="0" aria-label="Enter games" data-i18n-aria-label="aria_enter_games">Enter</button></a>
                             </dd>
                             <p>Play Classic Console Games...</p>
                         </li>
@@ -493,11 +563,11 @@
                 <line x1="12" y1="16" x2="12.01" y2="16"></line>
             </svg>
         </div>
-        <h3 id="confirm-modal-title">Confirm</h3>
+        <h3 id="confirm-modal-title" data-i18n="dialog_confirm">Confirm</h3>
         <p id="confirm-modal-message"></p>
         <div class="confirm-modal-actions">
-            <button id="confirm-modal-cancel" class="confirm-modal-btn">Cancel</button>
-            <button id="confirm-modal-ok" class="confirm-modal-btn primary">Confirm</button>
+            <button id="confirm-modal-cancel" class="confirm-modal-btn" data-i18n="dialog_cancel">Cancel</button>
+            <button id="confirm-modal-ok" class="confirm-modal-btn primary" data-i18n="dialog_confirm">Confirm</button>
         </div>
     </div>
 
@@ -512,12 +582,12 @@
                     <line x1="12" y1="16" x2="12.01" y2="16"></line>
                 </svg>
             </div>
-            <h3 id="age-confirm-title">Age Verification</h3>
-            <p class="age-confirm-message">This section contains adult content intended for individuals 18 years or older.</p>
-            <p class="age-confirm-question">Are you over 18 years old?</p>
+            <h3 id="age-confirm-title" data-i18n="age_title">Age Verification</h3>
+            <p class="age-confirm-message" data-i18n="age_msg">This section contains adult content intended for individuals 18 years or older.</p>
+            <p class="age-confirm-question" data-i18n="age_question">Are you over 18 years old?</p>
             <div class="age-confirm-buttons">
-                <button id="age-confirm-yes" class="age-btn age-btn-yes">Yes, I'm 18+</button>
-                <button id="age-confirm-no" class="age-btn age-btn-no">No, I'm under 18</button>
+                <button id="age-confirm-yes" class="age-btn age-btn-yes" data-i18n="age_yes">Yes, I'm 18+</button>
+                <button id="age-confirm-no" class="age-btn age-btn-no" data-i18n="age_no">No, I'm under 18</button>
             </div>
         </div>
     </div>
@@ -525,28 +595,28 @@
     <!-- Keyboard Shortcuts Modal -->
     <div id="keyboard-modal-overlay" class="modal-overlay" aria-hidden="true"></div>
     <div id="keyboard-modal" class="keyboard-modal" role="dialog" aria-modal="true" aria-labelledby="keyboard-modal-title">
-        <button class="close-btn" aria-label="Close keyboard shortcuts">&times;</button>
-        <h3 id="keyboard-modal-title">⌨️ Keyboard Shortcuts</h3>
+        <button class="close-btn" aria-label="Close keyboard shortcuts" data-i18n-aria-label="aria_close_keyboard_shortcuts">&times;</button>
+        <h3 id="keyboard-modal-title">⌨️ <span data-i18n="shortcuts_title">Keyboard Shortcuts</span></h3>
         <div class="shortcuts-section">
-            <h4>Navigation</h4>
+            <h4 data-i18n="shortcuts_nav">Navigation</h4>
             <ul>
-                <li><span>TV Channels</span><span class="key">1</span></li>
-                <li><span>Movies & Series</span><span class="key">2</span></li>
-                <li><span>Radio Stations</span><span class="key">3</span></li>
-                <li><span>Novels</span><span class="key">4</span></li>
-                <li><span>Manga</span><span class="key">5</span></li>
-                <li><span>Music</span><span class="key">6</span></li>
-                <li><span>Games</span><span class="key">7</span></li>
+                <li><span data-i18n="shortcuts_tv">TV Channels</span><span class="key">1</span></li>
+                <li><span data-i18n="shortcuts_movies">Movies & Series</span><span class="key">2</span></li>
+                <li><span data-i18n="shortcuts_radio">Radio Stations</span><span class="key">3</span></li>
+                <li><span data-i18n="shortcuts_novels">Novels</span><span class="key">4</span></li>
+                <li><span data-i18n="shortcuts_manga">Manga</span><span class="key">5</span></li>
+                <li><span data-i18n="shortcuts_music">Music</span><span class="key">6</span></li>
+                <li><span data-i18n="shortcuts_games">Games</span><span class="key">7</span></li>
             </ul>
         </div>
         <div class="shortcuts-section">
-            <h4>Actions</h4>
+            <h4 data-i18n="shortcuts_actions">Actions</h4>
             <ul>
-                <li><span>Toggle Menu</span><span class="key">M</span></li>
-                <li><span>Toggle Theme</span><span class="key">T</span></li>
-                <li><span>Share</span><span class="key">S</span></li>
-                <li><span>Show this help</span><span class="key">?</span></li>
-                <li><span>Close dialog</span><span class="key">ESC</span></li>
+                <li><span data-i18n="shortcuts_menu">Toggle Menu</span><span class="key">M</span></li>
+                <li><span data-i18n="shortcuts_theme">Toggle Theme</span><span class="key">T</span></li>
+                <li><span data-i18n="shortcuts_share">Share</span><span class="key">S</span></li>
+                <li><span data-i18n="shortcuts_help">Show this help</span><span class="key">?</span></li>
+                <li><span data-i18n="shortcuts_close">Close dialog</span><span class="key">ESC</span></li>
             </ul>
         </div>
     </div>
@@ -554,20 +624,20 @@
     <!-- User Guide Tooltip -->
     <div id="guide-tooltip" class="guide-tooltip" role="status" aria-live="polite">
         <div class="guide-content">
-            <span class="guide-title">⌨️ Quick Tips</span>
-            <span class="guide-text">Press <strong>1-7</strong> to navigate | <strong>?</strong> for all shortcuts</span>
+            <span class="guide-title">⌨️ <span data-i18n="tip_title">Quick Tips</span></span>
+            <span class="guide-text"><span data-i18n="tip_text">Press 1-7 to navigate</span> &middot; <kbd>?</kbd> <span data-i18n="tip_help">for all shortcuts</span></span>
         </div>
-        <button class="close-guide" aria-label="Close guide">&times;</button>
+        <button class="close-guide" aria-label="Close guide" data-i18n-aria-label="aria_close_guide">&times;</button>
     </div>
 
 
     <!-- Install PWA Prompt -->
     <div id="install-prompt" class="install-prompt" role="dialog" aria-modal="true" aria-labelledby="install-title">
-        <h4 id="install-title">Install Easy Web TV</h4>
-        <p>Add to home screen for a better experience</p>
+        <h4 id="install-title" data-i18n="install_title">Install Easy Web TV</h4>
+        <p data-i18n="install_desc">Add to home screen for a better experience</p>
         <div class="install-buttons">
-            <button id="install-accept" class="install-btn accept">Install</button>
-            <button id="install-dismiss" class="install-btn dismiss">Not now</button>
+            <button id="install-accept" class="install-btn accept" data-i18n="install_btn">Install</button>
+            <button id="install-dismiss" class="install-btn dismiss" data-i18n="install_dismiss">Not now</button>
         </div>
     </div>
 
@@ -580,6 +650,8 @@
             window.addEventListener('load', function() {
                 navigator.serviceWorker.register('/sw.js')
                     .then(function(registration) {
+                        // Settings > About reads this to offer "check update".
+                        window.EWTV_SW_REG = registration;
                         console.log('ServiceWorker registration successful');
                     })
                     .catch(function(err) {

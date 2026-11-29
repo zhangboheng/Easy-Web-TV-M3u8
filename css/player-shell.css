@@ -1,0 +1,76 @@
+/* Shared player-shell overlay fix (v8.6.4 hotfix).
+ *
+ * The eight catalogue player pages (tv / adult / comprehensive / manga /
+ * music / novel / podcast / radio) each inline their own <style>. On phones
+ * their mobile drawer used `top: 0; height: 100vh; z-index: 150|200`, while
+ * the absolutely positioned `.top-toolbar` sits at `top: 0; z-index: 250`.
+ * The toolbar therefore covered the drawer header and search field.
+ *
+ * This sheet is loaded AFTER each page's inline <style>, so the !important
+ * declarations here are the authoritative mobile geometry for every page.
+ * player-shell.js keeps --player-toolbar-h in sync with the real toolbar
+ * (it becomes 0 when a page hides the toolbar via `.hidden`).
+ */
+:root {
+    --player-toolbar-h: 60px;
+}
+
+/* The drawer handle is a clickable <div> in the page markup; player-shell.js
+ * gives it role="button"/tabindex, so it needs a visible keyboard focus ring. */
+.toggle-sidebar:focus-visible {
+    outline: 2px solid #ffd166;
+    outline-offset: 2px;
+}
+
+/* The backdrop must never take part in the flex layout: declare it out of the
+ * media query so tablets/desktop keep it out of flow (and invisible), and only
+ * make it show/clickable on phone widths below. */
+.sidebar-backdrop {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 280;
+    background: rgba(0, 0, 0, 0.45);
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media screen and (max-width: 768px) {
+    .sidebar.show-mobile {
+        top: var(--player-toolbar-h) !important;
+        height: calc(100vh - var(--player-toolbar-h)) !important;
+        height: calc(100dvh - var(--player-toolbar-h)) !important;
+        z-index: 300 !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .toggle-sidebar {
+        z-index: 310 !important;
+    }
+
+    .sidebar-backdrop {
+        top: var(--player-toolbar-h);
+    }
+
+    .sidebar-backdrop.visible {
+        display: block;
+    }
+
+    /* A closed drawer is only width:0, so its search field and list items used
+     * to stay in the tab order. Keep them out of it (visibility, not
+     * display:none, so the list keeps its layout and scroll position) and flip
+     * the flag after the 0.3s width transition so the slide-out still shows the
+     * content. The .toggle-sidebar handle lives outside .sidebar-content, so it
+     * remains focusable while closed. */
+    .sidebar .sidebar-content {
+        visibility: hidden;
+        transition: visibility 0s linear 0.3s;
+    }
+
+    .sidebar.show-mobile .sidebar-content {
+        visibility: visible;
+        transition-delay: 0s;
+    }
+}

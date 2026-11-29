@@ -974,6 +974,7 @@
             display: none !important;
         }
     </style>
+    <link rel="stylesheet" href="../css/player-shell.css" />
 </head>
 
 <body>
@@ -985,7 +986,7 @@
                 <div class="sidebar-header">
                     <h3>
                         <i class="fas fa-podcast"></i>
-                        <span id="sidebarTitle">Episodes</span>
+                        <span id="sidebarTitle" data-i18n="play_episodes">Episodes</span>
                         <span class="episode-count" id="episodeCount">0</span>
                     </h3>
                 </div>
@@ -993,14 +994,14 @@
                 <!-- Sidebar Search -->
                 <div class="sidebar-search">
                     <i class="fas fa-search"></i>
-                    <input type="text" id="episodeSearch" placeholder="Search episodes...">
+                    <input type="text" id="episodeSearch" placeholder="Search episodes..." data-i18n-placeholder="play_search_episodes">
                 </div>
                 
                 <!-- Episode List -->
                 <div class="episode-list" id="episodeList">
                     <div class="loading-state">
                         <i class="fas fa-spinner"></i>
-                        <span>Loading episodes...</span>
+                        <span data-i18n="play_loading_episodes">Loading episodes...</span>
                     </div>
                 </div>
             </div>
@@ -1016,12 +1017,12 @@
             <!-- Top Toolbar -->
             <div class="top-toolbar" id="top-toolbar">
                 <div class="toolbar-left">
-                    <div class="toolbar-btn" id="backBtn" title="Back">
+                    <div class="toolbar-btn" id="backBtn" title="Back" data-i18n-title="aria_back">
                         <i class="fas fa-arrow-left"></i>
                     </div>
                     <div class="toolbar-title">
                         <i class="fas fa-podcast"></i>
-                        <span id="headerTitle">Podcast</span>
+                        <span id="headerTitle" data-i18n="play_podcast">Podcast</span>
                     </div>
                 </div>
             </div>
@@ -1038,13 +1039,13 @@
                 
                 <!-- Podcast Info -->
                 <div class="podcast-info-text" id="podcastInfoText">
-                    <div class="podcast-name" id="podcastName">Loading...</div>
+                    <div class="podcast-name" id="podcastName" data-i18n="aria_loading">Loading...</div>
                     <div class="podcast-desc" id="podcastDesc"></div>
                 </div>
                 
                 <!-- Current Episode Info -->
                 <div class="current-episode-info" id="currentEpInfo" style="display: none;">
-                    <div class="ep-title-display" id="epTitleDisplay">No episode playing</div>
+                    <div class="ep-title-display" id="epTitleDisplay" data-i18n="play_no_episode_playing">No episode playing</div>
                     <div class="ep-podcast-name">
                         <i class="fas fa-podcast"></i>
                         <span id="epPodcastDisplay">-</span>
@@ -1066,10 +1067,10 @@
                 
                 <!-- Player Controls -->
                 <div class="player-controls-bar" id="playerControlsBar" style="display: none;">
-                    <button class="ctrl-btn" id="pBackward" title="Rewind 15s"><i class="fas fa-backward"></i></button>
-                    <button class="ctrl-btn main-play" id="pPlayPause" title="Play/Pause"><i class="fas fa-play" id="pPlayIcon"></i></button>
-                    <button class="ctrl-btn" id="pForward" title="Forward 15s"><i class="fas fa-forward"></i></button>
-                    <button class="ctrl-btn speed-btn" id="pSpeed" title="Playback speed">1x</button>
+                    <button class="ctrl-btn" id="pBackward" title="Rewind 15s" data-i18n-title="play_replay_15"><i class="fas fa-backward"></i></button>
+                    <button class="ctrl-btn main-play" id="pPlayPause" title="Play/Pause" data-i18n-title="play_play_pause"><i class="fas fa-play" id="pPlayIcon"></i></button>
+                    <button class="ctrl-btn" id="pForward" title="Forward 15s" data-i18n-title="play_forward_15"><i class="fas fa-forward"></i></button>
+                    <button class="ctrl-btn speed-btn" id="pSpeed" title="Playback speed" data-i18n-title="play_speed">1x</button>
                 </div>
                 
                 <!-- Progress Bar -->
@@ -1084,10 +1085,10 @@
             
             <!-- Right Side Action Buttons -->
             <div class="action-buttons">
-                <div class="action-btn" id="shuffleBtn" title="Random Episode">
+                <div class="action-btn" id="shuffleBtn" title="Random Episode" data-i18n-title="play_random_episode">
                     <i class="fas fa-random"></i>
                 </div>
-                <div class="action-btn" id="favoriteBtn" title="Favorites">
+                <div class="action-btn" id="favoriteBtn" title="Favorites" data-i18n-title="play_favorites">
                     <i class="fas fa-heart"></i>
                 </div>
                 <div class="action-btn" id="githubBtn" title="GitHub">
@@ -1099,15 +1100,13 @@
             <div class="favorite-panel" id="favoritePanel">
                 <div class="favorite-panel-header">
                     <h4>
-                        <i class="fas fa-heart"></i>
-                        Favorites
-                    </h4>
+                        <i class="fas fa-heart"></i> <span data-i18n="play_favorites">Favorites</span> </h4>
                     <span style="color: rgba(255,255,255,0.5); font-size: 12px;" id="favCount">0</span>
                 </div>
                 <div class="favorite-panel-content" id="favoriteContent">
                     <div class="empty-state" style="padding: 20px;">
                         <i class="fas fa-heart-broken" style="font-size: 24px;"></i>
-                        <span style="font-size: 12px;">No favorites yet</span>
+                        <span style="font-size: 12px;" data-i18n="play_no_favorites">No favorites yet</span>
                     </div>
                 </div>
             </div>
@@ -1120,11 +1119,15 @@
     <!-- Loading Overlay -->
     <div class="loading-overlay hidden" id="loadingOverlay">
         <i class="fas fa-spinner"></i>
-        <p>Loading podcast...</p>
+        <p data-i18n="play_loading_podcast">Loading podcast...</p>
     </div>
     
+    <script src="../js/translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/player-i18n.js"></script>
     <script src="../js/proxy-config.js"></script>
     <script src="../js/podcast.js"></script>
+    <script src="../js/player-shell.js"></script>
 </body>
 
 </html>

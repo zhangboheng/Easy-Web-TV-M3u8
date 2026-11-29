@@ -244,7 +244,7 @@ function loadVideoDetail(apiUrl, videoId) {
         })
         .catch(function(error) {
             console.error('API Error:', error);
-            $('#channelList').innerHTML = '<div class="no-channels"><i class="fas fa-exclamation-triangle"></i><span>Failed to load</span></div>';
+            $('#channelList').innerHTML = '<div class="no-channels"><i class="fas fa-exclamation-triangle"></i><span data-pt="play_failed_video">Failed to load</span></div>';
         });
 }
 
@@ -360,7 +360,7 @@ function playVideo(url, name) {
 function handleDirectPlay(initlink) {
     var parts = initlink.split('&');
     var playUrl = parts[0];
-    var videoName = parts[1] || 'Custom URL';
+    var videoName = parts[1] || pt('play_custom_url');
     
     currentVideoName = videoName;
     var displayName = videoName;
@@ -424,7 +424,7 @@ function loadFavorites() {
     $('#favCount').textContent = favorites.length;
     
     if (favorites.length === 0) {
-        $('#favoriteContent').innerHTML = '<div class="no-channels" style="padding: 20px;"><i class="fas fa-heart-broken" style="font-size: 24px;"></i><span style="font-size: 12px;">No favorites yet</span></div>';
+        $('#favoriteContent').innerHTML = '<div class="no-channels" style="padding: 20px;"><i class="fas fa-heart-broken" style="font-size: 24px;"></i><span style="font-size: 12px;" data-pt="play_no_favorites">No favorites yet</span></div>';
         return;
     }
     
@@ -532,8 +532,8 @@ function setupUIInteractions() {
     $('#playLinkBtn').addEventListener('click', function() {
         var url = $('#linkInput').value.trim();
         if (url) {
-            playVideo(url, 'Custom URL');
-            $('#currentChannel').textContent = 'Custom URL';
+            playVideo(url, pt('play_custom_url'));
+            $('#currentChannel').textContent = pt('play_custom_url');
             $('#linkInputWrapper').classList.remove('show');
             $('#linkInput').value = '';
         }

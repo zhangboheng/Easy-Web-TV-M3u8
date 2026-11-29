@@ -23,7 +23,7 @@ check(/hasOwnProperty\.call\(GAMEPLAY_REGISTRY/.test(js),
 check(!/Object\.keys\(\s*games\s*\)\[0\]/.test(js), 'togameplay.js still falls back to the first game');
 check(/function\s+showInvalidGame\s*\(/.test(js), 'togameplay.js has no invalid-game state');
 check(/setControlsEnabled\(false\)/.test(js), 'invalid game does not disable restart/fullscreen');
-check(/invalidGame/.test(js), 'togameplay.js has no invalidGame i18n key');
+check(/playInvalidGame/.test(js) && /playInvalidTip/.test(js), 'togameplay.js does not use shared invalid-game keys');
 
 // 2. The iframe lifecycle belongs to js/hotlink-player.js.
 check(/HotlinkPlayer\.createPlayer\(/.test(js), 'togameplay.js does not call HotlinkPlayer.createPlayer');
@@ -40,11 +40,11 @@ check(helperPos !== -1 && pagePos !== -1 && helperPos < pagePos,
 check(/id="loadingOverlay"/.test(html), 'catalogues/gameplay.html has no loading overlay');
 check(/id="toast"/.test(html) && /id="toastMessage"/.test(html),
     'catalogues/gameplay.html has no toast for slow/stalled loads');
-check(/data-i18n="restart"/.test(html) && /data-i18n="fullscreen"/.test(html),
-    'restart/fullscreen buttons lack data-i18n');
-check(/data-i18n="loading"/.test(html) && /data-i18n="loadingTip"/.test(html),
-    'loading overlay copy lacks data-i18n');
-check(/data-i18n-title="back"/.test(html), 'back button has no translated title');
+check(/data-i18n="play_restart"/.test(html) && /data-i18n="play_fullscreen"/.test(html),
+    'restart/fullscreen buttons lack shared data-i18n keys');
+check(/data-i18n="play_loading_game"/.test(html) && /data-i18n="play_loading_tip"/.test(html),
+    'loading overlay copy lacks shared data-i18n keys');
+check(/data-i18n-title="play_back_to_games"/.test(html), 'back button has no translated title');
 check(!/<span>Restart<\/span>/.test(html), 'catalogues/gameplay.html still hardcodes English "Restart"');
 check(!/<span>Fullscreen<\/span>/.test(html), 'catalogues/gameplay.html still hardcodes English "Fullscreen"');
 
@@ -70,11 +70,17 @@ check(/<iframe[^>]*id="gameFrame"[^>]*allow="[^"]*autoplay/.test(html),
     'gameFrame does not allow autoplay');
 check(/sandbox="[^"]*allow-modals/.test(html), 'gameFrame sandbox blocks alert/confirm');
 
-// 7. Every data-i18n key on the page must exist in this page's own i18n table,
-// otherwise the copy stays English in the other 7 languages.
-const domKeys = [...new Set([...html.matchAll(/data-i18n(?:-title)?="([^"]+)"/g)].map((m) => m[1]))];
-const missingKeys = domKeys.filter((k) => !new RegExp('(^|[\\s,{])' + k + '\\s*:').test(js));
-check(!missingKeys.length, 'catalogues/gameplay.html uses unknown i18n keys: ' + missingKeys.join(', '));
+// 7. Every data-i18n key must be backed by the shared dictionary or a legacy
+// alias resolved there - private 8-language tables are no longer allowed.
+const shared = require('vm');
+const sandbox = { translations: { en: {} }, window: {}, document: { addEventListener() {}, createElement: () => ({}), head: { appendChild() {} } }, console };
+shared.createContext(sandbox);
+shared.runInContext(fs.readFileSync(path.join(root, 'js/translations.js'), 'utf8')
+    + ';globalThis.__keys = Object.keys(translations.en); globalThis.__aliases = Object.keys(LEGACY_I18N_KEYS);', sandbox);
+const knownKeys = new Set([...sandbox.__keys, ...sandbox.__aliases]);
+const domKeys = [...new Set([...html.matchAll(/data-i18n(?:-[a-z-]+)?="([^"]+)"/g)].map((m) => m[1]))];
+const missingKeys = domKeys.filter((k) => !knownKeys.has(k));
+check(!missingKeys.length, 'catalogues/gameplay.html uses i18n keys missing from the shared dictionary: ' + missingKeys.join(', '));
 
 // 8. The document must declare its language before any script runs.
 check(/^<!DOCTYPE html>\s*<html lang="\w[\w-]*">/.test(html),

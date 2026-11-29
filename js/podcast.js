@@ -28,38 +28,41 @@ document.addEventListener('DOMContentLoaded', function () {
     audioEl = document.getElementById('podcastAudio');
     var params = new URLSearchParams(window.location.search);
     feedUrl = params.get('feed') || '';
-    if (!feedUrl) { showError('No podcast feed URL provided.'); return; }
-    
+
     // Back button
     document.getElementById('backBtn').addEventListener('click', function () { window.location.href = '../routes/music.html'; });
-    
+
     // Toggle sidebar - toggle episode list and toolbar visibility
     function toggleSidebar() {
         var sidebar = document.getElementById('sidebar');
         var toolbar = document.getElementById('top-toolbar');
-        
+
         // Toggle sidebar
         if (window.innerWidth <= 768) {
             sidebar.classList.toggle('show-mobile');
         } else {
             sidebar.classList.toggle('collapsed');
         }
-        
+
         // Show toolbar when sidebar is expanded, hide when collapsed
         var isExpanded = (window.innerWidth <= 768) ? sidebar.classList.contains('show-mobile') : !sidebar.classList.contains('collapsed');
-        
+
         if (isExpanded) {
             toolbar.classList.remove('hidden');
         } else {
             toolbar.classList.add('hidden');
         }
     }
-    
+
     // Toggle Sidebar button
     document.getElementById('toggleSidebar').addEventListener('click', function () {
         toggleSidebar();
     });
-    
+
+    // A missing feed only disables episode loading: the page chrome above is
+    // already wired, so the drawer still opens and the error stays readable.
+    if (!feedUrl) { showError('No podcast feed URL provided.'); return; }
+
     // Episode search
     document.getElementById('episodeSearch').addEventListener('keypress', function (e) {
         if (e.key === 'Enter') { searchEpisodes(); }
@@ -67,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('episodeSearch').addEventListener('input', function () {
         if (!this.value.trim()) { searchEpisodes(); }
     });
-    
+
     // Cover play button
     document.getElementById('coverPlayBtn').addEventListener('click', function () {
         if (currentEpisodeIndex === -1 && episodes.length > 0) {
@@ -76,7 +79,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (isPlaying) { audioEl.pause(); } else { audioEl.play().catch(function(e){ console.error(e); }); }
         }
     });
-    
+
     // Shuffle button
     document.getElementById('shuffleBtn').addEventListener('click', function () {
         if (episodes.length > 0) {
@@ -84,24 +87,24 @@ document.addEventListener('DOMContentLoaded', function () {
             playEpisode(randomIndex);
         }
     });
-    
+
     // Favorite Panel Toggle
     document.getElementById('favoriteBtn').addEventListener('click', function () {
         document.getElementById('favoritePanel').classList.toggle('show');
     });
-    
+
     // Close panels when clicking outside
     document.addEventListener('click', function (e) {
         if (!e.target.closest('#favoritePanel') && !e.target.closest('#favoriteBtn')) {
             document.getElementById('favoritePanel').classList.remove('show');
         }
     });
-    
+
     // GitHub button
     document.getElementById('githubBtn').addEventListener('click', function () {
         window.open('https://github.com/zhangboheng/Easy-Web-TV-M3u8', '_blank');
     });
-    
+
     initPlayerControls();
     loadPodcastFeed();
     loadFavorites();
@@ -118,7 +121,7 @@ function loadPodcastFeed() {
     function attempt() {
         if (i >= proxyList.length) {
             overlay.classList.add('hidden');
-            showError('Failed to load podcast feed.');
+            showError('<span data-pt="play_failed_feed">Failed to load podcast feed.</span>');
             return;
         }
         var prefix = proxyList[i++];
@@ -154,7 +157,7 @@ function loadPodcastFeed() {
 
 function extractPodcastImage(channel, xmlText) {
     var imageUrl = '';
-    
+
     var imageEl = channel.querySelector('image');
     if (imageEl) {
         var urlEl = imageEl.querySelector('url');
@@ -164,12 +167,12 @@ function extractPodcastImage(channel, xmlText) {
         var imgEl = channel.querySelector('img');
         if (imgEl) imageUrl = imgEl.getAttribute('src') || '';
     }
-    
+
     if (!imageUrl) {
         var itunesImage = channel.querySelector('itunes\\:image, image[href]');
         if (itunesImage) imageUrl = itunesImage.getAttribute('href') || '';
     }
-    
+
     // Check all children for itunes:image
     if (!imageUrl) {
         var children = channel.children;
@@ -181,7 +184,7 @@ function extractPodcastImage(channel, xmlText) {
             }
         }
     }
-    
+
     if (!imageUrl && xmlText) {
         var urlMatch = xmlText.match(/<image[^>]*>[\s\S]*?<url>\s*(.*?)\s*<\/url>/i);
         if (urlMatch && urlMatch[1]) imageUrl = urlMatch[1];
@@ -190,7 +193,7 @@ function extractPodcastImage(channel, xmlText) {
             if (itunesMatch && itunesMatch[1]) imageUrl = itunesMatch[1];
         }
     }
-    
+
     return imageUrl;
 }
 
@@ -198,30 +201,30 @@ function parsePodcastFeed(xmlData, xmlText) {
     try {
         var channel = xmlData.querySelector('channel');
         var imageUrl = extractPodcastImage(channel, xmlText) || '../images/noimage.jpeg';
-        
+
         podcastInfo = {
             title: channel.querySelector('title') ? channel.querySelector('title').textContent : 'Unknown Podcast',
             description: channel.querySelector('description') ? channel.querySelector('description').textContent : '',
             imageUrl: imageUrl,
             link: channel.querySelector('link') ? channel.querySelector('link').textContent : ''
         };
-        
+
         // Update header
         document.getElementById('headerTitle').textContent = podcastInfo.title;
         document.getElementById('sidebarTitle').textContent = podcastInfo.title;
-        
+
         // Update cover
-        var coverSrc = podcastInfo.imageUrl && podcastInfo.imageUrl !== '../images/noimage.jpeg' 
-            ? podcastInfo.imageUrl 
+        var coverSrc = podcastInfo.imageUrl && podcastInfo.imageUrl !== '../images/noimage.jpeg'
+            ? podcastInfo.imageUrl
             : '../images/noimage.jpeg';
         var coverImg = document.getElementById('podcastCover');
         coverImg.src = coverSrc;
         coverImg.onerror = function () { this.src = '../images/noimage.jpeg'; };
-        
+
         // Update info text
         document.getElementById('podcastName').textContent = podcastInfo.title;
         document.getElementById('podcastDesc').textContent = podcastInfo.description;
-        
+
         // Parse episodes
         episodes = [];
         var items = channel.querySelectorAll('item');
@@ -231,7 +234,7 @@ function parsePodcastFeed(xmlData, xmlText) {
             if (audioUrl) {
                 var itunesDuration = item.querySelector('itunes\\:duration, duration');
                 var itunesImage = item.querySelector('itunes\\:image');
-                
+
                 episodes.push({
                     title: item.querySelector('title') ? item.querySelector('title').textContent : 'Untitled Episode',
                     audioUrl: audioUrl,
@@ -242,12 +245,12 @@ function parsePodcastFeed(xmlData, xmlText) {
                 });
             }
         });
-        
-        if (episodes.length === 0) { showError('No episodes found in this podcast feed.'); return; }
-        
+
+        if (episodes.length === 0) { showError('<span data-pt="play_no_episodes_feed">No episodes found in this podcast feed.</span>'); return; }
+
         // Update episode count
         document.getElementById('episodeCount').textContent = episodes.length;
-        
+
         filteredEpisodes = episodes.slice();
         renderEpisodes(filteredEpisodes);
     } catch (e) { console.error('Failed to parse podcast feed:', e); showError('Failed to parse podcast feed.'); }
@@ -272,7 +275,7 @@ function renderEpisodes(epList) {
         html += '</div>';
     });
     document.getElementById('episodeList').innerHTML = html;
-    
+
     // Click handler - play episode
     document.querySelectorAll('#episodeList .episode-item').forEach(function(item) {
         item.addEventListener('click', function(e) {
@@ -281,14 +284,14 @@ function renderEpisodes(epList) {
             }
         });
     });
-    
+
     // Click to toggle favorite
     document.querySelectorAll('#episodeList .favorite-btn').forEach(function(btn) {
         btn.addEventListener('click', function(e) {
             e.stopPropagation();
             var epItem = this.closest('.episode-item');
             var index = epItem.dataset.index;
-            
+
             if (this.classList.contains('active')) {
                 localStorage.removeItem(FAV_PREFIX + index);
                 this.classList.remove('active');
@@ -296,7 +299,7 @@ function renderEpisodes(epList) {
                 localStorage.setItem(FAV_PREFIX + index, episodes[index].title);
                 this.classList.add('active');
             }
-            
+
             loadFavorites();
         });
     });
@@ -319,7 +322,7 @@ function playEpisode(index) {
     if (index < 0 || index >= episodes.length) return;
     currentEpisodeIndex = index;
     var ep = episodes[index];
-    
+
     // Update sidebar active state
     document.querySelectorAll('.episode-item').forEach(function(item) {
         item.classList.remove('active');
@@ -334,13 +337,13 @@ function playEpisode(index) {
         activeIcon.classList.remove('fa-play');
         activeIcon.classList.add('fa-pause');
     }
-    
+
     // Update main display
     document.getElementById('podcastInfoText').style.display = 'none';
     document.getElementById('currentEpInfo').style.display = '';
     document.getElementById('epTitleDisplay').textContent = ep.title;
     document.getElementById('epPodcastDisplay').textContent = podcastInfo.title;
-    
+
     // Update cover with episode image if available
     var epCover = ep.imageUrl || podcastInfo.imageUrl;
     if (epCover && epCover !== '../images/noimage.jpeg' && !epCover.startsWith('data:')) {
@@ -348,14 +351,14 @@ function playEpisode(index) {
         coverImg.src = epCover;
         coverImg.onerror = function () { this.src = '../images/noimage.jpeg'; };
     }
-    
+
     // Show player controls and progress
     document.getElementById('playerControlsBar').style.display = '';
     document.getElementById('progressContainer').style.display = '';
-    
+
     // Update visualizer
     document.getElementById('soundWave').classList.remove('paused');
-    
+
     // Play audio
     audioEl.src = ep.audioUrl;
     audioEl.play().catch(function (e) { console.error('Failed to play audio:', e); });
@@ -367,17 +370,17 @@ function initPlayerControls() {
         if (currentEpisodeIndex === -1) return;
         if (isPlaying) { audioEl.pause(); } else { audioEl.play().catch(function(e){ console.error(e); }); }
     });
-    
+
     // Rewind 15s
     document.getElementById('pBackward').addEventListener('click', function () {
         if (currentEpisodeIndex !== -1) audioEl.currentTime = Math.max(0, audioEl.currentTime - 15);
     });
-    
+
     // Forward 15s
     document.getElementById('pForward').addEventListener('click', function () {
         if (currentEpisodeIndex !== -1) audioEl.currentTime = Math.min(audioEl.duration || 0, audioEl.currentTime + 15);
     });
-    
+
     // Speed control
     document.getElementById('pSpeed').addEventListener('click', function () {
         currentSpeedIndex = (currentSpeedIndex + 1) % playbackSpeeds.length;
@@ -385,7 +388,7 @@ function initPlayerControls() {
         audioEl.playbackRate = speed;
         this.textContent = speed + 'x';
     });
-    
+
     // Progress bar click
     document.getElementById('pProgressBar').addEventListener('click', function (e) {
         if (currentEpisodeIndex === -1) return;
@@ -393,7 +396,7 @@ function initPlayerControls() {
         var pct = (e.clientX - rect.left) / rect.width;
         audioEl.currentTime = audioEl.duration * pct;
     });
-    
+
     // Audio events
     audioEl.addEventListener('timeupdate', function () {
         var ct = audioEl.currentTime, dur = audioEl.duration;
@@ -403,7 +406,7 @@ function initPlayerControls() {
             document.getElementById('pTotalTime').textContent = formatTime(dur);
         }
     });
-    
+
     audioEl.addEventListener('play', function () {
         isPlaying = true;
         var playIcon = document.getElementById('pPlayIcon');
@@ -411,7 +414,7 @@ function initPlayerControls() {
         playIcon.classList.add('fa-pause');
         document.getElementById('soundWave').classList.remove('paused');
     });
-    
+
     audioEl.addEventListener('pause', function () {
         isPlaying = false;
         var playIcon = document.getElementById('pPlayIcon');
@@ -419,7 +422,7 @@ function initPlayerControls() {
         playIcon.classList.add('fa-play');
         document.getElementById('soundWave').classList.add('paused');
     });
-    
+
     audioEl.addEventListener('ended', function () {
         if (currentEpisodeIndex < episodes.length - 1) {
             playEpisode(currentEpisodeIndex + 1);
@@ -465,7 +468,7 @@ function escapeHtml(text) {
 }
 
 function showError(msg) {
-    document.getElementById('episodeList').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><h3>Error</h3><p>' + msg + '</p></div>';
+    document.getElementById('episodeList').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><h3 data-pt="play_error">Error</h3><p>' + msg + '</p></div>';
 }
 
 // Load favorites from localStorage
@@ -479,14 +482,14 @@ function loadFavorites() {
             favorites.push({ index: epIndex, title: epTitle });
         }
     }
-    
+
     document.getElementById('favCount').textContent = favorites.length;
-    
+
     if (favorites.length === 0) {
         document.getElementById('favoriteContent').innerHTML =
             '<div class="empty-state" style="padding: 20px;">' +
             '<i class="fas fa-heart-broken" style="font-size: 24px;"></i>' +
-            '<span style="font-size: 12px;">No favorites yet</span>' +
+            '<span style="font-size: 12px;" data-pt="play_no_favorites">No favorites yet</span>' +
             '</div>';
     } else {
         var html = '';
@@ -498,7 +501,7 @@ function loadFavorites() {
             html += '</div>';
         });
         document.getElementById('favoriteContent').innerHTML = html;
-        
+
         // Click to play favorite
         document.querySelectorAll('#favoriteContent .favorite-item').forEach(function(item) {
             item.addEventListener('click', function(e) {
@@ -511,7 +514,7 @@ function loadFavorites() {
                 }
             });
         });
-        
+
         // Click to delete favorite
         document.querySelectorAll('#favoriteContent .delete-btn').forEach(function(btn) {
             btn.addEventListener('click', function(e) {
@@ -520,7 +523,7 @@ function loadFavorites() {
                 var index = favItem.dataset.index;
                 localStorage.removeItem(FAV_PREFIX + index);
                 loadFavorites();
-                
+
                 // Update episode list favorite icon
                 var epItem = document.querySelector('.episode-item[data-index="' + index + '"] .favorite-btn');
                 if (epItem) epItem.classList.remove('active');

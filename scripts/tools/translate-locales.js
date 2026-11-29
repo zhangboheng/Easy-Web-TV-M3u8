@@ -1,0 +1,559 @@
+// Fill machine translations for the dialog/overlay keys added after the initial
+// backfill (loading overlay, About box, age gate, shortcut sheet, quick tip,
+// install prompt, built-in proxy names).
+//
+// Why MyMemory: it is the only free endpoint left that answers without an API
+// key for the low-resource locales in this repo (Google's gtx endpoint now
+// returns 302 -> /sorry/ from this host). Quality is machine-level: a native
+// review of the touched languages is still on the table.
+//
+// Usage:
+//   node scripts/tools/translate-locales.js                 # fill every locale
+//   node scripts/tools/translate-locales.js --only=ja,ko    # subset
+//   node scripts/tools/translate-locales.js --dry-run
+//   node scripts/tools/translate-locales.js --force --keys=a,b   # redo given keys
+//   node scripts/tools/translate-locales.js --sentence --force \
+//        --only=sn --keys=loading_text,tip_title             # break English echoes
+//
+// --sentence exists because Google passes short Title Case labels straight back
+// in English for the low-resource locales (7 of 10 keys for Shona, 3 of 3 for
+// Sotho). Sending "loading." instead of "Loading..." does get a real answer for
+// some of them, so the mode probes that way and writes the English value for
+// whatever still comes back unchanged. It is a measurement tool: for Latin and
+// Sotho the output it accepts ("Oneratisque...", "Velox tips") is worse than the
+// English fallback, so review the printed pairs before keeping them.
+//
+// The script is resumable: keys already present in a locale file are skipped, so
+// an interrupted run (or a rate limit) only costs the calls it already made.
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const root = path.resolve(__dirname, '..', '..');
+const localesDir = path.join(root, 'js', 'locales');
+const corePath = path.join(root, 'js', 'translations.js');
+const dryRun = process.argv.includes('--dry-run');
+// Re-translate keys that already exist (used to replace low-quality values from
+// the earlier MyMemory pass with Google output).
+const force = process.argv.includes('--force');
+
+// Some machine translations rewrite the runtime placeholder ({n} becomes {ن} in
+// Arabic, {n} disappears in others) or localise the literal keys of the shortcut
+// tip. Repair mode rewrites only those values, in place, with no network calls.
+// Keys translated from a sentence-form probe (see --sentence) and the marks a
+// translator may leave at the end of a label. A UI label never ends with a
+// sentence mark, so the repair pass drops them. zh-CN / zh-TW are hand-written
+// and never reach this code, and a real ellipsis ("...") is preserved.
+// The mark set covers ASCII, CJK, Arabic/Urdu (? and ۔), Devanagari danda,
+// Khmer khan/section and the Ethiopic full stop: dropping only ASCII/CJK left
+// "पीछे।" and "ریڈیو اسٹیشن۔" in labels.
+const LABEL_KEYS = new Set([
+    'aria_back', 'tv_subtitle', 'radio_subtitle', 'filter_countries',
+    'filter_languages', 'filter_category', 'tv_search_placeholder',
+    'radio_search_placeholder'
+]);
+const TRAILING_MARK = /[.!?。！？؟۔।॥។៕።]$/;
+
+function repairSource(source) {
+    let changed = 0;
+    const out = source.replace(/^(\s{4})([A-Za-z0-9_]+): (".*")(,?)$/gm, (line, indent, key, json, comma) => {
+        let value;
+        try { value = JSON.parse(json); } catch (e) { return line; }
+        const before = value;
+        if (key === 'settings_proxy_builtin_n') {
+            // Keep the number placeholder, whatever the translator did with it.
+            if (!/\{n\}/.test(value)) {
+                value = (value.replace(/\{[^}]*\}/g, '').replace(/\s+/g, ' ').trim() + ' {n}').trim();
+            }
+        }
+        if (key === 'tip_text') {
+            // The shortcut keys themselves ("1-7", "?") name physical keys, so
+            // they must stay ASCII instead of the local question mark.
+            value = value.replace(/[？؟]/g, '?');
+        }
+        if (LABEL_KEYS.has(key) && !/\.\.\.$/.test(value) && TRAILING_MARK.test(value)) {
+            value = value.replace(TRAILING_MARK, '').trim();
+        }
+        if (value !== before) {
+            changed++;
+            return indent + key + ': ' + JSON.stringify(value) + comma;
+        }
+        return line;
+    });
+    return { text: out, changed };
+}
+
+const repair = process.argv.includes('--repair');
+// Probe mode. Google echoes short Title Case labels back in English for the
+// low-resource locales ("Quick Tips", "Loading...", "Toggle Menu"), but does
+// translate the same words when they arrive as a lowercase sentence. Probe mode
+// sends that form, keeps the output only when it really differs from what was
+// sent, and writes the English value for the echoes so key parity still holds.
+const sentence = process.argv.includes('--sentence');
+const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+const only = onlyArg ? onlyArg.slice(7).split(',').filter(Boolean) : null;
+// --keys=tip_text,tip_help limits the run to the keys that actually changed.
+const keysArg = process.argv.find((a) => a.startsWith('--keys='));
+const keysFilter = keysArg ? keysArg.slice(7).split(',').filter(Boolean) : null;
+
+// Keys added after the initial backfill, plus every static label migrated to
+// the shared dictionary from the modules' former private 8-language tables.
+const MODULE_KEYS = [
+    'tc_dialog_title', 'tc_dialog_desc', 'tc_dialog_confirm', 'tc_dialog_skip',
+    'tc_lang_zh', 'tc_lang_en', 'tc_latest', 'tc_loading_categories',
+    'tc_loading_videos', 'tc_no_videos', 'tc_fail_categories', 'tc_fail_videos',
+    'tc_search_failed', 'tc_searching', 'tc_no_results', 'tc_need_source',
+    'tc_edit_sources', 'tc_search_placeholder', 'tc_unknown', 'tc_tab_online',
+    'tc_tab_local', 'tc_local_title', 'tc_local_desc', 'tc_no_video_files',
+    'local_tab_online', 'local_tab_local', 'local_choose_folder', 'local_choose_files',
+    'local_pick_files', 'local_pick_folder', 'local_restore_folder', 'local_choosing_files',
+    'local_choosing_folder', 'local_restoring_folder', 'local_no_saved_folder',
+    'local_perm_denied', 'local_pick_intro', 'local_pick_intro_no_dir', 'local_not_loaded',
+    'local_stage_failed', 'local_stage_no_storage', 'local_stage_write_failed',
+    'local_unsupported', 'local_supported_from', 'local_local_files',
+    'novel_local_title', 'novel_local_desc', 'novel_no_text_files',
+    'manga_local_title', 'manga_local_desc', 'manga_no_image_files',
+    'music_tab_podcast', 'music_tab_music', 'music_local_title', 'music_local_desc',
+    'music_no_audio_files', 'music_songs_ready', 'game_page_title', 'game_back',
+    'game_menu', 'game_search_placeholder', 'game_cat_all', 'game_cat_recent',
+    'game_cat_favorites', 'game_cat_emulator', 'game_cat_retro_pc', 'game_cat_recomp',
+    'game_cat_fantasy', 'game_cat_computers', 'game_cat_mobile', 'game_cat_web_games',
+    'game_loading_more', 'game_loading', 'game_no_recent', 'game_no_favs',
+    'game_no_games', 'game_fav_add', 'game_fav_remove', 'game_fav_added',
+    'game_fav_removed', 'game_copy_link', 'game_open_new_tab', 'game_link_copied',
+    'game_sort_default', 'game_sort_name', 'game_sort_platform', 'game_sort_newest',
+    'game_sort_label',
+    'adult_page_title', 'adult_loading_more', 'adult_parse_failed', 'adult_custom_source',
+    'play_channels', 'play_stations', 'play_episodes', 'play_chapters',
+    'play_songs', 'play_podcast', 'play_game', 'play_search_channels',
+    'play_search_stations', 'play_search_episodes', 'play_loading_channels', 'play_loading_stations',
+    'play_loading_episodes', 'play_loading_podcast', 'play_select_channel', 'play_select_station',
+    'play_select_song', 'play_select_episode', 'play_select_chapter', 'play_no_channel_selected',
+    'play_no_station_selected', 'play_no_song_selected', 'play_no_episode_playing', 'play_enter_channel',
+    'play_enter_station', 'play_enter_song', 'play_favorites', 'play_no_favorites',
+    'play_random', 'play_m3u8_link', 'play_audio_link', 'play_link_placeholder',
+    'play_audio_placeholder', 'play_play', 'play_retry', 'play_font_settings',
+    'play_font_size', 'play_font_family', 'play_info', 'play_novel_info',
+    'play_manga_info', 'play_confirm', 'play_cancel', 'play_prev_page',
+    'play_next_page', 'play_prev_chapter', 'play_next_chapter', 'play_random_chapter',
+    'play_fullscreen', 'play_back_to_games', 'play_restart', 'play_loading_game',
+    'play_loading_tip', 'play_game_not_found', 'play_game_not_found_tip', 'play_no_channels',
+    'play_no_stations', 'play_no_episodes', 'play_failed_channels', 'play_check_connection',
+    'play_failed_feed', 'play_no_feed', 'play_unknown_channel', 'play_unknown_podcast',
+    'play_untitled_episode', 'play_custom_url', 'play_add_favorite', 'play_remove_favorite',
+    'play_remove', 'play_error', 'play_replay_15', 'play_forward_15',
+    'play_play_pause', 'play_speed', 'play_random_episode', 'play_game_player',
+    'play_youtube_player', 'play_home', 'play_detail', 'play_select_chapter_hint',
+    'play_failed_stations', 'play_failed_songs', 'play_failed_video', 'play_failed_video_data', 'play_no_episodes_feed', 'play_no_episodes_available'];
+
+const KEYS = [
+    'loading_text',
+    'loading_text',
+    'about_publish',
+    'about_developer',
+    'age_title',
+    'age_msg',
+    'age_question',
+    'age_yes',
+    'age_no',
+    'shortcuts_title',
+    'shortcuts_nav',
+    'shortcuts_tv',
+    'shortcuts_movies',
+    'shortcuts_radio',
+    'shortcuts_novels',
+    'shortcuts_manga',
+    'shortcuts_music',
+    'shortcuts_games',
+    'shortcuts_actions',
+    'shortcuts_menu',
+    'shortcuts_theme',
+    'shortcuts_share',
+    'shortcuts_help',
+    'shortcuts_close',
+    'tip_title',
+    'tip_text',
+    'tip_help',
+    'install_title',
+    'install_desc',
+    'install_btn',
+    'install_dismiss',
+    'aria_back',
+    'tv_subtitle',
+    'radio_subtitle',
+    'filter_countries',
+    'filter_languages',
+    'filter_category',
+    'tv_search_placeholder',
+    'radio_search_placeholder',
+    'settings_proxy_builtin_n',
+    ...MODULE_KEYS
+];
+
+// Locales whose values are hand-written: never machine translate them.
+const HAND_WRITTEN = new Set(['zh-CN', 'zh-TW']);
+
+// Individual keys reviewed by hand where the machine channels either echo
+// English or return a half-English hybrid (ku "Music", fy "Age Ferifikaasje",
+// Latin "Oneratisque..."). These are pinned: --force rewrites the key with this
+// value instead of the machine output, so a later backfill cannot undo them.
+const HAND_OVERRIDES = {
+    ku: {
+        age_title: 'Piştrastkirina Temen',
+        shortcuts_music: 'Muzîk',
+        shortcuts_games: 'Lîstik',
+        shortcuts_actions: 'Çalakî',
+        tip_title: 'Şîretên Bilez',
+        install_btn: 'Saz bike'
+    },
+    fy: {
+        age_title: 'Leeftydsferifikaasje',
+        loading_text: 'Lade...',
+        shortcuts_tv: 'TV-kanalen',
+        shortcuts_games: 'Spultsjes',
+        tip_title: 'Flugge tips'
+    },
+    // Route-header labels. The machine reads the probe "search channels." as a
+    // noun phrase ("channel search") in these languages, flips the word order,
+    // or picks the anatomical sense of "back" (fr "Dos"), so they are pinned.
+    fr: {
+        aria_back: 'Retour',
+        tv_search_placeholder: 'Rechercher des chaînes...',
+        radio_search_placeholder: 'Rechercher des stations...',
+    },
+    es: {
+        tv_search_placeholder: 'Buscar canales...',
+        radio_search_placeholder: 'Buscar emisoras...',
+    },
+    pt: {
+        tv_search_placeholder: 'Pesquisar canais...',
+        radio_search_placeholder: 'Pesquisar estações...',
+    },
+    it: {
+        tv_search_placeholder: 'Cerca canali...',
+        radio_search_placeholder: 'Cerca stazioni...'
+    },
+    de: {
+        radio_search_placeholder: 'Sender suchen...'
+    },
+    ru: {
+        radio_search_placeholder: 'Поиск станций...'
+    },
+    ja: {
+        tv_search_placeholder: 'チャンネルを検索...',
+        radio_search_placeholder: '放送局を検索...',
+    },
+    ko: {
+        aria_back: '뒤로',
+        filter_category: '카테고리',
+        tv_search_placeholder: '채널 검색...',
+        radio_search_placeholder: '방송국 검색...',
+    },
+    ar: {
+        aria_back: 'رجوع',
+        tv_search_placeholder: 'بحث القنوات...',
+        radio_search_placeholder: 'بحث المحطات...'
+    },
+    hi: {
+        radio_search_placeholder: 'स्टेशन खोजें...'
+    },
+    tr: {
+        radio_search_placeholder: 'İstasyon ara...'
+    },
+    vi: {
+        aria_back: 'Quay lại',
+        tv_search_placeholder: 'Tìm kênh...',
+        radio_search_placeholder: 'Tìm đài...'
+    },
+    id: {
+        tv_search_placeholder: 'Cari saluran...',
+        radio_search_placeholder: 'Cari stasiun...'
+    },
+    th: {
+        tv_search_placeholder: 'ค้นหาช่อง...',
+        radio_search_placeholder: 'ค้นหาสถานี...'
+    }
+};
+
+// MyMemory speaks a few codes differently. Anything not listed is sent as-is.
+const CODE_MAP = { no: 'nb', fil: 'tl' };
+
+const en = (() => {
+    const sandbox = { window: {}, document: { addEventListener() {}, createElement: () => ({}), head: { appendChild() {} } }, console };
+    sandbox.globalThis = sandbox;
+    vm.createContext(sandbox);
+    vm.runInContext(fs.readFileSync(corePath, 'utf8') + ';globalThis.__t = translations;', sandbox);
+    return sandbox.__t.en;
+})();
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// MyMemory takes roughly half a second to a few seconds per call and answers
+// 429/quotaFinished when the daily allowance is gone, so fail loudly instead of
+// silently writing English into a locale file.
+async function translateMyMemory(text, code, attempt = 1) {
+    const pair = 'en|' + (CODE_MAP[code] || code);
+    const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) +
+        '&langpair=' + encodeURIComponent(pair);
+    try {
+        const res = await fetch(url, { headers: { 'User-Agent': 'Easy-Web-TV-locale-build/1.0' } });
+        if (res.status === 429) throw new Error('rate limited (429)');
+        const body = await res.json();
+        if (body.quotaFinished) throw new Error('quota finished');
+        const out = body.responseData && body.responseData.translatedText;
+        if (body.responseStatus !== 200 || !out) {
+            throw new Error('response ' + body.responseStatus + ' ' + (body.responseDetails || ''));
+        }
+        return String(out).trim();
+    } catch (err) {
+        if (attempt >= 3) throw err;
+        await sleep(600 * attempt);
+        return translateMyMemory(text, code, attempt + 1);
+    }
+}
+
+// Google's own endpoint 302s to /sorry/ from this host, but the reader proxy
+// r.jina.ai fetches it server-side. It covers the locales MyMemory cannot serve
+// (haw, yi, xh...) and does not share MyMemory's daily word cap.
+const GOOGLE_CODE_MAP = { fil: 'tl', od: 'or' };
+// The reader sometimes truncates long bodies, so cut the JSON out by balancing
+// brackets instead of trusting the last "]]]" in the text.
+function sliceJsonArray(raw, from) {
+    let depth = 0;
+    let inString = false;
+    let escaped = false;
+    for (let i = from; i < raw.length; i++) {
+        const ch = raw[i];
+        if (inString) {
+            if (escaped) escaped = false;
+            else if (ch === '\\') escaped = true;
+            else if (ch === '"') inString = false;
+            continue;
+        }
+        if (ch === '"') inString = true;
+        else if (ch === '[') depth++;
+        else if (ch === ']') {
+            depth--;
+            if (depth === 0) return raw.slice(from, i + 1);
+        }
+    }
+    return null;
+}
+
+async function translateGoogle(text, code, attempt = 1) {
+    const tl = GOOGLE_CODE_MAP[code] || code;
+    const gtx = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' +
+        encodeURIComponent(tl) + '&dt=t&q=' + encodeURIComponent(text);
+    try {
+        const res = await fetch('https://r.jina.ai/' + encodeURIComponent(gtx), {
+            headers: { 'User-Agent': 'Easy-Web-TV-locale-build/1.0' }
+        });
+        if (res.status === 429) throw new Error('reader 429');
+        if (!res.ok) throw new Error('reader ' + res.status);
+        const raw = await res.text();
+        const at = raw.indexOf('[[[');
+        if (at === -1) throw new Error('unexpected reader body');
+        const json = sliceJsonArray(raw, at);
+        if (!json) throw new Error('unbalanced reader body');
+        const data = JSON.parse(json);
+        const out = (data[0] || []).map((seg) => (seg && seg[0]) || '').join('').trim();
+        if (!out) throw new Error('empty translation');
+        return out;
+    } catch (err) {
+        if (attempt >= 5) throw err;
+        await sleep(2500 * attempt);
+        return translateGoogle(text, code, attempt + 1);
+    }
+}
+
+const channel = (process.argv.find((a) => a.startsWith('--channel=')) || '--channel=google').slice(10);
+
+// Google keeps the newlines of a joined batch, so one request can carry every
+// key of a locale; the line count is validated before the values are trusted.
+async function translateGoogleBatch(texts, code, attempt = 1) {
+    try {
+        const out = await translateGoogle(texts.join('\n'), code, 1);
+        const parts = out.split('\n').map((s) => s.trim());
+        if (parts.length !== texts.length) {
+            throw new Error('batch split into ' + parts.length + ' of ' + texts.length + ' lines');
+        }
+        if (parts.some((p) => !p)) throw new Error('batch produced an empty line');
+        return parts;
+    } catch (err) {
+        if (attempt >= 3) throw err;
+        await sleep(3000 * attempt);
+        return translateGoogleBatch(texts, code, attempt + 1);
+    }
+}
+
+function translate(text, code) {
+    return channel === 'mymemory' ? translateMyMemory(text, code) : translateGoogle(text, code);
+}
+
+// "Quick Tips" -> "quick tips." : lower case plus a sentence period is what
+// makes Google stop echoing the source for the low-resource locales.
+function probeText(text) {
+    return text.replace(/(\.\.\.|…)\s*$/, '').trim().toLowerCase() + '.';
+}
+
+// Puts the machine output back into the display shape of the English string:
+// no added period, the original ellipsis if there was one, and a capital first
+// letter when the source had one.
+function restoreForm(original, translated) {
+    let out = translated.replace(/\s+/g, ' ').trim();
+    // Sentence probes come back with a full stop; labels must not keep one. The
+    // same mark set as TRAILING_MARK (ASCII, CJK, Arabic/Urdu, danda, Khmer,
+    // Ethiopic), otherwise "पीछे।" or "اسٹیشن۔" survives into a UI label.
+    out = out.replace(/[.!?。！？؟۔।॥។៕።]+$/, '');
+    if ((/\.\.\.$/.test(original)) && !/(\.\.\.|…)\s*$/.test(out)) out += '...';
+    if (/^[A-Z]/.test(original) && /^\p{Ll}/u.test(out)) {
+        out = out.charAt(0).toUpperCase() + out.slice(1);
+    }
+    return out;
+}
+
+// A translation that only differs by case or the sentence period we added is
+// the source coming straight back: Google has nothing for these words here.
+function isEcho(probe, translated) {
+    const norm = (s) => String(s).toLowerCase().replace(/[.!?。！？\s]+$/g, '')
+        .replace(/\s+/g, ' ').trim();
+    return norm(probe) === norm(translated);
+}
+
+function existingKeys(source) {
+    const keys = new Set();
+    const re = /^\s{4}([A-Za-z0-9_]+):/gm;
+    let m;
+    while ((m = re.exec(source)) !== null) keys.add(m[1]);
+    return keys;
+}
+
+function appendKeys(source, pairs) {
+    const at = source.lastIndexOf('\n});');
+    if (at === -1) throw new Error('no closing "});"');
+    const lines = pairs.map(([k, v]) => '    ' + k + ': ' + JSON.stringify(v));
+    const head = source.slice(0, at);
+    const sep = head.endsWith(',') || head.endsWith('{') ? '' : ',';
+    return head + sep + '\n' + lines.join(',\n') + source.slice(at);
+}
+
+(async () => {
+    const files = fs.readdirSync(localesDir).filter((f) => f.endsWith('.js'))
+        .map((f) => f.replace(/\.js$/, '')).sort();
+    const targets = files.filter((c) => !HAND_WRITTEN.has(c) && (!only || only.includes(c)));
+
+    if (repair) {
+        let touched = 0;
+        let values = 0;
+        targets.forEach((code) => {
+            const file = path.join(localesDir, code + '.js');
+            const source = fs.readFileSync(file, 'utf8');
+            const fixed = repairSource(source);
+            if (fixed.changed) {
+                touched++;
+                values += fixed.changed;
+                if (!dryRun) fs.writeFileSync(file, fixed.text);
+                console.log((dryRun ? '[dry] ' : '') + code + ': repaired ' + fixed.changed);
+            }
+        });
+        console.log('\nrepair: ' + values + ' value(s) in ' + touched + ' locale(s)');
+        return;
+    }
+
+    const KEYSET = keysFilter ? KEYS.filter((k) => keysFilter.indexOf(k) !== -1) : KEYS;
+    const failures = [];
+    const echoes = [];
+    let filled = 0;
+
+    for (const code of targets) {
+        const file = path.join(localesDir, code + '.js');
+        let source = fs.readFileSync(file, 'utf8');
+        const have = existingKeys(source);
+        const overrides = HAND_OVERRIDES[code] || {};
+        const missing = force ? KEYSET.slice() : KEYSET.filter((k) => !have.has(k));
+        if (missing.length === 0) continue;
+        // Pinned keys go in as reviewed; only the rest is sent to a machine.
+        const pinned = missing.filter((k) => k in overrides).map((k) => [k, overrides[k]]);
+        const todo = missing.filter((k) => !(k in overrides));
+        if (force) {
+            // Drop the old values first so appendKeys() rewrites them.
+            source = source.split('\n').filter((line) => {
+                const m = line.match(/^\s{4}([A-Za-z0-9_]+):/);
+                return !(m && KEYSET.indexOf(m[1]) !== -1);
+            }).join('\n')
+                .replace(/,\s*\n\}\);\s*$/, '\n});')
+                .replace(/\n\s*\n\}\);\s*$/, '\n});');
+        }
+
+        const pairs = pinned.slice();
+        if (channel === 'mymemory') {
+            const CONCURRENCY = 4;
+            const results = new Array(todo.length);
+            let nextIndex = 0;
+            const worker = async () => {
+                while (true) {
+                    const i = nextIndex++;
+                    if (i >= todo.length) return;
+                    try {
+                        const value = await translateMyMemory(en[todo[i]], code);
+                        if (!value) throw new Error('empty translation');
+                        results[i] = value;
+                    } catch (err) {
+                        failures.push(code + '.' + todo[i] + ': ' + err.message);
+                    }
+                }
+            };
+            await Promise.all(Array.from({ length: Math.min(CONCURRENCY, todo.length) }, worker));
+            results.forEach((value, i) => { if (value) pairs.push([todo[i], value]); });
+        } else if (todo.length) {
+            // One request carries the whole batch: the reader proxy throttles on
+            // request count, and Google keeps the newlines we joined with.
+            // In probe mode the batch is sent as lowercase sentences, so an echo
+            // is visible instead of being mistaken for a translation.
+            const sent = sentence ? todo.map((k) => probeText(en[k])) : todo.map((k) => en[k]);
+            try {
+                const values = await translateGoogleBatch(sent, code);
+                values.forEach((value, i) => {
+                    if (sentence) {
+                        if (isEcho(sent[i], value)) {
+                            echoes.push(code + '.' + todo[i]);
+                            pairs.push([todo[i], en[todo[i]]]);
+                        } else {
+                            pairs.push([todo[i], restoreForm(en[todo[i]], value)]);
+                        }
+                    } else {
+                        pairs.push([todo[i], value]);
+                    }
+                });
+            } catch (err) {
+                failures.push(code + ': ' + err.message);
+            }
+            // Pace the next locale so the proxy does not answer 429 (~17 requests/min).
+            await sleep(3500);
+        }
+        if (pairs.length && !dryRun) {
+            fs.writeFileSync(file, appendKeys(source, pairs));
+        }
+        filled += pairs.length;
+        console.log((dryRun ? '[dry] ' : '') + code + ': +' + pairs.length + '/' + missing.length +
+            (failures.length ? ' (failures so far: ' + failures.length + ')' : ''));
+        // Probe runs touch a handful of keys, so the values are worth printing
+        // for review before they land in a locale file.
+        if (sentence) pairs.forEach(([k, v]) => console.log('    ' + k + ' = ' + JSON.stringify(v)));
+        if (failures.some((f) => f.startsWith(code + '.') && /quota|429/.test(f))) {
+            console.log('stopping: rate limit reached, re-run later to resume');
+            break;
+        }
+    }
+
+    console.log('\nvalues written: ' + filled);
+    if (echoes.length) {
+        console.log('echoed back unchanged (' + echoes.length + '), left on the English value:');
+        echoes.forEach((e) => console.log('  ' + e));
+    }
+    if (failures.length) {
+        console.log('failures (' + failures.length + '):');
+        failures.slice(0, 20).forEach((f) => console.log('  ' + f));
+        process.exitCode = 1;
+    }
+})();

@@ -1167,6 +1167,7 @@
             display: none !important;
         }
     </style>
+    <link rel="stylesheet" href="../css/player-shell.css" />
 </head>
 
 <body>
@@ -1178,7 +1179,7 @@
                 <div class="sidebar-header">
                     <h3>
                         <i class="fas fa-list"></i>
-                        <span id="novelTitle">Chapters</span>
+                        <span id="novelTitle" data-i18n="play_chapters">Chapters</span>
                         <span class="chapter-count" id="chapterCount">0</span>
                     </h3>
                 </div>
@@ -1209,30 +1210,28 @@
             <!-- Top Toolbar -->
             <div class="top-toolbar">
                 <div class="toolbar-left">
-                    <div class="toolbar-btn" id="backBtn" title="Back">
+                    <div class="toolbar-btn" id="backBtn" title="Back" data-i18n-title="aria_back">
                         <i class="fas fa-arrow-left"></i>
                     </div>
                     <div class="toolbar-title">
                         <i class="fas fa-book-open"></i>
-                        <span id="chapterTitle">Select a chapter</span>
+                        <span id="chapterTitle" data-i18n="play_select_chapter">Select a chapter</span>
                     </div>
                 </div>
                 
                 <div class="toolbar-right">
-                    <div class="toolbar-btn" id="fontBtn" title="Font Settings">
+                    <div class="toolbar-btn" id="fontBtn" title="Font Settings" data-i18n-title="play_font_settings">
                         <i class="fas fa-font"></i>
                     </div>
                     <!-- Font Settings Panel -->
                     <div class="font-panel" id="fontPanel">
                         <div class="font-panel-header">
                             <h4>
-                                <i class="fas fa-font"></i>
-                                Font Settings
-                            </h4>
+                                <i class="fas fa-font"></i> <span data-i18n="play_font_settings">Font Settings</span> </h4>
                         </div>
                         <div class="font-panel-content">
                             <div class="font-setting">
-                                <label>Font Size</label>
+                                <label data-i18n="play_font_size">Font Size</label>
                                 <div class="font-size-controls">
                                     <button class="font-size-btn" id="fontDecrease">-</button>
                                     <span id="currentFontSize">18px</span>
@@ -1240,7 +1239,7 @@
                                 </div>
                             </div>
                             <div class="font-setting">
-                                <label>Font Family</label>
+                                <label data-i18n="play_font_family">Font Family</label>
                                 <select id="fontFamily">
                                     <option value="Georgia, 'Times New Roman', serif">Georgia (Serif)</option>
                                     <option value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">Segoe UI (Sans)</option>
@@ -1256,7 +1255,7 @@
             <!-- Reader Area -->
             <div class="reader-area" id="readerArea">
                 <div class="reader-content-wrapper">
-                    <h1 class="chapter-title" id="chapterTitleDisplay">Loading...</h1>
+                    <h1 class="chapter-title" id="chapterTitleDisplay" data-i18n="aria_loading">Loading...</h1>
                     <div class="reader-content" id="readerContent">
                         <p>Please select a chapter from the sidebar to start reading.</p>
                     </div>
@@ -1278,10 +1277,10 @@
         
         <!-- Right Side Action Buttons -->
         <div class="action-buttons">
-            <div class="action-btn" id="infoBtn" title="Novel Info">
+            <div class="action-btn" id="infoBtn" title="Novel Info" data-i18n-title="play_novel_info">
                 <i class="fas fa-info-circle"></i>
             </div>
-            <div class="action-btn" id="favBtn" title="Favorites">
+            <div class="action-btn" id="favBtn" title="Favorites" data-i18n-title="play_favorites">
                 <i class="fas fa-heart"></i>
             </div>
             <div class="action-btn" id="githubBtn" title="GitHub">
@@ -1293,14 +1292,12 @@
         <div class="favorite-panel" id="favPanel">
             <div class="favorite-panel-header">
                 <h4>
-                    <i class="fas fa-heart"></i>
-                    Favorites
-                </h4>
+                    <i class="fas fa-heart"></i> <span data-i18n="play_favorites">Favorites</span> </h4>
             </div>
             <div class="favorite-panel-content" id="favList">
                 <div class="no-favorites">
                     <i class="fas fa-heart-broken"></i>
-                    <p>No favorites yet</p>
+                    <p data-i18n="play_no_favorites">No favorites yet</p>
                 </div>
             </div>
         </div>
@@ -1310,19 +1307,17 @@
             <div class="novel-info-header">
                 <h4>
                     <i class="fas fa-info-circle"></i>
-                    <span id="infoTitle">Novel Info</span>
+                    <span id="infoTitle" data-i18n="play_novel_info">Novel Info</span>
                 </h4>
             </div>
-            <div class="novel-info-content" id="infoContent">
-                Loading...
-            </div>
+            <div class="novel-info-content" id="infoContent" data-i18n="aria_loading">Loading...</div>
         </div>
     </div>
     
     <!-- Loading Overlay -->
     <div class="loading-overlay" id="loadingOverlay">
         <i class="fas fa-spinner"></i>
-        <span>Loading...</span>
+        <span data-i18n="aria_loading">Loading...</span>
     </div>
     
     <!-- Toast Container -->
@@ -1335,23 +1330,28 @@
                 <div class="modal-icon warning">
                     <i class="fas fa-exclamation-triangle"></i>
                 </div>
-                <h3 class="modal-title" id="modalTitle">Confirm</h3>
+                <h3 class="modal-title" id="modalTitle" data-i18n="play_confirm">Confirm</h3>
             </div>
             <div class="modal-body" id="modalBody">
                 Are you sure?
             </div>
             <div class="modal-actions">
-                <button class="modal-btn cancel" id="modalCancel">Cancel</button>
-                <button class="modal-btn confirm" id="modalConfirm">Confirm</button>
+                <button class="modal-btn cancel" id="modalCancel" data-i18n="play_cancel">Cancel</button>
+                <button class="modal-btn confirm" id="modalConfirm" data-i18n="play_confirm">Confirm</button>
             </div>
         </div>
     </div>
     
     <script src="../js/proxy-config.js"></script>
     <script src="../js/apiproxy.js"></script>
+    <!-- Shared dictionary for local-picker copy (96 locales). -->
+    <script src="../js/translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/player-i18n.js"></script>
     <script src="../js/local-media-core.js"></script>
     <script src="../js/local-novel.js"></script>
     <script src="../js/novel.js"></script>
+    <script src="../js/player-shell.js"></script>
 </body>
 
 </html>

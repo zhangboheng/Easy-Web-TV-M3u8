@@ -1,141 +1,10 @@
 // Game Page JS - Modern UI Version
 // Native JavaScript (No jQuery)
 
-// UI dictionary for the Games page. Covers the static HTML copy (titles,
-// sidebar categories, placeholders, loading states) and the dynamic strings
-// generated from JS (empty states). Same 8-language pattern and `i18n` name
-// as the other route pages so scripts/checks/check-i18n.js can verify it.
-var i18n = {
-    zh: {
-        pageTitle: '游戏', back: '返回', menu: '菜单', searchPlaceholder: '搜索游戏...',
-        catAll: '全部游戏', catRecent: '最近游玩', catFavorites: '收藏', catEmulator: '模拟器',
-        catRetroPc: '复古电脑', catRecomp: '重编译', catFantasy: '幻想主机', catComputers: '电脑',
-        catMobile: '手机', catWebGames: '网页游戏', loadingMore: '正在加载更多游戏...', loading: '正在加载游戏...',
-        noRecent: '暂无最近游玩的游戏', noFavs: '还没有收藏的游戏 - 点击游戏卡片上的星标即可收藏', noGames: '未找到游戏',
-        favAdd: '收藏', favRemove: '取消收藏', favAdded: '已收藏', favRemoved: '已取消收藏',
-        copyLink: '复制链接', openNewTab: '新标签打开', linkCopied: '链接已复制',
-        sortDefault: '默认排序', sortName: '按名称', sortPlatform: '按平台', sortNewest: '最新添加',
-        sortLabel: '排序方式'
-    },
-    en: {
-        pageTitle: 'Games', back: 'Back', menu: 'Menu', searchPlaceholder: 'Search games...',
-        catAll: 'All Games', catRecent: 'Recently Played', catFavorites: 'Favorites', catEmulator: 'Emulator',
-        catRetroPc: 'Retro PC', catRecomp: 'Recomp', catFantasy: 'Fantasy Console', catComputers: 'Computers',
-        catMobile: 'Mobile', catWebGames: 'Web Games', loadingMore: 'Loading more games...', loading: 'Loading games...',
-        noRecent: 'No recently played games', noFavs: 'No favorite games yet - tap the star on any game card', noGames: 'No games found',
-        favAdd: 'Add to favorites', favRemove: 'Remove from favorites',
-        favAdded: 'Added to favorites', favRemoved: 'Removed from favorites',
-        copyLink: 'Copy link', openNewTab: 'Open in a new tab', linkCopied: 'Link copied',
-        sortDefault: 'Default order', sortName: 'Name (A-Z)', sortPlatform: 'Platform', sortNewest: 'Newest first',
-        sortLabel: 'Sort games'
-    },
-    ja: {
-        pageTitle: 'ゲーム', back: '戻る', menu: 'メニュー', searchPlaceholder: 'ゲームを検索...',
-        catAll: 'すべてのゲーム', catRecent: '最近プレイしたゲーム', catFavorites: 'お気に入り', catEmulator: 'エミュレーター',
-        catRetroPc: 'レトロPC', catRecomp: 'リコンプ', catFantasy: 'ファンタジーコンソール', catComputers: 'コンピューター',
-        catMobile: 'モバイル', catWebGames: 'ウェブゲーム', loadingMore: 'ゲームをさらに読み込み中...', loading: 'ゲームを読み込み中...',
-        noRecent: '最近プレイしたゲームはありません', noFavs: 'お気に入りはまだありません - ゲームカードの星をタップしてください', noGames: 'ゲームが見つかりません',
-        favAdd: 'お気に入りに追加', favRemove: 'お気に入りから削除', favAdded: 'お気に入りに追加しました', favRemoved: 'お気に入りから削除しました',
-        copyLink: 'リンクをコピー', openNewTab: '新しいタブで開く', linkCopied: 'リンクをコピーしました',
-        sortDefault: '既定の順序', sortName: '名前順', sortPlatform: 'プラットフォーム順', sortNewest: '新しい順',
-        sortLabel: 'ゲームを並べ替え'
-    },
-    ko: {
-        pageTitle: '게임', back: '뒤로', menu: '메뉴', searchPlaceholder: '게임 검색...',
-        catAll: '모든 게임', catRecent: '최근 플레이한 게임', catFavorites: '즐겨찾기', catEmulator: '에뮬레이터',
-        catRetroPc: '레트로 PC', catRecomp: '리컴프', catFantasy: '판타지 콘솔', catComputers: '컴퓨터',
-        catMobile: '모바일', catWebGames: '웹 게임', loadingMore: '게임을 더 불러오는 중...', loading: '게임을 불러오는 중...',
-        noRecent: '최근 플레이한 게임이 없습니다', noFavs: '즐겨찾는 게임이 없습니다 - 게임 카드의 별을 눌러 추가하세요', noGames: '게임을 찾을 수 없습니다',
-        favAdd: '즐겨찾기에 추가', favRemove: '즐겨찾기에서 제거', favAdded: '즐겨찾기에 추가했습니다', favRemoved: '즐겨찾기에서 제거했습니다',
-        copyLink: '링크 복사', openNewTab: '새 탭에서 열기', linkCopied: '링크를 복사했습니다',
-        sortDefault: '기본 순서', sortName: '이름순', sortPlatform: '플랫폼순', sortNewest: '최신순',
-        sortLabel: '게임 정렬'
-    },
-    fr: {
-        pageTitle: 'Jeux', back: 'Retour', menu: 'Menu', searchPlaceholder: 'Rechercher des jeux...',
-        catAll: 'Tous les jeux', catRecent: 'Joués récemment', catFavorites: 'Favoris', catEmulator: 'Émulateur',
-        catRetroPc: 'PC rétro', catRecomp: 'Recomp', catFantasy: 'Console fantaisie', catComputers: 'Ordinateurs',
-        catMobile: 'Mobile', catWebGames: 'Jeux web', loadingMore: 'Chargement d\'autres jeux...', loading: 'Chargement des jeux...',
-        noRecent: 'Aucun jeu récemment joué', noFavs: 'Aucun favori pour le moment - touchez l\'étoile sur une carte de jeu', noGames: 'Aucun jeu trouvé',
-        favAdd: 'Ajouter aux favoris', favRemove: 'Retirer des favoris', favAdded: 'Ajouté aux favoris', favRemoved: 'Retiré des favoris',
-        copyLink: 'Copier le lien', openNewTab: 'Ouvrir dans un nouvel onglet', linkCopied: 'Lien copié',
-        sortDefault: 'Ordre par défaut', sortName: 'Nom (A-Z)', sortPlatform: 'Plateforme', sortNewest: 'Plus récents',
-        sortLabel: 'Trier les jeux'
-    },
-    de: {
-        pageTitle: 'Spiele', back: 'Zurück', menu: 'Menü', searchPlaceholder: 'Spiele suchen...',
-        catAll: 'Alle Spiele', catRecent: 'Zuletzt gespielt', catFavorites: 'Favoriten', catEmulator: 'Emulator',
-        catRetroPc: 'Retro-PC', catRecomp: 'Recomp', catFantasy: 'Fantasy-Konsole', catComputers: 'Computer',
-        catMobile: 'Mobil', catWebGames: 'Webspiele', loadingMore: 'Weitere Spiele werden geladen...', loading: 'Spiele werden geladen...',
-        noRecent: 'Keine kürzlich gespielten Spiele', noFavs: 'Noch keine Favoriten - tippe auf den Stern auf einer Spielkarte', noGames: 'Keine Spiele gefunden',
-        favAdd: 'Zu Favoriten hinzufügen', favRemove: 'Aus Favoriten entfernen', favAdded: 'Zu Favoriten hinzugefügt', favRemoved: 'Aus Favoriten entfernt',
-        copyLink: 'Link kopieren', openNewTab: 'In neuem Tab öffnen', linkCopied: 'Link kopiert',
-        sortDefault: 'Standardreihenfolge', sortName: 'Name (A-Z)', sortPlatform: 'Plattform', sortNewest: 'Neueste zuerst',
-        sortLabel: 'Spiele sortieren'
-    },
-    es: {
-        pageTitle: 'Juegos', back: 'Atrás', menu: 'Menú', searchPlaceholder: 'Buscar juegos...',
-        catAll: 'Todos los juegos', catRecent: 'Jugados recientemente', catFavorites: 'Favoritos', catEmulator: 'Emulador',
-        catRetroPc: 'PC retro', catRecomp: 'Recomp', catFantasy: 'Consola fantástica', catComputers: 'Ordenadores',
-        catMobile: 'Móvil', catWebGames: 'Juegos web', loadingMore: 'Cargando más juegos...', loading: 'Cargando juegos...',
-        noRecent: 'No hay juegos jugados recientemente', noFavs: 'Aún no hay favoritos - toca la estrella en una tarjeta de juego', noGames: 'No se encontraron juegos',
-        favAdd: 'Añadir a favoritos', favRemove: 'Quitar de favoritos', favAdded: 'Añadido a favoritos', favRemoved: 'Eliminado de favoritos',
-        copyLink: 'Copiar enlace', openNewTab: 'Abrir en una pestaña nueva', linkCopied: 'Enlace copiado',
-        sortDefault: 'Orden predeterminado', sortName: 'Nombre (A-Z)', sortPlatform: 'Plataforma', sortNewest: 'Más recientes',
-        sortLabel: 'Ordenar juegos'
-    },
-    ru: {
-        pageTitle: 'Игры', back: 'Назад', menu: 'Меню', searchPlaceholder: 'Поиск игр...',
-        catAll: 'Все игры', catRecent: 'Недавно сыгранные', catFavorites: 'Избранное', catEmulator: 'Эмулятор',
-        catRetroPc: 'Ретро-ПК', catRecomp: 'Рекомпиляция', catFantasy: 'Фэнтези-консоль', catComputers: 'Компьютеры',
-        catMobile: 'Мобильные', catWebGames: 'Веб-игры', loadingMore: 'Загрузка большего количества игр...', loading: 'Загрузка игр...',
-        noRecent: 'Нет недавно сыгранных игр', noFavs: 'Пока нет избранного - нажмите звезду на карточке игры', noGames: 'Игры не найдены',
-        favAdd: 'Добавить в избранное', favRemove: 'Убрать из избранного', favAdded: 'Добавлено в избранное', favRemoved: 'Удалено из избранного',
-        copyLink: 'Скопировать ссылку', openNewTab: 'Открыть в новой вкладке', linkCopied: 'Ссылка скопирована',
-        sortDefault: 'Порядок по умолчанию', sortName: 'По имени (А-Я)', sortPlatform: 'По платформе', sortNewest: 'Сначала новые',
-        sortLabel: 'Сортировать игры'
-    }
-};
-// Storage may be unavailable (Safari "block all cookies", locked-down file://
-// contexts). Reading it unguarded used to abort this whole script before a
-// single card was rendered, so fall back to English instead.
-var currentLang = 'en';
-try {
-    var storedLang = localStorage.getItem('ewtv-lang') || localStorage.getItem('preferredLanguage') || 'en';
-    currentLang = String(storedLang).split('-')[0];
-} catch (e) {
-    currentLang = 'en';
-}
-if (!i18n[currentLang]) currentLang = 'en';
-function t(key) { return (i18n[currentLang] && i18n[currentLang][key]) || i18n.en[key] || key; }
-
-// Apply translated copy to the static HTML. Uses data-i18n on text nodes,
-// data-i18n-placeholder on inputs, data-i18n-title on tooltips.
-function applyI18n() {
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
-        var key = el.getAttribute('data-i18n');
-        if (i18n[currentLang] && i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
-    });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
-        var key = el.getAttribute('data-i18n-placeholder');
-        if (i18n[currentLang] && i18n[currentLang][key]) el.placeholder = i18n[currentLang][key];
-    });
-    document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
-        var key = el.getAttribute('data-i18n-title');
-        if (i18n[currentLang] && i18n[currentLang][key]) {
-            el.title = i18n[currentLang][key];
-            // Icon-only controls have no text node, so the title is also their
-            // accessible name.
-            el.setAttribute('aria-label', i18n[currentLang][key]);
-        }
-    });
-    document.documentElement.lang = currentLang;
-    // Keep the tab/bookmark title in the chosen language too (the legacy webgame
-    // page does the same); the "Easy Web TV" brand suffix stays untranslated.
-    document.title = t('pageTitle') + ' - Easy Web TV';
-}
-// Short alias used by the dynamic renderers below.
-function tgT(key) { return t(key); }
+// UI strings live in js/translations.js + js/locales/*.js.
+// Keep `t`/`tgT` so the existing render code stays unchanged.
+function t(key) { return ewtvT(key); }
+function tgT(key) { return ewtvT(key); }
 
 // Game data
 var games = [
@@ -1837,7 +1706,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Translate all static HTML copy (titles, sidebar, placeholders, loading
     // states) and set the document language.
-    applyI18n();
+    // Shared applyTranslation() handles all [data-i18n*] copy; set the tab
+    // title from the same dictionary so it follows a language switch too.
+    document.title = t('pageTitle') + ' - Easy Web TV';
     syncHeaderHeight();
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(syncHeaderHeight);

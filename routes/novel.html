@@ -774,7 +774,7 @@
         </div>
 
         <!-- Local Tab Panel -->
-        <div class="main-content" id="localPanel" style="display: none;">
+        <div class="main-content" id="localPanel" style="display: none;" data-local-module="novel">
             <div class="local-tab-inner">
                 <section class="local-media-panel">
                     <h2><i class="fas fa-folder-open"></i> <span data-i18n-text="localTitle">Local Novels</span></h2>
@@ -793,12 +793,16 @@
     <!-- Hidden elements for data -->
     <div class="hiddens" id="hiddens"></div>
     
+    <!-- Shared 96-locale dictionary: every module UI string lives in
+         js/translations.js + js/locales/*.js. translator.js loads the active
+         locale and re-applies all data-i18n* attributes on this page. -->
+    <script src="../js/translations.js"></script>
+    <script src="../js/translator.js"></script>
     <script src="../js/proxy-config.js"></script>
     <script src="../js/source-config.js"></script>
     <script src="../js/header-height.js"></script>
     <script src="../js/apiproxy.js"></script>
     <script src="../js/local-media-core.js"></script>
-    <script src="../js/local-media-i18n.js"></script>
     <script src="../js/local-novel.js"></script>
     <script src="../js/tonovel.js"></script>
 </body>

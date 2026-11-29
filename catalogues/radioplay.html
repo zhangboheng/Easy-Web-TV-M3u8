@@ -846,6 +846,7 @@
             display: none !important;
         }
     </style>
+    <link rel="stylesheet" href="../css/player-shell.css" />
 </head>
 
 <body>
@@ -857,7 +858,7 @@
                 <div class="sidebar-header">
                     <h3>
                         <i class="fas fa-broadcast-tower"></i>
-                        <span id="categoryTitle">Stations</span>
+                        <span id="categoryTitle" data-i18n="play_stations">Stations</span>
                         <span class="station-count" id="stationCount">0</span>
                     </h3>
                 </div>
@@ -865,14 +866,14 @@
                 <!-- Sidebar Search -->
                 <div class="sidebar-search">
                     <i class="fas fa-search"></i>
-                    <input type="text" id="stationSearch" placeholder="Search stations...">
+                    <input type="text" id="stationSearch" placeholder="Search stations..." data-i18n-placeholder="play_search_stations">
                 </div>
                 
                 <!-- Station List -->
                 <div class="station-list" id="stationList">
                     <div class="loading-state">
                         <i class="fas fa-spinner"></i>
-                        <span>Loading stations...</span>
+                        <span data-i18n="play_loading_stations">Loading stations...</span>
                     </div>
                 </div>
             </div>
@@ -888,22 +889,22 @@
             <!-- Top Toolbar -->
             <div class="top-toolbar" id="top-toolbar">
                 <div class="toolbar-left">
-                    <div class="toolbar-btn" id="backBtn" title="Back">
+                    <div class="toolbar-btn" id="backBtn" title="Back" data-i18n-title="aria_back">
                         <i class="fas fa-arrow-left"></i>
                     </div>
                     <div class="toolbar-title">
                         <i class="fas fa-radio"></i>
-                        <span id="currentStation">Select a station</span>
+                        <span id="currentStation" data-i18n="play_select_station">Select a station</span>
                     </div>
                 </div>
                 
                 <div class="toolbar-right">
-                    <div class="toolbar-btn" id="linkBtn" title="Play Audio Link">
+                    <div class="toolbar-btn" id="linkBtn" title="Play Audio Link" data-i18n-title="play_audio_link">
                         <i class="fas fa-link"></i>
                     </div>
                     <div class="link-input-wrapper" id="linkInputWrapper">
-                        <input type="text" class="link-input" id="linkInput" placeholder="Enter audio URL...">
-                        <button class="play-link-btn" id="playLinkBtn">Play</button>
+                        <input type="text" class="link-input" id="linkInput" placeholder="Enter audio URL..." data-i18n-placeholder="play_audio_placeholder">
+                        <button class="play-link-btn" id="playLinkBtn" data-i18n="play_play">Play</button>
                     </div>
                 </div>
             </div>
@@ -925,10 +926,10 @@
                 
                 <!-- Station Info -->
                 <div class="station-info">
-                    <div class="station-title" id="stationTitle">No Station Selected</div>
+                    <div class="station-title" id="stationTitle" data-i18n="play_no_station_selected">No Station Selected</div>
                     <div class="station-country" id="stationCountry">
                         <i class="fas fa-globe"></i>
-                        <span>Select a station to start listening</span>
+                        <span data-i18n="play_enter_station">Select a station to start listening</span>
                     </div>
                 </div>
                 
@@ -946,10 +947,10 @@
             
             <!-- Right Side Action Buttons -->
             <div class="action-buttons">
-                <div class="action-btn" id="shuffleBtn" title="Random Play">
+                <div class="action-btn" id="shuffleBtn" title="Random Play" data-i18n-title="play_random">
                     <i class="fas fa-random"></i>
                 </div>
-                <div class="action-btn" id="favoriteBtn" title="Favorites">
+                <div class="action-btn" id="favoriteBtn" title="Favorites" data-i18n-title="play_favorites">
                     <i class="fas fa-heart"></i>
                 </div>
                 <div class="action-btn" id="githubBtn" title="GitHub">
@@ -961,15 +962,13 @@
             <div class="favorite-panel" id="favoritePanel">
                 <div class="favorite-panel-header">
                     <h4>
-                        <i class="fas fa-heart"></i>
-                        Favorites
-                    </h4>
+                        <i class="fas fa-heart"></i> <span data-i18n="play_favorites">Favorites</span> </h4>
                     <span style="color: rgba(255,255,255,0.5); font-size: 12px;" id="favCount">0</span>
                 </div>
                 <div class="favorite-panel-content" id="favoriteContent">
                     <div class="no-stations" style="padding: 20px;">
                         <i class="fas fa-heart-broken" style="font-size: 24px;"></i>
-                        <span style="font-size: 12px;">No favorites yet</span>
+                        <span style="font-size: 12px;" data-i18n="play_no_favorites">No favorites yet</span>
                     </div>
                 </div>
             </div>
@@ -977,8 +976,12 @@
     </div>
     
     <script src="https://vjs.zencdn.net/7.14.3/video.min.js"></script>
+    <script src="../js/translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/player-i18n.js"></script>
     <script src="../js/apiproxy.js"></script>
     <script src="../js/radio.js"></script>
+    <script src="../js/player-shell.js"></script>
 </body>
 
 </html>

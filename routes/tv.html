@@ -127,6 +127,22 @@
             color: rgba(255,255,255,0.5);
             font-size: 16px;
         }
+
+        /* RTL (Arabic, Hebrew, Persian, Urdu, ...): applyTranslation() sets
+           <html dir="rtl">, which already mirrors the flex header; only these
+           physical offsets and the arrow glyph need mirroring too. */
+        [dir="rtl"] .search-container i {
+            left: auto;
+            right: 15px;
+        }
+
+        [dir="rtl"] .search-container input {
+            padding: 12px 45px 12px 20px;
+        }
+
+        [dir="rtl"] .back-btn i {
+            transform: scaleX(-1);
+        }
         
         /* Tab Navigation - in header */
         .tab-nav {
@@ -528,6 +544,11 @@
         }
     </style>
     <script src="../js/proxy-config.js"></script>
+    <!-- Shared 96-locale dictionary: the header follows the UI language like
+         index.html does. translator.js waits for the locale file, and skips the
+         index-only hooks (proxy list, settings panel) that are not on this page. -->
+    <script src="../js/translations.js"></script>
+    <script src="../js/translator.js"></script>
     <script src="../js/header-height.js"></script>
     <script src="../js/apiproxy.js"></script>
     <script src="../js/tv.js"></script>
@@ -538,31 +559,31 @@
         <!-- Header with Tabs -->
         <header class="tv-header">
             <h1>
-                <div class="back-btn" id="backBtn">
+                <div class="back-btn" id="backBtn" title="Back" data-i18n-title="aria_back">
                     <i class="fas fa-arrow-left"></i>
                 </div>
                 <i class="fas fa-tv"></i>
-                TV Channels
-                <span class="subtitle">6000+ channels</span>
+                <span data-i18n="shortcuts_tv">TV Channels</span>
+                <span class="subtitle" data-i18n="tv_subtitle">6000+ channels</span>
             </h1>
             <!-- Tab Navigation in Header -->
             <nav class="tab-nav">
                 <div class="tab-btn active" data-tab="countries">
                     <i class="fas fa-globe"></i>
-                    Countries
+                    <span data-i18n="filter_countries">Countries</span>
                 </div>
                 <div class="tab-btn" data-tab="languages">
                     <i class="fas fa-language"></i>
-                    Languages
+                    <span data-i18n="filter_languages">Languages</span>
                 </div>
                 <div class="tab-btn" data-tab="category">
                     <i class="fas fa-th-large"></i>
-                    Category
+                    <span data-i18n="filter_category">Category</span>
                 </div>
             </nav>
             <div class="search-container">
                 <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="Search channels...">
+                <input type="text" id="searchInput" placeholder="Search channels..." data-i18n-placeholder="tv_search_placeholder">
             </div>
         </header>
         

@@ -762,6 +762,7 @@
             display: none !important;
         }
     </style>
+    <link rel="stylesheet" href="../css/player-shell.css" />
 </head>
 
 <body>
@@ -773,7 +774,7 @@
                 <div class="sidebar-header">
                     <h3>
                         <i class="fas fa-book-open"></i>
-                        <span id="mangaTitle">Chapters</span>
+                        <span id="mangaTitle" data-i18n="play_chapters">Chapters</span>
                         <span class="chapter-count" id="chapterCount">0</span>
                     </h3>
                 </div>
@@ -804,12 +805,12 @@
             <!-- Top Toolbar -->
             <div class="top-toolbar" id="top-toolbar">
                 <div class="toolbar-left">
-                    <div class="toolbar-btn" id="backBtn" title="Back">
+                    <div class="toolbar-btn" id="backBtn" title="Back" data-i18n-title="aria_back">
                         <i class="fas fa-arrow-left"></i>
                     </div>
                     <div class="toolbar-title">
                         <i class="fas fa-book"></i>
-                        <span id="currentChapter">Select a chapter</span>
+                        <span id="currentChapter" data-i18n="play_select_chapter">Select a chapter</span>
                     </div>
                 </div>
                 
@@ -825,35 +826,35 @@
             <div class="reader-wrapper" id="readerWrapper">
                 <div class="empty-state" id="emptyState">
                     <i class="fas fa-book-open"></i>
-                    <p>Select a chapter to start reading</p>
+                    <p data-i18n="play_select_chapter_hint">Select a chapter to start reading</p>
                 </div>
             </div>
             
             <!-- Navigation Buttons -->
             <div class="nav-buttons" id="navButtons" style="display: none;">
-                <div class="nav-btn" id="prevPageBtn" title="Previous Page">
+                <div class="nav-btn" id="prevPageBtn" title="Previous Page" data-i18n-title="play_prev_page">
                     <i class="fas fa-chevron-left"></i>
                 </div>
-                <div class="nav-btn" id="prevChapterBtn" title="Previous Chapter">
+                <div class="nav-btn" id="prevChapterBtn" title="Previous Chapter" data-i18n-title="play_prev_chapter">
                     <i class="fas fa-step-backward"></i>
                 </div>
-                <div class="nav-btn" id="nextChapterBtn" title="Next Chapter">
+                <div class="nav-btn" id="nextChapterBtn" title="Next Chapter" data-i18n-title="play_next_chapter">
                     <i class="fas fa-step-forward"></i>
                 </div>
-                <div class="nav-btn" id="nextPageBtn" title="Next Page">
+                <div class="nav-btn" id="nextPageBtn" title="Next Page" data-i18n-title="play_next_page">
                     <i class="fas fa-chevron-right"></i>
                 </div>
             </div>
             
             <!-- Right Side Action Buttons -->
             <div class="action-buttons">
-                <div class="action-btn" id="scrollModeBtn" title="Random Chapter">
+                <div class="action-btn" id="scrollModeBtn" title="Random Chapter" data-i18n-title="play_random_chapter">
                     <i class="fas fa-random"></i>
                 </div>
-                <div class="action-btn" id="infoBtn" title="Manga Info">
+                <div class="action-btn" id="infoBtn" title="Manga Info" data-i18n-title="play_manga_info">
                     <i class="fas fa-info-circle"></i>
                 </div>
-                <div class="action-btn" id="fullscreenBtn" title="Fullscreen">
+                <div class="action-btn" id="fullscreenBtn" title="Fullscreen" data-i18n-title="play_fullscreen">
                     <i class="fas fa-expand"></i>
                 </div>
                 <div class="action-btn" id="githubBtn" title="GitHub">
@@ -871,7 +872,7 @@
                             <span id="mangaInfoTitle">Manga Title</span>
                         </h4>
                         <div class="tags" id="mangaTags">
-                            <span class="tag">Loading...</span>
+                            <span class="tag" data-i18n="aria_loading">Loading...</span>
                         </div>
                     </div>
                 </div>
@@ -884,9 +885,14 @@
     
     <script src="../js/proxy-config.js"></script>
     <script src="../js/apiproxy.js"></script>
+    <!-- Shared dictionary for local-picker copy (96 locales). -->
+    <script src="../js/translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/player-i18n.js"></script>
     <script src="../js/local-media-core.js"></script>
     <script src="../js/local-manga.js"></script>
     <script src="../js/manga.js"></script>
+    <script src="../js/player-shell.js"></script>
 </body>
 
 </html>

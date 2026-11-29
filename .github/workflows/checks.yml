@@ -26,6 +26,8 @@ jobs:
         run: node scripts/checks/check-game-regressions.js
       - name: Gameplay shell
         run: node scripts/checks/check-gameplay-shell.js
+      - name: Player shell overlay
+        run: node scripts/checks/check-player-shell.js
       - name: Hot-link player helper
         run: node scripts/checks/check-hotlink-player.js
       - name: Version consistency
@@ -36,10 +38,22 @@ jobs:
         run: node scripts/checks/check-proxy-health.js
       - name: Settings connectivity probe
         run: node scripts/checks/check-settings-probe.js
+      - name: Settings data management
+        run: node scripts/checks/check-settings-data.js
+      - name: Settings P1
+        run: node scripts/checks/check-settings-p1.js
+      - name: Settings P2
+        run: node scripts/checks/check-settings-p2.js
       - name: TV player (M3U parse / proxy / cache / failover)
         run: node scripts/checks/check-tvplay.js
       - name: Language selector
         run: node scripts/checks/check-language-selector.js
+      - name: Module i18n uses shared dictionary
+        run: node scripts/checks/check-local-media.js && node scripts/checks/check-game-regressions.js
+      - name: Route page i18n
+        run: node scripts/checks/check-route-i18n.js
+      - name: API data stays untranslated
+        run: node scripts/checks/check-api-data-i18n.js
       - name: Local media and PDF regressions
         shell: bash
         run: |
@@ -52,7 +66,9 @@ jobs:
         run: |
           set -e
           # Every page script plus the service worker: these files are not
-          # bundled, so a syntax error only shows up in the browser.
-          for file in js/*.js scripts/checks/*.js sw.js; do
+          # bundled, so a syntax error only shows up in the browser. The
+          # per-locale dictionaries are guarded too - one broken locale file
+          # would only fail when somebody switches to that language.
+          for file in js/*.js js/locales/*.js scripts/checks/*.js scripts/tools/*.js sw.js; do
             node --check "$file"
           done

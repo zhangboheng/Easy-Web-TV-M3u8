@@ -405,42 +405,42 @@
         <!-- Top Header -->
         <header class="top-header">
             <div class="header-left">
-                <div class="header-btn" id="backBtn" role="button" tabindex="0" data-i18n-title="back" title="Back to games">
+                <div class="header-btn" id="backBtn" role="button" tabindex="0" data-i18n-title="play_back_to_games">
                     <i class="fas fa-arrow-left"></i>
                 </div>
-                <div class="header-btn" id="homeBtn" role="button" tabindex="0" data-i18n-title="home" title="Home">
+                <div class="header-btn" id="homeBtn" role="button" tabindex="0" data-i18n-title="play_home">
                     <i class="fas fa-home"></i>
                 </div>
                 <div class="header-title">
                     <i class="fas fa-gamepad"></i>
-                    <span id="gameTitle" data-i18n="pageTitle">Game</span>
+                    <span id="gameTitle">Game</span>
                 </div>
             </div>
             <div class="header-right">
                 <div class="game-info" id="gameInfo">
                     <span class="game-category" id="gameCategory">-</span>
                 </div>
-                <button class="control-btn" id="restartBtn" data-i18n-title="restart" title="Restart">
+                <button class="control-btn" id="restartBtn" data-i18n-title="play_restart">
                     <i class="fas fa-redo"></i>
-                    <span data-i18n="restart">Restart</span>
+                    <span data-i18n="play_restart">Restart</span>
                 </button>
-                <button class="control-btn" id="fullscreenBtn" data-i18n-title="fullscreen" title="Fullscreen">
+                <button class="control-btn" id="fullscreenBtn" data-i18n-title="play_fullscreen">
                     <i class="fas fa-expand"></i>
-                    <span data-i18n="fullscreen">Fullscreen</span>
+                    <span data-i18n="play_fullscreen">Fullscreen</span>
                 </button>
             </div>
         </header>
         
         <!-- Game Frame Container -->
         <div class="game-frame-container">
-            <iframe id="gameFrame" class="game-frame" title="Game player" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals" allow="fullscreen; autoplay"></iframe>
+            <iframe id="gameFrame" class="game-frame" title="Game player" data-i18n-title="play_game_player" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals" allow="fullscreen; autoplay"></iframe>
 
             <!-- Loading Overlay: shown by js/hotlink-player.js until the frame loads -->
             <div class="loading-overlay hidden" id="loadingOverlay">
                 <div class="loading-spinner"></div>
                 <div class="loading-text">
-                    <span data-i18n="loading">Loading game...</span>
-                    <small data-i18n="loadingTip">The game loads from the local bundle; the first launch can take a moment</small>
+                    <span data-i18n="play_loading_game">Loading game...</span>
+                    <small data-i18n="play_loading_tip">The game loads from the local bundle; the first launch can take a moment</small>
                 </div>
             </div>
         </div>
@@ -452,6 +452,9 @@
         <span id="toastMessage"></span>
     </div>
 
+    <script src="../js/translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/player-i18n.js"></script>
     <script src="../js/hotlink-player.js"></script>
     <script src="../js/togameplay.js"></script>
 </body>

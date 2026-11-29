@@ -1,62 +1,16 @@
 /**
  * Easy Web TV - Main Application
  * Native JavaScript (No jQuery)
- * @version 8.6.3
+ * @version 8.6.4
  */
 
-// Keep the visible version badge in sync with js/version.js (v8.6.3).
+// Keep the visible version badge in sync with js/version.js (v8.6.4).
 document.addEventListener('DOMContentLoaded', function () {
     var el = document.getElementById('app-version');
     if (el && window.EWTV_VERSION) el.textContent = window.EWTV_VERSION;
 });
 
-// Adult content translations for all supported languages
-const AdultTranslations = {
-    getButtonText: function(lang) {
-        var translations = {
-            'default': 'Enter',
-            'zh': '进入', 'zh-CN': '进入', 'zh-HK': '進入', 'zh-TW': '進入',
-            'ja': '入力', 'ko': '입력하다', 'vi': 'Vào', 'th': 'เข้า',
-            'es': 'Ingresar', 'pt': 'Digitar', 'pt-BR': 'Digitar', 'pt-PT': 'Digitar',
-            'fr': 'Entrer', 'fr-CA': 'Entrer', 'fr-FR': 'Entrer', 'fr-CH': 'Entrer',
-            'de': 'Eintreten', 'de-AT': 'Eintreten', 'de-DE': 'Eintreten', 'de-CH': 'Eintreten',
-            'it': 'accedere', 'it-IT': 'accedere', 'it-CH': 'accedere',
-            'ru': 'Входить', 'ar': 'يدخل', 'hi': 'प्रवेश करना',
-            'tr': 'Girmek', 'pl': 'Wejść', 'nl': 'Binnenkomen', 'sv': 'Stiga på',
-            'da': 'Gå ind', 'no': 'Tast inn', 'nb': 'Tast inn', 'nn': 'Tast inn',
-            'fi': 'Tulla sisään', 'el': 'Εισαγω', 'cs': 'Vstupte', 'sk': 'Zadajte',
-            'hu': 'Belép', 'ro': 'introduce', 'bg': 'Въведете', 'uk': 'Введіть',
-            'id': 'Memasuki', 'ms': 'Masukkan', 'fil': 'Pasok', 'vi': 'Vào',
-            'he': 'להיכנס', 'fa': 'وارد', 'ur': 'داخل کریں۔', 'bn': 'প্রবেশ করুন',
-            'ta': 'உள்ளிடவும்', 'te': 'నమోదు చేయండి', 'ml': 'നൽകുക', 'kn': 'ನಮೂದಿಸಿ',
-            'mr': 'एंटर करा', 'gu': 'દાખલ કરો', 'pa': 'ਦਾਖਲ ਕਰੋ', 'or': 'ପ୍ରବେଶ କରନ୍ତୁ |'
-        };
-        return translations[lang] || translations['default'];
-    },
-    
-    getDescriptionText: function(lang) {
-        var translations = {
-            'default': 'Porn Videos...',
-            'zh': '色情视频...', 'zh-CN': '色情视频...', 'zh-HK': '色情影片...', 'zh-TW': '色情影片...',
-            'ja': 'ポルノビデオ...', 'ko': '포르노 비디오...', 'vi': 'Video khiêu dâm ...', 'th': 'วิดีโอโป๊...',
-            'es': 'Vídeos porno ...', 'pt': 'Vídeos pornôs ...', 'pt-BR': 'Vídeos pornô...', 'pt-PT': 'Vídeos pornô...',
-            'fr': 'Vidéos porno...', 'fr-CA': 'Vidéos porno...', 'fr-FR': 'Vidéos porno...', 'fr-CH': 'Vidéos porno...',
-            'de': 'Pornovideos...', 'de-AT': 'Pornovideos...', 'de-DE': 'Pornovideos...', 'de-CH': 'Pornovideos...',
-            'it': 'Video porno...', 'it-IT': 'Video porno...', 'it-CH': 'Video porno...',
-            'ru': 'Порно видео ...', 'ar': 'أشرطة الفيديو الإباحية ...', 'hi': 'अश्लील वीडियो...',
-            'tr': 'Video porno...', 'pl': 'Filmy porno...', 'nl': 'Video porno...', 'sv': 'Videoporr ...',
-            'da': 'Videoporno ...', 'no': 'Video porno ...', 'nb': 'Video porno ...', 'nn': 'Video porno ...',
-            'fi': 'Video porno ...', 'el': 'Βίντεο πορνό ...', 'cs': 'Video porno ...', 'sk': 'Video porno ...',
-            'hu': 'Videó pornó ...', 'ro': 'Video porno ...', 'bg': 'Порно видео ...', 'uk': 'Відео порно ...',
-            'id': 'Video porno...', 'ms': 'Video lucah ...', 'fil': 'Video porn ...',
-            'he': 'פורנו וידאו ...', 'fa': 'فیلم پورنو ...', 'ur': 'ویڈیو فحش ...', 'bn': 'ভিডিও পর্ন ...',
-            'ta': 'வீடியோ ஆபாச ...', 'te': 'వీడియో పోర్న్ ...', 'ml': 'വീഡിയോ പോൺ ...', 'kn': 'ವಿಡಿಯೋ ಪೋರ್ನ್ ...',
-            'mr': 'व्हिडिओ पॉर्न ...', 'gu': 'વિડિઓ પોર્ન ...', 'pa': 'ਵੀਡੀਓ ਪੋਰਨ ...'
-        };
-        return translations[lang] || translations['default'];
-    }
-};
-
+// Adult card copy comes from the shared dictionary (button / mobile_p7).
 const ConfirmDialog = {
     hasModal: function() {
         return false;
@@ -72,9 +26,41 @@ const ConfirmDialog = {
     }
 };
 
+// Keep Tab inside a dialog. Without this, focus walks out to the page behind the
+// overlay, which keyboard and screen-reader users cannot see. Shared by the
+// settings panel and the themed confirm dialog, because either one can be the
+// topmost layer.
+function trapFocusWithin(container, e) {
+    if (!container || !e || e.key !== 'Tab') return;
+    var nodes = Array.prototype.filter.call(
+        container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+        function(el) { return el.getClientRects().length > 0; }
+    );
+    if (!nodes.length) return;
+    var first = nodes[0];
+    var last = nodes[nodes.length - 1];
+    // Clicking a non-focusable part of an overlay leaves focus on the document,
+    // and Tab would then restart from behind the dialog. Pull it back in, but
+    // only when focus was lost: a different dialog on top must keep its own ring.
+    var active = document.activeElement;
+    if (!active || active === document.body || active === document.documentElement) {
+        e.preventDefault();
+        first.focus();
+        return;
+    }
+    if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+    } else if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+    }
+}
+
 // Themed confirmation modal - replaces browser-native confirm/alert dialogs.
 const ConfirmModal = {
     onConfirm: null,
+    lastFocused: null,
 
     init: function() {
         DOM.on('#confirm-modal-ok', 'click', function() {
@@ -89,9 +75,19 @@ const ConfirmModal = {
             ConfirmModal.hide();
         });
         document.addEventListener('keydown', function(e) {
-            if (e.key !== 'Escape' || !DOM.hasClass('#confirm-modal', 'show')) return;
-            e.preventDefault();
-            ConfirmModal.hide();
+            if (!DOM.hasClass('#confirm-modal', 'show')) return;
+            // Escape belongs to this dialog alone. The settings panel also
+            // listens for Escape and must not close underneath it.
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                ConfirmModal.hide();
+                return;
+            }
+            // It can stack on top of the settings panel, so it owns Tab while
+            // visible; otherwise both traps fight over the focus ring.
+            if (e.key === 'Tab') {
+                trapFocusWithin(DOM.$('#confirm-modal'), e);
+            }
         });
     },
 
@@ -108,27 +104,35 @@ const ConfirmModal = {
         var messageEl = DOM.$('#confirm-modal-message');
         var okBtn = DOM.$('#confirm-modal-ok');
         var cancelBtn = DOM.$('#confirm-modal-cancel');
-        if (titleEl) titleEl.textContent = title || 'Confirm';
+        if (titleEl) titleEl.textContent = title || ProxySettings.t('dialog_confirm', 'Confirm');
         if (messageEl) messageEl.textContent = message || '';
-        if (okBtn) okBtn.textContent = confirmLabel || 'Confirm';
-        if (cancelBtn) cancelBtn.textContent = cancelLabel || 'Cancel';
+        if (okBtn) okBtn.textContent = confirmLabel || ProxySettings.t('dialog_confirm', 'Confirm');
+        if (cancelBtn) cancelBtn.textContent = cancelLabel || ProxySettings.t('dialog_cancel', 'Cancel');
         DOM.toggleClass(okBtn, 'danger', Boolean(danger));
         DOM.toggleClass(modal, 'danger', Boolean(danger));
         DOM.addClass(overlay, 'show');
         DOM.addClass(modal, 'show');
         modal.setAttribute('aria-hidden', 'false');
         overlay.setAttribute('aria-hidden', 'false');
+        // Remember the opener so cancelling returns focus to the button that
+        // started the action instead of dropping it on <body>.
+        this.lastFocused = document.activeElement;
         if (okBtn) okBtn.focus();
     },
 
     hide: function() {
         var modal = DOM.$('#confirm-modal');
         var overlay = DOM.$('#confirm-modal-overlay');
+        var restore = this.lastFocused;
         this.onConfirm = null;
+        this.lastFocused = null;
         DOM.removeClass(modal, 'show');
         DOM.removeClass(overlay, 'show');
         if (modal) modal.setAttribute('aria-hidden', 'true');
         if (overlay) overlay.setAttribute('aria-hidden', 'true');
+        if (restore && typeof restore.focus === 'function' && document.contains(restore)) {
+            restore.focus();
+        }
     }
 };
 
@@ -233,6 +237,21 @@ const KeyboardManager = {
                 return;
             }
             
+            // Close modal/menu with ESC
+            if (e.key === 'Escape') {
+                KeyboardManager.closeAll();
+                return;
+            }
+
+            // While a dialog owns the screen, the navigation/theme/share
+            // shortcuts must not act behind it: "t" would flip the theme under
+            // an open Settings panel, "3" would navigate away from it. Escape
+            // stays above this gate so every dialog is still keyboard-closable.
+            if (document.querySelector('#settings-modal.show, #confirm-modal.show, ' +
+                    '#keyboard-modal.show, #version-history-modal.show, #age-confirm-modal.show')) {
+                return;
+            }
+
             // Number keys 1-7 for quick navigation
             if (e.key >= '1' && e.key <= '7') {
                 KeyboardManager.navigateToCategory(parseInt(e.key));
@@ -244,12 +263,6 @@ const KeyboardManager = {
             if (e.key === '?' && !KeyboardManager.modalVisible) {
                 KeyboardManager.showModal();
                 e.preventDefault();
-                return;
-            }
-            
-            // Close modal/menu with ESC
-            if (e.key === 'Escape') {
-                KeyboardManager.closeAll();
                 return;
             }
             
@@ -401,12 +414,32 @@ const ThemeManager = {
         this.bindEvents();
     },
     
-    loadSavedTheme: function() {
-        var savedTheme = localStorage.getItem('theme') || 'light';
-        this.setTheme(savedTheme);
+    // The stored mode, migrating installs that predate themeMode: their only
+    // signal is theme=dark, and defaulting to "light" flipped a dark-theme user
+    // back to light (and rewrote the key) on the first load after the upgrade.
+    readMode: function() {
+        var mode = localStorage.getItem('themeMode');
+        if (mode === 'light' || mode === 'dark' || mode === 'system') return mode;
+        return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
     },
-    
-    setTheme: function(theme) {
+
+    loadSavedTheme: function() {
+        // 导入/导出分享的是 themeMode 这个独立键：theme 继续只保存 light/dark
+        // 的实际取值，避免其他页面读到 "system" 后误判成暗色。
+        var savedMode = this.readMode();
+        var mql = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)')) || null;
+        var resolved = savedMode === 'system'
+            ? ((mql && mql.matches) ? 'dark' : 'light')
+            : savedMode;
+        var themeSetting = DOM.$('#theme-mode-select');
+        if (themeSetting && themeSetting.value !== savedMode) themeSetting.value = savedMode;
+        this.applyTheme(resolved);
+        this.syncControls(resolved);
+    },
+
+    // Keep writing theme=light/dark (other pages rely on it). 'system' is
+    // persisted separately as themeMode and resolved through matchMedia.
+    applyTheme: function(theme) {
         if (theme === 'dark') {
             document.documentElement.setAttribute('data-theme', 'dark');
         } else {
@@ -414,13 +447,40 @@ const ThemeManager = {
         }
         localStorage.setItem('theme', theme);
     },
-    
-    toggleTheme: function() {
-        var currentTheme = localStorage.getItem('theme') || 'light';
-        var newTheme = currentTheme === 'light' ? 'dark' : 'light';
-        this.setTheme(newTheme);
+
+    // Explicit mode selection: light / dark / system.
+    setMode: function(mode) {
+        var chosen = ['light', 'dark', 'system'].indexOf(mode) !== -1 ? mode : 'light';
+        var mql = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)')) || null;
+        var effective = chosen === 'system'
+            ? ((mql && mql.matches) ? 'dark' : 'light')
+            : chosen;
+        localStorage.setItem('themeMode', chosen);
+        this.applyTheme(effective);
+        var select = DOM.$('#theme-mode-select');
+        if (select && select.value !== chosen) select.value = chosen;
+        this.syncControls(effective);
     },
-    
+
+    toggleTheme: function() {
+        // The quick toggle always produces a concrete mode, even in system mode.
+        var current = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+        this.setMode(current === 'light' ? 'dark' : 'light');
+    },
+
+    syncControls: function(effective) {
+        var toggle = DOM.$('#settings-theme-toggle');
+        if (toggle) toggle.checked = effective === 'dark';
+        var btn = DOM.$('#theme-toggle');
+        if (btn) {
+            // Resolved per language: a hardcoded English label would be
+            // announced on top of a translated UI.
+            btn.setAttribute('aria-label', effective === 'dark'
+                ? ProxySettings.t('aria_switch_to_light', 'Switch to light mode')
+                : ProxySettings.t('aria_switch_to_dark', 'Switch to dark mode'));
+        }
+    },
+
     bindEvents: function() {
         // Theme toggle button in menu
         DOM.on('#theme-toggle-menu', 'click', function() {
@@ -432,6 +492,23 @@ const ThemeManager = {
             e.stopPropagation();
             ThemeManager.toggleTheme();
         });
+
+        // Appearance page: explicit mode select.
+        DOM.on('#theme-mode-select', 'change', function() {
+            ThemeManager.setMode(this.value);
+        });
+
+        // Live OS changes only matter in system mode.
+        if (window.matchMedia) {
+            var mql = window.matchMedia('(prefers-color-scheme: dark)');
+            var handler = function() {
+                if (localStorage.getItem('themeMode') !== 'system') return;
+                ThemeManager.applyTheme(mql.matches ? 'dark' : 'light');
+                ThemeManager.syncControls(mql.matches ? 'dark' : 'light');
+            };
+            if (mql.addEventListener) mql.addEventListener('change', handler);
+            else if (mql.addListener) mql.addListener(handler);
+        }
     }
 };
 
@@ -482,7 +559,7 @@ const ShareManager = {
         if (navigator.clipboard) {
             navigator.clipboard.writeText(url)
                 .then(function() {
-                    ErrorToast.show('Link copied to clipboard!', 2000);
+                    ErrorToast.show(ProxySettings.t('app_link_copied', 'Link copied to clipboard!'), 2000);
                 })
                 .catch(function(err) {
                     console.error('Clipboard write failed:', err);
@@ -505,10 +582,10 @@ const ShareManager = {
         
         try {
             document.execCommand('copy');
-            ErrorToast.show('Link copied to clipboard!', 2000);
+            ErrorToast.show(ProxySettings.t('app_link_copied', 'Link copied to clipboard!'), 2000);
         } catch (err) {
             console.error('Legacy copy failed:', err);
-            ErrorToast.show('Share not supported on this device', 3000);
+            ErrorToast.show(ProxySettings.t('app_share_unsupported', 'Sharing is not supported on this device'), 3000);
         }
         
         document.body.removeChild(textArea);
@@ -541,7 +618,7 @@ const InstallManager = {
         window.addEventListener('appinstalled', function() {
             InstallManager.deferredPrompt = null;
             DOM.removeClass('#install-prompt', 'show');
-            ErrorToast.show('App installed successfully!', 3000);
+            ErrorToast.show(ProxySettings.t('app_installed', 'App installed successfully!'), 3000);
         });
     },
     
@@ -609,25 +686,15 @@ const ScrollAnimationManager = {
     }
 };
 
-// Update Adult Content Item text when language changes
-function updateAdultContentItem(lang) {
+// Update Adult Content Item text when language changes. The values live in the
+// shared dictionary; this only repaints the dynamically appended card.
+function updateAdultContentItem() {
     var adultItem = document.querySelector('li[data-adult="true"]');
-    if (adultItem) {
-        var buttonText = AdultTranslations.getButtonText(lang);
-        var descText = AdultTranslations.getDescriptionText(lang);
-        
-        // Update button text
-        var button = adultItem.querySelector('button.stylebtn');
-        if (button) {
-            button.textContent = buttonText;
-        }
-        
-        // Update description text
-        var desc = adultItem.querySelector('p');
-        if (desc) {
-            desc.textContent = descText;
-        }
-    }
+    if (!adultItem) return;
+    var button = adultItem.querySelector('button.stylebtn');
+    if (button && typeof ewtvT === 'function') button.textContent = ewtvT('button');
+    var desc = adultItem.querySelector('p');
+    if (desc && typeof ewtvT === 'function') desc.textContent = ewtvT('mobile_p7');
 }
 
 // Expose function globally for translator.js to call
@@ -688,12 +755,11 @@ const AgeConfirmModal = {
     confirmYes: function() {
         if (this.pendingCheckbox) {
             this.pendingCheckbox.checked = true;
-            var currentLang = window.localStorage.getItem('languages') || 'en';
-            var buttonText = AdultTranslations.getButtonText(currentLang);
-            var descText = AdultTranslations.getDescriptionText(currentLang);
+            var buttonText = (typeof ewtvT === 'function') ? ewtvT('button') : 'Enter';
+            var descText = (typeof ewtvT === 'function') ? ewtvT('mobile_p7') : 'Porn Videos...';
             var mobile = DOM.$('.mobile');
             if (mobile) {
-                DOM.append(mobile, `<li data-adult="true"><img src="images/sex.svg" /><dd><a href="routes/adult.html"><button class="stylebtn">${buttonText}</button></a></dd><p>${descText}</p></li>`);
+                DOM.append(mobile, `<li data-adult="true"><img src="images/sex.svg" /><dd><a href="routes/adult.html"><button class="stylebtn" data-i18n="button">${buttonText}</button></a></dd><p data-i18n="mobile_p7">${descText}</p></li>`);
             }
             window.localStorage.setItem('adult', 'open');
             SettingsModal.syncPornVisibility();
@@ -722,6 +788,7 @@ const AgeConfirmModal = {
 // filled on DOMContentLoaded, so this module only handles presentation.
 const VersionHistoryModal = {
     isOpen: false,
+    lastFocused: null,
 
     show: function() {
         var modal = DOM.$('#version-history-modal');
@@ -747,6 +814,8 @@ const VersionHistoryModal = {
         DOM.addClass(modal, 'show');
         this.isOpen = true;
 
+        // Return focus to the version row on close, not to <body>.
+        this.lastFocused = document.activeElement;
         if (closeBtn) closeBtn.focus();
     },
 
@@ -754,9 +823,14 @@ const VersionHistoryModal = {
         var modal = DOM.$('#version-history-modal');
         var overlay = DOM.$('#version-history-overlay');
         if (!modal || !overlay) return;
+        var restore = this.lastFocused;
+        this.lastFocused = null;
         DOM.removeClass(overlay, 'show');
         DOM.removeClass(modal, 'show');
         this.isOpen = false;
+        if (restore && typeof restore.focus === 'function' && document.contains(restore)) {
+            restore.focus();
+        }
     },
 
     bindEvents: function() {
@@ -775,10 +849,17 @@ const VersionHistoryModal = {
             VersionHistoryModal.hide();
         });
         document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && VersionHistoryModal.isOpen) {
+            if (!VersionHistoryModal.isOpen) return;
+            if (e.key === 'Escape') {
                 e.preventDefault();
                 e.stopPropagation();
                 VersionHistoryModal.hide();
+                return;
+            }
+            // This dialog sits on top of the settings panel, so it owns Tab.
+            if (e.key === 'Tab') {
+                e.stopPropagation();
+                trapFocusWithin(DOM.$('#version-history-modal'), e);
             }
         }, true);
     }
@@ -837,7 +918,12 @@ const ProxySettings = {
 
         var dragHint = self.escapeHtml(self.t('settings_drag_hint', 'Drag to reorder'));
         var builtinHandleTitle = self.escapeHtml(self.t('settings_drag_handle', 'Drag handle'));
-        builtinEl.innerHTML = ProxyConfig.getBuiltins().map(function(item) {
+        var builtinNames = ProxyConfig.getBuiltins();
+        builtinEl.innerHTML = builtinNames.map(function(item, index) {
+            // "Built-in 1/2/3" is a name the user reads, so it follows the UI
+            // language ("内置 {n}"); {n} keeps the position stable.
+            var displayName = self.t('settings_proxy_builtin_n', 'Built-in {n}')
+                .replace('{n}', String(index + 1));
             // Show the cooldown state so the user can tell why a proxy is being
             // skipped (see ProxyConfig.getHealth()).
             var rec = null;
@@ -855,7 +941,7 @@ const ProxySettings = {
                 '<span class="proxy-drag-handle" title="' + builtinHandleTitle + '">⠿</span>' +
                 '<span class="proxy-lock" title="' + self.escapeHtml(self.t('settings_proxy_builtin', 'Built-in (read-only)')) + '">🔒</span>' +
                 '<div class="proxy-item-body">' +
-                    '<div class="proxy-item-name">' + self.escapeHtml(item.name) + badge + '</div>' +
+                    '<div class="proxy-item-name">' + self.escapeHtml(displayName) + badge + '</div>' +
                     '<div class="proxy-item-url">' + self.escapeHtml(item.url) + '</div>' +
                 '</div>' +
             '</div>';
@@ -893,6 +979,102 @@ const ProxySettings = {
         if (!custom.length) {
             customEl.innerHTML = '<div class="proxy-empty">' + self.escapeHtml(self.t('settings_proxy_empty', 'No custom proxies yet.')) + '</div>';
         }
+        self.renderHealthSummary();
+    },
+
+    // Aggregate health view: each row only shows its own ⏳ badge, so nothing
+    // explained why every request was slow. Also exposes the two ProxyConfig
+    // health operations that had no UI at all (clearHealth / bulk re-probe).
+    renderHealthSummary: function() {
+        var el = DOM.$('#proxy-health-summary');
+        if (!el || typeof ProxyConfig === 'undefined' || !ProxyConfig.getHealth) return;
+        var cooling = ProxyConfig.getHealth().filter(function(rec) { return rec.coolingDown; });
+        if (!cooling.length) {
+            el.textContent = this.t('settings_proxy_health_none', 'All proxies are healthy.');
+            return;
+        }
+        var soonest = Math.min.apply(null, cooling.map(function(rec) {
+            return rec.remainingMs || 0;
+        }));
+        var summaryKey = cooling.length === 1
+            ? 'settings_proxy_health_summary_one'
+            : 'settings_proxy_health_summary';
+        el.textContent = this.t(summaryKey, '{n} proxy(ies) cooling down · next retry in ~{m} min')
+            .replace('{n}', cooling.length)
+            .replace('{m}', Math.max(1, Math.ceil(soonest / 60000)));
+    },
+
+    resetHealth: function() {
+        var self = this;
+        if (typeof ProxyConfig === 'undefined' || !ProxyConfig.clearHealth) return;
+        ConfirmDialog.show(
+            this.t('settings_proxy_health_reset_title', 'Reset proxy health'),
+            this.t('settings_proxy_health_reset_msg', 'Forget the recorded failures so every proxy is retried immediately.'),
+            function() {
+                ProxyConfig.clearHealth();
+                self.render();
+                ErrorToast.show(self.t('settings_proxy_health_reset_done', 'Proxy health reset'), 2000);
+            }
+        );
+    },
+
+    // Rank built-ins so failing proxies move to the end: healthy first, then by
+    // failure count, with cooling-down proxies (currently skipped entirely) last.
+    // Only URLs present in BUILTIN_PROXIES are persisted (reorderBuiltins filters them).
+    reorderByHealth: function() {
+        var health = {};
+        ProxyConfig.getHealth().forEach(function(rec) { health[rec.url] = rec; });
+        var builtins = ProxyConfig.getBuiltins();
+        var ranked = builtins.slice().sort(function(a, b) {
+            var ha = health[a.url], hb = health[b.url];
+            var fa = ha && ha.coolingDown ? 1 : 0;
+            var fb = hb && hb.coolingDown ? 1 : 0;
+            // `fails` lives on the health record, not on the builtin descriptor.
+            var na = ha && ha.fails ? ha.fails : 0;
+            var nb = hb && hb.fails ? hb.fails : 0;
+            return fa - fb || na - nb ||
+                builtins.indexOf(a) - builtins.indexOf(b);
+        });
+        ProxyConfig.reorderBuiltins(ranked.map(function(item) { return item.id; }));
+        this.render();
+        ErrorToast.show(this.t('settings_proxy_health_reordered', 'Proxies reordered by health'), 2000);
+    },
+
+    // Probe every proxy in the pool once, sequentially: parallel probes would
+    // trip the very rate limits that produce cooldowns.
+    testAll: function() {
+        var self = this;
+        if (typeof SettingsProbe === 'undefined' || !SettingsProbe.testProxy) {
+            ErrorToast.show(this.t('settings_proxy_test_unavailable', 'Connectivity test is unavailable'), 3000);
+            return;
+        }
+        var pool = ProxyConfig.getBuiltins().concat(
+            ProxyConfig.getCustom().filter(function(item) { return item.enabled; })
+        );
+        if (!pool.length) return;
+        var summary = DOM.$('#proxy-health-summary');
+        var done = 0;
+        var ok = 0;
+        var next = function(i) {
+            if (i >= pool.length) {
+                ErrorToast.show(self.t('settings_proxy_test_done', '{ok}/{n} proxies answered')
+                    .replace('{ok}', ok).replace('{n}', pool.length), 3000);
+                self.render();
+                return;
+            }
+            if (summary) {
+                summary.textContent = self.t('settings_proxy_test_progress', 'Testing proxies… {d}/{n}')
+                    .replace('{d}', done).replace('{n}', pool.length);
+            }
+            SettingsProbe.testProxy(pool[i].url).then(function(res) {
+                // testProxy never rejects: it reports failures as {ok:false}.
+                if (res && res.ok) ok++;
+                if (pool[i].id) self._testResults[pool[i].id] = res;
+                done++;
+                next(i + 1);
+            });
+        };
+        next(0);
     },
 
 
@@ -1280,6 +1462,7 @@ const SettingsModal = {
         this.bindEvents();
         this.syncLanguageSelect();
         this.syncThemeToggle();
+        this.updateNavBadges();
     },
     
     bindEvents: function() {
@@ -1317,9 +1500,35 @@ const SettingsModal = {
             });
         });
         
-        // Clear cache button
-        DOM.on('#clear-cache-btn', 'click', function() {
-            SettingsModal.clearCache();
+        // v8.6.4 hotfix: the single "Clear Cache" button ran localStorage.clear(),
+        // so it deleted favorites, language, sources and proxies while never
+        // touching the real caches (CacheStorage + the local-media IndexedDB).
+        // Three explicit actions replace it.
+        DOM.on('#clear-network-cache-btn', 'click', function() {
+            SettingsModal.clearNetworkCache();
+        });
+        DOM.on('#clear-userdata-btn', 'click', function() {
+            SettingsModal.clearUserData();
+        });
+        DOM.on('#reset-all-btn', 'click', function() {
+            SettingsModal.resetAllData();
+        });
+
+        // Proxy health: the aggregate state + the two operations that had no UI.
+        DOM.on('#proxy-test-all-btn', 'click', function() {
+            ProxySettings.testAll();
+        });
+        DOM.on('#proxy-health-reset-btn', 'click', function() {
+            ProxySettings.resetHealth();
+        });
+        DOM.on('#proxy-health-reorder-btn', 'click', function() {
+            ProxySettings.reorderByHealth();
+        });
+
+        // About: SW update check (sw.js installs with skipWaiting(), the page
+        // still runs the old scripts until it reloads).
+        DOM.on('#check-update-btn', 'click', function() {
+            AppUpdate.check();
         });
         
         // v8.5.0: data backup / restore
@@ -1339,7 +1548,7 @@ const SettingsModal = {
         
         // Theme toggle in settings
         DOM.on('#settings-theme-toggle', 'change', function() {
-            ThemeManager.setTheme(this.checked ? 'dark' : 'light');
+            ThemeManager.setMode(this.checked ? 'dark' : 'light');
         });
         
         // Language change in settings - use direct event binding for reliability
@@ -1354,8 +1563,17 @@ const SettingsModal = {
                     // Fallback: save to both keys for compatibility
                     window.localStorage.setItem('preferredLanguage', selectedLang);
                     window.localStorage.setItem('languages', selectedLang);
-                    if (typeof applyTranslation === 'function') {
-                        applyTranslation(selectedLang);
+                    // Locale dictionaries are lazy now, so applying straight
+                    // away would paint English for a not-yet-loaded language.
+                    var apply = function() {
+                        if (typeof applyTranslation === 'function') {
+                            applyTranslation(selectedLang);
+                        }
+                    };
+                    if (typeof ensureLocale === 'function') {
+                        ensureLocale(selectedLang).then(apply);
+                    } else {
+                        apply();
                     }
                 }
                 // Sync with main language selector
@@ -1396,7 +1614,48 @@ const SettingsModal = {
         // ESC key to close
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape' && SettingsModal.isOpen) {
+                // A stacked dialog (confirm, version history) owns Escape while
+                // it is visible; closing the whole panel under it loses context.
+                if (DOM.hasClass('#confirm-modal', 'show')) return;
                 SettingsModal.hide();
+            }
+        });
+
+        // Keep Tab inside the open dialog.
+        document.addEventListener('keydown', function(e) {
+            SettingsModal.trapFocus(e);
+        });
+
+        // Labels this panel owns outside the static markup table are re-applied
+        // whenever the language changes, so they never stay in the old locale.
+        document.addEventListener('ewtv:language-applied', function() {
+            SettingsModal.syncMenuAria();
+            // The theme button names what it will switch *to*, so its label
+            // depends on the effective theme as well as on the language.
+            ThemeManager.syncControls(window.localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
+            if (!SettingsModal.isOpen) return;
+            // Strings composed in JS (storage counters, proxy health, cached
+            // version) are not in the markup table, so they are rebuilt here.
+            SettingsModal.refreshStorageStats();
+            if (typeof ProxySettings !== 'undefined' && ProxySettings.renderHealthSummary) {
+                ProxySettings.renderHealthSummary();
+            }
+            // Only re-render when About already read sw.js: this must not start
+            // a network request just because the language changed.
+            if (typeof AppUpdate !== 'undefined' && AppUpdate.versionPromise) {
+                AppUpdate.showCachedVersion();
+            }
+        });
+
+        // Settings search: filters rows across every page.
+        DOM.on('#settings-search', 'input', function() {
+            SettingsModal.filterSettings(this.value);
+        });
+        DOM.on('#settings-search', 'keydown', function(e) {
+            if (e.key === 'Escape') {
+                // Clear the query first; don't also close the whole panel.
+                e.stopPropagation();
+                SettingsModal.clearSearch();
             }
         });
     },
@@ -1412,14 +1671,22 @@ const SettingsModal = {
             
             this.isOpen = true;
             this.syncPornVisibility();
-            this.showPage('basic');
-
-            // Update button aria-expanded
-            var btn = DOM.$('#menu-toggle-btn');
-            if (btn) {
-                btn.setAttribute('aria-expanded', 'true');
-                btn.setAttribute('aria-label', 'Close settings');
+            this.syncThemeToggle();
+            // Reopen on the page the user left last (Basic on a first visit).
+            // The stats rows are recomputed every open because a wipe or a new
+            // favorite changes what they report.
+            this.showPage(this.lastPage());
+            this.refreshStorageStats();
+            if (typeof ProxySettings !== 'undefined' && ProxySettings.render) {
+                ProxySettings.render();
             }
+            this.updateNavBadges();
+            // Move focus into the dialog so Tab starts inside the trap.
+            var settingsCloseBtn = modal.querySelector('.close-btn');
+            if (settingsCloseBtn) settingsCloseBtn.focus();
+
+            // Reflect the open state on the button that opened the panel.
+            this.syncMenuAria();
         }
     },
 
@@ -1442,6 +1709,9 @@ const SettingsModal = {
                 if (moviePanel) DOM.removeClass(moviePanel, 'hidden');
             }
         }
+        // Row visibility can change with this toggle (porn rows live on the Source
+        // page), so the badges are recomputed rather than assumed static.
+        this.updateNavBadges();
     },
 
     hide: function() {
@@ -1457,19 +1727,27 @@ const SettingsModal = {
             if (typeof VersionHistoryModal !== 'undefined' && VersionHistoryModal.isOpen) {
                 VersionHistoryModal.hide();
             }
-            
-            // Update button aria-expanded
-            var btn = DOM.$('#menu-toggle-btn');
-            if (btn) {
-                btn.setAttribute('aria-expanded', 'false');
-                btn.setAttribute('aria-label', 'Open menu');
-            }
+            // A filtered panel must not reopen half-empty next time.
+            this.clearSearch();
+
+            // Reflect the closed state on the button that reopens the panel.
+            this.syncMenuAria();
         }
     },
     
-    showPage: function(pageName) {
+    SETTINGS_PAGES: ['basic', 'advanced', 'appearance', 'source', 'about'],
+
+    // Settings used to reopen on the Basic page, which buried the Advanced rows
+    // people actually revisit (proxies, data management). Remember the last one.
+    lastPage: function() {
+        var saved = window.localStorage.getItem('settings_last_page');
+        return this.SETTINGS_PAGES.indexOf(saved) !== -1 ? saved : 'basic';
+    },
+
+    showPage: function(pageName, options) {
         var currentPageEl = DOM.$('.settings-page.active');
         var targetPage = DOM.$('.settings-page[data-page="' + pageName + '"]');
+        var persist = !(options && options.persist === false);
         
         // If no current page is active, just activate the target
         if (!currentPageEl) {
@@ -1477,6 +1755,7 @@ const SettingsModal = {
                 DOM.addClass(targetPage, 'active');
                 this.currentPage = pageName;
                 this.highlightNav(pageName);
+                this.afterShowPage(pageName, persist);
             }
             return;
         }
@@ -1490,6 +1769,23 @@ const SettingsModal = {
         if (targetPage) {
             this.currentPage = pageName;
             this.highlightNav(pageName);
+            this.afterShowPage(pageName, persist);
+        }
+    },
+
+    // Per-page side effects: remember the page, refresh the data stats, and read
+    // the values that are only known at runtime (the SW cache version).
+    // `persist` is false when the switch came from the settings search: jumping
+    // to the first matching page must not become the page the panel reopens on.
+    afterShowPage: function(pageName, persist) {
+        if (persist !== false) {
+            try {
+                window.localStorage.setItem('settings_last_page', pageName);
+            } catch (e) { /* private mode / quota */ }
+        }
+        if (pageName === 'advanced') this.refreshStorageStats();
+        if (pageName === 'about' && typeof AppUpdate !== 'undefined') {
+            AppUpdate.showCachedVersion();
         }
     },
 
@@ -1501,6 +1797,93 @@ const SettingsModal = {
         if (target) {
             DOM.addClass(target, 'active');
         }
+    },
+
+    // Badges used to be hand-maintained numbers in index.html ("2", "6", "2"), so
+    // every new row silently made them wrong. Count the real rows instead: the
+    // badge appears/disappears with the content and shrinks to the match count
+    // while searching. Re-run on open, after the sensitive toggle and per keystroke.
+    _visibleItemCount: function(page) {
+        var count = 0;
+        if (!page) return 0;
+        page.querySelectorAll('.settings-item').forEach(function(item) {
+            if (item.style.display !== 'none') count++;
+        });
+        return count;
+    },
+
+    updateNavBadges: function() {
+        var self = this;
+        DOM.$$('.settings-nav-item[data-target]').forEach(function(nav) {
+            var page = DOM.$('.settings-page[data-page="' + nav.getAttribute('data-target') + '"]');
+            if (!page) return;
+            var count = self._visibleItemCount(page);
+            var badge = nav.querySelector('.nav-badge');
+            if (!count) {
+                if (badge) badge.remove();
+                return;
+            }
+            if (!badge) {
+                badge = document.createElement('span');
+                badge.className = 'nav-badge';
+                nav.insertBefore(badge, nav.querySelector('.nav-arrow'));
+            }
+            var text = String(count);
+            if (badge.textContent !== text) badge.textContent = text;
+        });
+    },
+
+    // Search every page at once: hide non-matching rows, jump to the first page
+    // that still has one, and say so when nothing matches.
+    filterSettings: function(query) {
+        var self = this;
+        var q = String(query || '').trim().toLowerCase();
+        var firstMatchPage = null;
+        DOM.$$('.settings-page').forEach(function(page) {
+            page.querySelectorAll('.settings-item').forEach(function(item) {
+                var match = !q || (item.textContent || '').toLowerCase().indexOf(q) !== -1;
+                item.style.display = match ? '' : 'none';
+                if (match && !firstMatchPage) {
+                    firstMatchPage = page.getAttribute('data-page');
+                }
+            });
+        });
+        var empty = DOM.$('#settings-search-empty');
+        if (empty) empty.hidden = !q || !!firstMatchPage;
+        if (q && firstMatchPage && self._visibleItemCount(DOM.$('.settings-page.active')) === 0) {
+            // persist:false - searching must not change the remembered page.
+            self.showPage(firstMatchPage, { persist: false });
+        }
+        self.updateNavBadges();
+    },
+
+    clearSearch: function() {
+        var input = DOM.$('#settings-search');
+        if (input) input.value = '';
+        this.filterSettings('');
+    },
+
+    // Keep Tab inside the dialog: otherwise focus walks out to the page behind
+    // the modal, which keyboard and screen-reader users cannot see.
+    trapFocus: function(e) {
+        if (!this.isOpen) return;
+        // A stacked dialog (confirm, version history) can sit on top of this
+        // panel; whichever layer is on top owns Tab, otherwise the two traps
+        // contradict each other.
+        if (DOM.hasClass('#confirm-modal', 'show') ||
+            DOM.hasClass('#version-history-modal', 'show')) return;
+        trapFocusWithin(DOM.$('#settings-modal'), e);
+    },
+
+    // The menu button both opens this panel and names its state. Its label is
+    // resolved per language, so it is refreshed here instead of the markup.
+    syncMenuAria: function() {
+        var btn = DOM.$('#menu-toggle-btn');
+        if (!btn) return;
+        btn.setAttribute('aria-expanded', this.isOpen ? 'true' : 'false');
+        btn.setAttribute('aria-label', this.isOpen
+            ? ProxySettings.t('aria_close_settings', 'Close settings')
+            : ProxySettings.t('aria_open_menu', 'Open menu'));
     },
 
     syncLanguageSelect: function() {
@@ -1522,9 +1905,14 @@ const SettingsModal = {
     
     syncThemeToggle: function() {
         var themeToggle = DOM.$('#settings-theme-toggle');
+        var effective = localStorage.getItem('theme') || 'light';
         if (themeToggle) {
-            var currentTheme = window.localStorage.getItem('theme') || 'light';
-            themeToggle.checked = currentTheme === 'dark';
+            themeToggle.checked = effective === 'dark';
+        }
+        var select = DOM.$('#theme-mode-select');
+        if (select) {
+            var savedMode = ThemeManager.readMode();
+            if (select.value !== savedMode) select.value = savedMode;
         }
     },
     
@@ -1605,55 +1993,272 @@ const SettingsModal = {
         });
         
         if (hasError) {
-            ErrorToast.show('Please select at least one source for each category', 3000);
+            ErrorToast.show(ProxySettings.t('source_save_need_one', 'Please select at least one source for each category'), 3000);
         } else {
-            ErrorToast.show('Sources saved successfully!', 2000);
+            ErrorToast.show(ProxySettings.t('source_saved', 'Sources saved successfully!'), 2000);
         }
     },
     
-    clearCache: function() {
+    // --- Data management (v8.6.4 hotfix) -----------------------------------
+    // Favorites are stored under several prefixes (fav_novel_, fav_music_,
+    // fav_adult_, fav_comprehensive_, fav_podcast_, fav_tvplay_, radio_fav_)
+    // plus the Games keys, so match by prefix instead of enumerating modules.
+    userDataKeys: function() {
+        var exact = { ewtv_game_favs: 1, ewtv_game_recent: 1 };
+        var keys = [];
+        for (var i = 0; i < localStorage.length; i++) {
+            var key = localStorage.key(i);
+            if (!key) continue;
+            if (exact[key] || key.indexOf('fav_') === 0 || key.indexOf('radio_fav_') === 0) {
+                keys.push(key);
+            }
+        }
+        return keys;
+    },
+
+    formatBytes: function(bytes) {
+        if (!bytes) return '0 B';
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    },
+
+    // The local media library (folder grants + reading positions) lives in
+    // IndexedDB, which no amount of localStorage.clear() could ever reach.
+    deleteLocalMediaDb: function() {
+        // No IndexedDB means there is nothing to drop: report success so a reset
+        // is not blocked by a capability the browser never had.
+        if (!window.indexedDB) return Promise.resolve(true);
+        // Read the name from the core so a rename cannot silently leave the
+        // library behind (deleting a missing database still "succeeds").
+        var dbName = (window.LocalMediaCore && window.LocalMediaCore.DB_NAME) || 'easy-web-tv-local-media';
+        return new Promise(function(resolve) {
+            var req;
+            try {
+                req = indexedDB.deleteDatabase(dbName);
+            } catch (e) {
+                resolve(false);
+                return;
+            }
+            // onblocked = another tab still holds the database open, onerror =
+            // the delete failed. Both mean the library is still there, so the
+            // caller must not report success and reload into a half-wiped state.
+            req.onsuccess = function() { resolve(true); };
+            req.onerror = function() { resolve(false); };
+            req.onblocked = function() { resolve(false); };
+        });
+    },
+
+    // Cache Storage total: the shell precache plus the hot-linked game images.
+    cacheStats: function() {
+        if (!window.caches || !caches.keys) return Promise.resolve({ count: 0, entries: 0, bytes: 0 });
+        return caches.keys().then(function(names) {
+            return Promise.all(names.map(function(name) {
+                return caches.open(name).then(function(cache) {
+                    return cache.keys().then(function(reqs) {
+                        return Promise.all(reqs.map(function(req) {
+                            return cache.match(req).then(function(res) {
+                                if (!res) return 0;
+                                // Content-Length is free; reading every body as a
+                                // Blob on each open is not (game images add up).
+                                var len = parseInt(res.headers.get('content-length') || '', 10);
+                                if (!isNaN(len)) return len;
+                                return res.clone().blob().then(function(blob) {
+                                    return blob.size;
+                                }).catch(function() { return 0; });
+                            }).catch(function() { return 0; });
+                        })).then(function(sizes) {
+                            return {
+                                entries: reqs.length,
+                                bytes: sizes.reduce(function(a, b) { return a + b; }, 0)
+                            };
+                        });
+                    });
+                }).catch(function() { return { entries: 0, bytes: 0 }; });
+            })).then(function(perCache) {
+                return {
+                    count: names.length,
+                    entries: perCache.reduce(function(sum, item) { return sum + item.entries; }, 0),
+                    bytes: perCache.reduce(function(sum, item) { return sum + item.bytes; }, 0)
+                };
+            });
+        }).catch(function() { return { count: 0, entries: 0, bytes: 0 }; });
+    },
+
+    // One stats line per row, refreshed whenever a page is shown or a wipe runs.
+    refreshStorageStats: function() {
+        var self = this;
+        var keys = this.userDataKeys();
+        var userBytes = keys.reduce(function(sum, k) {
+            return sum + k.length * 2 + String(localStorage.getItem(k) || '').length * 2;
+        }, 0);
+        var userEl = DOM.$('#userdata-size');
+        if (userEl) {
+            userEl.textContent = keys.length
+                ? ProxySettings.t(keys.length === 1 ? 'settings_userdata_stat_one' : 'settings_userdata_stat', '{n} entries · {size}')
+                    .replace('{n}', keys.length)
+                    .replace('{size}', this.formatBytes(userBytes))
+                : ProxySettings.t('settings_userdata_stat_empty', 'Nothing saved yet');
+        }
+        this.cacheStats().then(function(stats) {
+            var cacheEl = DOM.$('#cache-network-size');
+            if (cacheEl) {
+                // "files" (not "caches") so the number is comparable with the
+                // total-usage line below, which also counts files.
+                var statKey = stats.entries === 1 ? 'settings_cache_stat_one' : 'settings_cache_stat';
+                cacheEl.textContent = ProxySettings.t(statKey, 'Cache Storage: {n} files · {size}')
+                    .replace('{n}', stats.entries)
+                    .replace('{size}', self.formatBytes(stats.bytes));
+            }
+        });
+        if (navigator.storage && navigator.storage.estimate) {
+            navigator.storage.estimate().then(function(est) {
+                var el = DOM.$('#site-total-size');
+                if (el) {
+                    // estimate().usage covers the whole origin (caches + IndexedDB
+                    // + localStorage), so it is labelled as a total on purpose.
+                    el.textContent = ProxySettings.t('settings_reset_stat', 'This site uses {size} in total')
+                        .replace('{size}', self.formatBytes(est.usage || 0));
+                }
+            }).catch(function() { /* estimate is best-effort */ });
+        }
+    },
+
+    // Action 1: the real network cache. Touches nothing the user typed.
+    clearNetworkCache: function() {
+        var self = this;
         ConfirmDialog.show(
-            'Clear cache',
-            'Are you sure you want to clear all cache?',
+            ProxySettings.t('settings_cache_confirm_title', 'Clear network cache'),
+            ProxySettings.t('settings_cache_confirm_msg', 'Cached pages, scripts and game images will be downloaded again on the next visit. Favorites and settings are kept.'),
             function() {
-                localStorage.clear();
-                ErrorToast.show('Cache cleared successfully!', 2000);
-                // Reset theme and other settings
-                ThemeManager.setTheme('light');
-                this.syncThemeToggle();
-            }.bind(this)
+                if (!window.caches || !caches.keys) {
+                    ErrorToast.show(ProxySettings.t('settings_cache_unsupported', 'This browser cannot clear cache storage'), 3000);
+                    return;
+                }
+                caches.keys().then(function(names) {
+                    return Promise.all(names.map(function(name) { return caches.delete(name); }));
+                }).then(function() {
+                    ErrorToast.show(ProxySettings.t('settings_cache_done', 'Network cache cleared'), 2000);
+                    self.refreshStorageStats();
+                }).catch(function() {
+                    ErrorToast.show(ProxySettings.t('settings_cache_failed', 'Could not clear the network cache'), 3000);
+                });
+            }
+        );
+    },
+
+    // Action 2: playback history + favorites. Keeps sources, proxies, language,
+    // theme and every other preference.
+    clearUserData: function() {
+        var self = this;
+        var keys = this.userDataKeys();
+        // Singular form for one entry: "This deletes 1 saved entries" reads as
+        // a bug in every language that inflects.
+        var msgKey = keys.length === 1 ? 'settings_userdata_confirm_msg_one' : 'settings_userdata_confirm_msg';
+        ConfirmDialog.show(
+            ProxySettings.t('settings_userdata_confirm_title', 'Clear history and favorites'),
+            ProxySettings.t(msgKey, 'This deletes {n} saved entries plus the local-media reading positions. Sources, proxies and settings are kept.')
+                .replace('{n}', keys.length),
+            function() {
+                keys.forEach(function(k) { localStorage.removeItem(k); });
+                // Only the reading positions: the folder grants and the staged
+                // file list are the local-media library, so wiping the whole
+                // database here would silently make the user re-pick folders.
+                var cleared = (window.LocalMediaCore && window.LocalMediaCore.clearProgress)
+                    ? window.LocalMediaCore.clearProgress()
+                    : Promise.resolve(false);
+                cleared.then(function() {
+                    self.refreshStorageStats();
+                    ErrorToast.show(ProxySettings.t('settings_userdata_done', 'History and favorites cleared'), 2000);
+                });
+            },
+            undefined, undefined, true
+        );
+    },
+
+    // Action 3: the old behaviour, done properly: localStorage + CacheStorage +
+    // the local-media IndexedDB, then a reload so no stale state survives.
+    resetAllData: function() {
+        var self = this;
+        ConfirmDialog.show(
+            ProxySettings.t('settings_reset_confirm_title', 'Reset everything'),
+            ProxySettings.t('settings_reset_confirm_msg', 'All local data will be erased: favorites, history, settings, sources, proxies and cached files. The app will reload.'),
+            function() {
+                var db = self.deleteLocalMediaDb();
+                var cache = (window.caches && caches.keys)
+                    ? caches.keys().then(function(names) {
+                        return Promise.all(names.map(function(name) { return caches.delete(name); }));
+                    }).catch(function() {})
+                    : Promise.resolve();
+                Promise.all([db, cache]).then(function(results) {
+                    // `false` means another tab still holds the media database, so
+                    // the delete is only pending. Stop before clearing anything:
+                    // a reload here would land in a half-reset state and claim
+                    // success for a library that is still on disk.
+                    if (results[0] === false) {
+                        ErrorToast.show(ProxySettings.t('settings_reset_blocked',
+                            'Another tab is still using the local media library. Close it and try again.'), 4000);
+                        self.refreshStorageStats();
+                        return;
+                    }
+                    localStorage.clear();
+                    self.syncLanguageSelect();
+                    window.location.reload();
+                });
+            },
+            undefined, undefined, true
         );
     },
     
-    // v8.5.0: export a full localStorage snapshot as a JSON backup file
+    // v8.5.0: export a full localStorage snapshot as a JSON backup file.
+    // P1: also include the local-media IndexedDB metadata (progress, folder
+    // handles, staged-file metadata). File bodies and live permission grants
+    // stay on disk and must be re-picked after a restore.
     exportData: function() {
+        var self = this;
+        var data = {};
         try {
-            var data = {};
             for (var i = 0; i < localStorage.length; i++) {
                 var key = localStorage.key(i);
                 data[key] = localStorage.getItem(key);
             }
-            var payload = {
-                app: 'easy-web-tv',
-                version: (window.EWTV_VERSION || '8.6.3'),
-                exportedAt: new Date().toISOString(),
-                data: data
-            };
-            var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement('a');
-            var d = new Date();
-            var stamp = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
-            a.href = url;
-            a.download = 'easy-web-tv-backup-' + stamp + '.json';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
-            ErrorToast.show('Backup exported successfully!', 2000);
         } catch (e) {
-            console.error('Export failed:', e);
-            ErrorToast.show('Export failed: ' + e.message, 3000);
+            console.error('Backup export failed:', e);
+            ErrorToast.show(ProxySettings.t('settings_data_export_failed', 'Backup failed: {msg}')
+                .replace('{msg}', e && e.message ? e.message : String(e)), 3000);
+            return;
+        }
+        var write = function(localMedia) {
+            try {
+                var payload = {
+                    app: 'easy-web-tv',
+                    version: (window.EWTV_VERSION || '8.6.4'),
+                    exportedAt: new Date().toISOString(),
+                    data: data,
+                    localMedia: localMedia
+                };
+                var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                var d = new Date();
+                var stamp = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+                a.href = url;
+                a.download = 'easy-web-tv-backup-' + stamp + '.json';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+                ErrorToast.show(ProxySettings.t('settings_data_export_done', 'Backup exported successfully!'), 2000);
+            } catch (e) {
+                console.error('Export failed:', e);
+                ErrorToast.show(ProxySettings.t('settings_data_export_failed', 'Backup failed: {msg}')
+                    .replace('{msg}', e && e.message ? e.message : String(e)), 3000);
+            }
+        };
+        if (typeof window.LocalMediaCore !== 'undefined' && window.LocalMediaCore.exportSnapshot) {
+            window.LocalMediaCore.exportSnapshot().then(write).catch(function() { write(null); });
+        } else {
+            write(null);
         }
     },
     
@@ -1666,34 +2271,150 @@ const SettingsModal = {
             try {
                 var payload = JSON.parse(reader.result);
                 if (!payload || payload.app !== 'easy-web-tv' || typeof payload.data !== 'object' || payload.data === null) {
-                    ErrorToast.show('Invalid backup file', 3000);
+                    ErrorToast.show(ProxySettings.t('settings_data_import_invalid', 'Invalid backup file'), 3000);
                     return;
                 }
                 var keys = Object.keys(payload.data);
                 if (!keys.length) {
-                    ErrorToast.show('Backup file is empty', 3000);
+                    ErrorToast.show(ProxySettings.t('settings_data_import_empty', 'Backup file is empty'), 3000);
                     return;
                 }
+                var msgKey = keys.length === 1 ? 'settings_data_import_msg_one' : 'settings_data_import_msg';
                 ConfirmDialog.show(
-                    'Import data',
-                    'Import ' + keys.length + ' entries? Existing entries with the same name will be overwritten.',
+                    ProxySettings.t('settings_data_import_title', 'Import data'),
+                    ProxySettings.t(msgKey, 'Import {n} entries? Existing entries with the same name will be overwritten.')
+                        .replace('{n}', keys.length),
                     function() {
                         keys.forEach(function(k) {
                             localStorage.setItem(k, payload.data[k]);
                         });
-                        ErrorToast.show('Data imported successfully!', 2000);
-                        setTimeout(function() { window.location.reload(); }, 1200);
+                        var restore = function() {
+                            self.syncLanguageSelect();
+                            self.syncThemeToggle();
+                            if (typeof ThemeManager !== 'undefined') ThemeManager.loadSavedTheme();
+                            ErrorToast.show(ProxySettings.t('settings_data_import_done', 'Data imported successfully!'), 2000);
+                            setTimeout(function() { window.location.reload(); }, 1200);
+                        };
+                        if (payload.localMedia &&
+                            typeof window.LocalMediaCore !== 'undefined' &&
+                            window.LocalMediaCore.importSnapshot) {
+                            window.LocalMediaCore.importSnapshot(payload.localMedia)
+                                .then(restore).catch(restore);
+                        } else {
+                            restore();
+                        }
                     }
                 );
             } catch (e) {
                 console.error('Import failed:', e);
-                ErrorToast.show('Import failed: invalid JSON', 3000);
+                ErrorToast.show(ProxySettings.t('settings_data_import_bad_json', 'Import failed: invalid JSON'), 3000);
             }
         };
         reader.onerror = function() {
-            ErrorToast.show('Import failed: cannot read file', 3000);
+            ErrorToast.show(ProxySettings.t('settings_data_import_read_error', 'Import failed: cannot read file'), 3000);
         };
         reader.readAsText(file);
+    }
+};
+
+// App update helper (v8.6.4 hotfix).
+// sw.js installs with skipWaiting(), so a new worker activates on its own, but
+// the open page keeps running the previous scripts until it reloads - and
+// Settings had no way to trigger that reload. Also surfaces the cache version
+// that is actually installed, which the About page could not show before.
+const AppUpdate = {
+    SW_PATTERN: /easy-web-tv-v(\d+\.\d+\.\d+)/,
+    versionPromise: null,
+
+    // The CACHE_NAME in sw.js is the only place that knows which asset set the
+    // active worker holds. Relative URL, so it also works on a project subpath.
+    readCachedVersion: function() {
+        return fetch('sw.js', { cache: 'no-store' })
+            .then(function(res) { return res.ok ? res.text() : ''; })
+            .then(function(text) {
+                var match = text.match(AppUpdate.SW_PATTERN);
+                return match ? match[1] : null;
+            })
+            .catch(function() { return null; });
+    },
+
+    showCachedVersion: function() {
+        var el = DOM.$('#sw-version-value');
+        if (!el) return;
+        // Read sw.js once per page load: the settings search re-enters the About
+        // page on every keystroke that matches one of its rows.
+        if (!this.versionPromise) this.versionPromise = this.readCachedVersion();
+        this.versionPromise.then(function(version) {
+            el.textContent = version || '—';
+        });
+    },
+
+    // update() re-fetches sw.js. Because the worker calls skipWaiting(), the
+    // new one activates without waiting for every tab to close; the only step
+    // left is reloading this page so it picks up the new scripts. When the check
+    // finds nothing new nothing is reloaded: forcing a reload that claims an
+    // update is worse than saying "already up to date".
+    check: function() {
+        var btn = DOM.$('#check-update-btn');
+        var originalLabel = btn ? btn.textContent : '';
+        var resetButton = function() {
+            if (!btn) return;
+            btn.disabled = false;
+            // Re-translate instead of restoring the captured text: the language
+            // may have been switched while this check was running.
+            btn.textContent = ProxySettings.t('settings_update_btn', originalLabel || 'Check update');
+        };
+        var notify = function(key, fallback, timeout) {
+            ErrorToast.show(ProxySettings.t(key, fallback), timeout || 2500);
+        };
+        var reloadSoon = function(key, fallback) {
+            notify(key, fallback);
+            setTimeout(function() { window.location.reload(); }, 900);
+        };
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = ProxySettings.t('settings_update_checking', 'Checking…');
+        }
+        if (!('serviceWorker' in navigator)) {
+            // No service worker: reloading is the only "update" available.
+            reloadSoon('settings_update_reloading', 'Reloading…');
+            return;
+        }
+        navigator.serviceWorker.getRegistration().then(function(reg) {
+            if (!reg) {
+                // Nothing is cached yet, so the reload installs the worker itself.
+                reloadSoon('settings_update_reloading', 'Reloading…');
+                return null;
+            }
+            return reg.update().then(function() {
+                var pending = reg.installing || reg.waiting;
+                if (!pending) {
+                    notify('settings_update_current', "You're on the latest version");
+                    resetButton();
+                    return null;
+                }
+                // Give the new worker a moment to activate so the reload lands
+                // on the new cache instead of racing it.
+                return new Promise(function(resolve) {
+                    var settle = function() {
+                        pending.removeEventListener('statechange', onState);
+                        resolve();
+                    };
+                    var onState = function() {
+                        if (pending.state === 'activated' || pending.state === 'redundant') settle();
+                    };
+                    pending.addEventListener('statechange', onState);
+                    setTimeout(settle, 2500);
+                }).then(function() {
+                    reloadSoon('settings_update_reloading', 'Updating and reloading…');
+                });
+            });
+        }).catch(function() {
+            // A failed check must not reload: the page still works, and offline
+            // the reload would fail in exactly the same way.
+            notify('settings_update_failed', 'Update check failed. Try again later.', 3000);
+            resetButton();
+        });
     }
 };
 
@@ -1741,7 +2462,6 @@ DOM.ready(function() {
             <option value="selectbox">==Select==</option>
             <optgroup label="🌍 Common">
                 <option value="en">English</option>
-                <option value="zh">Chinese - 中文</option>
                 <option value="zh-CN">Chinese (Simplified) - 中文（简体）</option>
                 <option value="zh-TW">Chinese (Traditional) - 中文（繁體）</option>
                 <option value="ja">Japanese - 日本語</option>
@@ -1864,12 +2584,11 @@ DOM.ready(function() {
         var adultban = DOM.$('#adultban');
         if (adultban) adultban.checked = true;
         
-        var currentLang = window.localStorage.getItem('languages') || 'en';
-        var buttonText = AdultTranslations.getButtonText(currentLang);
-        var descText = AdultTranslations.getDescriptionText(currentLang);
+        var buttonText = (typeof ewtvT === 'function') ? ewtvT('button') : 'Enter';
+        var descText = (typeof ewtvT === 'function') ? ewtvT('mobile_p7') : 'Porn Videos...';
         var mobile = DOM.$('.mobile');
         if (mobile) {
-            DOM.append(mobile, `<li data-adult="true"><img src="images/sex.svg" /><dd><a href="routes/adult.html"><button class="stylebtn">${buttonText}</button></a></dd><p>${descText}</p></li>`);
+            DOM.append(mobile, `<li data-adult="true"><img src="images/sex.svg" /><dd><a href="routes/adult.html"><button class="stylebtn" data-i18n="button">${buttonText}</button></a></dd><p data-i18n="mobile_p7">${descText}</p></li>`);
         }
     }
     
@@ -1894,56 +2613,12 @@ DOM.ready(function() {
         });
     }
     
-    // Append log history
+    // Append log history (data lives in js/changelog.js)
     var scrollidbar = DOM.$('.scrollidbar');
     if (scrollidbar) {
-        scrollidbar.innerHTML = '';
-        DOM.append(scrollidbar, `
-            <p>[2026-11-27] V8.6.3 release Rebuild the Games catalogue UI: every card is a wrapper div with an inner link, so the favourite star and the "..." actions menu (copy link, open in a new tab) are siblings instead of being nested inside the link, with lazy-decoded images, escaped card copy, per-category counters, Recently Played and Favorites views, IME-safe debounced search mirrored into ?q=, a persisted sort order mirrored into ?sort=, and d-pad/arrow navigation that only walks rows and cards the user can actually see, with a visible focus ring, aria-current/aria-expanded state, a language-aware tab title and a storage-safe language read; the four local web games (Square Obstacles, Pong, Breakout, Tic Tac Toe) now play in the standalone catalogues/gameplay.html shell, which reports an unknown ?game= key instead of launching the first game, delegates the iframe lifecycle to the shared hot-link helper, keeps back/home keyboard operable, follows the real fullscreen state and grants in-frame fullscreen/autoplay; CI gains check-gameplay-shell.js plus deep-link-to-registry, i18n key coverage and storage-guard assertions</p>
-            <p>[2026-11-25] V8.6.2 update Add a YouTube tab to Settings > Source Control with two built-in channels (Blender, Blender Studio) listed by their official RSS URLs plus user-added channel feeds; picking any YouTube channel in Theater now loads its latest videos live from that RSS feed through the configurable CORS proxy pool and plays them via YouTube's official nocookie embed</p>
-            <p>[2026-11-25] V8.6.2 release Harden the hot-linked player routes: the J2ME demo now launches inside the page's embedded iframe, jar URLs run in the same player, and the broken parent-origin blob local-jar path is replaced by the official installer inside the player; BBC Micro and Apple II stop lazy-loading their iframes after the shared player reveals them from display:none, so their src assignment is no longer skipped; the Service Worker bypasses the browser HTTP cache for normal document/script/style requests and the isolated PS2/Vita/Mac/N64/rustpal route navigations while leaving images, media and Range requests on the normal cache path, rustpal falls back to the upstream site when no service worker controls the page, and the version check now guards the isolated-route cache path and the settings changelog entry</p>
-            <p>[2026-11-22] V8.6.1 update Add five text games to Web Games via the generic hot-link player: A Dark Room (MPL-2.0), Life Restart 人生重开模拟器 (MIT), Candy Box 2 (GPL-3.0), Antimatter Dimensions (MIT) and 文字修仙 Xiuxian Cultivation (CC BY-NC 4.0) - each runs from its author's official hosted build in an iframe with card art hot-linked from the project repositories; regression checks now parse the game registry and the 8-language texts instead of grepping file text, a new CI check verifies every hot-linked game URL is reachable, the catalogue check replaces a tautological assertion with category floors and cross-file consistency (route pages, category tabs, local images), the player notice says works are open source or free-licensed because CC BY-NC is not open source, and the CI check scripts moved out of docs/superpowers into scripts/checks so docs/ is now local-only skill scratch space that git ignores, and a regression check guards that directory contract so a future move cannot silently drop a check from CI</p>
-            <p>[2026-11-22] V8.6.0 release Harden the app before adding more content: hot-linked game card images are now cached by the service worker (including opaque cross-origin responses) and fall back to the built-in Games icon when an upstream fails, with a CI check for every remote image URL; centralise the cross-origin-isolation reload dance in a shared hot-link player helper used by all isolated player pages; make js/version.js the single source of truth for the settings badge and backup export (a consistency check keeps the manifest, service-worker cache name and changelog in sync); shrink nine oversized screenshots to right-sized WebP images (~3MB saved); and move the 24 i18n page pairs into one JSON manifest so adding a page no longer means editing the workflow</p>
-            <p>[2026-11-22] V8.5.9 update Add Legend of Sword and Fairy (DOS) to Recomp with a Rust/WASM engine port shown in a hot-linked iframe (per-page COOP/COEP via the service worker, no game files bundled), move 112 of 123 game card images to hot-linked public URLs and remove 106 unused local SVGs, restore the missing Recomp card image with a working URL, keep dark-background icons visible with white/brand-coloured Simple Icons, and cover the new player page in the CI i18n pairing check</p>
-            <p>[2026-11-22] V8.5.9 release Redesign Source Control with a proxy-row layout: built-in sources are now listed per tab with their URLs and enable checkboxes, and Movie/Adult support adding custom Apple CMS collection APIs that feed straight into the source dropdowns; unify the top bar across every module (TV/Radio fixed 70px headers, frosted-glass player toolbars on all game and player pages), fix the few-result card-stretch grid bug in Novel/Manga/Adult, translate the new inline settings texts in all 96 languages, and fix a language-switch regression that reset saved source selections</p>
-            <p>[2026-11-21] V8.5.8 release Consolidate every CORS proxy into one unified pool with a persistent health cache: a proxy that just failed is demoted for 1-30 minutes instead of stalling the next request, binary-corrupting proxies get a long cooldown and are skipped by the downloaders, every fetch path re-reads the pool per request so demotions and proxies added in Settings take effect without a page reload, and each failover attempt now has its own timeout so a hung proxy can no longer freeze the page; also reorder the built-in proxies by measured health (corsmirror, corsfix, luckydesigner, cors.lol) and translate the whole interface into 96 languages</p>
-            <p>[2026-11-21] V8.5.7 release Refresh the Theatre and Adult source line-ups (drop dead APIs, add working ones and a YouTube source), rebuild the Settings modal as a full-screen two-column panel with persistent navigation, keep the Porn source category in sync with the Sensitive Content toggle and the Basic settings badge, localize the source-type tabs in every UI language with a safe fallback, and harden the global keyboard handler against non-element event targets</p>
-            <p>[2026-11-21] V8.5.6 release Add a curated YouTube source to Theatre: 7 Blender Foundation / Blender Studio open movies (Big Buck Bunny, Sintel, Tears of Steel, Elephants Dream, Cosmos Laundromat, Agent 327 and Spring) play through YouTube's official privacy-enhanced iframe with controls, branding and channel links intact; the small hand-picked white list needs no API key, never fetches or stores a direct video URL, supports category filters and local search, and its source picker is fully translated into all 8 UI languages; also hot-link the AI-generated 3D game Mist Gate in Web Games and fix Theatre cards stretching into tall strips when only a few results are shown</p>
-            <p>[2026-11-20] V8.5.5 release Add PDF support to the local manga reader: .pdf files are accepted alongside images and each PDF becomes one chapter, rendered page by page with a vendored pdf.js copy (CDN fallback only) so it works offline; a single open is capped at 400 pages and yields to the browser every 4 pages with progress shown, switching chapters cancels the running render and frees its page images, and a truncated book says so; also harden local storage (quota-aborted writes no longer report success, one cached IndexedDB connection, unambiguous file ids), surface partially-resolved chapters and scan truncation instead of silently dropping files, fix large-file text decoding (stack overflow, strict GB18030 fallback, real error messages), and unify every route header</p>
-            <p>[2026-11-19] V8.5.4 release Add a browser-local media library to the Novel, Manga, Music and Video pages: pick your own files or a whole folder (TXT/Markdown, images, audio, video) and read or play them locally without uploading anything; folder grants and reading positions persist in IndexedDB, a whole folder is scanned once per chapter/playlist instead of once per file, playback progress is written at most once every 5 seconds, and every local panel is localized in 8 UI languages (zh, en, ja, ko, fr, de, es, ru)</p>
-            <p>[2026-11-19] V8.5.3 release Embed the PS Vita emulator (vitaslop, MIT) and the PS2 emulator (TabStationToo, PCSX2 compiled to WebAssembly, GPL-3.0) in-app, replacing the PS2 external link - both hot-link their official hosted web apps inside the player page and run entirely client-side with your own files (nothing is bundled or uploaded); cross-origin isolation is granted per-page via a service-worker COOP/COEP injection on the two player routes with credentialless iframes and the cross-origin-isolated permission delegation, so SharedArrayBuffer works inside the embedded frames</p>
-            <p>[2026-11-18] V8.5.2 release Add 10 open-source web games to Web Games via a generic ?game= hot-link player page (2048, Pac-Man, T-Rex Runner, Space Invaders, SkiFree, Flappy Bird, HexGL, Astray, Q1K3, Underrun); the Others category was renamed to Web Games</p>
-            <p>[2026-11-18] V8.5.2 release Add Diablo (diabloweb WebAssembly port, shareware episode included, bring-your-own DIABDAT.MPQ for the full game) and Zelda II: The Adventure of Link (z2rs Rust/WebAssembly clean-room reconstruction, bring-your-own ROM) to the Recomp game category</p>
-            <p>[2026-11-18] V8.5.1 release Add Palm OS and WIPI mobile emulators (CloudpilotEmu + WIE, hot-linked embeds) to the Mobile game category and Red Alert 2 (RA2 VM hot-link, bring-your-own-files, Alpha) to the new Recomp game category; fixed duplicate game card IDs that broke favorites and Continue Playing for the Retro PC/BBC Micro/Apple II/WASM-4/PICO-8/MSX/J2ME entries</p>
-            <p>[2026-11-17] V8.5.0 release Add game favorites and Continue Playing section on game page, gamepad and keyboard navigation for the game hub, settings Backup &amp; Restore (export/import all app data as JSON), slimmed service worker precache to index shell for faster install, Tamaweb virtual pet game (vendored from autosam/Tamaweb, CC BY-NC-SA 4.0)</p>
-            <p>[2026-11-17] V8.4.9 release Add MSX emulator (WebMSX embed, 3 open-source homebrew presets) and J2ME mobile games (J2meJS embed, jar URL/upload), new Computers and Mobile game categories, game page category deep-link fix, PICO-8 preset list alignment fix</p>
-            <p>[2026-11-17] V8.4.8 release Fix invisible v86/WASM-4 emulator screens, Win30 auto-boot and centered 4:3 graphics, loading spinners for embedded BBC Micro/Apple II, mobile search input auto-zoom on iOS</p>
-            <p>[2026-11-16] V8.4.7 release Add DOS game support (js-dos) with 100 preset games, x86 Retro PC (v86), BBC Micro (jsbeeb), Apple II (apple2js), WASM-4 fantasy console, ColecoVision BIOS upload, neon rebuilds of Breakout and Tic Tac Toe, removed 13 unused files</p>
-            <p>[2026-11-16] V8.4.6 release Add Flash game player (Ruffle) with 100 preset games, 3DO BIOS upload, movie source selection dialog with archive.org classic movies</p>
-            <p>[2026-11-10] V8.4.5 release Add second data sources for novels and manga</p>
-            <p>[2026-09-25] V8.4.3 release Add dynamic ROM loading with 5000+ preset ROMs across 5 platforms</p>
-            <p>[2026-05-18] V8.4.2 release change jQuery to JavaScript</p>
-            <p>[2026-05-18] V8.4.1 release fixed some bugs</p>
-            <p>[2026-05-18] V8.4.0 release improved podcast browsing and added podcast favorites</p>
-            <p>[2026-05-17] V8.3.0 release Add retro console game emulator</p>
-            <p>[2026-05-17] V8.2.3 release Add video autoplay next episode feature</p>
-            <p>[2026-05-16] V8.2.2 release fixed some bugs</p>
-            <p>[2026-05-16] V8.2.1 release beautify UI</p>
-            <p>[2021-10-09] V8.2.0 release support to play one game</p>
-            <p>[2021-10-06] V8.1.1 release Add about feature and fixed some bugs</p>
-            <p>[2021-10-02] V8.1.0 release Add source control feature</p>
-            <p>[2021-10-01] Delete one invalid manga source and add log history</p>
-            <p>[2021-09-16] V8.0.0 release support to listen to music online</p>
-            <p>[2021-09-15] V7.0.0 release support to read manga books</p>
-            <p>[2021-09-13] V6.0.0 release support to read novel books</p>
-            <p>[2021-09-08] V5.0.0 release support to listen 28000+ radio stations</p>
-            <p>[2021-09-04] V4.0.0 release support to watch movies, series, cartoon...</p>
-            <p>[2021-08-31] V3.0.0 release support to watch IPTV</p>
-            <p>[2021-08-29] V2.0.0 release support to search IPTV channels</p>
-            <p>[2021-08-29] V1.1.0 release pure code</p>
-            <p>[2021-08-28] V1.0.3 release support to remark favorite channels</p>
-            <p>[2021-04-21] V1.0.0 release</p>
-        `);
+        scrollidbar.innerHTML = (window.EWTV_CHANGELOG || []).map(function(entry) {
+            return '<p>' + entry + '</p>';
+        }).join('');
     }
     
     // Show QRcode

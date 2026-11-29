@@ -961,6 +961,7 @@ button.stylebtn:active {
 
 .settings-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     padding: 18px 20px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -1094,6 +1095,45 @@ button.stylebtn:active {
 
 .settings-content {
     padding: 20px;
+}
+
+/* Settings search (P2): filters the rows of every page and reports matches in
+   the nav badges, so a query never leaves the panel looking empty. It lives in
+   the sticky header as a full-width second row. */
+.settings-search {
+    flex: 1 0 100%;
+    padding-top: 12px;
+}
+
+.settings-search-input {
+    width: 100%;
+    box-sizing: border-box;
+    background: #2b2b2b;
+    border: 1px solid #555;
+    color: #fff;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.settings-search-input::placeholder {
+    color: #9a9a9a;
+}
+
+.settings-search-input:focus {
+    outline: 2px solid #a3001b;
+    outline-offset: 2px;
+    border-color: #a3001b;
+}
+
+.settings-search-empty {
+    margin: 8px 2px 0;
+    font-size: 12px;
+    color: #9a9a9a;
+}
+
+.settings-search-empty[hidden] {
+    display: none;
 }
 
 .settings-item {
@@ -1232,6 +1272,25 @@ button.stylebtn:active {
 .settings-btn:hover {
     background: #a3001b;
     border-color: #a3001b;
+}
+
+/* Destructive actions (data management rows). Kept as a modifier so the neutral
+   Clear/Reset buttons above still read as ordinary settings buttons. */
+.settings-btn-danger {
+    border-color: rgba(255, 60, 90, 0.55);
+    color: #ff6b81;
+}
+
+.settings-btn-danger:hover {
+    background: rgba(255, 60, 90, 0.18);
+    border-color: rgba(255, 60, 90, 0.75);
+}
+
+/* Live counters under a settings row: "12 entries · 3.4 KB". */
+.settings-stat {
+    margin-top: 4px;
+    font-size: 12px;
+    opacity: 0.75;
 }
 
 .settings-link {
@@ -2653,4 +2712,56 @@ button.stylebtn:active {
 [data-theme="dark"] .proxy-item,
 [data-theme="dark"] .proxy-form {
     background: rgba(255, 255, 255, 0.06);
+}
+
+/* ==========================================================================
+   RTL (Arabic, Hebrew, Persian, Urdu, ...)
+   applyTranslation() sets <html dir="rtl"> for the locales in RTL_LANGUAGES
+   (js/translations.js). Direction-aware behaviour then comes for free: text
+   runs and punctuation, list markers, scrollbars and flex row order all follow
+   the root direction. Only physical offsets, physical text alignment and the
+   slide-in animations below have to be mirrored by hand. Keep this block at the
+   end of the file: it overrides the LTR values declared above.
+   ========================================================================== */
+[dir="rtl"] body {
+    /* Physical `left`/`right` offsets stay LTR until they are mirrored here. */
+    direction: rtl;
+}
+
+/* The floating column (menu, theme, share, help) is pinned top-right in LTR. */
+[dir="rtl"] #main {
+    right: auto;
+    left: 0;
+}
+
+/* Shortcut toast: pinned bottom-right and it slides in from the right. */
+[dir="rtl"] .guide-tooltip {
+    right: auto;
+    left: 20px;
+    animation-name: slideInFromLeft;
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Text blocks that are explicitly LTR-aligned (source lists, changelog). */
+[dir="rtl"] .scrollidbar,
+[dir="rtl"] .scrollappbar,
+[dir="rtl"] .version-history-content {
+    text-align: right;
+}
+
+/* Settings nav: the active-section accent bar is pinned to the left edge. */
+[dir="rtl"] .settings-nav-item::before {
+    left: auto;
+    right: 0;
+    border-radius: 3px 0 0 3px;
 }

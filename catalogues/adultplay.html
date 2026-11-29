@@ -888,6 +888,7 @@
             display: none !important;
         }
     </style>
+    <link rel="stylesheet" href="../css/player-shell.css" />
 </head>
 
 <body>
@@ -899,7 +900,7 @@
                 <div class="sidebar-header">
                     <h3>
                         <i class="fas fa-fire"></i>
-                        <span id="videoTitle">Channels</span>
+                        <span id="videoTitle" data-i18n="play_channels">Channels</span>
                         <span class="channel-count" id="channelCount">0</span>
                     </h3>
                 </div>
@@ -907,14 +908,14 @@
                 <!-- Sidebar Search -->
                 <div class="sidebar-search" style="position: relative;">
                     <i class="fas fa-search"></i>
-                    <input type="text" id="channelSearch" placeholder="Search channels...">
+                    <input type="text" id="channelSearch" placeholder="Search channels..." data-i18n-placeholder="play_search_channels">
                 </div>
                 
                 <!-- Channel List -->
                 <div class="channel-list" id="channelList">
                     <div class="loading-state">
                         <i class="fas fa-spinner"></i>
-                        <span>Loading channels...</span>
+                        <span data-i18n="play_loading_channels">Loading channels...</span>
                     </div>
                 </div>
             </div>
@@ -930,22 +931,22 @@
             <!-- Top Toolbar -->
             <div class="top-toolbar" id="top-toolbar">
                 <div class="toolbar-left">
-                    <div class="toolbar-btn" id="backBtn" title="Back">
+                    <div class="toolbar-btn" id="backBtn" title="Back" data-i18n-title="aria_back">
                         <i class="fas fa-arrow-left"></i>
                     </div>
                     <div class="toolbar-title">
                         <i class="fas fa-play-circle"></i>
-                        <span id="currentChannel">Select a channel</span>
+                        <span id="currentChannel" data-i18n="play_select_channel">Select a channel</span>
                     </div>
                 </div>
                 
                 <div class="toolbar-right">
-                    <div class="toolbar-btn" id="linkBtn" title="Play M3U8 Link">
+                    <div class="toolbar-btn" id="linkBtn" title="Play M3U8 Link" data-i18n-title="play_m3u8_link">
                         <i class="fas fa-link"></i>
                     </div>
                     <div class="link-input-wrapper" id="linkInputWrapper">
-                        <input type="text" class="link-input" id="linkInput" placeholder="Enter M3U8 URL...">
-                        <button class="play-link-btn" id="playLinkBtn">Play</button>
+                        <input type="text" class="link-input" id="linkInput" placeholder="Enter M3U8 URL..." data-i18n-placeholder="play_link_placeholder">
+                        <button class="play-link-btn" id="playLinkBtn" data-i18n="play_play">Play</button>
                     </div>
                 </div>
             </div>
@@ -965,13 +966,13 @@
             
             <!-- Right Side Action Buttons -->
             <div class="action-buttons">
-                <div class="action-btn" id="shuffleBtn" title="Random Play">
+                <div class="action-btn" id="shuffleBtn" title="Random Play" data-i18n-title="play_random">
                     <i class="fas fa-random"></i>
                 </div>
-                <div class="action-btn" id="detailBtn" title="Content Detail">
+                <div class="action-btn" id="detailBtn" title="Content Detail" data-i18n-title="play_detail">
                     <i class="fas fa-info-circle"></i>
                 </div>
-                <div class="action-btn" id="favoriteBtn" title="Favorites">
+                <div class="action-btn" id="favoriteBtn" title="Favorites" data-i18n-title="play_favorites">
                     <i class="fas fa-heart"></i>
                 </div>
                 <div class="action-btn" id="githubBtn" title="GitHub">
@@ -983,15 +984,13 @@
             <div class="favorite-panel" id="favoritePanel">
                 <div class="favorite-panel-header">
                     <h4>
-                        <i class="fas fa-heart"></i>
-                        Favorites
-                    </h4>
+                        <i class="fas fa-heart"></i> <span data-i18n="play_favorites">Favorites</span> </h4>
                     <span style="color: rgba(255,255,255,0.5); font-size: 12px;" id="favCount">0</span>
                 </div>
                 <div class="favorite-panel-content" id="favoriteContent">
                     <div class="no-channels" style="padding: 20px;">
                         <i class="fas fa-heart-broken" style="font-size: 24px;"></i>
-                        <span style="font-size: 12px;">No favorites yet</span>
+                        <span style="font-size: 12px;" data-i18n="play_no_favorites">No favorites yet</span>
                     </div>
                 </div>
             </div>
@@ -1000,20 +999,22 @@
             <div class="detail-panel" id="detailPanel">
                 <div class="detail-panel-header">
                     <h4>
-                        <i class="fas fa-info-circle"></i>
-                        Content Detail
-                    </h4>
+                        <i class="fas fa-info-circle"></i> <span data-i18n="play_detail">Content Detail</span> </h4>
                 </div>
                 <div class="detail-panel-content" id="detailContent">
-                    <p>Loading...</p>
+                    <p data-i18n="aria_loading">Loading...</p>
                 </div>
             </div>
         </main>
     </div>
     
     <script src="https://vjs.zencdn.net/7.14.3/video.min.js"></script>
+    <script src="../js/translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/player-i18n.js"></script>
     <script src="../js/apiproxy.js"></script>
     <script src="../js/adult.js"></script>
+    <script src="../js/player-shell.js"></script>
 </body>
 
 </html>

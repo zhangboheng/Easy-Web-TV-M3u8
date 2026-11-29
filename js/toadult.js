@@ -22,6 +22,11 @@ var isSearchMode = false;
 var reqToken = 0;
 var noMoreData = false;
 
+// Shared-dictionary accessor for dynamic UI copy. API/media values stay untouched.
+function at(key) {
+    return (typeof ewtvT === 'function') ? ewtvT(key) : key;
+}
+
 // Initialize source select from localStorage
 function initSourceSelect() {
     var savedSources = localStorage.getItem('porn');
@@ -81,7 +86,7 @@ function initSourceSelect() {
         SourceConfig.getEnabled('porn').forEach(function(src) {
             var option = document.createElement('option');
             option.value = src.url;
-            option.textContent = src.name || 'Custom source';
+            option.textContent = src.name || at('adult_custom_source');
             sourceSelect.appendChild(option);
         });
     }
@@ -141,7 +146,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     document.getElementById('contentGrid').style.display = 'none';
                     var loadingDiv = document.createElement('div');
                     loadingDiv.className = 'loading-state search-loading';
-                    loadingDiv.innerHTML = '<i class="fas fa-spinner"></i><span>Searching...</span>';
+                    loadingDiv.innerHTML = '<i class="fas fa-spinner"></i><span data-i18n="tc_searching">' + at('tc_searching') + '</span>';
                     mainContent.insertBefore(loadingDiv, mainContent.firstChild);
                 }
                 var token = beginContext();
@@ -253,7 +258,7 @@ function selectSource(link) {
 
     // Reset category list to a loading state so stale categories don't linger.
     document.getElementById('categoryList').innerHTML =
-        '<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading...</p></div>';
+        '<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p data-i18n="loading_text">' + at('loading_text') + '</p></div>';
 
     loadCategories(currentLink, token);
     loadVideos(currentLink, '', 1, token);
@@ -335,7 +340,7 @@ function loadCategories(link, token) {
                 document.getElementById('categoryList').innerHTML = `
                     <div class="empty-state">
                         <i class="fas fa-exclamation-triangle"></i>
-                        <p>Failed to parse response</p>
+                        <p data-i18n="adult_parse_failed">${at('adult_parse_failed')}</p>
                     </div>
                 `;
                 return;
@@ -348,7 +353,7 @@ function loadCategories(link, token) {
             var latestCat = document.createElement('div');
             latestCat.className = 'category-item active';
             latestCat.dataset.id = '';
-            latestCat.innerHTML = '<i class="fas fa-clock"></i><span>最新更新</span>';
+            latestCat.innerHTML = '<i class="fas fa-clock"></i><span data-i18n="tc_latest">' + at('tc_latest') + '</span>';
             categoryList.appendChild(latestCat);
             
             // Use class data from API if available
@@ -413,7 +418,7 @@ function loadCategories(link, token) {
             document.getElementById('categoryList').innerHTML = `
                 <div class="empty-state">
                     <i class="fas fa-exclamation-triangle"></i>
-                    <p>Failed to load categories</p>
+                    <p data-i18n="tc_fail_categories">${at('tc_fail_categories')}</p>
                 </div>
             `;
         });
@@ -434,7 +439,7 @@ function loadVideos(link, category, page, token) {
         document.getElementById('contentGrid').innerHTML = `
             <div class="loading-state">
                 <i class="fas fa-spinner"></i>
-                <span>Loading videos...</span>
+                <span data-i18n="tc_loading_videos">${at('tc_loading_videos')}</span>
             </div>
         `;
         document.getElementById('contentGrid').style.display = '';
@@ -456,7 +461,7 @@ function loadVideos(link, category, page, token) {
                     document.getElementById('contentGrid').innerHTML = `
                         <div class="empty-state">
                             <i class="fas fa-exclamation-triangle"></i>
-                            <p>Failed to parse response</p>
+                            <p data-i18n="adult_parse_failed">${at('adult_parse_failed')}</p>
                         </div>
                     `;
                 }
@@ -479,7 +484,7 @@ function loadVideos(link, category, page, token) {
                 document.getElementById('contentGrid').innerHTML = `
                     <div class="empty-state">
                         <i class="fas fa-video-slash"></i>
-                        <p>No videos found</p>
+                        <p data-i18n="tc_no_videos">${at('tc_no_videos')}</p>
                     </div>
                 `;
             } else {
@@ -497,7 +502,7 @@ function loadVideos(link, category, page, token) {
                 document.getElementById('contentGrid').innerHTML = `
                     <div class="empty-state">
                         <i class="fas fa-exclamation-triangle"></i>
-                        <p>Failed to load videos</p>
+                        <p data-i18n="tc_fail_videos">${at('tc_fail_videos')}</p>
                     </div>
                 `;
             }
@@ -534,7 +539,7 @@ function searchVideos(link, term, page, token) {
                 document.getElementById('contentGrid').innerHTML = `
                     <div class="empty-state">
                         <i class="fas fa-exclamation-triangle"></i>
-                        <p>Failed to parse response</p>
+                        <p data-i18n="adult_parse_failed">${at('adult_parse_failed')}</p>
                     </div>
                 `;
                 document.getElementById('loadMoreIndicator').style.display = 'none';
@@ -584,7 +589,7 @@ function searchVideos(link, term, page, token) {
                 document.getElementById('contentGrid').innerHTML = `
                     <div class="empty-state">
                         <i class="fas fa-exclamation-triangle"></i>
-                        <p>Search failed</p>
+                        <p data-i18n="tc_search_failed">${at('tc_search_failed')}</p>
                     </div>
                 `;
             }

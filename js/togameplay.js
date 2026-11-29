@@ -30,42 +30,10 @@ var GAMEPLAY_REGISTRY = {
     }
 };
 
-// Same 8-language pattern as the other route pages so check-i18n.js can verify
-// this table against catalogues/gameplay.html.
-var i18n = {
-    zh: { pageTitle: '游戏', back: '返回游戏列表', home: '首页', restart: '重新开始', fullscreen: '全屏', exitFullscreen: '退出全屏', loading: '正在加载游戏...', loadingTip: '游戏从本地资源包加载，首次启动可能需要一点时间', invalidGame: '找不到这个游戏', invalidTip: '请返回游戏列表重新选择。' },
-    en: { pageTitle: 'Game', back: 'Back to games', home: 'Home', restart: 'Restart', fullscreen: 'Fullscreen', exitFullscreen: 'Exit fullscreen', loading: 'Loading game...', loadingTip: 'The game loads from the local bundle; the first launch can take a moment', invalidGame: 'Game not found', invalidTip: 'Go back to the games list and pick another one.' },
-    ja: { pageTitle: 'ゲーム', back: 'ゲーム一覧へ戻る', home: 'ホーム', restart: 'リスタート', fullscreen: '全画面', exitFullscreen: '全画面を終了', loading: 'ゲームを読み込み中...', loadingTip: 'ゲームはローカルのバンドルから読み込まれます。初回は少し時間がかかることがあります', invalidGame: 'ゲームが見つかりません', invalidTip: 'ゲーム一覧に戻って選び直してください。' },
-    ko: { pageTitle: '게임', back: '게임 목록으로', home: '홈', restart: '다시 시작', fullscreen: '전체 화면', exitFullscreen: '전체 화면 종료', loading: '게임을 불러오는 중...', loadingTip: '게임은 로컬 번들에서 로드됩니다. 처음 실행은 시간이 조금 걸릴 수 있습니다', invalidGame: '게임을 찾을 수 없습니다', invalidTip: '게임 목록으로 돌아가 다시 선택하세요.' },
-    fr: { pageTitle: 'Jeu', back: 'Retour aux jeux', home: 'Accueil', restart: 'Redémarrer', fullscreen: 'Plein écran', exitFullscreen: 'Quitter le plein écran', loading: 'Chargement du jeu...', loadingTip: 'Le jeu se charge depuis le paquet local ; le premier lancement peut prendre un instant', invalidGame: 'Jeu introuvable', invalidTip: 'Revenez à la liste des jeux et choisissez-en un autre.' },
-    de: { pageTitle: 'Spiel', back: 'Zurück zu den Spielen', home: 'Startseite', restart: 'Neu starten', fullscreen: 'Vollbild', exitFullscreen: 'Vollbild beenden', loading: 'Spiel wird geladen...', loadingTip: 'Das Spiel lädt aus dem lokalen Paket; der erste Start kann einen Moment dauern', invalidGame: 'Spiel nicht gefunden', invalidTip: 'Gehen Sie zurück zur Spieleliste und wählen Sie ein anderes.' },
-    es: { pageTitle: 'Juego', back: 'Volver a los juegos', home: 'Inicio', restart: 'Reiniciar', fullscreen: 'Pantalla completa', exitFullscreen: 'Salir de pantalla completa', loading: 'Cargando juego...', loadingTip: 'El juego se carga desde el paquete local; el primer inicio puede tardar un momento', invalidGame: 'Juego no encontrado', invalidTip: 'Vuelve a la lista de juegos y elige otro.' },
-    ru: { pageTitle: 'Игра', back: 'Назад к играм', home: 'Главная', restart: 'Перезапустить', fullscreen: 'Полный экран', exitFullscreen: 'Выйти из полного экрана', loading: 'Загрузка игры...', loadingTip: 'Игра загружается из локального пакета; первый запуск может занять время', invalidGame: 'Игра не найдена', invalidTip: 'Вернитесь к списку игр и выберите другую.' }
-};
-
-var currentLang = 'en';
-try {
-    var storedLang = localStorage.getItem('ewtv-lang') || localStorage.getItem('preferredLanguage') || 'en';
-    currentLang = storedLang.split('-')[0];
-} catch (e) {
-    // Storage blocked (private mode / hardened settings): fall back to English.
-}
-if (!i18n[currentLang]) currentLang = 'en';
-function t(key) { return (i18n[currentLang] && i18n[currentLang][key]) || i18n.en[key] || key; }
-
+// All shell copy comes from the shared 96-locale dictionary via player-i18n.
+function t(key) { return (typeof pt === 'function') ? pt(key) : key; }
 function applyI18n() {
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
-        var key = el.getAttribute('data-i18n');
-        if (i18n[currentLang] && i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
-    });
-    document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
-        var key = el.getAttribute('data-i18n-title');
-        if (i18n[currentLang] && i18n[currentLang][key]) {
-            el.title = i18n[currentLang][key];
-            el.setAttribute('aria-label', i18n[currentLang][key]);
-        }
-    });
-    document.documentElement.lang = currentLang;
+    if (typeof applyPlayerI18n === 'function') applyPlayerI18n();
 }
 
 // Read ?game=<key>. No silent fallback: an unknown key must be reported.
@@ -110,15 +78,15 @@ function showInvalidGame() {
         if (spinner) spinner.style.display = 'none';
         var text = overlay.querySelector('.loading-text');
         if (text) {
-            text.innerHTML = '<span>' + t('invalidGame') + '</span><small>' + t('invalidTip') + '</small>';
+            text.innerHTML = '<span>' + t('playInvalidGame') + '</span><small>' + t('playInvalidTip') + '</small>';
         }
         overlay.classList.remove('hidden');
     }
     var title = document.getElementById('gameTitle');
-    if (title) title.textContent = t('invalidGame');
+    if (title) title.textContent = t('playInvalidGame');
     var category = document.getElementById('gameCategory');
     if (category) category.textContent = '-';
-    document.title = t('invalidGame') + ' - Easy Web TV';
+    document.title = t('playInvalidGame') + ' - Easy Web TV';
     setControlsEnabled(false);
 }
 

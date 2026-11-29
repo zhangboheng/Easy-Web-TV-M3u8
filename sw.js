@@ -3,7 +3,7 @@
 // after a CORS re-fetch confirms a real 2xx (an opaque no-cors 404 looks like
 // status 0 and would suppress the card's Games-icon onerror fallback).
 // Cache name is kept in sync with js/version.js by check-version.js.
-const CACHE_NAME = 'easy-web-tv-v8.6.3';
+const CACHE_NAME = 'easy-web-tv-v8.6.4';
 
 // Assets to cache on install - only local assets that exist
 // v8.5.0: slimmed down to the index shell only; route pages, engines and
@@ -25,6 +25,9 @@ const CACHE_NAME = 'easy-web-tv-v8.6.3';
 // unified module/player headers, grid card-height fix, 96-language inline texts,
 // a language-switch fix that preserves saved source selections, the Legend of
 // Sword and Fairy (DOS) player with per-page isolation, and online game card art.
+// v8.6.4: consolidated all main-module, playback-shell and home Adult card copy into
+// the shared 96-locale dictionary, refreshed late-injected player text, consumed ?lang
+// once so in-page switches stick, and cache-busted precache installs on version bumps.
 // v8.6.3: rebuilt Games catalogue cards (wrapper div + inner link, favourites and
 // card actions menu, IME-safe search, sort/URL state, d-pad ring) and added the
 // standalone catalogues/gameplay.html shell for the four local web games.
@@ -35,12 +38,23 @@ const PRECACHE_ASSETS = [
   '/css/style.css',
   '/css/main.css',
   '/js/index.js',
+  '/js/version.js',
+  '/js/matrix-rain.js',
   '/js/proxy-config.js',
   '/js/source-config.js',
   '/js/settings-probe.js',
+  '/js/local-media-core.js',
   '/js/translator.js',
+  '/js/player-i18n.js',
+  // Only the translation core (infrastructure + the `en` baseline) is
+  // precached. The 95 other locales live in /js/locales/<code>.js and are
+  // fetched on demand by ensureLocale(); the network-first handler below caches
+  // them on first use, so a language used once stays available offline. Listing
+  // all of them here would move ~210KB of gzip back into the install step,
+  // which is exactly what the split removed from the first visit.
   '/js/translations.js',
   '/js/dom.js',
+  '/js/changelog.js',
   '/images/logo.png',
   '/images/logo-192.png',
   '/images/logo-512.png',
@@ -86,7 +100,12 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME)
       .then((cache) => {
         console.log('[ServiceWorker] Pre-caching assets');
-        return cache.addAll(PRECACHE_ASSETS);
+        // A version bump changes same-origin files under unchanged URLs. Use a
+        // cache-busting request here too, otherwise install can precache the
+        // previous release straight from the browser HTTP cache.
+        return cache.addAll(PRECACHE_ASSETS.map(
+            (url) => new Request(url, { cache: 'reload' })
+        ));
       })
       .then(() => self.skipWaiting())
   );

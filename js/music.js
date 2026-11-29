@@ -210,7 +210,7 @@ function loadSongs(id) {
     }, function () {
         isLoading = false;
         hasMore = false;
-        $('#songList').innerHTML = '<div class="no-songs"><i class="fas fa-exclamation-circle"></i><span>Failed to load songs</span></div>';
+        $('#songList').innerHTML = '<div class="no-songs"><i class="fas fa-exclamation-circle"></i><span data-pt="play_failed_songs">Failed to load songs</span></div>';
     });
 }
 
@@ -356,7 +356,7 @@ function loadFavorites() {
     $('#favCount').textContent = favorites.length;
     
     if (favorites.length === 0) {
-        $('#favoriteContent').innerHTML = '<div class="no-songs" style="padding: 20px;"><i class="fas fa-heart-broken" style="font-size: 24px;"></i><span style="font-size: 12px;">No favorites yet</span></div>';
+        $('#favoriteContent').innerHTML = '<div class="no-songs" style="padding: 20px;"><i class="fas fa-heart-broken" style="font-size: 24px;"></i><span style="font-size: 12px;" data-pt="play_no_favorites">No favorites yet</span></div>';
     } else {
         var html = '';
         favorites.forEach(function (fav) {

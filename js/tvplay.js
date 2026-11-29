@@ -53,7 +53,7 @@ function parseM3U(text) {
                 attrs[key] = m[2];
             }
             cur = {
-                name: name || attrs.tvgName || attrs.tvgId || 'Unknown channel',
+                name: name || attrs.tvgName || attrs.tvgId || pt('play_unknown_channel'),
                 tvgId: attrs.tvgId || '',
                 logo: attrs.tvgLogo || '',
                 group: attrs.groupTitle || '',
@@ -75,7 +75,7 @@ function parseM3U(text) {
         if (seen[key]) { continue; }
         seen[key] = true;
         out.push({
-            name: cur ? cur.name : 'Unknown channel',
+            name: cur ? cur.name : pt('play_unknown_channel'),
             tvgId: cur ? cur.tvgId : '',
             logo: cur ? cur.logo : '',
             group: cur ? cur.group : '',
@@ -279,7 +279,7 @@ document.addEventListener('DOMContentLoaded', function() {
         playLinkBtn.addEventListener('click', function() {
             var link = $('#linkInput').value;
             if (link) {
-                playChannel(link, 'Custom URL');
+                playChannel(link, pt('play_custom_url'));
             }
         });
     }
@@ -422,9 +422,9 @@ function loadChannels(apiUrl) {
 
 function renderLoadError() {
     $('#channelList').innerHTML = '<div class="no-channels"><i class="fas fa-exclamation-triangle"></i>' +
-        '<p>Failed to load channels</p>' +
-        '<p style="font-size:12px;margin-top:10px;">Please check your internet connection</p>' +
-        '<button type="button" id="tvRetryBtn" class="play-link-btn">Retry</button></div>';
+        '<p data-pt="play_failed_channels">Failed to load channels</p>' +
+        '<p style="font-size:12px;margin-top:10px;" data-pt="play_check_connection">Please check your internet connection</p>' +
+        '<button type="button" id="tvRetryBtn" class="play-link-btn" data-pt="play_retry">Retry</button></div>';
     var btn = document.getElementById('tvRetryBtn');
     if (btn) btn.addEventListener('click', function () { loadChannels(currentApiUrl); });
 }
@@ -444,7 +444,7 @@ function renderChannelList(parsed) {
     $('#channelCount').textContent = channelList.length;
 
     if (channelList.length === 0) {
-        $('#channelList').innerHTML = '<div class="no-channels"><i class="fas fa-tv"></i><p>No channels found</p></div>';
+        $('#channelList').innerHTML = '<div class="no-channels"><i class="fas fa-tv"></i><p data-pt="play_no_channels">No channels found</p></div>';
         return;
     }
 
@@ -454,7 +454,7 @@ function renderChannelList(parsed) {
         html += '<div class="channel-item ' + (index === 0 ? 'active' : '') + '" data-url="' + escapeHtml(channel.url) + '" data-name="' + escapeHtml(channel.name) + '">';
         html += '    <div class="channel-icon"><i class="fas fa-tv"></i></div>';
         html += '    <span class="channel-name">' + escapeHtml(channel.name) + '</span>';
-        html += '    <i class="fas fa-heart favorite-btn ' + isFav + '" title="Add to favorites"></i>';
+        html += '    <i class="fas fa-heart favorite-btn ' + isFav + '" title="Add to favorites" data-pt-title="play_add_favorite"></i>';
         html += '</div>';
     });
 
@@ -548,7 +548,7 @@ function loadFavorites() {
     $('#favCount').textContent = favorites.length;
     
     if (favorites.length === 0) {
-        $('#favoriteContent').innerHTML = '<div class="no-channels" style="padding: 20px;"><i class="fas fa-heart-broken" style="font-size: 24px;"></i><span style="font-size: 12px;">No favorites yet</span></div>';
+        $('#favoriteContent').innerHTML = '<div class="no-channels" style="padding: 20px;"><i class="fas fa-heart-broken" style="font-size: 24px;"></i><span style="font-size: 12px;" data-pt="play_no_favorites">No favorites yet</span></div>';
         return;
     }
     

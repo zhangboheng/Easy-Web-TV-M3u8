@@ -76,10 +76,46 @@ check(!/id="popupbox"/.test(html), 'index.html reintroduced the dead #popupbox c
 //    Next arrow into "GO!" once the first .stylebtn moved).
 const transPath = path.join(root, 'js', 'translations.js');
 const trans = fs.existsSync(transPath) ? fs.readFileSync(transPath, 'utf8') : '';
+// Locales live in js/locales/ now, so "is every language translated?" has to
+// look at the whole set: the eager core plus one file per locale.
+const localeDir = path.join(root, 'js', 'locales');
+const localeFiles = fs.existsSync(localeDir)
+    ? fs.readdirSync(localeDir).filter((f) => f.endsWith('.js'))
+    : [];
+const allTranslations = trans + '\n' + localeFiles
+    .map((f) => fs.readFileSync(path.join(localeDir, f), 'utf8')).join('\n');
 check(!/styleButtons\[\d\]/.test(trans), 'js/translations.js indexes .stylebtn by position again');
 check(!/buttonFirst/.test(trans), 'js/translations.js reintroduced the unused buttonFirst (GO!) label');
 check(/querySelector\('img, svg'\)|querySelector\("img, svg"\)/.test(trans),
     'js/translations.js must skip icon buttons when writing .stylebtn text');
+
+// 7b) Chrome text that lives in index.html's overlays/dialogs must carry a
+//     data-i18n key. These were plain English for a long time (loading overlay,
+//     About box, confirm title, age gate, shortcut sheet, quick tip, install
+//     prompt), which no other check could see because the text is static markup.
+[
+    ['\\.loading-text', 'loading_text'],
+    ['#confirm-modal-title', 'dialog_confirm'],
+    ['#infobox-title', 'sidenav_5'],
+    ['about_publish', 'about_publish'],
+    ['about_developer', 'about_developer'],
+    ['#age-confirm-title', 'age_title'],
+    ['#age-confirm-yes', 'age_yes'],
+    ['#age-confirm-no', 'age_no'],
+    ['#keyboard-modal-title', 'shortcuts_title'],
+    ['#install-title', 'install_title'],
+    ['#install-accept', 'install_btn'],
+    ['#install-dismiss', 'install_dismiss'],
+    ['guide-text', 'tip_text'],
+    ['tip_help', 'tip_help']
+].forEach(([where, key]) => {
+    // The key has to exist in the en baseline ...
+    check(new RegExp('^\\s{8}' + key + ': "', 'm').test(trans),
+        'en baseline is missing the shell key "' + key + '"');
+    // ... and the markup has to reference it.
+    check(new RegExp('data-i18n="' + key + '"').test(html),
+        'index.html must translate "' + where + '" via data-i18n="' + key + '"');
+});
 
 // 8) Source Control: the old #sourcebox dialog flow is gone, the settings
 //    panel renders the source lists from SourceConfig, and the per-tab custom
@@ -140,7 +176,7 @@ check(/isValidYouTubeFeedUrl/.test(js), 'js/index.js does not validate YouTube R
 check(/yt-rss:/.test(fs.readFileSync(path.join(root, 'js', 'tocomprehensive.js'), 'utf8')) &&
       /yt-rss:/.test(fs.readFileSync(path.join(root, 'js', 'comprehensive.js'), 'utf8')),
     'Theater does not handle yt-rss: YouTube channel sources');
-check((trans.match(/source_type_youtube/g) || []).length >= 90,
+check((allTranslations.match(/source_type_youtube/g) || []).length >= 90,
     'source_type_youtube is missing from the translated languages');
 
 // --- Runtime: built-in source reorder persists and feeds getBuiltins() -------
@@ -162,6 +198,33 @@ check((trans.match(/source_type_youtube/g) || []).length >= 90,
     check(SC.getBuiltins('movie').map(s => s.id).join(',') === before,
           'reorderBuiltins([]) must restore the default order');
 })();
+
+// 7) Offline shell completeness: every local script/stylesheet index.html loads
+//    must be precached by sw.js. js/version.js was missing, so an offline first
+//    visit ran without EWTV_VERSION (blank About badge, unversioned backup).
+(function precacheCoverage() {
+    const swPath = path.join(root, 'sw.js');
+    if (!fs.existsSync(swPath)) { check(false, 'sw.js is missing'); return; }
+    const swSrc = fs.readFileSync(swPath, 'utf8');
+    const listMatch = swSrc.match(/PRECACHE_ASSETS = \[([\s\S]*?)\];/);
+    const list = listMatch ? listMatch[1] : '';
+    const refs = [];
+    const refRe = /(?:src|href)="((?:js|css)\/[^"]+)"/g;
+    let refMatch;
+    while ((refMatch = refRe.exec(html)) !== null) refs.push(refMatch[1]);
+    refs.forEach((ref) => {
+        check(list.indexOf("'/" + ref + "'") !== -1,
+              'sw.js PRECACHE_ASSETS must list /' + ref + ' (loaded by index.html)');
+    });
+})();
+
+// The adult card used to carry a private 8-language table, so languages 9+
+// stayed in English. Its copy now has to come from the shared dictionary.
+check(!/AdultTranslations/.test(js),
+    'js/index.js resurrected the private AdultTranslations table');
+check(/data-adult="true"[\s\S]{0,400}data-i18n="button"/.test(js) &&
+      /data-adult="true"[\s\S]{0,400}data-i18n="mobile_p7"/.test(js),
+    'the dynamic adult card must use shared keys button / mobile_p7');
 
 console.log(failed === 0 ? 'index DOM check: ALL OK' : 'index DOM check: ' + failed + ' problem(s)');
 process.exit(failed === 0 ? 0 : 1);

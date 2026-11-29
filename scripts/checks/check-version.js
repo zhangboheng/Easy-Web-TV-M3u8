@@ -1,4 +1,4 @@
-// Verify the application version is consistent everywhere (v8.6.3).
+// Verify the application version is consistent everywhere (v8.6.4).
 // Usage: node scripts/checks/check-version.js
 const fs = require('fs');
 const path = require('path');
@@ -38,6 +38,9 @@ if (!/new Request\(event\.request,\s*\{\s*cache:\s*'reload'\s*\}\)/.test(swSourc
 if (!/fetch\(networkRequest\)/.test(swSource)) {
     failures.push('sw.js must fetch the cache-busting networkRequest');
 }
+if (!/PRECACHE_ASSETS\.map\(\s*\(url\)\s*=>\s*new Request\(url,\s*\{\s*cache:\s*'reload'\s*\}\)/.test(swSource)) {
+    failures.push('sw.js install must precache with cache:reload so a bump does not reinstall stale assets');
+}
 
 // The isolated player routes return before the normal network-first branch.
 // They must use the same cache-busting request or an upgrade can keep serving
@@ -61,10 +64,11 @@ if (!/headers\.get\(['"]range['"]\)/.test(bypassBlock) || !/destination/.test(by
 }
 
 // The settings version history is user-visible; a release that only bumps the
-// version strings leaves the changelog one release behind.
-const indexSource = read('js/index.js');
-if (!new RegExp('\\[\\d{4}-\\d{2}-\\d{2}\\] V' + version.replace(/\./g, '\\.') + '\\b').test(indexSource)) {
-    failures.push('js/index.js version history has no V' + version + ' entry');
+// version strings leaves the changelog one release behind. Since P2 the entries
+// live in js/changelog.js, shared by the About log and the version modal.
+const changelogSource = read('js/changelog.js');
+if (!new RegExp('\\[\\d{4}-\\d{2}-\\d{2}\\] V' + version.replace(/\./g, '\\.') + '\\b').test(changelogSource)) {
+    failures.push('js/changelog.js version history has no V' + version + ' entry');
 }
 
 if (failures.length) {

@@ -899,6 +899,11 @@
         </div>
     </div>
     
+    <!-- Shared 96-locale dictionary: every module UI string lives in
+         js/translations.js + js/locales/*.js. translator.js loads the active
+         locale and re-applies all data-i18n* attributes on this page. -->
+    <script src="../js/translations.js"></script>
+    <script src="../js/translator.js"></script>
     <script src="../js/togame.js"></script>
 </body>
 

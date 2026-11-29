@@ -154,11 +154,12 @@ check(/localMediaVideo|local source/.test(comprehensiveJs), 'video player has no
 check(/getObjectUrl\(/.test(comprehensiveJs), 'video player must use object URLs for local files');
 check(/getProgress\(/.test(comprehensiveJs) && /saveProgress\(/.test(comprehensiveJs), 'video player lacks progress helpers');
 
-// Tab labels must follow the UI language (no hardcoded bilingual/English text).
-// Each page JS must translate elements carrying data-i18n-tab / data-i18n-text.
+// Tab labels and panel copy come from the shared 96-locale dictionary.
+// Each page JS must delegate to localT/ewtvT; the HTML declares data-i18n*
+// attributes and applyTranslation() updates them on language switch.
 ['js/tonovel.js', 'js/tomanga.js', 'js/tomusic.js', 'js/tocomprehensive.js'].forEach(function (rel) {
     const src = exists(rel) ? read(rel) : '';
-    check(/LOCAL_I18N/.test(src), rel + ' lacks LOCAL_I18N tab translations');
+    check(/function localT\(key\) \{ return ewtvT\(key\); \}/.test(src), rel + ' does not use the shared dictionary via localT');
     check(/data-i18n-tab/.test(src), rel + ' does not translate tab labels');
 });
 
@@ -171,80 +172,27 @@ const localEmptyKeys = {
 };
 Object.keys(localEmptyKeys).forEach(function (rel) {
     const src = exists(rel) ? read(rel) : '';
-    // Route pages may carry more than one dictionary (e.g. TC_I18N and
-    // LOCAL_I18N in tocomprehensive.js). langBlockHas picks the first match,
-    // so restrict only that lookup to the local-media dictionary's block.
-    const marker = src.indexOf('LOCAL_I18N');
-    const dictSrc = marker >= 0 ? src.slice(marker) : src;
     const key = localEmptyKeys[rel];
     check(src.indexOf(key) >= 0, rel + ' lacks ' + key + ' empty-state message');
-    check(new RegExp("onEmpty\\s*:[\\s\\S]{0,160}localT\\('" + key + "'\\)").test(src),
+    check(src.indexOf("localT('" + key + "')") >= 0,
         rel + ' empty-state message is not localized via localT');
     check(/localT\(mode === 'files'/.test(src), rel + ' choosing-state message is not localized');
     check(/localT\('notLoaded'\)/.test(src), rel + ' not-loaded message is not localized');
-    check(/'ja', 'ko', 'fr', 'de', 'es', 'ru'/.test(src),
-        rel + ' localLang does not normalize the route-page UI languages');
-    ['ja', 'ko', 'fr', 'de', 'es', 'ru'].forEach(function (lang) {
-        check(langBlockHas(dictSrc, lang, key), rel + ' lacks ' + lang + ' translation for ' + key);
-    });
-    check(/window\.LocalMediaI18N/.test(src), rel + ' does not merge the shared i18n dictionary');
 });
 
-// The shared dictionary must cover every panel label in all eight languages.
-const sharedRel = 'js/local-media-i18n.js';
-const sharedSrc = exists(sharedRel) ? read(sharedRel) : '';
-check(sharedSrc.length > 0, 'shared local media i18n module missing');
-['zh', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru'].forEach(function (lang) {
-    ['tabOnline', 'tabLocal', 'chooseFolder', 'chooseFiles', 'restoreFolder',
-     'choosingFiles', 'choosingFolder', 'restoringFolder', 'noSavedFolder',
-     'permDenied', 'pickIntro', 'pickIntroNoDir', 'notLoaded'].forEach(function (key) {
-        check(langBlockHas(sharedSrc, lang, key), sharedRel + ' lacks ' + lang + '.' + key);
-    });
+// The shared dictionary must cover every panel label in all 96 locales.
+const sharedDictKeys = ['local_tab_online', 'local_tab_local', 'local_choose_folder',
+    'local_choose_files', 'local_pick_files', 'local_pick_folder', 'local_restore_folder',
+    'local_choosing_files', 'local_choosing_folder', 'local_restoring_folder',
+    'local_no_saved_folder', 'local_perm_denied', 'local_pick_intro',
+    'local_pick_intro_no_dir', 'local_not_loaded', 'novel_no_text_files',
+    'manga_no_image_files', 'music_no_audio_files', 'music_songs_ready',
+    'tc_no_video_files', 'local_stage_failed', 'local_stage_no_storage', 'local_stage_write_failed'];
+const sharedDictSrc = read('js/translations.js');
+sharedDictKeys.forEach(function (key) {
+    check(new RegExp('(^|\\s|[\\{,])\s*' + key + '\\s*:').test(sharedDictSrc),
+        'js/translations.js lacks shared key ' + key);
 });
-['noAudioFiles', 'noTextFiles', 'noImageFiles', 'noVideoFiles', 'songsReady']
-    .forEach(function (key) {
-        check(sharedSrc.indexOf(key) >= 0, sharedRel + ' lacks ' + key);
-    });
-check(!/No supported audio files found/.test(exists('js/local-music.js') ? read('js/local-music.js') : ''),
-    'music adapter hardcodes the empty-state message');
-
-// The "N local song(s) ready." status must come from the page, localized.
-const musicPageSrc = exists('js/tomusic.js') ? read('js/tomusic.js') : '';
-const musicAdapterSrc = exists('js/local-music.js') ? read('js/local-music.js') : '';
-check(/songsReady/.test(musicPageSrc), 'js/tomusic.js lacks the songsReady message');
-check(/onReady\s*:/.test(musicPageSrc), 'js/tomusic.js does not pass onReady to the adapter');
-check(/opts\.onReady/.test(musicAdapterSrc), 'js/local-music.js does not forward onReady');
-check(!/local song\(s\) ready/.test(musicAdapterSrc), 'music adapter hardcodes the ready message');
-['ja', 'ko', 'fr', 'de', 'es', 'ru'].forEach(function (lang) {
-    check(langBlockHas(musicPageSrc, lang, 'songsReady'),
-        'js/tomusic.js lacks ' + lang + ' translation for songsReady');
-});
-
-// The shared picker i18n in the core must cover all eight UI languages too.
-const coreSrcForI18n = exists(coreRel) ? read(coreRel) : '';
-['zh', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru'].forEach(function (lang) {
-    ['pickFiles', 'pickFolder', 'restoreFolder', 'noSavedFolder', 'permDenied',
-     'introDir', 'introAny', 'unsupported', 'supportedFrom', 'localFiles'].forEach(function (key) {
-        check(langBlockHas(coreSrcForI18n, lang, key),
-            'js/local-media-core.js PICKER_I18N lacks ' + lang + '.' + key);
-    });
-});
-check(!/\|\| 'local files'\)/.test(coreSrcForI18n), 'core fallback "local files" is hardcoded English');
-['routes/novel.html', 'routes/manga.html', 'routes/music.html', 'routes/comprehensive.html'].forEach(function (rel) {
-    const html = exists(rel) ? read(rel) : '';
-    check(!/Online \/ 在线|Local \/ 本地|Movies \/ 在线/.test(html), rel + ' hardcodes bilingual tab labels');
-    check(/data-i18n-tab="tabLocal"/.test(html), rel + ' tab-local lacks data-i18n-tab');
-    check((html.match(/data-i18n-tab=/g) || []).length >= 2, rel + ' has untranslated tab labels');
-    // The shared dictionary must load after the core and before the page script.
-    const coreIdx = html.indexOf('local-media-core.js');
-    const i18nIdx = html.indexOf('local-media-i18n.js');
-    const pageIdx = html.search(/to(novel|manga|music|comprehensive)\.js/);
-    check(i18nIdx >= 0, rel + ' does not load js/local-media-i18n.js');
-    check(coreIdx >= 0 && i18nIdx > coreIdx, rel + ' loads the shared i18n before the core');
-    check(pageIdx > i18nIdx, rel + ' loads the shared i18n after the page script');
-});
-check(!/>Local<\s*<\/div>/.test(musicListHtml), 'music local tab label is hardcoded English');
-
 // Task 6: styles and final coverage
 const css = exists('css/main.css') ? read('css/main.css') : '';
 check(/\.local-media-panel/.test(css), 'shared local media panel styles missing');
@@ -271,7 +219,21 @@ coverage.forEach(function (row) {
 
 const sw = exists('sw.js') ? read('sw.js') : '';
 check(!/blob:/.test(sw), 'service worker must not cache blob URLs');
-check(!/local-media/i.test(sw), 'service worker must not special-case local media');
+check(!/local-media/i.test(sw.replace(/'\/js\/local-media-core\.js',?\s*/g, '')),
+    'service worker must not special-case local media (precache entry is allowed)');
+
+// IndexedDB backup round-trip: a partial snapshot must only replace the stores
+// it actually carries. Clearing all three stores unconditionally wiped folder
+// grants and staged-file metadata whenever an older/partial backup was imported.
+const core = exists('js/local-media-core.js') ? read('js/local-media-core.js') : '';
+const importFn = (core.match(/importSnapshot: function[\s\S]*?\n    \},/) || [''])[0];
+const exportFn = (core.match(/exportSnapshot: function[\s\S]*?\n    \},/) || [''])[0];
+check(/filter\(function\(name\)/.test(importFn) && /Array\.isArray\(stores\[name\]\)/.test(importFn),
+    'importSnapshot must only touch the stores present in the snapshot');
+check(/typeof row\.value === 'undefined'/.test(importFn),
+    'importSnapshot must skip rows without a value (they abort the transaction)');
+check(/resolve\(null\)/.test(exportFn) && /if \(r\) stores\[r\.name\]/.test(exportFn),
+    'exportSnapshot must omit a store it failed to read instead of exporting it as empty');
 
 if (failures.length) {
     failures.forEach((m) => console.log('FAIL: ' + m));

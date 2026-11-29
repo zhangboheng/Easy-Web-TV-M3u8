@@ -657,22 +657,22 @@
         <!-- Header -->
         <header class="header">
             <div class="header-left">
-                <div class="back-btn" id="backBtn" title="Back">
+                <div class="back-btn" id="backBtn" title="Back" data-i18n-title="aria_back">
                     <i class="fas fa-arrow-left"></i>
                 </div>
-                <div class="back-btn" id="menuBtn" title="Toggle Menu">
+                <div class="back-btn" id="menuBtn" title="Toggle Menu" data-i18n-title="shortcuts_menu">
                     <i class="fas fa-bars"></i>
                 </div>
                 <h1 class="header-title">
                     <i class="fas fa-heart"></i>
-                    <span>Adult</span>
+                    <span data-i18n="adult_page_title">Adult</span>
                 </h1>
             </div>
             
             <div class="header-right">
                 <div class="search-box">
                     <i class="fas fa-search"></i>
-                    <input type="text" class="search-input" id="searchInput" placeholder="Search videos...">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search videos..." data-i18n-placeholder="tc_search_placeholder">
                 </div>
                 <select class="source-select" id="sourceSelect">
                     <!-- Options will be populated by JavaScript from localStorage -->
@@ -687,7 +687,7 @@
                 <div class="category-list" id="categoryList">
                     <div class="loading-state">
                         <i class="fas fa-spinner"></i>
-                        <span>Loading categories...</span>
+                        <span data-i18n="tc_loading_categories">Loading categories...</span>
                     </div>
                 </div>
                 
@@ -702,18 +702,20 @@
                 <div class="content-grid" id="contentGrid">
                     <div class="loading-state">
                         <i class="fas fa-spinner"></i>
-                        <span>Loading videos...</span>
+                        <span data-i18n="tc_loading_videos">Loading videos...</span>
                     </div>
                 </div>
                 <!-- Load More Indicator -->
                 <div class="load-more-indicator" id="loadMoreIndicator" style="display: none;">
                     <i class="fas fa-spinner"></i>
-                    <span>加载更多...</span>
+                    <span data-i18n="adult_loading_more">加载更多...</span>
                 </div>
             </div>
         </div>
     </div>
     
+    <script src="../js/translations.js"></script>
+    <script src="../js/translator.js"></script>
     <script src="../js/proxy-config.js"></script>
     <script src="../js/source-config.js"></script>
     <script src="../js/header-height.js"></script>

@@ -214,11 +214,11 @@ function stageOk(result) {
     ok(/onblocked = function/.test(coreSrc),
         'openDb must not hang forever on a blocked upgrade');
 
-    // ---- Case 15: every language must carry the stage-failure copy ----
-    var i18nSrc = fs.readFileSync(path.join(ROOT, 'js/local-media-i18n.js'), 'utf8');
-    ['stageFailed', 'stageNoStorage', 'stageWriteFailed'].forEach(function (key) {
-        var hits = (i18nSrc.match(new RegExp(key + ':', 'g')) || []).length;
-        eq(hits, 8, key + ' must exist in all 8 languages (found ' + hits + ')');
+    // ---- Case 15: stage-failure copy lives in the shared 96-locale dictionary ----
+    var i18nSrc = fs.readFileSync(path.join(ROOT, 'js/translations.js'), 'utf8');
+    ['local_stage_failed', 'local_stage_no_storage', 'local_stage_write_failed'].forEach(function (key) {
+        ok(new RegExp('(^|\\s|[\\{,])\s*' + key + '\\s*:').test(i18nSrc),
+            key + ' must exist in the shared dictionary');
     });
 
     // ---- Case 16: failure reasons must map to localized keys ----

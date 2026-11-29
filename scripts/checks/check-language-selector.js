@@ -1,13 +1,19 @@
-// Language selector parity check (run with node)
+// Language selector + locale parity check (run with node)
 // Usage: node check-language-selector.js [js/index.js] [js/translations.js]
 //
 // The language dropdown is a hand-maintained template literal in js/index.js,
 // so a translation silently becomes unreachable when its <option> is forgotten
-// (20 of them were). This check keeps both sides in sync:
-//   1) every language in translations.js has an <option>
-//   2) every <option> is a translation or a known alias (e.g. zh -> zh-CN)
-//   3) no duplicate option values, no empty or duplicated labels
-//   4) every alias points at a language that exists
+// (20 of them were). Since the locales were split out of the single bundle this
+// check also guards the split itself:
+//   1) every shipped locale has an <option>, and every <option> is a shipped
+//      locale or a known alias (e.g. zh -> zh-CN)
+//   2) no duplicate option values, no empty or duplicated labels
+//   3) every alias points at a language that exists
+//   4) every js/locales/<code>.js registers its own filename and carries every
+//      key of the `en` baseline, with no extras, no empty values and the same
+//      runtime placeholders ({n}, {size}, {msg}...)
+//   5) neither the core nor a locale file exceeds its size budget, so the table
+//      cannot silently grow back into one megabyte bundle
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -22,6 +28,12 @@ const localeCandidates = [
     path.join(root, 'js', 'locales', 'translations.js')
 ].filter(Boolean);
 const localesPath = localeCandidates.find((p) => fs.existsSync(p));
+const localesDir = path.join(root, 'js', 'locales');
+
+// The eager core holds the en baseline plus the lazy-loading helpers; a locale
+// file is one dictionary and nothing else.
+const CORE_SIZE_BUDGET = 40 * 1024;
+const LOCALE_SIZE_BUDGET = 48 * 1024;
 
 let failed = 0;
 function check(cond, msg) {
@@ -43,7 +55,9 @@ const sandbox = {
         querySelectorAll: () => [],
         querySelector: () => null,
         getElementById: () => null,
-        addEventListener() {}
+        addEventListener() {},
+        head: { appendChild() {} },
+        createElement: () => ({})
     },
     console
 };
@@ -51,18 +65,89 @@ sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
 vm.runInContext(
     localesSrc + '\n;globalThis.__t = translations;' +
-    'globalThis.__a = (typeof languageAliases !== "undefined") ? languageAliases : {};',
+    'globalThis.__a = (typeof languageAliases !== "undefined") ? languageAliases : {};' +
+    'globalThis.__k = (typeof KNOWN_LOCALES !== "undefined") ? KNOWN_LOCALES : [];',
     sandbox,
     { filename: localesPath }
 );
 const translations = sandbox.__t;
 const aliases = sandbox.__a || {};
+const knownLocales = sandbox.__k || [];
 check(translations && typeof translations === 'object', 'translations.js must define a translations object');
-const langs = Object.keys(translations);
-check(langs.length > 0, 'translations.js must contain at least one language');
 check(!!translations.en, 'translations.js must contain the en baseline');
+check(Array.isArray(knownLocales) && knownLocales.length > 0, 'translations.js must export KNOWN_LOCALES');
+check(typeof sandbox.registerLocale === 'function', 'translations.js must define registerLocale()');
+check(typeof sandbox.ensureLocale === 'function', 'translations.js must define ensureLocale()');
+// A page in a subfolder must still find js/locales/, so the URL has to be built
+// from this script's own location, not from the document's.
+check(/document\.currentScript/.test(localesSrc) && /localeBase \+ 'locales\/' \+ code/.test(localesSrc),
+    'ensureLocale must resolve locales/ against document.currentScript');
+
+const coreBytes = Buffer.byteLength(localesSrc);
+check(coreBytes <= CORE_SIZE_BUDGET, 'js/translations.js is ' + Math.round(coreBytes / 1024) +
+    'KB, over the ' + Math.round(CORE_SIZE_BUDGET / 1024) + 'KB budget: locales belong in js/locales/');
+
+
+// --- locale files ----------------------------------------------------------
+// Every declared locale must resolve to a file, and every file to a locale.
+const files = fs.existsSync(localesDir)
+    ? fs.readdirSync(localesDir).filter((f) => f.endsWith('.js')).map((f) => f.replace(/\.js$/, ''))
+    : [];
+check(files.length > 0, 'js/locales/ must contain the per-locale dictionaries');
+knownLocales.forEach((code) => {
+    check(files.indexOf(code) !== -1, 'KNOWN_LOCALES lists "' + code + '" but js/locales/' + code + '.js is missing');
+});
+files.forEach((code) => {
+    check(knownLocales.indexOf(code) !== -1,
+        'js/locales/' + code + '.js exists but "' + code + '" is missing from KNOWN_LOCALES');
+});
+
+const enKeys = Object.keys(translations.en || {});
+const enSet = new Set(enKeys);
+const phRe = /\{\s*[^{}\s]{1,14}\s*\}/g;
+files.forEach((code) => {
+    const file = path.join(localesDir, code + '.js');
+    const source = fs.readFileSync(file, 'utf8');
+    const size = Buffer.byteLength(source);
+    check(size <= LOCALE_SIZE_BUDGET, 'js/locales/' + code + '.js is ' + Math.round(size / 1024) +
+        'KB, over the ' + Math.round(LOCALE_SIZE_BUDGET / 1024) + 'KB budget');
+    // A copy-pasted file that registers the wrong code would silently shadow
+    // another language, so the filename is part of the contract.
+    const declared = source.match(/^\s*registerLocale\(\s*['"]([^'"]+)['"]/m);
+    check(!!declared && declared[1] === code,
+        'js/locales/' + code + '.js must call registerLocale("' + code + '", {}) first');
+    try {
+        vm.runInContext(source, sandbox, { filename: file });
+    } catch (e) {
+        check(false, 'js/locales/' + code + '.js failed to evaluate: ' + e.message);
+        return;
+    }
+    const dict = translations[code];
+    check(!!dict && typeof dict === 'object', 'js/locales/' + code + '.js did not register a dictionary');
+    if (!dict) return;
+    const missing = enKeys.filter((k) => !(k in dict));
+    check(missing.length === 0, 'locale "' + code + '" is missing ' + missing.length +
+        ' key(s): ' + missing.slice(0, 5).join(', '));
+    const extra = Object.keys(dict).filter((k) => !enSet.has(k));
+    check(extra.length === 0, 'locale "' + code + '" has ' + extra.length +
+        ' key(s) that en does not define: ' + extra.slice(0, 5).join(', '));
+    const empty = Object.keys(dict).filter((k) => !String(dict[k] === undefined ? '' : dict[k]).trim());
+    check(empty.length === 0, 'locale "' + code + '" has empty value(s): ' + empty.slice(0, 5).join(', '));
+    // Runtime placeholders are substituted with String.replace, so a translation
+    // that renames or drops one silently shows a raw "{サイズ}" or no number.
+    const phProblems = [];
+    enKeys.forEach((k) => {
+        const want = (String(translations.en[k]).match(/\{\w+\}/g) || []).sort().join(',');
+        const got = ((String(dict[k] === undefined ? '' : dict[k]).match(phRe)) || [])
+            .map((s) => s.replace(/\s+/g, '')).sort().join(',');
+        if (want !== got) phProblems.push(k);
+    });
+    check(phProblems.length === 0, 'locale "' + code + '" breaks the placeholder contract in ' +
+        phProblems.length + ' value(s): ' + phProblems.slice(0, 5).join(', '));
+});
 
 // --- selector --------------------------------------------------------------
+const langs = ['en'].concat(knownLocales);
 const indexSrc = fs.readFileSync(indexPath, 'utf8');
 const marker = indexSrc.indexOf('var languagesHtml = `');
 check(marker !== -1, 'js/index.js must build the language list in a languagesHtml template literal');
@@ -81,18 +166,27 @@ while ((m = re.exec(tpl)) !== null) {
 const codes = options.map((o) => o.code);
 check(options.length > 0, 'the language <select> must contain options');
 
-// 1) every translation is reachable from the UI
+// 1) every shipped locale is reachable from the UI
 langs.forEach((l) => {
     check(codes.indexOf(l) !== -1, 'language "' + l + '" is translated but has no <option>');
 });
-// 2) no option without a translation (an unknown value renders raw English)
+// 2) no option without a dictionary (an unknown value renders raw English)
 codes.forEach((c) => {
-    check(c in translations || c in aliases, '<option value="' + c + '"> matches no translation or alias');
+    check(knownLocales.indexOf(c) !== -1 || c in aliases || c === 'en',
+        '<option value="' + c + '"> matches no shipped locale or alias');
 });
-// 3) hygiene: unique values, unique non-empty labels that are not raw codes
+// 3) hygiene: unique values, unique non-empty labels that are not raw codes.
+// A selectable value must also be a shipped locale, not an alias: an alias entry
+// (e.g. the old "zh" next to "zh-CN") gives two ways to pick one language.
+// Aliases still resolve for stored/browser values through getNormalizedLanguage.
 // (labels such as "Afrikaans"/"Filipino"/"Hausa" are their own endonyms, so a
 // "English - endonym" format cannot be enforced)
 codes.forEach((c, i) => check(codes.indexOf(c) === i, 'duplicate <option value="' + c + '">'));
+// An alias is a compatibility mapping for stored/browser values, never a menu
+// entry of its own: "zh" next to "zh-CN" gave the list two names for one locale.
+codes.forEach((c) => {
+    check(!(c in aliases), '<option value="' + c + '"> is an alias of "' + aliases[c] + '", not a locale');
+});
 const labels = options.map((o) => o.label);
 options.forEach((o, i) => {
     check(o.label.length > 0, '<option value="' + o.code + '"> must have a label');
@@ -100,16 +194,27 @@ options.forEach((o, i) => {
           '<option value="' + o.code + '"> must have a readable label, not just the code');
     check(labels.indexOf(o.label) === i, 'duplicate language label "' + o.label + '"');
 });
-// 4) every alias must resolve to a real translation. Aliases covering browser
+// 4) every alias must resolve to a real locale. Aliases covering browser
 // locales (en-US, fr-CA, nn...) are deliberately not selectable, so they are
 // not required to appear as an <option>.
 Object.keys(aliases).forEach((a) => {
-    check(aliases[a] in translations, 'alias "' + a + '" points at "' + aliases[a] + '", which has no translation');
+    check(aliases[a] === 'en' || knownLocales.indexOf(aliases[a]) !== -1,
+        'alias "' + a + '" points at "' + aliases[a] + '", which is not a shipped locale');
 });
+
+// `?lang` must be consumed once. If it stays in the URL, ewtvT() re-reads it
+// after a UI language switch and dynamic copy snaps back to the old language.
+const translatorPath = path.join(root, 'js', 'translator.js');
+if (fs.existsSync(translatorPath)) {
+    const translatorSrc = fs.readFileSync(translatorPath, 'utf8');
+    check(/searchParams\.delete\(['"]lang['"]\)/.test(translatorSrc),
+        'translator.js must consume ?lang once so UI language switches are not overwritten by the URL');
+}
 
 if (failed) {
     console.log('language selector check: ' + failed + ' problem(s)');
     process.exit(1);
 }
-console.log('language selector check: ' + langs.length + ' translations / ' +
-            codes.length + ' options / ' + Object.keys(aliases).length + ' aliases - ALL OK');
+console.log('language selector check: ' + langs.length + ' locales (' + files.length + ' files) / ' +
+            codes.length + ' options / ' + Object.keys(aliases).length + ' aliases / core ' +
+            Math.round(coreBytes / 1024) + 'KB - ALL OK');

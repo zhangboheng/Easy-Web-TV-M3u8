@@ -277,7 +277,7 @@ function loadArchiveVideo(videoId) {
                 episodeList.innerHTML =
                     '<div class="no-episodes">' +
                         '<i class="fas fa-video-slash"></i>' +
-                        '<span>No playable video files</span>' +
+                        '<span data-pt="tc_no_video_files">No playable video files</span>' +
                     '</div>';
                 return;
             }
@@ -288,7 +288,7 @@ function loadArchiveVideo(videoId) {
             }
         })
         .catch(function () {
-            showError('Failed to load video data from archive.org. Please check your internet connection.');
+            showError('<span data-pt="play_failed_video_data">Failed to load video data. Please check your internet connection</span>');
         });
 }
 
@@ -353,7 +353,7 @@ function loadVideoData(linkUrl, videoId) {
                 episodeList.innerHTML = 
                     '<div class="no-episodes">' +
                         '<i class="fas fa-video-slash"></i>' +
-                        '<span>No episodes available</span>' +
+                        '<span data-pt="play_no_episodes_available">No episodes available</span>' +
                     '</div>';
                 return;
             }
@@ -367,7 +367,7 @@ function loadVideoData(linkUrl, videoId) {
             }
         })
         .catch(function() {
-            showError("Failed to load video data. Please check your internet connection.");
+            showError(pt("play_failed_video_data"));
         });
 }
 
@@ -526,7 +526,7 @@ function loadFavorites() {
         favContent.innerHTML = 
             '<div class="no-episodes" style="padding: 20px;">' +
                 '<i class="fas fa-heart-broken" style="font-size: 24px;"></i>' +
-                '<span style="font-size: 12px;">No favorites yet</span>' +
+                '<span style="font-size: 12px;" data-pt="play_no_favorites">No favorites yet</span>' +
             '</div>';
         return;
     }
@@ -578,7 +578,7 @@ function playCustomLink(url, name) {
         type: 'application/x-mpegURL'
     });
     player.play();
-    document.getElementById('currentEpisode').textContent = name || 'Custom URL';
+    document.getElementById('currentEpisode').textContent = name || pt('play_custom_url');
 }
 
 // Show error message

@@ -456,6 +456,22 @@
         return withStore(STORE_PROGRESS, 'readwrite', function (store) { store.put(value || {}, String(id)); });
     }
 
+    // Reading positions only. Folder grants and the staged-file list are the
+    // user's library, not history, so "clear history" must leave them alone:
+    // re-picking a folder is the one thing that cannot be recovered by hand.
+    function clearProgress() {
+        if (!hasIndexedDB()) return Promise.resolve(false);
+        // withStoreResult reports a failed transaction as failed, which plain
+        // withStore cannot (it resolves null there, same as a missing database).
+        return withStoreResult(STORE_PROGRESS, 'readwrite', function (store) {
+            store.clear();
+        }).then(function (cleared) {
+            return !cleared.failed;
+        }).catch(function () {
+            return false;
+        });
+    }
+
     function saveHandle(category, handle, rootName) {
         return withStore(STORE_HANDLES, 'readwrite', function (store) {
             store.put({ handle: handle, rootName: rootName || '', savedAt: Date.now() }, String(category));
@@ -670,148 +686,23 @@
         return button;
     }
 
-    // Built-in picker i18n (labels shown by mountPicker). Follows the same
-    // localStorage language keys as the host pages; unknown -> English.
-    var PICKER_I18N = {
-        en: {
-            pickFiles: 'Choose files',
-            pickFolder: 'Choose folder',
-            restoreFolder: 'Restore folder',
-            choosingFiles: 'Choosing files...',
-            choosingFolder: 'Choosing folder...',
-            restoringFolder: 'Restoring folder...',
-            noSavedFolder: 'No saved folder for this browser.',
-            permDenied: 'Permission was not granted. Choose the folder again.',
-            introDir: 'Local files stay in this browser. Choose a folder to begin.',
-            introAny: 'Local files stay in this browser. Choose files or a folder to begin.',
-            unsupported: ' unsupported file(s) skipped',
-            supportedFrom: ' supported file(s) from ',
-            localFiles: 'local files'
-        },
-        zh: {
-            pickFiles: '选择文件',
-            pickFolder: '选择文件夹',
-            restoreFolder: '恢复文件夹',
-            choosingFiles: '正在选择文件...',
-            choosingFolder: '正在选择文件夹...',
-            restoringFolder: '正在恢复文件夹...',
-            noSavedFolder: '此浏览器没有已保存的文件夹。',
-            permDenied: '未获得权限，请重新选择文件夹。',
-            introDir: '本地文件仅保存在本浏览器中。选择一个文件夹开始。',
-            introAny: '本地文件仅保存在本浏览器中。选择文件或文件夹开始。',
-            unsupported: ' 个不支持的文件已跳过',
-            supportedFrom: ' 个支持的文件，来自 ',
-            localFiles: '本地文件'
-        },
-        ja: {
-            pickFiles: 'ファイルを選択',
-            pickFolder: 'フォルダーを選択',
-            restoreFolder: 'フォルダーを復元',
-            choosingFiles: 'ファイルを選択中...',
-            choosingFolder: 'フォルダーを選択中...',
-            restoringFolder: 'フォルダーを復元中...',
-            noSavedFolder: 'このブラウザーに保存されたフォルダーはありません。',
-            permDenied: '権限が許可されませんでした。フォルダーを選び直してください。',
-            introDir: 'ローカルファイルはこのブラウザー内にのみ保存されます。開始するにはフォルダーを選択してください。',
-            introAny: 'ローカルファイルはこのブラウザー内にのみ保存されます。開始するにはファイルまたはフォルダーを選択してください。',
-            unsupported: ' 件の未対応ファイルをスキップしました',
-            supportedFrom: ' 件の対応ファイル（取得元: ',
-            localFiles: 'ローカルファイル'
-        },
-        ko: {
-            pickFiles: '파일 선택',
-            pickFolder: '폴더 선택',
-            restoreFolder: '폴더 복원',
-            choosingFiles: '파일 선택 중...',
-            choosingFolder: '폴더 선택 중...',
-            restoringFolder: '폴더 복원 중...',
-            noSavedFolder: '이 브라우저에 저장된 폴더가 없습니다.',
-            permDenied: '권한이 허용되지 않았습니다. 폴더를 다시 선택하세요.',
-            introDir: '로컬 파일은 이 브라우저에만 저장됩니다. 시작하려면 폴더를 선택하세요.',
-            introAny: '로컬 파일은 이 브라우저에만 저장됩니다. 시작하려면 파일이나 폴더를 선택하세요.',
-            unsupported: ' 지원되지 않는 파일을 건너뛰었습니다',
-            supportedFrom: ' 지원되는 파일, 출처: ',
-            localFiles: '로컬 파일'
-        },
-        fr: {
-            pickFiles: 'Choisir des fichiers',
-            pickFolder: 'Choisir un dossier',
-            restoreFolder: 'Restaurer le dossier',
-            choosingFiles: 'Sélection des fichiers...',
-            choosingFolder: 'Sélection du dossier...',
-            restoringFolder: 'Restauration du dossier...',
-            noSavedFolder: 'Aucun dossier enregistré pour ce navigateur.',
-            permDenied: "L'autorisation n'a pas été accordée. Choisissez à nouveau le dossier.",
-            introDir: 'Les fichiers locaux restent dans ce navigateur. Choisissez un dossier pour commencer.',
-            introAny: 'Les fichiers locaux restent dans ce navigateur. Choisissez des fichiers ou un dossier pour commencer.',
-            unsupported: ' fichier(s) non pris en charge ignoré(s)',
-            supportedFrom: ' fichier(s) pris en charge depuis ',
-            localFiles: 'fichiers locaux'
-        },
-        de: {
-            pickFiles: 'Dateien auswählen',
-            pickFolder: 'Ordner auswählen',
-            restoreFolder: 'Ordner wiederherstellen',
-            choosingFiles: 'Dateien werden ausgewählt...',
-            choosingFolder: 'Ordner wird ausgewählt...',
-            restoringFolder: 'Ordner wird wiederhergestellt...',
-            noSavedFolder: 'Für diesen Browser ist kein Ordner gespeichert.',
-            permDenied: 'Die Berechtigung wurde nicht erteilt. Wählen Sie den Ordner erneut.',
-            introDir: 'Lokale Dateien bleiben in diesem Browser. Wählen Sie einen Ordner zum Starten.',
-            introAny: 'Lokale Dateien bleiben in diesem Browser. Wählen Sie Dateien oder einen Ordner zum Starten.',
-            unsupported: ' nicht unterstützte Datei(en) übersprungen',
-            supportedFrom: ' unterstützte Datei(en) aus ',
-            localFiles: 'lokale Dateien'
-        },
-        es: {
-            pickFiles: 'Elegir archivos',
-            pickFolder: 'Elegir carpeta',
-            restoreFolder: 'Restaurar carpeta',
-            choosingFiles: 'Eligiendo archivos...',
-            choosingFolder: 'Eligiendo carpeta...',
-            restoringFolder: 'Restaurando carpeta...',
-            noSavedFolder: 'No hay ninguna carpeta guardada en este navegador.',
-            permDenied: 'No se concedió el permiso. Vuelve a elegir la carpeta.',
-            introDir: 'Los archivos locales permanecen en este navegador. Elige una carpeta para empezar.',
-            introAny: 'Los archivos locales permanecen en este navegador. Elige archivos o una carpeta para empezar.',
-            unsupported: ' archivo(s) no compatibles omitidos',
-            supportedFrom: ' archivo(s) compatibles desde ',
-            localFiles: 'archivos locales'
-        },
-        ru: {
-            pickFiles: 'Выбрать файлы',
-            pickFolder: 'Выбрать папку',
-            restoreFolder: 'Восстановить папку',
-            choosingFiles: 'Выбор файлов...',
-            choosingFolder: 'Выбор папки...',
-            restoringFolder: 'Восстановление папки...',
-            noSavedFolder: 'В этом браузере нет сохранённой папки.',
-            permDenied: 'Разрешение не предоставлено. Выберите папку снова.',
-            introDir: 'Локальные файлы остаются в этом браузере. Выберите папку, чтобы начать.',
-            introAny: 'Локальные файлы остаются в этом браузере. Выберите файлы или папку, чтобы начать.',
-            unsupported: ' неподдерживаемых файлов пропущено',
-            supportedFrom: ' поддерживаемых файлов из ',
-            localFiles: 'локальные файлы'
-        }
-    };
-
-    function pickLang() {
+    // Local-picker copy comes from the shared 96-locale dictionary loaded by
+    // the host page. Keep the short `pickT` name so the adapter code is stable.
+    function pickT(key) {
+        if (typeof ewtvT === 'function') return ewtvT(key);
         try {
+            // Fallback for a host that has not loaded translations.js yet.
             var lang = String(global.localStorage.getItem('preferredLanguage')
                 || global.localStorage.getItem('languages') || '').toLowerCase();
-            if (lang.indexOf('zh') === 0) return 'zh';
-            if (lang.indexOf('en') === 0) return 'en';
-            var uiLangs = ['ja', 'ko', 'fr', 'de', 'es', 'ru'];
-            for (var i = 0; i < uiLangs.length; i++) {
-                if (lang.indexOf(uiLangs[i]) === 0) return uiLangs[i];
-            }
-        } catch (e) { /* storage unavailable */ }
-        return 'en';
-    }
-
-    function pickT(key) {
-        var lang = pickLang();
-        return (PICKER_I18N[lang] && PICKER_I18N[lang][key]) || PICKER_I18N.en[key] || key;
+            if (lang.indexOf('zh') === 0) lang = 'zh-CN';
+            else if (lang.indexOf('en') === 0) lang = 'en';
+            else lang = 'en';
+            var dict = (typeof translations !== 'undefined' && translations[lang]) || {};
+            var name = (typeof LEGACY_I18N_KEYS !== 'undefined' && LEGACY_I18N_KEYS[key]) || key;
+            return dict[name] || key;
+        } catch (e) {
+            return key;
+        }
     }
 
     function isLocalSource(search) {
@@ -1079,9 +970,82 @@
         cancelScan: cancelScan,
         releaseAllObjectUrls: releaseAllObjectUrls,
         getObjectUrl: getObjectUrl,
+    // IDBObjectStore.getAll() returns values only; pair them with the keys
+    // from getAllKeys() so an import can restore both sides of each store.
+    exportSnapshot: function() {
+        if (!hasIndexedDB()) return Promise.resolve(null);
+        var names = [STORE_HANDLES, STORE_PROGRESS, STORE_FILES];
+        return openDb().then(function(db) {
+            if (!db) return null;
+            return Promise.all(names.map(function(name) {
+                return new Promise(function(resolve) {
+                    var tx = db.transaction(name, 'readonly');
+                    var store = tx.objectStore(name);
+                    var keysReq = store.getAllKeys();
+                    var valuesReq = store.getAll();
+                    tx.oncomplete = function() {
+                        var keys = keysReq.result || [];
+                        var values = valuesReq.result || [];
+                        var rows = [];
+                        for (var i = 0; i < keys.length; i++) {
+                            rows.push({ key: keys[i], value: values[i] });
+                        }
+                        resolve({ name: name, rows: rows });
+                    };
+                    // A failed read must NOT be exported as an empty store: an
+                    // empty array means "this store is empty" to the importer,
+                    // which would then wipe the user's real rows.
+                    tx.onerror = tx.onabort = function() { resolve(null); };
+                });
+            })).then(function(results) {
+                var stores = {};
+                results.forEach(function(r) { if (r) stores[r.name] = r.rows; });
+                return { dbName: DB_NAME, dbVersion: DB_VERSION, stores: stores };
+            });
+        }).catch(function() { return null; });
+    },
+
+    // Replace local-media metadata from a backup. The caller must have already
+    // confirmed the import, since this overwrites the current library.
+    // Only the stores the snapshot actually carries are replaced: a partial
+    // backup (older export, or a store that failed to read during export) must
+    // never wipe data it does not describe.
+    importSnapshot: function(snapshot) {
+        if (!hasIndexedDB() || !snapshot || !snapshot.stores) return Promise.resolve(false);
+        var stores = snapshot.stores || {};
+        var names = [STORE_HANDLES, STORE_PROGRESS, STORE_FILES].filter(function(name) {
+            return Array.isArray(stores[name]);
+        });
+        if (!names.length) return Promise.resolve(false);
+        var db;
+        return openDb().then(function(opened) {
+            db = opened;
+            if (!db) return false;
+            return Promise.all(names.map(function(name) {
+                return new Promise(function(resolve) {
+                    var tx = db.transaction(name, 'readwrite');
+                    var store = tx.objectStore(name);
+                    store.clear();
+                    (stores[name] || []).forEach(function(row) {
+                        // A row without a value would abort the whole transaction
+                        // (DataError) and leave the store half-restored.
+                        if (!row || typeof row.key === 'undefined' || typeof row.value === 'undefined') return;
+                        store.put(row.value, row.key);
+                    });
+                    tx.oncomplete = function() { resolve(true); };
+                    tx.onerror = tx.onabort = function() { resolve(false); };
+                });
+            })).then(function(results) {
+                return results.every(Boolean);
+            });
+        }).catch(function() { return false; });
+    },
+
         openDb: openDb,
+        DB_NAME: DB_NAME,
         getProgress: getProgress,
         saveProgress: saveProgress,
+        clearProgress: clearProgress,
         saveHandle: saveHandle,
         getHandle: getHandle,
         requestHandlePermission: requestHandlePermission,
