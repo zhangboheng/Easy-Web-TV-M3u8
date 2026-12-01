@@ -60,213 +60,14 @@ var N64HUB_GAMES = [
 var N64_REGISTRY = {};
 N64HUB_GAMES.forEach(function (game) { N64_REGISTRY[game.key] = game; });
 // Internationalization (8 languages, same key set as topalm.js / tops2.js).
-var i18n = {
-    zh: {
-        pageTitle: 'N64 静态重编译',
-        reset: '重置',
-        tabDemo: '游戏',
-        demoTitle: 'N64 静态重编译',
-        demoDesc: '在浏览器中运行 n64hub 的 Nintendo 64 静态重编译版本。游戏代码由 N64Recomp 与 RT64 在 WASM/WebGPU 中重新编译运行，通过热链嵌入各项目官方页面；本应用不内置任何游戏。',
-        demoOpen: '启动游戏',
-        demoHint: '请自备你合法拥有的 ROM，并在 n64hub 页面中选择对应游戏版本。首次启动时在 n64hub 页面中选择 ROM；不会上传到本应用。需要支持 WebGPU 与跨源隔离的新版桌面 Chrome/Edge；嵌入模式使用临时隔离存储，存档请用“在新标签页打开”链接。本项目为独立非官方作品，未经 Nintendo 授权或背书。',
-        invalidGame: '找不到这个游戏，请从游戏列表中重新选择。',
-        loading: '游戏启动中，请稍候...',
-        loadingTip: '游戏从 n64hub 加载，首次启动可能需要一些时间',
-        openInNewTab: '在新标签页打开游戏 ↗',
-        instructions: '使用说明',
-        controlsTitle: '操作方式',
-        controlsHint1: '使用键盘或手柄操作；先点击游戏区域以接收输入，按 Esc 可释放键盘',
-        controlsHint2: '首次启动时在 n64hub 页面选择你自己的美版 ROM；关闭或刷新嵌入页面后，ROM、设置和存档可能不会保留',
-        aboutTitle: '关于',
-        aboutHint: 'N64Recomp（GPL-3.0）将 N64 游戏静态重编译为可运行代码；RT64 提供图形渲染，浏览器构建通过 Emscripten/WASM 与 WebGPU 分发。本页热链 n64hub 的构建，不隶属 Nintendo，也不提供任何 ROM。',
-        playing: '正在运行：',
-        fullscreen: '全屏'
-    },
-    en: {
-        pageTitle: 'N64 Recomp',
-        reset: 'Reset',
-        tabDemo: 'Game',
-        demoTitle: 'N64 Static Recomp',
-        demoDesc: 'Run n64hub static recompilations of Nintendo 64 games in your browser. Game code is recompiled by N64Recomp with RT64 graphics and runs via WASM/WebGPU, embedded by hotlink from each project official page. Nothing is bundled here.',
-        demoOpen: 'Launch Game',
-
-        demoHint: 'Bring your own lawfully obtained ROM and select the matching game version inside n64hub. Pick the ROM inside the n64hub page on first launch; nothing is uploaded to this app. Requires a recent desktop Chrome/Edge with WebGPU and cross-origin isolation; the embedded player uses temporary isolated storage, so use Open in a new tab for persistent saves. Independent, unofficial projects not endorsed by Nintendo.',
-        invalidGame: 'That game was not found. Please choose one from the game list.',
-        loading: 'Starting the game, please wait...',
-        loadingTip: 'The game loads from n64hub; first launch can take a while',
-        openInNewTab: 'Open the game in a new tab ↗',
-        instructions: 'Instructions',
-        controlsTitle: 'Controls',
-        controlsHint1: 'Use a keyboard or gamepad; click inside the game area first so it receives input, and press Esc to release the keyboard',
-        controlsHint2: 'On first launch choose your own USA ROM inside the n64hub page; ROMs, settings and saves may not survive closing or reloading the embedded page',
-        aboutTitle: 'About',
-        aboutHint: 'N64Recomp (GPL-3.0) statically recompiles N64 game code; RT64 provides rendering and the browser build uses Emscripten/WASM with WebGPU. This page hot-links n64hub builds, is not affiliated with Nintendo and ships no ROMs.',
-        playing: 'Now running: ',
-        fullscreen: 'Fullscreen'
-    },
-    ja: {
-        pageTitle: 'N64 静止再コンパイル',
-        reset: 'リセット',
-        tabDemo: 'ゲーム',
-        demoTitle: 'N64 静止再コンパイル',
-        demoOpen: 'ゲームを起動',
-
-        demoDesc: 'n64hub の Nintendo 64 静止再コンパイル版をブラウザで遊べます。N64Recomp と RT64 で再コンパイルしたゲームコードを WASM/WebGPU で実行し、各公式ページをホットリンク埋め込みします。このアプリには何も同梱されていません。',
-        demoHint: '自分で合法的に入手した ROM を用意し、n64hub の画面で対応するゲーム版を選択してください。初回起動時に n64hub の画面で ROM を選択します。アップロードは行われません。WebGPU と cross-origin isolation に対応した最新のデスクトップ Chrome/Edge が必要です。埋め込み再生は一時的な分離ストレージを使うため、保存には新しいタブで開くを利用してください。Nintendo 非公式・非推奨の独立プロジェクトです。',
-        invalidGame: 'ゲームが見つかりません。ゲーム一覧から選び直してください。',
-        loading: 'ゲームを起動中...',
-        loadingTip: 'ゲームは n64hub から読み込まれます。初回は時間がかかることがあります',
-        openInNewTab: '新しいタブで開く ↗',
-        instructions: '使い方',
-        controlsTitle: '操作方法',
-        controlsHint1: 'キーボードまたはゲームパッドで操作します。先にゲーム領域をクリックして入力を渡し、Esc でキーボードを解放してください',
-        controlsHint2: '初回起動時に n64hub の画面で自分の米国版 ROM を選択してください。埋め込みページを閉じたり再読み込みすると ROM・設定・セーブは保持されないことがあります',
-        aboutTitle: 'について',
-        aboutHint: 'N64Recomp（GPL-3.0）は N64 のゲームコードを静止再コンパイルします。RT64 が描画を担当し、ブラウザ版は Emscripten/WASM と WebGPU を使用します。このページは n64hub のビルドをホットリンクするだけで、Nintendo とは無関係で ROM も提供しません。',
-        playing: '実行中：',
-        fullscreen: '全画面'
-    },
-
-    ko: {
-        pageTitle: 'N64 정적 재컴파일',
-        reset: '재설정',
-        tabDemo: '게임',
-        demoOpen: '게임 실행',
-
-        demoTitle: 'N64 정적 재컴파일',
-        demoDesc: 'n64hub의 Nintendo 64 정적 재컴파일 게임을 브라우저에서 실행하세요. N64Recomp와 RT64로 다시 컴파일한 게임 코드를 WASM/WebGPU로 실행하며 각 공식 페이지를 핫링크로 임베드합니다. 이 앱에는 아무것도 포함되어 있지 않습니다.',
-        demoHint: '합법적으로 얻은 자체 ROM을 준비하고 n64hub 화면에서 해당 게임 버전을 선택하세요. 첫 실행 시 n64hub 화면에서 ROM을 선택하며 이 앱으로 업로드되지 않습니다. WebGPU와 cross-origin isolation을 지원하는 최신 데스크톱 Chrome/Edge가 필요합니다. 임베드 플레이어는 임시 저장소를 사용하므로 저장에는 새 탭에서 열기를 이용하세요. Nintendo와 무관한 비공식 프로젝트입니다.',
-        invalidGame: '게임을 찾을 수 없습니다. 게임 목록에서 다시 선택하세요.',
-        loading: '게임 시작 중...',
-        loadingTip: '게임은 n64hub에서 로드됩니다. 첫 실행은 시간이 걸릴 수 있습니다',
-        openInNewTab: '새 탭에서 열기 ↗',
-        instructions: '사용 방법',
-        controlsTitle: '조작 방법',
-        controlsHint1: '키보드 또는 게임패드로 조작합니다. 먼저 게임 영역을 클릭해 입력을 받게 하고 Esc로 키보드를 해제하세요',
-        controlsHint2: '첫 실행 시 n64hub 화면에서 자신의 미국판 ROM을 선택하세요. 임베드 페이지를 닫거나 새로고침하면 ROM, 설정, 저장 데이터가 유지되지 않을 수 있습니다',
-        aboutTitle: '정보',
-        aboutHint: 'N64Recomp(GPL-3.0)는 N64 게임 코드를 정적으로 재컴파일합니다. RT64가 렌더링을 담당하며 브라우저 빌드는 Emscripten/WASM과 WebGPU를 사용합니다. 이 페이지는 n64hub 빌드를 핫링크할 뿐 Nintendo와 무관하며 ROM을 제공하지 않습니다.',
-        playing: '실행 중: ',
-        fullscreen: '전체 화면'
-    },
-    fr: {
-        pageTitle: 'Recomp N64',
-        reset: 'Réinitialiser',
-        demoOpen: 'Lancer le jeu',
-
-        tabDemo: 'Jeu',
-        demoTitle: 'Recomp statique N64',
-        demoDesc: "Exécutez des recompilations statiques n64hub de jeux Nintendo 64 dans votre navigateur. Le code du jeu est recompilé par N64Recomp avec les graphismes RT64 et tourne via WASM/WebGPU, intégré par lien direct depuis la page officielle de chaque projet. Rien n'est embarqué ici.",
-        demoHint: "Apportez votre propre ROM obtenue légalement et sélectionnez la version du jeu correspondante dans n64hub. Choisissez la ROM dans la page n64hub au premier lancement ; rien n'est envoyé à cette application. Nécessite un Chrome/Edge de bureau récent avec WebGPU et l'isolation cross-origin ; le lecteur intégré utilise un stockage isolé temporaire, utilisez Ouvrir dans un nouvel onglet pour des sauvegardes persistantes. Projets indépendants et non officiels, sans approbation de Nintendo.",
-        invalidGame: "Jeu introuvable. Veuillez en choisir un dans la liste des jeux.",
-        loading: 'Démarrage du jeu, veuillez patienter...',
-        loadingTip: "Le jeu se charge depuis n64hub ; le premier lancement peut être long",
-        openInNewTab: 'Ouvrir le jeu dans un nouvel onglet ↗',
-        instructions: 'Instructions',
-        controlsTitle: 'Commandes',
-        controlsHint1: "Utilisez le clavier ou une manette ; cliquez d'abord dans la zone de jeu pour qu'elle reçoive les entrées, et Échap libère le clavier",
-        controlsHint2: "Au premier lancement, choisissez votre propre ROM USA dans la page n64hub ; ROM, paramètres et sauvegardes peuvent ne pas survivre à la fermeture ou au rechargement de la page intégrée",
-        aboutTitle: 'À propos',
-        aboutHint: 'N64Recomp (GPL-3.0) recompile statiquement le code des jeux N64 ; RT64 fournit le rendu et la version navigateur utilise Emscripten/WASM avec WebGPU. Cette page met en lien les builds n64hub, n’est pas affiliée à Nintendo et ne fournit aucune ROM.',
-        playing: 'En cours : ',
-        fullscreen: 'Plein écran'
-    },
-    de: {
-        pageTitle: 'N64-Recomp',
-        demoOpen: 'Spiel starten',
-
-        reset: 'Zurücksetzen',
-        tabDemo: 'Spiel',
-        demoTitle: 'N64-Static-Recomp',
-        demoDesc: 'Spiele statische Nintendo-64-Recompilierungen von n64hub im Browser. Der Spielcode wird von N64Recomp mit RT64-Grafik neu kompiliert und läuft über WASM/WebGPU, eingebettet per Hotlink von der offiziellen Seite jedes Projekts. Nichts ist hier gebündelt.',
-        demoHint: 'Bring deine eigene rechtmäßig erlangte ROM mit und wähle die passende Spielversion in n64hub. Wähle die ROM beim ersten Start auf der n64hub-Seite; nichts wird an diese App hochgeladen. Erfordert ein aktuelles Desktop-Chrome/Edge mit WebGPU und Cross-Origin-Isolation; der eingebettete Player nutzt temporären isolierten Speicher, für dauerhafte Saves In neuem Tab öffnen verwenden. Unabhängige, inoffizielle Projekte, nicht von Nintendo unterstützt.',
-        invalidGame: 'Spiel nicht gefunden. Bitte wähle ein Spiel aus der Liste.',
-        loading: 'Spiel wird gestartet, bitte warten...',
-        loadingTip: 'Das Spiel lädt von n64hub; der erste Start kann dauern',
-        openInNewTab: 'Spiel in neuem Tab öffnen ↗',
-        instructions: 'Anleitung',
-        controlsTitle: 'Steuerung',
-        controlsHint1: 'Tastatur oder Gamepad verwenden; zuerst in den Spielbereich klicken, damit er Eingaben erhält, Esc gibt die Tastatur frei',
-        controlsHint2: 'Wähle beim ersten Start deine eigene USA-ROM auf der n64hub-Seite; ROMs, Einstellungen und Saves überleben das Schließen oder Neuladen der eingebetteten Seite möglicherweise nicht',
-        aboutTitle: 'Über',
-        aboutHint: 'N64Recomp (GPL-3.0) kompiliert N64-Spielcode statisch neu; RT64 übernimmt das Rendering, der Browser-Build nutzt Emscripten/WASM mit WebGPU. Diese Seite verlinkt n64hub-Builds, ist nicht mit Nintendo verbunden und liefert keine ROMs.',
-        playing: 'Läuft: ',
-        fullscreen: 'Vollbild'
-    },
-    es: {
-        demoOpen: 'Iniciar juego',
-
-        pageTitle: 'Recomp de N64',
-        reset: 'Reiniciar',
-        tabDemo: 'Juego',
-        demoTitle: 'Recompilación estática de N64',
-        demoDesc: 'Ejecuta recompilaciones estáticas de Nintendo 64 de n64hub en tu navegador. El código del juego se recompila con N64Recomp y gráficos RT64 y corre mediante WASM/WebGPU, incrustado por enlace directo desde la página oficial de cada proyecto. Nada está incluido aquí.',
-        demoHint: 'Aporta tu propia ROM obtenida legalmente y selecciona la versión del juego correspondiente en n64hub. Elige la ROM dentro de la página de n64hub en el primer arranque; nada se sube a esta app. Requiere Chrome/Edge de escritorio reciente con WebGPU y aislamiento cross-origin; el reproductor incrustado usa almacenamiento aislado temporal, usa Abrir en una pestaña nueva para partidas persistentes. Proyectos independientes y no oficiales, sin respaldo de Nintendo.',
-        invalidGame: 'No se encontró ese juego. Elige uno de la lista de juegos.',
-        loading: 'Iniciando el juego, espera por favor...',
-        loadingTip: 'El juego se carga desde n64hub; el primer arranque puede tardar',
-        openInNewTab: 'Abrir el juego en una pestaña nueva ↗',
-        instructions: 'Instrucciones',
-        controlsTitle: 'Controles',
-        controlsHint1: 'Usa teclado o mando; haz clic primero en el área del juego para que reciba entradas y pulsa Esc para liberar el teclado',
-        controlsHint2: 'En el primer arranque elige tu propia ROM de EE. UU. en la página de n64hub; ROM, ajustes y partidas pueden no conservarse al cerrar o recargar la página incrustada',
-        aboutTitle: 'Acerca de',
-        aboutHint: 'N64Recomp (GPL-3.0) recompila estáticamente el código de juegos de N64; RT64 proporciona el renderizado y la versión web usa Emscripten/WASM con WebGPU. Esta página enlaza las compilaciones de n64hub, no está afiliada a Nintendo y no ofrece ROM.',
-        playing: 'En ejecución: ',
-        fullscreen: 'Pantalla completa'
-    },
-
-    ru: {
-        pageTitle: 'N64-рекомпиляция',
-        reset: 'Сброс',
-        tabDemo: 'Игра',
-        demoTitle: 'Статическая рекомпиляция N64',
-        demoOpen: 'Запустить игру',
-        demoDesc: 'Запускайте статические рекомпиляции Nintendo 64 от n64hub в браузере. Код игры перекомпилируется N64Recomp с графикой RT64 и работает через WASM/WebGPU, встраиваясь горячей ссылкой с официальной страницы каждого проекта. Здесь ничего не поставляется.',
-        demoHint: 'Используйте собственный законно полученный ROM и выберите подходящую версию игры на странице n64hub. Выберите ROM на странице n64hub при первом запуске; ничего не загружается в это приложение. Требуется современный настольный Chrome/Edge с WebGPU и cross-origin isolation; встроенный плеер использует временное изолированное хранилище, для сохранений используйте Открыть в новой вкладке. Независимые неофициальные проекты, не одобренные Nintendo.',
-        invalidGame: 'Игра не найдена. Выберите игру из списка.',
-        loading: 'Запуск игры, подождите...',
-        loadingTip: 'Игра загружается с n64hub; первый запуск может быть долгим',
-        openInNewTab: 'Открыть игру в новой вкладке ↗',
-        instructions: 'Инструкции',
-        controlsTitle: 'Управление',
-        controlsHint1: 'Используйте клавиатуру или геймпад; сначала кликните в области игры, чтобы она получала ввод; Esc освобождает клавиатуру',
-        controlsHint2: 'При первом запуске выберите собственный ROM версии США на странице n64hub; ROM, настройки и сохранения могут не сохраниться после закрытия или перезагрузки встроенной страницы',
-        aboutTitle: 'О проекте',
-        aboutHint: 'N64Recomp (GPL-3.0) статически перекомпилирует код игр N64; RT64 обеспечивает рендеринг, веб-сборка использует Emscripten/WASM и WebGPU. Эта страница ссылается на сборки n64hub, не связана с Nintendo и не предоставляет ROM.',
-        playing: 'Запущено: ',
-        fullscreen: 'Полный экран'
-    }
-};
 
 // ---- helpers -------------------------------------------------------------
 function $(id) { return document.getElementById(id); }
-var currentLang = (localStorage.getItem('ewtv-lang') || 'en').split('-')[0];
-if (!i18n[currentLang]) currentLang = 'en';
-
-function t(key) { return (i18n[currentLang] && i18n[currentLang][key]) || i18n.en[key] || key; }
-
-function applyI18n() {
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
-        var key = el.getAttribute('data-i18n');
-        if (i18n[currentLang] && i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
-    });
-    document.documentElement.lang = currentLang;
-}
-
-function showToast(msg) {
-    var toast = $('toast');
-    if (!toast) return;
-    $('toastMessage').textContent = msg;
-    toast.classList.remove('hidden');
-    clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(function () { toast.classList.add('hidden'); }, 3000);
-}
 
 // ---- game resolution -----------------------------------------------------
 var currentGameKey = new URLSearchParams(window.location.search).get('game');
 var isCurrentGameValid = Boolean(currentGameKey && Object.prototype.hasOwnProperty.call(N64_REGISTRY, currentGameKey));
-var currentGame = isCurrentGameValid ? N64_REGISTRY[currentGameKey] : { name: t('invalidGame'), url: '' };
+var currentGame = isCurrentGameValid ? N64_REGISTRY[currentGameKey] : { name: t('game_n64recomp_invalid_game'), url: '' };
 
 // ---- player --------------------------------------------------------------
 var player = HotlinkPlayer.createPlayer({
@@ -276,14 +77,14 @@ var player = HotlinkPlayer.createPlayer({
 function showPlayer(title) {
     document.getElementById('uploadSection').classList.add('hidden');
     document.getElementById('playerSection').classList.add('active');
-    document.getElementById('pageTitle').textContent = t('playing') + (title || 'N64');
+    gameI18nSetText(document.getElementById('pageTitle'), 'game_diablo_playing', title || 'N64');
     document.getElementById('resetBtn').style.display = '';
     document.getElementById('fullscreenBtn').style.display = '';
 }
 
 function playN64Recomp() {
     if (!document.getElementById('n64Frame')) return;
-    if (!isCurrentGameValid) { showToast(t('invalidGame')); return; }
+    if (!isCurrentGameValid) { gameI18nToast('game_n64recomp_invalid_game'); return; }
     showPlayer(currentGame.name);
     player.start();
 }
@@ -292,7 +93,7 @@ function stopPlayback() {
     player.stop();
     document.getElementById('playerSection').classList.remove('active');
     document.getElementById('uploadSection').classList.remove('hidden');
-    document.getElementById('pageTitle').textContent = t('pageTitle');
+    gameI18nSetText(document.getElementById('pageTitle'), 'game_n64recomp_page_title');
     document.getElementById('resetBtn').style.display = 'none';
     document.getElementById('fullscreenBtn').style.display = 'none';
 }
@@ -315,8 +116,9 @@ if (isCurrentGameValid) {
     demoOpenBtn.addEventListener('click', playN64Recomp);
 } else {
     demoOpenBtn.disabled = true;
-    demoOpenBtn.title = t('invalidGame');
-    showToast(t('invalidGame'));
+    demoOpenBtn.setAttribute('data-i18n-title', 'game_n64recomp_invalid_game');
+    demoOpenBtn.title = t('game_n64recomp_invalid_game');
+    gameI18nToast('game_n64recomp_invalid_game');
 }
 
 $('backBtn').addEventListener('click', function () {
@@ -336,13 +138,22 @@ $('instructionsHeader').addEventListener('click', function () {
 // ---- init ----------------------------------------------------------------
 (function () {
     var title = document.querySelector('.upload-title');
-    if (title) title.textContent = isCurrentGameValid ? currentGame.name : t('pageTitle');
+    if (title) {
+        // A valid game name is data: remove the static dictionary key so a
+        // language switch cannot replace the selected game with the page title.
+        title.removeAttribute('data-i18n');
+        if (isCurrentGameValid) {
+            title.textContent = currentGame.name;
+        } else {
+            gameI18nSetText(title, 'game_n64recomp_page_title');
+        }
+    }
     var icon = document.querySelector('.upload-icon i');
     if (icon) icon.className = 'fas fa-gamepad';
     var link = $('demoOpenNewTab');
     if (link) {
         link.href = currentGame.url || N64HUB_HOME;
-        link.textContent = t('openInNewTab');
+        gameI18nSetText(link, 'game_n64recomp_open_in_new_tab');
     }
 })();
 applyI18n();

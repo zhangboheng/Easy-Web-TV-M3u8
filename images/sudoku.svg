@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <rect width="320" height="180" rx="18" fill="#0b1630"/>
+  <g fill="#fff">
+    <rect x="96" y="26" width="128" height="128" rx="6" fill="#eef3ff"/>
+  </g>
+  <g stroke="#8aa0c8" stroke-width="1.5">
+    <path d="M118 26 V154 M141 26 V154 M164 26 V154 M187 26 V154 M210 26 V154"/>
+    <path d="M96 48 H224 M96 71 H224 M96 94 H224 M96 117 H224 M96 140 H224"/>
+  </g>
+  <g font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#193b7a">
+    <text x="129" y="64">5</text><text x="175" y="64">3</text><text x="198" y="64">7</text>
+    <text x="129" y="110">6</text><text x="152" y="110">1</text><text x="198" y="110">9</text>
+    <text x="152" y="156">8</text><text x="221" y="156">4</text>
+  </g>
+  <text x="160" y="18" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#fff">SUDOKU</text>
+</svg>

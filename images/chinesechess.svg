@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <rect width="320" height="180" rx="18" fill="#2a0f0f"/>
+  <g fill="#f4d58d" stroke="#7a2e2e" stroke-width="2">
+    <circle cx="160" cy="54" r="20"/>
+    <circle cx="112" cy="102" r="20"/>
+    <circle cx="208" cy="102" r="20"/>
+    <circle cx="64" cy="150" r="20"/>
+    <circle cx="160" cy="150" r="20"/>
+    <circle cx="256" cy="150" r="20"/>
+  </g>
+  <g font-family="serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#7a1010">
+    <text x="160" y="61">帥</text><text x="112" y="109">馬</text><text x="208" y="109">車</text>
+    <text x="64" y="157">卒</text><text x="160" y="157">炮</text><text x="256" y="157">兵</text>
+  </g>
+  <text x="160" y="28" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#fff">CHINESE CHESS</text>
+</svg>

@@ -41,17 +41,17 @@
             </div>
             <div class="header-title">
                 <i class="fas fa-mobile-screen"></i>
-                <span id="pageTitle" data-i18n="pageTitle">WIPI</span>
+                <span id="pageTitle" data-i18n="game_wipi_page_title">WIPI</span>
             </div>
         </div>
         <div class="header-right">
             <div class="header-action-btn" id="fullscreenBtn" style="display: none;">
                 <i class="fas fa-expand"></i>
-                <span data-i18n="fullscreen">Fullscreen</span>
+                <span data-i18n="game_palm_fullscreen">Fullscreen</span>
             </div>
             <div class="header-action-btn" id="resetBtn" style="display: none;">
                 <i class="fas fa-redo"></i>
-                <span data-i18n="reset">Reset</span>
+                <span data-i18n="game_palm_reset">Reset</span>
             </div>
         </div>
     </header>
@@ -64,22 +64,22 @@
             <div class="upload-tabs">
                 <div class="upload-tab active" id="tabDemo" data-tab="demo">
                     <i class="fas fa-globe"></i>
-                    <span data-i18n="tabDemo">Emulator</span>
+                    <span data-i18n="game_palm_tab_demo">Emulator</span>
                 </div>
             </div>
 
             <!-- Demo Box -->
             <div class="search-box" id="demoBox">
                 <div class="upload-icon"><i class="fas fa-mobile-screen"></i></div>
-                <h2 class="upload-title" data-i18n="demoTitle">WIPI Mobile Games</h2>
-                <p class="upload-desc" data-i18n="demoDesc">Run Korean WIPI (SKVM/J2ME) feature-phone games in your browser with WIE (MIT, embedded by hotlink to the official web app). WIPI was the standard mobile platform in South Korea from 2001 to 2009.</p>
+                <h2 class="upload-title" data-i18n="game_wipi_demo_title">WIPI Mobile Games</h2>
+                <p class="upload-desc" data-i18n="game_wipi_demo_desc">Run Korean WIPI (SKVM/J2ME) feature-phone games in your browser with WIE (MIT, embedded by hotlink to the official web app). WIPI was the standard mobile platform in South Korea from 2001 to 2009.</p>
                 <button class="upload-btn" id="demoOpenBtn" style="margin: 10px auto;">
                     <i class="fas fa-play"></i>
-                    <span data-i18n="demoOpen">Launch Emulator</span>
+                    <span data-i18n="game_palm_demo_open">Launch Emulator</span>
                 </button>
                 <p class="upload-desc" style="margin-top:14px;">
                     <i class="fas fa-info-circle"></i>
-                    <span data-i18n="demoHint">No games are bundled - load your own .jar / .bin files inside the emulator. Only run software you own or that is freely distributed.</span>
+                    <span data-i18n="game_wipi_demo_hint">No games are bundled - load your own .jar / .bin files inside the emulator. Only run software you own or that is freely distributed.</span>
                 </p>
             </div>
 
@@ -88,22 +88,22 @@
                 <div class="instructions-header" id="instructionsHeader">
                     <h3 class="instructions-title">
                         <i class="fas fa-info-circle"></i>
-                        <span data-i18n="instructions">Instructions</span>
+                        <span data-i18n="game_palm_instructions">Instructions</span>
                     </h3>
                     <i class="fas fa-chevron-down instructions-toggle" id="instructionsToggle"></i>
                 </div>
                 <div class="instructions-content" id="instructionsContent">
                     <div class="instruction-card">
-                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="controlsTitle">Controls</span></h4>
+                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="game_palm_controls_title">Controls</span></h4>
                         <ul>
-                            <li><i class="fas fa-check"></i> <span data-i18n="controlsHint1">Number keys / arrows map to the phone keypad; use the on-screen buttons with mouse/touch</span></li>
-                            <li><i class="fas fa-gear"></i> <span data-i18n="controlsHint2">If a game does not run, try changing the engine type (SKVM/WIPI/J2ME) or compatibility flags in the emulator settings</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="game_wipi_controls_hint1">Number keys / arrows map to the phone keypad; use the on-screen buttons with mouse/touch</span></li>
+                            <li><i class="fas fa-gear"></i> <span data-i18n="game_wipi_controls_hint2">If a game does not run, try changing the engine type (SKVM/WIPI/J2ME) or compatibility flags in the emulator settings</span></li>
                         </ul>
                     </div>
                     <div class="instruction-card">
-                        <h4><i class="fas fa-bolt"></i> <span data-i18n="aboutTitle">About</span></h4>
+                        <h4><i class="fas fa-bolt"></i> <span data-i18n="game_wipi_about_title">About</span></h4>
                         <ul>
-                            <li><i class="fas fa-info-circle"></i> <span data-i18n="aboutHint">WIPI: Wireless Internet Platform for Interoperability - the Korean mobile standard (2001-2009) that ran SKVM/J2ME apps. Emulation via WIE by dlunch (MIT), embedded by hotlink.</span></li>
+                            <li><i class="fas fa-info-circle"></i> <span data-i18n="game_wipi_about_hint">WIPI: Wireless Internet Platform for Interoperability - the Korean mobile standard (2001-2009) that ran SKVM/J2ME apps. Emulation via WIE by dlunch (MIT), embedded by hotlink.</span></li>
                         </ul>
                     </div>
                 </div>
@@ -116,8 +116,8 @@
                 <div class="loading-overlay hidden" id="loadingOverlay">
                     <div class="loading-spinner"></div>
                     <div class="loading-text">
-                        <span data-i18n="loading">Starting WIE, please wait...</span>
-                        <small data-i18n="loadingTip">The emulator downloads from its host; first load can take a while</small>
+                        <span data-i18n="game_wipi_loading">Starting WIE, please wait...</span>
+                        <small data-i18n="game_palm_loading_tip">The emulator downloads from its host; first load can take a while</small>
                     </div>
                 </div>
             </div>
@@ -131,6 +131,10 @@
     </div>
 
     <!-- WIPI page logic -->
+    <script src="../js/translations.js"></script>
+    <script src="../js/game-translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/game-i18n.js"></script>
     <script src="../js/hotlink-player.js"></script>
     <script src="../js/towipi.js"></script>
 </body>

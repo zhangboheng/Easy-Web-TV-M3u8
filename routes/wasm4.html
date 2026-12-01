@@ -46,13 +46,13 @@
             </div>
             <div class="header-title">
                 <i class="fas fa-magic"></i>
-                <span id="pageTitle" data-i18n="pageTitle">WASM-4</span>
+                <span id="pageTitle" data-i18n="game_wasm4_page_title">WASM-4</span>
             </div>
         </div>
         <div class="header-right">
             <div class="header-action-btn" id="resetBtn" style="display: none;">
                 <i class="fas fa-redo"></i>
-                <span data-i18n="reset">Reset</span>
+                <span data-i18n="game_palm_reset">Reset</span>
             </div>
         </div>
     </header>
@@ -65,11 +65,11 @@
             <div class="upload-tabs">
                 <div class="upload-tab active" id="tabFile" data-tab="file">
                     <i class="fas fa-file-upload"></i>
-                    <span data-i18n="tabFile">Game Cart</span>
+                    <span data-i18n="game_wasm4_tab_file">Game Cart</span>
                 </div>
                 <div class="upload-tab" id="tabUrl" data-tab="url">
                     <i class="fas fa-link"></i>
-                    <span data-i18n="tabUrl">URL Input</span>
+                    <span data-i18n="game_dos_tab_url">URL Input</span>
                 </div>
             </div>
 
@@ -78,16 +78,16 @@
                 <div class="upload-icon">
                     <i class="fas fa-gamepad"></i>
                 </div>
-                <h2 class="upload-title" data-i18n="uploadTitle">Load a WASM-4 Game Cart</h2>
-                <p class="upload-desc" data-i18n="uploadDesc">Drag and drop a .wasm cart here or click to select</p>
+                <h2 class="upload-title" data-i18n="game_wasm4_upload_title">Load a WASM-4 Game Cart</h2>
+                <p class="upload-desc" data-i18n="game_wasm4_upload_desc">Drag and drop a .wasm cart here or click to select</p>
                 <input type="file" class="upload-input" id="cartInput" accept=".wasm">
                 <button class="upload-btn" id="uploadBtn">
                     <i class="fas fa-file-upload"></i>
-                    <span data-i18n="uploadSelect">Select .wasm Cart</span>
+                    <span data-i18n="game_wasm4_upload_select">Select .wasm Cart</span>
                 </button>
                 <p class="upload-desc" style="margin-top:14px;">
                     <i class="fas fa-info-circle"></i>
-                    <span data-i18n="uploadHint">WASM-4 is a fantasy console: 160x160 pixels, 4-color palettes, tiny .wasm carts built with Rust / C / Zig / AssemblyScript.</span>
+                    <span data-i18n="game_wasm4_upload_hint">WASM-4 is a fantasy console: 160x160 pixels, 4-color palettes, tiny .wasm carts built with Rust / C / Zig / AssemblyScript.</span>
                 </p>
             </div>
             <!-- URL Input Box -->
@@ -95,19 +95,19 @@
                 <div class="upload-icon">
                     <i class="fas fa-link"></i>
                 </div>
-                <h2 class="upload-title" data-i18n="urlTitle">Load a Cart from URL</h2>
-                <p class="upload-desc" data-i18n="urlDesc">Enter the direct URL of a .wasm cart file</p>
+                <h2 class="upload-title" data-i18n="game_wasm4_url_title">Load a Cart from URL</h2>
+                <p class="upload-desc" data-i18n="game_wasm4_url_desc">Enter the direct URL of a .wasm cart file</p>
                 <div class="url-input-group">
-                    <input type="url" class="url-input" id="cartUrlInput" placeholder="https://example.com/game.wasm" data-i18n-placeholder="urlPlaceholder">
+                    <input type="url" class="url-input" id="cartUrlInput" placeholder="https://example.com/game.wasm" data-i18n-placeholder="game_wasm4_url_placeholder">
                     <button class="url-load-btn" id="urlLoadBtn">
                         <i class="fas fa-download"></i>
-                        <span data-i18n="loadCart">Load Cart</span>
+                        <span data-i18n="game_shared_load_cart">Load Cart</span>
                     </button>
                 </div>
                 <div class="url-load-error hidden" id="urlLoadError" role="alert"></div>
                 <p class="url-tip">
                     <i class="fas fa-info-circle"></i>
-                    <span data-i18n="urlTip">Tip: downloads go through a public CORS proxy when needed.</span>
+                    <span data-i18n="game_wasm4_url_tip">Tip: downloads go through a public CORS proxy when needed.</span>
                 </p>
             </div>
 
@@ -116,22 +116,22 @@
                 <div class="instructions-header" id="instructionsHeader">
                     <h3 class="instructions-title">
                         <i class="fas fa-info-circle"></i>
-                        <span data-i18n="instructions">Instructions</span>
+                        <span data-i18n="game_palm_instructions">Instructions</span>
                     </h3>
                     <i class="fas fa-chevron-down instructions-toggle" id="instructionsToggle"></i>
                 </div>
                 <div class="instructions-content" id="instructionsContent">
                     <div class="instruction-card">
-                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="controlsTitle">Controls</span></h4>
+                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="game_palm_controls_title">Controls</span></h4>
                         <ul>
-                            <li><i class="fas fa-check"></i> <span data-i18n="controlsHint1">Arrow keys = D-pad, Z and X = action buttons</span></li>
-                            <li><i class="fas fa-mouse"></i> <span data-i18n="controlsHint2">The player toolbar offers fullscreen, save states and volume</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="game_wasm4_controls_hint1">Arrow keys = D-pad, Z and X = action buttons</span></li>
+                            <li><i class="fas fa-mouse"></i> <span data-i18n="game_wasm4_controls_hint2">The player toolbar offers fullscreen, save states and volume</span></li>
                         </ul>
                     </div>
                     <div class="instruction-card">
-                        <h4><i class="fas fa-expand"></i> <span data-i18n="fullscreenDesc">Fullscreen: use the toolbar button</span></h4>
+                        <h4><i class="fas fa-expand"></i> <span data-i18n="game_wasm4_fullscreen_desc">Fullscreen: use the toolbar button</span></h4>
                         <ul>
-                            <li><i class="fas fa-compress-arrows-alt"></i> <span data-i18n="exitFullscreen">Press ESC to exit fullscreen</span></li>
+                            <li><i class="fas fa-compress-arrows-alt"></i> <span data-i18n="game_v86_exit_fullscreen">Press ESC to exit fullscreen</span></li>
                         </ul>
                     </div>
                 </div>
@@ -153,8 +153,8 @@
     <div class="loading-overlay hidden" id="loadingOverlay">
         <div class="loading-spinner"></div>
         <div class="loading-text">
-            <span data-i18n="loading">Loading WASM-4 runtime, please wait...</span>
-            <small data-i18n="loadingTip">The fantasy console boots in a second or two</small>
+            <span data-i18n="game_wasm4_loading">Loading WASM-4 runtime, please wait...</span>
+            <small data-i18n="game_wasm4_loading_tip">The fantasy console boots in a second or two</small>
         </div>
     </div>
 
@@ -165,6 +165,10 @@
     </div>
 
     <!-- WASM-4 web runtime (vendored, ISC - see vendor/wasm4/README.md) -->
+    <script src="../js/translations.js"></script>
+    <script src="../js/game-translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/game-i18n.js"></script>
     <script src="../js/proxy-config.js"></script>
     <script src="../vendor/wasm4/wasm4.js"></script>
     <!-- WASM-4 page logic -->

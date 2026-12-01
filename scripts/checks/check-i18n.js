@@ -1,65 +1,93 @@
-// i18n integrity check for the per-page i18n tables (run with node)
+// i18n integrity check for migrated game detail pages (run with node).
 // Usage: node check-i18n.js js/topalm.js [routes/palm.html]
-// 1) every language in the i18n object must have the same key set as i18n.en
-// 2) with an HTML argument: every data-i18n key used in the HTML, and every one
-//    the page script builds into a template, must exist in the i18n object
-//    (a missing key renders as raw key text); JS keys unused by data-i18n are
-//    listed as INFO because they may be used via t().
-//
-// The table is located by brace-matching the `i18n` literal (lib-i18n.js), so
-// this works for the engine pages too - they have no `// ---- helpers` marker
-// and used to be skipped entirely by CI.
+// The old private eight-language tables are gone: canonical keys come from
+// scripts/checks/game-i18n-manifest.json and values from js/game-translations.js.
 const fs = require('fs');
-const i18nLib = require('./lib-i18n.js');
+const path = require('path');
+const vm = require('vm');
 
+const dir = __dirname;
+const root = path.resolve(dir, '..', '..');
 const file = process.argv[2];
 const htmlFile = process.argv[3];
 if (!file) {
-  console.log('usage: node check-i18n.js <page.js> [page.html]');
-  process.exit(2);
+    console.log('usage: node check-i18n.js <page.js> [page.html]');
+    process.exit(2);
 }
-const src = fs.readFileSync(file, 'utf8');
-const i18n = i18nLib.extractI18nTable(src);
-if (!i18n || !i18n.en) {
-  console.log('FAIL cannot locate an `i18n = { ... }` table with an en baseline in ' + file);
-  process.exit(1);
+const manifestPath = path.join(dir, 'game-i18n-manifest.json');
+if (!fs.existsSync(manifestPath)) {
+    console.log('FAIL missing scripts/checks/game-i18n-manifest.json');
+    process.exit(1);
 }
-const langs = Object.keys(i18n);
-const keys = Object.keys(i18n.en);
+const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+if (!manifest || !Array.isArray(manifest.pages)) {
+    console.log('FAIL game-i18n-manifest.json must define a pages array');
+    process.exit(1);
+}
+const entry = manifest.pages.find((p) => p.js === file);
+if (!entry) {
+    console.log('FAIL no manifest entry for ' + file);
+    process.exit(1);
+}
+const gamePath = path.join(root, 'js', 'game-translations.js');
+if (!fs.existsSync(gamePath)) {
+    console.log('FAIL missing js/game-translations.js');
+    process.exit(1);
+}
+const sandboxDoc = {
+    documentElement: { lang: 'en', dir: 'ltr', setAttribute() {} },
+    querySelectorAll: () => [], querySelector: () => null, getElementById: () => null,
+    createElement: () => ({}), addEventListener() {}, head: { appendChild() {} }
+};
+function loadEn(sourcePath, expression, preludePath) {
+    const sandbox = { window: {}, document: sandboxDoc, navigator: { language: 'en' }, console };
+    sandbox.globalThis = sandbox;
+    vm.createContext(sandbox);
+    const source = (preludePath ? fs.readFileSync(preludePath, 'utf8') + '\n' : '') +
+        fs.readFileSync(sourcePath, 'utf8');
+    vm.runInContext(source + '\n;globalThis.__en = ' + expression + ';', sandbox,
+        { filename: sourcePath });
+    return sandbox.__en || {};
+}
+const sharedEn = loadEn(path.join(root, 'js', 'translations.js'), 'translations.en');
+const gameEn = loadEn(gamePath, 'gameTranslations.en', path.join(root, 'js', 'translations.js'));
+
+const src = fs.readFileSync(path.join(root, file), 'utf8');
 let ok = true;
-langs.forEach((l) => {
-  if (Object.keys(i18n[l]).length !== keys.length) {
-    console.log('KEY COUNT MISMATCH in ' + l + ' (' + Object.keys(i18n[l]).length + ' vs ' + keys.length + ')');
-    ok = false;
-  }
-  keys.forEach((k) => {
-    if (!(k in i18n[l])) {
-      console.log('MISSING ' + l + '.' + k);
-      ok = false;
-    }
-  });
-});
-if (htmlFile) {
-  const html = fs.readFileSync(htmlFile, 'utf8');
-  const used = new Set(i18nLib.collectDataI18nKeys(html));
-  used.forEach((k) => {
-    if (!keys.includes(k)) {
-      console.log('HTML USES UNKNOWN KEY: ' + htmlFile + ' -> ' + k);
-      ok = false;
-    }
-  });
-  // Templates in the page script can emit data-i18n attributes too; a key
-  // missing there is just as visible ("noGamepad" leaked that way).
-  const inJs = new Set(i18nLib.collectDataI18nKeys(src));
-  inJs.forEach((k) => {
-    if (!keys.includes(k)) {
-      console.log('JS TEMPLATE USES UNKNOWN KEY: ' + file + ' -> ' + k);
-      ok = false;
-    }
-  });
-  const unused = keys.filter((k) => !used.has(k) && !inJs.has(k));
-  if (unused.length) console.log('INFO js-only keys (used via t()): ' + unused.join(', '));
-  console.log('html keys: ' + used.size + ' | js-template keys: ' + inJs.size + ' checked against ' + keys.length + ' js keys');
+function fail(msg) { console.log('FAIL ' + msg); ok = false; }
+if (/var\s+i18n\s*=\s*\{/.test(src)) fail(file + ' still carries a private i18n table');
+if (/ewtv-lang/.test(src)) fail(file + ' still reads ewtv-lang');
+
+const pageKeys = new Set(Object.values(entry.keys || {}));
+const allowed = new Set([...Object.keys(sharedEn), ...Object.keys(manifest.hotlink || {}), ...pageKeys]);
+pageKeys.forEach((k) => { if (!(k in gameEn)) fail(file + ' uses key missing from gameTranslations.en: ' + k); });
+
+const used = new Set();
+function collect(re, text) {
+    let m;
+    while ((m = re.exec(text)) !== null) used.add(m[1]);
 }
-console.log('langs: ' + langs.join(',') + ' | keys/lang: ' + keys.length + ' | ' + (ok ? 'ALL OK' : 'FAIL'));
+collect(/data-i18n(?:-[a-z-]+)?="([^"]+)"/g, src);
+if (htmlFile) collect(/data-i18n(?:-[a-z-]+)?="([^"]+)"/g, fs.readFileSync(path.join(root, htmlFile), 'utf8'));
+collect(/\b(?:gameT|t|ewtvT)\(\s*['"]([^'"]+)['"]/g, src);
+collect(/gameI18nSetText\(\s*[^,]+,\s*['"]([^'"]+)['"]/g, src);
+collect(/gameI18nSetTitle\(\s*['"]([^'"]+)['"]/g, src);
+collect(/gameI18nToast\(\s*['"]([^'"]+)['"]/g, src);
+used.forEach((k) => { if (!allowed.has(k)) fail(file + ' uses unknown key: ' + k); });
+
+if (htmlFile) {
+    const html = fs.readFileSync(path.join(root, htmlFile), 'utf8');
+    const required = ['translations.js', 'game-translations.js', 'translator.js', 'game-i18n.js'];
+    const indices = required.map((name) => html.indexOf('js/' + name));
+    indices.forEach((idx, i) => {
+        if (idx === -1) fail(htmlFile + ' does not load ' + required[i]);
+    });
+    for (let i = 1; i < indices.length; i++) {
+        if (indices[i - 1] !== -1 && indices[i] !== -1 && indices[i - 1] > indices[i]) {
+            fail(htmlFile + ' loads ' + required[i] + ' before ' + required[i - 1]);
+        }
+    }
+}
+console.log('page keys: ' + pageKeys.size + ' | used: ' + used.size + ' | game en keys: ' + Object.keys(gameEn).length +
+    ' | ' + (ok ? 'ALL OK' : 'FAIL'));
 process.exit(ok ? 0 : 1);

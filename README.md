@@ -13,7 +13,7 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 ## 📋 Table of Contents
 
 - [Demo](#-demo)
-- [What's New](#-whats-new-v859)
+- [What's New](#-whats-new-v864)
 - [Features](#-features)
 - [Screenshots](#-screenshots)
 - [Tech Stack](#-tech-stack)
@@ -23,6 +23,12 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - [Sponsor](#-sponsor)
 - [Thanks](#-thanks)
 - [License](#-license)
+
+## ✨ What's New v8.6.4
+
+- Added ten curated open-source Web Games: Connect Four, Minesweeper, Fifteen Puzzle, Snake, Civis, Tetris, Solitaire, Reacteroids, Chinese Chess and Sudoku.
+- Each Web Game player page now shows its source repository, licence and CI upstream-check date.
+- The game catalogue now has 142 entries across 34 ROM JSON files, and the README version badge matches the application version.
 
 ## 🎬 Demo
 
@@ -124,7 +130,7 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 
 ### Dynamic ROM Loading
 - **JSON-based ROM catalogue**: ROM lists are stored in separate JSON files for easy maintenance
-- **Platform-specific loading**: Each platform has its own JSON file under `data/roms/` (31 catalogue files)
+- **Platform-specific loading**: Each platform has its own JSON file under `data/roms/` (34 catalogue files)
 - **Caching system**: Loaded ROM lists are cached for faster switching
 - **Search filter**: Filter ROMs by name in real-time
 
@@ -305,6 +311,7 @@ This project uses the following open source projects:
 - Text games (hot-linked embeds): [A Dark Room](https://github.com/doublespeakgames/adarkroom) (MPL-2.0), [Life Restart 人生重开模拟器](https://github.com/VickScarlet/remake) (MIT), [Candy Box 2](https://github.com/candybox2/candybox2.github.io) (GPL-3.0), [Antimatter Dimensions](https://github.com/IvarK/AntimatterDimensionsSourceCode) (MIT), [文字修仙 Xiuxian Cultivation](https://github.com/setube/vue-xiuxiangame) (CC BY-NC 4.0)
 - Puzzle games (hot-linked embeds): [Cube Composer](https://github.com/sharkdp/cube-composer) (MIT), [Hexapipes](https://github.com/gereleth/hexapipes) (MIT), [Mimstris](https://github.com/mimshwright/mimstris) (MIT), [Esviji](https://github.com/esviji/esviji) (MIT)
 - [Font Awesome](https://fontawesome.com/) - Icons
+- Curated web-games batch (hot-linked embeds, last CI upstream check 2026-12-01): [Connect Four](https://github.com/kenrick95/c4) (MIT), [Minesweeper](https://github.com/michaelbutler/minesweeper) (GPL-3.0), [Fifteen Puzzle](https://github.com/Kirilllive/Fifteen_puzzle_maker) (MIT), [Snake](https://github.com/ramazancetinkaya/snake-game) (MIT), [Civis](https://github.com/Venerons/civis) (GPL-3.0), [Tetris](https://github.com/Binaryify/vue-tetris) (MIT), [Solitaire](https://github.com/gcedo/react-solitaire) (MIT), [Reacteroids](https://github.com/chriz001/Reacteroids) (CC0-1.0), [Chinese Chess](https://github.com/itlwei/Chess) (MIT), [Sudoku](https://github.com/andreynering/sudoku) (MIT)
 - [Tamaweb](https://github.com/autosam/Tamaweb) - Virtual pet game (official static build hot-linked from autosam.github.io, CC BY-NC-SA 4.0)
 - [js-dos](https://js-dos.com/), [Ruffle](https://ruffle.rs/), [WASM-4](https://wasm4.org/), [v86](https://github.com/copy/v86) - Vendored game runtimes
 - [iptv-org/iptv](https://github.com/iptv-org/iptv), archive.org collections - Preset ROM/SWF sources

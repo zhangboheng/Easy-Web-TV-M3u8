@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <rect width="320" height="180" rx="18" fill="#0d2018"/>
+  <g fill="#f8f5e8" stroke="#1d6b4a" stroke-width="2">
+    <rect x="38" y="28" width="52" height="70" rx="6"/>
+    <rect x="100" y="28" width="52" height="70" rx="6"/>
+    <rect x="162" y="28" width="52" height="70" rx="6"/>
+    <rect x="224" y="28" width="52" height="70" rx="6"/>
+  </g>
+  <text x="64" y="78" text-anchor="middle" font-family="serif" font-size="30" font-weight="bold" fill="#c62828">A</text>
+  <text x="126" y="78" text-anchor="middle" font-family="serif" font-size="30" font-weight="bold" fill="#1d1d1d">K</text>
+  <text x="188" y="78" text-anchor="middle" font-family="serif" font-size="30" font-weight="bold" fill="#c62828">Q</text>
+  <text x="250" y="78" text-anchor="middle" font-family="serif" font-size="30" font-weight="bold" fill="#1d1d1d">J</text>
+  <text x="160" y="140" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#fff">SOLITAIRE</text>
+</svg>

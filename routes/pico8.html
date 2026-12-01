@@ -84,17 +84,17 @@
             </div>
             <div class="header-title">
                 <i class="fas fa-magic"></i>
-                <span id="pageTitle" data-i18n="pageTitle">PICO-8</span>
+                <span id="pageTitle" data-i18n="game_pico8_page_title">PICO-8</span>
             </div>
         </div>
         <div class="header-right">
             <div class="header-action-btn" id="fullscreenBtn" style="display: none;">
                 <i class="fas fa-expand"></i>
-                <span data-i18n="fullscreen">Fullscreen</span>
+                <span data-i18n="game_palm_fullscreen">Fullscreen</span>
             </div>
             <div class="header-action-btn" id="resetBtn" style="display: none;">
                 <i class="fas fa-redo"></i>
-                <span data-i18n="reset">Reset</span>
+                <span data-i18n="game_diablo_reset">Reset</span>
             </div>
         </div>
     </header>
@@ -107,23 +107,23 @@
             <div class="upload-tabs">
                 <div class="upload-tab active" id="tabPreset" data-tab="preset">
                     <i class="fas fa-star"></i>
-                    <span data-i18n="tabPreset">Featured Games</span>
+                    <span data-i18n="game_pico8_tab_preset">Featured Games</span>
                 </div>
                 <div class="upload-tab" id="tabUrl" data-tab="url">
                     <i class="fas fa-link"></i>
-                    <span data-i18n="tabUrl">Web Build URL</span>
+                    <span data-i18n="game_pico8_tab_url">Web Build URL</span>
                 </div>
                 <div class="upload-tab" id="tabFile" data-tab="file">
                     <i class="fas fa-file-upload"></i>
-                    <span data-i18n="tabFile">Local Build</span>
+                    <span data-i18n="game_pico8_tab_file">Local Build</span>
                 </div>
             </div>
 
             <!-- Preset Box -->
             <div class="search-box" id="presetBox">
                 <div class="upload-icon"><i class="fas fa-magic"></i></div>
-                <h2 class="upload-title" data-i18n="presetTitle">PICO-8 Web Games</h2>
-                <p class="upload-desc" data-i18n="presetDesc">Featured free PICO-8 games, played via each author's official web build. PICO-8 itself is a paid fantasy console by Lexaloffle and is not bundled here; buy it to export your own builds.</p>
+                <h2 class="upload-title" data-i18n="game_pico8_preset_title">PICO-8 Web Games</h2>
+                <p class="upload-desc" data-i18n="game_pico8_preset_desc">Featured free PICO-8 games, played via each author's official web build. PICO-8 itself is a paid fantasy console by Lexaloffle and is not bundled here; buy it to export your own builds.</p>
                 <div class="preset-list" id="presetList"></div>
             </div>
 
@@ -132,19 +132,19 @@
                 <div class="upload-icon">
                     <i class="fas fa-link"></i>
                 </div>
-                <h2 class="upload-title" data-i18n="urlTitle">Load a Web Build from URL</h2>
-                <p class="upload-desc" data-i18n="urlDesc">Enter the URL of an exported PICO-8 HTML build (index.html) or an itch.io game page</p>
+                <h2 class="upload-title" data-i18n="game_pico8_url_title">Load a Web Build from URL</h2>
+                <p class="upload-desc" data-i18n="game_pico8_url_desc">Enter the URL of an exported PICO-8 HTML build (index.html) or an itch.io game page</p>
                 <div class="url-input-group">
-                    <input type="url" class="url-input" id="buildUrlInput" placeholder="https://example.itch.io/my-game" data-i18n-placeholder="urlPlaceholder">
+                    <input type="url" class="url-input" id="buildUrlInput" placeholder="https://example.itch.io/my-game" data-i18n-placeholder="game_pico8_url_placeholder">
                     <button class="url-load-btn" id="urlLoadBtn">
                         <i class="fas fa-play"></i>
-                        <span data-i18n="loadBuild">Play Build</span>
+                        <span data-i18n="game_shared_load_build">Play Build</span>
                     </button>
                 </div>
                 <div class="url-load-error hidden" id="urlLoadError" role="alert"></div>
                 <p class="url-tip">
                     <i class="fas fa-info-circle"></i>
-                    <span data-i18n="urlTip">Tip: for an itch.io game page this resolves the official embed URL automatically.</span>
+                    <span data-i18n="game_pico8_url_tip">Tip: for an itch.io game page this resolves the official embed URL automatically.</span>
                 </p>
             </div>
 
@@ -153,16 +153,16 @@
                 <div class="upload-icon">
                     <i class="fas fa-gamepad"></i>
                 </div>
-                <h2 class="upload-title" data-i18n="uploadTitle">Play a Local Web Build</h2>
-                <p class="upload-desc" data-i18n="uploadDesc">Select the index.html of a PICO-8 HTML export you made with your own PICO-8 license</p>
+                <h2 class="upload-title" data-i18n="game_pico8_upload_title">Play a Local Web Build</h2>
+                <p class="upload-desc" data-i18n="game_pico8_upload_desc">Select the index.html of a PICO-8 HTML export you made with your own PICO-8 license</p>
                 <input type="file" class="upload-input" id="buildInput" accept=".html,.htm">
                 <button class="upload-btn" id="uploadBtn">
                     <i class="fas fa-file-upload"></i>
-                    <span data-i18n="uploadSelect">Select index.html</span>
+                    <span data-i18n="game_pico8_upload_select">Select index.html</span>
                 </button>
                 <p class="upload-desc" style="margin-top:14px;">
                     <i class="fas fa-info-circle"></i>
-                    <span data-i18n="uploadHint">PICO-8 is a paid fantasy console by Lexaloffle ($14.99). It is not bundled here - buy it to make and export your own games. Multi-file exports only work via the URL tab (hosted builds).</span>
+                    <span data-i18n="game_pico8_upload_hint">PICO-8 is a paid fantasy console by Lexaloffle ($14.99). It is not bundled here - buy it to make and export your own games. Multi-file exports only work via the URL tab (hosted builds).</span>
                 </p>
             </div>
 
@@ -171,22 +171,22 @@
                 <div class="instructions-header" id="instructionsHeader">
                     <h3 class="instructions-title">
                         <i class="fas fa-info-circle"></i>
-                        <span data-i18n="instructions">Instructions</span>
+                        <span data-i18n="game_palm_instructions">Instructions</span>
                     </h3>
                     <i class="fas fa-chevron-down instructions-toggle" id="instructionsToggle"></i>
                 </div>
                 <div class="instructions-content" id="instructionsContent">
                     <div class="instruction-card">
-                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="controlsTitle">Controls</span></h4>
+                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="game_palm_controls_title">Controls</span></h4>
                         <ul>
-                            <li><i class="fas fa-check"></i> <span data-i18n="controlsHint1">Arrow keys / WASD = D-pad, Z and X / C and V = O and X action buttons</span></li>
-                            <li><i class="fas fa-mouse"></i> <span data-i18n="controlsHint2">Click inside the game frame first so it captures the keyboard</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="game_pico8_controls_hint1">Arrow keys / WASD = D-pad, Z and X / C and V = O and X action buttons</span></li>
+                            <li><i class="fas fa-mouse"></i> <span data-i18n="game_pico8_controls_hint2">Click inside the game frame first so it captures the keyboard</span></li>
                         </ul>
                     </div>
                     <div class="instruction-card">
-                        <h4><i class="fas fa-bolt"></i> <span data-i18n="aboutTitle">About</span></h4>
+                        <h4><i class="fas fa-bolt"></i> <span data-i18n="game_pico8_about_title">About</span></h4>
                         <ul>
-                            <li><i class="fas fa-info-circle"></i> <span data-i18n="aboutHint">PICO-8: 128x128 pixels, 16 colours, P8 Lua, 32k carts - a fantasy console by Lexaloffle (paid, closed source)</span></li>
+                            <li><i class="fas fa-info-circle"></i> <span data-i18n="game_pico8_about_hint">PICO-8: 128x128 pixels, 16 colours, P8 Lua, 32k carts - a fantasy console by Lexaloffle (paid, closed source)</span></li>
                         </ul>
                     </div>
                 </div>
@@ -199,8 +199,8 @@
                 <div class="loading-overlay hidden" id="loadingOverlay">
                     <div class="loading-spinner"></div>
                     <div class="loading-text">
-                        <span data-i18n="loading">Loading game, please wait...</span>
-                        <small data-i18n="loadingTip">The web build streams from the author's host; first load can take a while</small>
+                        <span data-i18n="game_pico8_loading">Loading game, please wait...</span>
+                        <small data-i18n="game_pico8_loading_tip">The web build streams from the author's host; first load can take a while</small>
                     </div>
                 </div>
             </div>
@@ -214,6 +214,10 @@
     </div>
 
     <!-- PICO-8 page logic -->
+    <script src="../js/translations.js"></script>
+    <script src="../js/game-translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/game-i18n.js"></script>
     <script src="../js/hotlink-player.js"></script>
     <script src="../js/topico8.js"></script>
 </body>

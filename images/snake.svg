@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <rect width="320" height="180" rx="18" fill="#0b0b0b"/>
+  <path d="M40 126h32V94h38V62h42V94h38v32h38V62h32" fill="none" stroke="#51ff66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="254" cy="62" r="8" fill="#fff"/>
+  <text x="160" y="164" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#fff">SNAKE</text>
+</svg>

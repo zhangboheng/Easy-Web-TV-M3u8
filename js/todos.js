@@ -2,402 +2,10 @@
 // js-dos is selfhosted at vendor/js-dos (GPL-2.0, (c) Dmitry 'caiiiycuk' Svetlov - see vendor/js-dos/README.md).
 
 // Internationalization (same language set as emulatorjs.js)
-var i18n = {
-    zh: {
-        pageTitle: 'DOS 游戏',
-        reset: '重置',
-        instructions: '使用说明',
-        dosUploadTitle: '上传 DOS 游戏包',
-        dosUploadDesc: '拖拽 .zip DOS 游戏包到此处或点击选择',
-        dosSelect: '选择 ZIP 文件',
-        dosHint: 'DOS 游戏在内置 DOS 环境中运行，点击画面后开始捕获键盘输入',
-        dosLoading: '正在加载 DOS 环境，请稍候...',
-        dosLoadingTip: '首次启动需下载约 2.5MB 组件，可能需要一些时间',
-        dosPlaying: '正在播放：',
-        dosInvalid: '请选择 .zip 或 .jsdos 文件',
-        dosLoadError: 'DOS 播放器加载失败',
-        dosControlsTitle: '操作方式',
-        dosReleaseKeys: '按 Shift+Esc（或使用顶部工具栏）释放键盘和鼠标',
-        dosFullscreen: '全屏',
-        dosFullscreenDesc: '使用画面顶部工具栏中的全屏按钮',
-        exitFullscreen: '按 ESC 退出全屏',
-        dosSoundTitle: '声音与附加功能',
-        dosSoundDesc: '将鼠标悬停在画面顶部调出工具栏，可调节音量、存档/读档和打开虚拟键盘',
-        tabFile: '文件上传',
-        tabUrl: 'URL 输入',
-        tabSearch: '搜索 DOS',
-        urlTitle: '从 URL 加载 DOS 游戏',
-        urlDesc: '输入 .zip 游戏包的直接链接地址',
-        urlPlaceholder: 'https://example.com/game.zip',
-        loadRom: '加载游戏',
-        urlTip: '提示：请输入 .zip 游戏包的直接下载链接。多软盘或需安装的游戏可能需要在 DOS 内额外配置。',
-        urlLoading: '正在从 URL 下载游戏包...',
-        urlInvalid: '请输入有效的 URL 地址',
-        urlFetchFailed: '下载游戏包失败，请检查 URL 是否正确。',
-        urlFetchError: '网络错误，无法下载游戏包。',
-        urlPreset: '预设 DOS 游戏：',
-        searchTitle: '搜索 DOS 游戏',
-        searchDesc: '在 archive.org 中搜索经典 MS-DOS 游戏',
-        searchPlaceholder: '输入游戏名称，例如 Prince of Persia',
-        search: '搜索',
-        searchDisclaimer: '结果来自 archive.org（softwarelibrary_msdos_games 收藏），部分游戏可能需要在 DOS 内进行键盘操作配置。',
-        searchLoading: '正在搜索...',
-        searchFailed: '搜索失败，请稍后再试。',
-        searchNoResults: '未找到匹配的游戏。',
-        searchDownloading: '正在下载：',
-        searchDownloadFailed: '下载失败，请重试。',
-        searchManualDownload: '手动下载',
-        searchManualTip: '下载失败，请点击上方链接手动下载，然后用文件上传加载游戏包。'
-    },
-    en: {
-        pageTitle: 'DOS Player',
-        reset: 'Reset',
-        instructions: 'Instructions',
-        dosUploadTitle: 'Upload DOS Game',
-        dosUploadDesc: 'Drag and drop a .zip DOS game here or click to select',
-        dosSelect: 'Select ZIP File',
-        dosHint: 'DOS games run inside a built-in DOS environment. Keyboard input is captured after you click the screen.',
-        dosLoading: 'Loading DOS environment, please wait...',
-        dosLoadingTip: 'The first launch downloads ~2.5MB of components and may take a while',
-        dosPlaying: 'Now playing: ',
-        dosInvalid: 'Please select a .zip or .jsdos file',
-        dosLoadError: 'Failed to load the DOS player',
-        dosControlsTitle: 'Controls',
-        dosReleaseKeys: 'Press Shift+Esc (or use the toolbar) to release the keyboard and mouse',
-        dosFullscreen: 'Fullscreen',
-        dosFullscreenDesc: 'Use the fullscreen button in the player toolbar at the top',
-        exitFullscreen: 'Press ESC to exit fullscreen',
-        dosSoundTitle: 'Sound & Extras',
-        dosSoundDesc: 'Hover the top of the screen for the toolbar: volume, save/load and the virtual keyboard',
-        tabFile: 'File Upload',
-        tabUrl: 'URL Input',
-        tabSearch: 'Search DOS',
-        urlTitle: 'Load DOS game from URL',
-        urlDesc: 'Enter the direct URL of a .zip game package to load',
-        urlPlaceholder: 'https://example.com/game.zip',
-        loadRom: 'Load Game',
-        urlTip: 'Tip: Enter a direct link to a .zip package. Multi-disk or install-based games may need extra setup inside DOS.',
-        urlLoading: 'Downloading game package from URL...',
-        urlInvalid: 'Please enter a valid URL',
-        urlFetchFailed: 'Failed to download the game package. Please check the URL.',
-        urlFetchError: 'Network error, unable to download the game package.',
-        urlPreset: 'Preset DOS games:',
-        searchTitle: 'Search DOS Games',
-        searchDesc: 'Search archive.org for classic MS-DOS games',
-        searchPlaceholder: 'Enter game name, e.g. Prince of Persia',
-        search: 'Search',
-        searchDisclaimer: 'Results from archive.org (softwarelibrary_msdos_games). Some games may need keyboard-heavy setup inside DOS.',
-        searchLoading: 'Searching...',
-        searchFailed: 'Search failed. Please try again later.',
-        searchNoResults: 'No matching games found.',
-        searchDownloading: 'Downloading:',
-        searchDownloadFailed: 'Download failed. Please try again.',
-        searchManualDownload: 'Manual download',
-        searchManualTip: 'Download failed. Click the link above to download manually, then use File Upload to load the package.'
-    },
-    ja: {
-        pageTitle: 'DOS プレイヤー',
-        reset: 'リセット',
-        instructions: '使い方',
-        dosUploadTitle: 'DOS ゲームをアップロード',
-        dosUploadDesc: '.zip の DOS ゲームをここにドラッグ＆ドロップ、またはクリックして選択',
-        dosSelect: 'ZIP ファイルを選択',
-        dosHint: 'DOS ゲームは内蔵の DOS 環境で動作します。画面をクリックするとキーボード入力がキャプチャされます。',
-        dosLoading: 'DOS 環境を読み込み中...',
-        dosLoadingTip: '初回は約 2.5MB のコンポーネントをダウンロードするため時間がかかることがあります',
-        dosPlaying: '再生中：',
-        dosInvalid: '.zip または .jsdos ファイルを選択してください',
-        dosLoadError: 'DOS プレイヤーの読み込みに失敗しました',
-        dosControlsTitle: '操作方法',
-        dosReleaseKeys: 'Shift+Esc（またはツールバー）でキーボードとマウスのキャプチャを解除',
-        dosFullscreen: '全画面',
-        dosFullscreenDesc: '画面上部ツールバーの全画面ボタンを使用',
-        exitFullscreen: 'ESC キーで全画面を解除',
-        dosSoundTitle: 'サウンドとその他',
-        dosSoundDesc: '画面上部にカーソルを合わせるとツールバーが表示されます：音量、セーブ/ロード、仮想キーボード',
-        tabFile: 'ファイルアップロード',
-        tabUrl: 'URL入力',
-        tabSearch: 'DOS検索',
-        urlTitle: 'URLからDOSゲームを読み込む',
-        urlDesc: '.zip ゲームパッケージの直接URLを入力',
-        urlPlaceholder: 'https://example.com/game.zip',
-        loadRom: 'ゲームを読み込む',
-        urlTip: 'ヒント：.zip パッケージの直接ダウンロードリンクを入力してください。マルチディスクやインストールが必要なゲームは DOS 内で追加設定が必要な場合があります。',
-        urlLoading: 'URLからゲームパッケージをダウンロード中...',
-        urlInvalid: '有効なURLを入力してください',
-        urlFetchFailed: 'ゲームパッケージのダウンロードに失敗しました。URLを確認してください。',
-        urlFetchError: 'ネットワークエラー、ゲームパッケージをダウンロードできません。',
-        urlPreset: 'DOSゲームプリセット：',
-        searchTitle: 'DOSゲーム検索',
-        searchDesc: 'archive.orgでクラシックMS-DOSゲームを検索',
-        searchPlaceholder: 'ゲーム名を入力（例：Prince of Persia）',
-        search: '検索',
-        searchDisclaimer: 'archive.org（softwarelibrary_msdos_games）の検索結果です。一部のゲームは DOS 内でキーボード操作の設定が必要な場合があります。',
-        searchLoading: '検索中...',
-        searchFailed: '検索に失敗しました。後でもう一度お試しください。',
-        searchNoResults: '一致するゲームが見つかりませんでした。',
-        searchDownloading: 'ダウンロード中：',
-        searchDownloadFailed: 'ダウンロードに失敗しました。',
-        searchManualDownload: '手動ダウンロード',
-        searchManualTip: 'ダウンロードに失敗しました。上のリンクをクリックして手動でダウンロードし、ファイルアップロードで読み込んでください。'
-    },
-    ko: {
-        pageTitle: 'DOS 플레이어',
-        reset: '재설정',
-        instructions: '사용 방법',
-        dosUploadTitle: 'DOS 게임 업로드',
-        dosUploadDesc: '.zip DOS 게임을 여기로 드래그하거나 클릭하여 선택',
-        dosSelect: 'ZIP 파일 선택',
-        dosHint: 'DOS 게임은 내장 DOS 환경에서 실행됩니다. 화면을 클릭하면 키보드 입력이 캡처됩니다.',
-        dosLoading: 'DOS 환경을 불러오는 중...',
-        dosLoadingTip: '첫 실행 시 약 2.5MB의 구성 요소를 다운로드하므로 시간이 걸릴 수 있습니다',
-        dosPlaying: '재생 중: ',
-        dosInvalid: '.zip 또는 .jsdos 파일을 선택하세요',
-        dosLoadError: 'DOS 플레이어를 불러오지 못했습니다',
-        dosControlsTitle: '조작 방법',
-        dosReleaseKeys: 'Shift+Esc(또는 툴바)로 키보드와 마우스 캡처 해제',
-        dosFullscreen: '전체 화면',
-        dosFullscreenDesc: '화면 상단 툴바의 전체 화면 버튼 사용',
-        exitFullscreen: 'ESC 키로 전체 화면 종료',
-        dosSoundTitle: '소리 및 기타',
-        dosSoundDesc: '화면 상단에 마우스를 올리면 툴바가 나타납니다: 음량, 저장/불러오기, 가상 키보드',
-        tabFile: '파일 업로드',
-        tabUrl: 'URL 입력',
-        tabSearch: 'DOS 검색',
-        urlTitle: 'URL에서 DOS 게임 로드',
-        urlDesc: '.zip 게임 패키지의 직접 URL을 입력',
-        urlPlaceholder: 'https://example.com/game.zip',
-        loadRom: '게임 로드',
-        urlTip: '팁: .zip 패키지의 직접 다운로드 링크를 입력하세요. 멀티 디스크나 설치형 게임은 DOS 내에서 추가 설정이 필요할 수 있습니다.',
-        urlLoading: 'URL에서 게임 패키지 다운로드 중...',
-        urlInvalid: '유효한 URL을 입력하세요',
-        urlFetchFailed: '게임 패키지 다운로드 실패. URL을 확인하세요.',
-        urlFetchError: '네트워크 오류, 게임 패키지를 다운로드할 수 없습니다.',
-        urlPreset: 'DOS 게임 프리셋:',
-        searchTitle: 'DOS 게임 검색',
-        searchDesc: 'archive.org에서 클래식 MS-DOS 게임 검색',
-        searchPlaceholder: '게임 이름 입력 (예: Prince of Persia)',
-        search: '검색',
-        searchDisclaimer: 'archive.org(softwarelibrary_msdos_games) 검색 결과입니다. 일부 게임은 DOS 내에서 키보드 설정이 필요할 수 있습니다.',
-        searchLoading: '검색 중...',
-        searchFailed: '검색 실패. 나중에 다시 시도하세요.',
-        searchNoResults: '일치하는 게임을 찾을 수 없습니다.',
-        searchDownloading: '다운로드 중:',
-        searchDownloadFailed: '다운로드 실패. 다시 시도하세요.',
-        searchManualDownload: '수동 다운로드',
-        searchManualTip: '다운로드 실패. 위 링크를 클릭하여 수동으로 다운로드한 후 파일 업로드로 로드하세요.'
-    },
-    fr: {
-        pageTitle: 'Lecteur DOS',
-        reset: 'Réinitialiser',
-        instructions: 'Instructions',
-        dosUploadTitle: 'Téléverser un jeu DOS',
-        dosUploadDesc: 'Glissez-déposez un jeu DOS .zip ici ou cliquez pour sélectionner',
-        dosSelect: 'Sélectionner un fichier ZIP',
-        dosHint: 'Les jeux DOS s\'exécutent dans un environnement DOS intégré. Le clavier est capturé après un clic sur l\'écran.',
-        dosLoading: 'Chargement de l\'environnement DOS, veuillez patienter...',
-        dosLoadingTip: 'Le premier lancement télécharge environ 2,5 Mo de composants, cela peut prendre du temps',
-        dosPlaying: 'Lecture en cours : ',
-        dosInvalid: 'Veuillez sélectionner un fichier .zip ou .jsdos',
-        dosLoadError: 'Échec du chargement du lecteur DOS',
-        dosControlsTitle: 'Commandes',
-        dosReleaseKeys: 'Appuyez sur Maj+Échap (ou utilisez la barre d\'outils) pour libérer le clavier et la souris',
-        dosFullscreen: 'Plein écran',
-        dosFullscreenDesc: 'Utilisez le bouton plein écran dans la barre d\'outils en haut de l\'écran',
-        exitFullscreen: 'Appuyez sur ÉCHAP pour quitter le plein écran',
-        dosSoundTitle: 'Son et extras',
-        dosSoundDesc: 'Survolez le haut de l\'écran pour la barre d\'outils : volume, sauvegarde/chargement et clavier virtuel',
-        tabFile: 'Fichier',
-        tabUrl: 'URL',
-        tabSearch: 'Recherche DOS',
-        urlTitle: 'Charger un jeu DOS depuis une URL',
-        urlDesc: 'Entrez l\'URL directe d\'un paquet de jeu .zip',
-        urlPlaceholder: 'https://example.com/game.zip',
-        loadRom: 'Charger le jeu',
-        urlTip: 'Astuce : entrez un lien direct vers le paquet .zip. Les jeux multi-disquettes ou avec installation peuvent nécessiter une configuration dans DOS.',
-        urlLoading: 'Téléchargement du paquet depuis l\'URL...',
-        urlInvalid: 'Veuillez entrer une URL valide',
-        urlFetchFailed: 'Échec du téléchargement du paquet. Vérifiez l\'URL.',
-        urlFetchError: 'Erreur réseau, impossible de télécharger le paquet.',
-        urlPreset: 'Jeux DOS prédéfinis :',
-        searchTitle: 'Rechercher des jeux DOS',
-        searchDesc: 'Rechercher des jeux MS-DOS classiques sur archive.org',
-        searchPlaceholder: 'Entrez le nom du jeu, ex : Prince of Persia',
-        search: 'Rechercher',
-        searchDisclaimer: 'Résultats de archive.org (softwarelibrary_msdos_games). Certains jeux peuvent nécessiter une configuration clavier dans DOS.',
-        searchLoading: 'Recherche...',
-        searchFailed: 'Recherche échouée. Réessayez plus tard.',
-        searchNoResults: 'Aucun jeu correspondant trouvé.',
-        searchDownloading: 'Téléchargement : ',
-        searchDownloadFailed: 'Échec du téléchargement. Réessayez.',
-        searchManualDownload: 'Téléchargement manuel',
-        searchManualTip: 'Échec du téléchargement. Cliquez sur le lien ci-dessus pour télécharger manuellement, puis utilisez le téléversement de fichier pour charger le paquet.'
-    },
-    de: {
-        pageTitle: 'DOS-Player',
-        reset: 'Zurücksetzen',
-        instructions: 'Anleitung',
-        dosUploadTitle: 'DOS-Spiel hochladen',
-        dosUploadDesc: '.zip-DOS-Spiel hierher ziehen oder klicken zum Auswählen',
-        dosSelect: 'ZIP-Datei auswählen',
-        dosHint: 'DOS-Spiele laufen in einer eingebauten DOS-Umgebung. Die Tastatureingabe wird nach einem Klick auf den Bildschirm erfasst.',
-        dosLoading: 'DOS-Umgebung wird geladen, bitte warten...',
-        dosLoadingTip: 'Beim ersten Start werden ca. 2,5 MB Komponenten heruntergeladen, das kann dauern',
-        dosPlaying: 'Wird abgespielt: ',
-        dosInvalid: 'Bitte eine .zip- oder .jsdos-Datei auswählen',
-        dosLoadError: 'DOS-Player konnte nicht geladen werden',
-        dosControlsTitle: 'Steuerung',
-        dosReleaseKeys: 'Umschalt+Esc drücken (oder die Symbolleiste verwenden), um Tastatur und Maus freizugeben',
-        dosFullscreen: 'Vollbild',
-        dosFullscreenDesc: 'Verwenden Sie die Vollbild-Schaltfläche in der Symbolleiste oben',
-        exitFullscreen: 'ESC drücken, um den Vollbildmodus zu verlassen',
-        dosSoundTitle: 'Ton & Extras',
-        dosSoundDesc: 'Fahren Sie mit der Maus über den oberen Bildschirmrand für die Symbolleiste: Lautstärke, Speichern/Laden und virtuelle Tastatur',
-        tabFile: 'Datei',
-        tabUrl: 'URL',
-        tabSearch: 'DOS suchen',
-        urlTitle: 'DOS-Spiel von URL laden',
-        urlDesc: 'Geben Sie die direkte URL eines .zip-Spielpakets ein',
-        urlPlaceholder: 'https://example.com/game.zip',
-        loadRom: 'Spiel laden',
-        urlTip: 'Tipp: Geben Sie einen direkten Link zum .zip-Paket ein. Multi-Disk- oder Installations-Spiele benötigen evtl. zusätzliche Einrichtung in DOS.',
-        urlLoading: 'Spielpaket wird von URL heruntergeladen...',
-        urlInvalid: 'Bitte geben Sie eine gültige URL ein',
-        urlFetchFailed: 'Spielpaket-Download fehlgeschlagen. Bitte URL prüfen.',
-        urlFetchError: 'Netzwerkfehler, Spielpaket kann nicht heruntergeladen werden.',
-        urlPreset: 'DOS-Spiel-Vorlagen:',
-        searchTitle: 'DOS-Spiele suchen',
-        searchDesc: 'Durchsuchen Sie archive.org nach klassischen MS-DOS-Spielen',
-        searchPlaceholder: 'Spielnamen eingeben, z.B. Prince of Persia',
-        search: 'Suchen',
-        searchDisclaimer: 'Ergebnisse von archive.org (softwarelibrary_msdos_games). Einige Spiele benötigen evtl. aufwendige Tastatur-Einrichtung in DOS.',
-        searchLoading: 'Suche läuft...',
-        searchFailed: 'Suche fehlgeschlagen. Bitte versuchen Sie es später.',
-        searchNoResults: 'Keine passenden Spiele gefunden.',
-        searchDownloading: 'Herunterladen:',
-        searchDownloadFailed: 'Download fehlgeschlagen. Bitte versuchen Sie es erneut.',
-        searchManualDownload: 'Manueller Download',
-        searchManualTip: 'Download fehlgeschlagen. Klicken Sie auf den Link oben zum manuellen Download, dann laden Sie das Paket über Datei-Upload.'
-    },
-    es: {
-        pageTitle: 'Reproductor DOS',
-        reset: 'Restablecer',
-        instructions: 'Instrucciones',
-        dosUploadTitle: 'Subir juego DOS',
-        dosUploadDesc: 'Arrastra un juego DOS .zip aquí o haz clic para seleccionar',
-        dosSelect: 'Seleccionar archivo ZIP',
-        dosHint: 'Los juegos DOS se ejecutan en un entorno DOS integrado. El teclado se captura tras hacer clic en la pantalla.',
-        dosLoading: 'Cargando el entorno DOS, espera...',
-        dosLoadingTip: 'El primer inicio descarga ~2,5 MB de componentes, puede tardar un rato',
-        dosPlaying: 'Reproduciendo: ',
-        dosInvalid: 'Selecciona un archivo .zip o .jsdos',
-        dosLoadError: 'No se pudo cargar el reproductor DOS',
-        dosControlsTitle: 'Controles',
-        dosReleaseKeys: 'Pulsa Mayús+Esc (o usa la barra de herramientas) para liberar el teclado y el ratón',
-        dosFullscreen: 'Pantalla completa',
-        dosFullscreenDesc: 'Usa el botón de pantalla completa en la barra de herramientas superior',
-        exitFullscreen: 'Pulsa ESC para salir de pantalla completa',
-        dosSoundTitle: 'Sonido y extras',
-        dosSoundDesc: 'Pasa el ratón por la parte superior para la barra de herramientas: volumen, guardar/cargar y teclado virtual',
-        tabFile: 'Archivo',
-        tabUrl: 'URL',
-        tabSearch: 'Buscar DOS',
-        urlTitle: 'Cargar juego DOS desde URL',
-        urlDesc: 'Ingrese la URL directa de un paquete de juego .zip',
-        urlPlaceholder: 'https://example.com/game.zip',
-        loadRom: 'Cargar juego',
-        urlTip: 'Consejo: Ingrese un enlace directo al paquete .zip. Los juegos multi-disco o con instalación pueden necesitar configuración dentro de DOS.',
-        urlLoading: 'Descargando paquete desde URL...',
-        urlInvalid: 'Por favor, ingrese una URL válida',
-        urlFetchFailed: 'Error al descargar el paquete. Verifique la URL.',
-        urlFetchError: 'Error de red, no se puede descargar el paquete.',
-        urlPreset: 'Juegos DOS predefinidos:',
-        searchTitle: 'Buscar juegos DOS',
-        searchDesc: 'Buscar juegos MS-DOS clásicos en archive.org',
-        searchPlaceholder: 'Ingrese el nombre del juego, ej: Prince of Persia',
-        search: 'Buscar',
-        searchDisclaimer: 'Resultados de archive.org (softwarelibrary_msdos_games). Algunos juegos pueden necesitar configuración de teclado dentro de DOS.',
-        searchLoading: 'Buscando...',
-        searchFailed: 'Búsqueda fallida. Inténtelo de nuevo.',
-        searchNoResults: 'No se encontraron juegos coincidentes.',
-        searchDownloading: 'Descargando:',
-        searchDownloadFailed: 'Descarga fallida. Inténtelo de nuevo.',
-        searchManualDownload: 'Descarga manual',
-        searchManualTip: 'Descarga fallida. Haga clic en el enlace de arriba para descargar manualmente, luego use la carga de archivos para cargar el paquete.'
-    },
-    ru: {
-        pageTitle: 'DOS-плеер',
-        reset: 'Сброс',
-        instructions: 'Инструкция',
-        dosUploadTitle: 'Загрузить DOS-игру',
-        dosUploadDesc: 'Перетащите DOS-игру .zip сюда или нажмите для выбора',
-        dosSelect: 'Выбрать ZIP-файл',
-        dosHint: 'DOS-игры работают во встроенной DOS-среде. Клавиатура захватывается после клика по экрану.',
-        dosLoading: 'Загрузка DOS-среды, подождите...',
-        dosLoadingTip: 'При первом запуске загружается около 2,5 МБ компонентов, это может занять время',
-        dosPlaying: 'Воспроизводится: ',
-        dosInvalid: 'Выберите файл .zip или .jsdos',
-        dosLoadError: 'Не удалось загрузить DOS-плеер',
-        dosControlsTitle: 'Управление',
-        dosReleaseKeys: 'Нажмите Shift+Esc (или используйте панель инструментов), чтобы освободить клавиатуру и мышь',
-        dosFullscreen: 'Полный экран',
-        dosFullscreenDesc: 'Используйте кнопку полного экрана на панели инструментов сверху',
-        exitFullscreen: 'Нажмите ESC, чтобы выйти из полного экрана',
-        dosSoundTitle: 'Звук и дополнения',
-        dosSoundDesc: 'Наведите курсор на верх экрана для панели инструментов: громкость, сохранение/загрузка и виртуальная клавиатура',
-        tabFile: 'Файл',
-        tabUrl: 'URL',
-        tabSearch: 'Поиск DOS',
-        urlTitle: 'Загрузить DOS-игру по URL',
-        urlDesc: 'Введите прямой URL пакета игры .zip',
-        urlPlaceholder: 'https://example.com/game.zip',
-        loadRom: 'Загрузить игру',
-        urlTip: 'Совет: введите прямую ссылку на пакет .zip. Многодисковым или устанавливаемым играм может понадобиться настройка внутри DOS.',
-        urlLoading: 'Загрузка пакета по URL...',
-        urlInvalid: 'Пожалуйста, введите корректный URL',
-        urlFetchFailed: 'Ошибка загрузки пакета. Проверьте URL.',
-        urlFetchError: 'Сетевая ошибка, невозможно загрузить пакет.',
-        urlPreset: 'Предустановленные DOS-игры:',
-        searchTitle: 'Поиск DOS-игр',
-        searchDesc: 'Поиск классических игр MS-DOS на archive.org',
-        searchPlaceholder: 'Введите название игры, например: Prince of Persia',
-        search: 'Поиск',
-        searchDisclaimer: 'Результаты с archive.org (softwarelibrary_msdos_games). Некоторым играм может понадобиться настройка клавиатуры внутри DOS.',
-        searchLoading: 'Поиск...',
-        searchFailed: 'Поиск не удался. Попробуйте позже.',
-        searchNoResults: 'Подходящих игр не найдено.',
-        searchDownloading: 'Загрузка:',
-        searchDownloadFailed: 'Загрузка не удалась. Попробуйте снова.',
-        searchManualDownload: 'Ручная загрузка',
-        searchManualTip: 'Загрузка не удалась. Нажмите на ссылку выше, чтобы загрузить вручную, затем используйте загрузку файла для загрузки пакета.'
-    }
-};
 
 // Get current language (same mechanism as emulatorjs.js)
-function getLang() {
-    var lang = localStorage.getItem('languages') || 'en';
-    return i18n[lang] ? lang : 'en';
-}
-
 // Get translated text
-function t(key) {
-    var lang = getLang();
-    return i18n[lang][key] || i18n['en'][key] || key;
-}
-
 // Apply translations
-function applyTranslations() {
-    document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n');
-        el.textContent = t(key);
-    });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n-placeholder');
-        el.setAttribute('placeholder', t(key));
-    });
-    document.documentElement.lang = getLang() === 'zh' ? 'zh-CN' : getLang();
-}
-
 // Toast
 var toastTimer = null;
 function showToast(message) {
@@ -440,7 +48,7 @@ function startDos(objectUrl, name) {
     }
 
     if (!window.Dos || typeof window.Dos !== 'function') {
-        showToast(t('dosLoadError'));
+        showToast(t('game_shared_dos_load_error'));
         console.error('js-dos (window.Dos) is not available');
         return;
     }
@@ -476,18 +84,18 @@ function startDos(objectUrl, name) {
         // just a short "environment is starting" hint.
         if (overlayTimer) clearTimeout(overlayTimer);
         overlayTimer = setTimeout(function() { setOverlay(false); }, 3000);
-        showToast(t('dosPlaying') + name);
+        showToast(t('game_shared_dos_playing') + name);
     } catch (err) {
         console.error('js-dos start failed:', err);
         setOverlay(false);
-        showToast(t('dosLoadError'));
+        showToast(t('game_shared_dos_load_error'));
     }
 }
 
 // Load a local DOS package (file upload / drag & drop)
 function playDos(file) {
     if (!/\.(zip|jsdos)$/i.test(file.name)) {
-        showToast(t('dosInvalid'));
+        showToast(t('game_shared_dos_invalid'));
         return;
     }
     processDosBlob(file, file.name);
@@ -987,7 +595,7 @@ function tryFetchWithProxy(originalUrl, proxyIndex, filename, onFinalError, dire
                 if (typeof onFinalError === 'function') {
                     onFinalError(originalUrl, filename);
                 } else {
-                    showToast(t('urlFetchError'));
+                    showToast(t('game_dos_url_fetch_error'));
                 }
             }
         });
@@ -996,14 +604,14 @@ function tryFetchWithProxy(originalUrl, proxyIndex, filename, onFinalError, dire
 // Handle a package from a user-provided URL
 function handleDosFromUrl(url) {
     if (!url || (!url.startsWith('http://') && !url.startsWith('https://'))) {
-        showToast(t('urlInvalid'));
+        showToast(t('game_shared_url_invalid'));
         return;
     }
 
     var urlLoadBtn = document.getElementById('urlLoadBtn');
     urlLoadBtn.disabled = true;
     clearUrlError();
-    showToast(t('urlLoading'));
+    showToast(t('game_dos_url_loading'));
 
     var filename = url.split('/').pop().split('?')[0] || 'game.zip';
 
@@ -1016,7 +624,7 @@ function handleDosFromUrl(url) {
         }
         tryFetchWithProxy(url, 0, filename, function(finalUrl, finalFilename) {
             showUrlManualDownload(finalUrl, finalFilename);
-            showToast(t('urlFetchError'));
+            showToast(t('game_dos_url_fetch_error'));
         });
     });
 }
@@ -1035,11 +643,11 @@ function escapeHtml(s) {
 function showUrlManualDownload(url, filename) {
     var el = document.getElementById('urlLoadError');
     if (!el) return;
-    el.innerHTML = "<div class='search-error'>" + t('urlFetchFailed') + "</div>" +
+    el.innerHTML = "<div class='search-error'>" + t('game_dos_url_fetch_failed') + "</div>" +
         "<div class='search-manual'>" +
         "<a href='" + escapeHtml(url) + "' download target='_blank' rel='noopener' class='search-manual-link'>" +
-        "<i class='fas fa-download'></i> " + t('searchManualDownload') + ": " + escapeHtml(filename) + "</a>" +
-        "<p class='search-manual-tip'>" + t('searchManualTip') + "</p>" +
+        "<i class='fas fa-download'></i> " + t('game_shared_search_manual_download') + ": " + escapeHtml(filename) + "</a>" +
+        "<p class='search-manual-tip'>" + t('game_dos_search_manual_tip') + "</p>" +
         "</div>";
     el.classList.remove('hidden');
 }
@@ -1052,12 +660,12 @@ function clearUrlError() {
 // Search archive.org for MS-DOS games (collection-scoped)
 function searchDos(query) {
     if (!query || query.trim().length < 2) {
-        showToast(t('searchNoResults'));
+        showToast(t('game_shared_search_no_results'));
         return;
     }
 
     var resultsDiv = document.getElementById('searchResults');
-    resultsDiv.innerHTML = '<div class="search-loading">' + t('searchLoading') + '</div>';
+    resultsDiv.innerHTML = '<div class="search-loading">' + t('game_dos_search_loading') + '</div>';
 
     var searchBtn = document.getElementById('romSearchBtn');
     searchBtn.disabled = true;
@@ -1070,7 +678,7 @@ function searchDos(query) {
         .catch(function(err) {
             searchBtn.disabled = false;
             console.error('Archive.org search failed:', err);
-            resultsDiv.innerHTML = '<div class="search-error">' + t('searchFailed') + '</div>';
+            resultsDiv.innerHTML = '<div class="search-error">' + t('game_dos_search_failed') + '</div>';
         });
 }
 
@@ -1143,7 +751,7 @@ function renderSearchResults(data) {
     docs = docs.filter(function(doc) { return !doc.is_dark; });
 
     if (docs.length === 0) {
-        resultsDiv.innerHTML = '<div class="search-empty">' + t('searchNoResults') + '</div>';
+        resultsDiv.innerHTML = '<div class="search-empty">' + t('game_shared_search_no_results') + '</div>';
         return;
     }
 
@@ -1175,7 +783,7 @@ function renderSearchResults(data) {
 // Select a search result and get its .zip files
 function selectSearchResult(identifier, title) {
     var resultsDiv = document.getElementById('searchResults');
-    resultsDiv.innerHTML = '<div class="search-loading">' + t('searchDownloading') + ' ' + escapeHtml(title) + '</div>';
+    resultsDiv.innerHTML = '<div class="search-loading">' + t('game_dos_search_downloading') + ' ' + escapeHtml(title) + '</div>';
 
     var metaUrl = 'https://archive.org/metadata/' + encodeURIComponent(identifier);
 
@@ -1183,7 +791,7 @@ function selectSearchResult(identifier, title) {
         .then(function(meta) {
             var zipFile = findDosFile(meta);
             if (!zipFile) {
-                resultsDiv.innerHTML = '<div class="search-error">' + t('searchNoResults') + '</div>';
+                resultsDiv.innerHTML = '<div class="search-error">' + t('game_shared_search_no_results') + '</div>';
                 return;
             }
             var downloadUrl = 'https://archive.org/download/' + encodeURIComponent(identifier) + '/' + encodeURIComponent(zipFile.name);
@@ -1191,7 +799,7 @@ function selectSearchResult(identifier, title) {
         })
         .catch(function(err) {
             console.error('Metadata fetch failed:', err);
-            resultsDiv.innerHTML = '<div class="search-error">' + t('searchDownloadFailed') + '</div>';
+            resultsDiv.innerHTML = '<div class="search-error">' + t('game_dos_search_download_failed') + '</div>';
         });
 }
 
@@ -1217,7 +825,7 @@ function findDosFile(meta) {
 // Download package and load it
 function downloadAndLoadDos(url, filename) {
     var resultsDiv = document.getElementById('searchResults');
-    resultsDiv.innerHTML = '<div class="search-loading">' + t('searchDownloading') + ' ' + escapeHtml(filename) + '</div>';
+    resultsDiv.innerHTML = '<div class="search-loading">' + t('game_dos_search_downloading') + ' ' + escapeHtml(filename) + '</div>';
 
     cacheGetRom(url).then(function(cachedBlob) {
         if (cachedBlob && cachedBlob.size > 0) {
@@ -1234,10 +842,10 @@ function downloadAndLoadDos(url, filename) {
 // Show manual download link in the search results when auto-download fails
 function showManualDownload(url, filename) {
     var resultsDiv = document.getElementById('searchResults');
-    resultsDiv.innerHTML = "<div class='search-error'>" + t("searchDownloadFailed") + "</div>" +
+    resultsDiv.innerHTML = "<div class='search-error'>" + t("game_dos_search_download_failed") + "</div>" +
         "<div class='search-manual'>" +
-            "<a href='" + escapeHtml(url) + "' download target='_blank' rel='noopener' class='search-manual-link'>" + t("searchManualDownload") + ": " + escapeHtml(filename) + "</a>" +
-            "<p class='search-manual-tip'>" + t("searchManualTip") + "</p>" +
+            "<a href='" + escapeHtml(url) + "' download target='_blank' rel='noopener' class='search-manual-link'>" + t("game_shared_search_manual_download") + ": " + escapeHtml(filename) + "</a>" +
+            "<p class='search-manual-tip'>" + t("game_dos_search_manual_tip") + "</p>" +
         "</div>";
 }
 

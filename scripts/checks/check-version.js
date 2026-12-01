@@ -28,6 +28,25 @@ expect('sw.js CACHE_NAME', (read('sw.js').match(/CACHE_NAME = 'easy-web-tv-v([^'
 expect('js/index.js @version', (read('js/index.js').match(/@version ([0-9.]+)/) || [])[1]);
 expect('js/index.js backup fallback', (read('js/index.js').match(/window\.EWTV_VERSION \|\| '([0-9.]+)'/) || [])[1]);
 
+// P0 docs contract: the visible version navigation and catalogue counters must
+// describe the repository that is actually being shipped. These are derived from
+// js/version.js so the next bump never needs edits here.
+const readmeSource = read('README.md');
+const whatsNewAnchor = '#-whats-new-v' + version.replace(/\./g, '');
+if (!readmeSource.includes("[What's New](" + whatsNewAnchor + ')')) {
+    failures.push('README What\'s New TOC entry does not match ' + whatsNewAnchor);
+}
+if (!readmeSource.includes("## ✨ What's New v" + version)) {
+    failures.push('README has no What\'s New v' + version + ' section');
+}
+if (!/\(34 catalogue files\)/.test(readmeSource)) {
+    failures.push('README catalogue-file counter is stale (expected 34)');
+}
+if (!/across 34 JSON files/.test(readmeSource)) {
+    failures.push('README ROM JSON counter is stale (expected 34)');
+}
+
+
 // A version bump changes same-origin JS under unchanged filenames. The SW must
 // bypass the browser HTTP cache or a stale helper/page script can survive the
 // new cache install and break the just-upgraded game route.

@@ -2,6 +2,7 @@
 // Run with: node scripts/checks/check-game-regressions.js
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
 
 const root = path.resolve(__dirname, '..', '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
@@ -37,6 +38,39 @@ const emulatorJs = read('js/emulatorjs.js');
 const emulatorJsHtml = read('routes/emulatorjs.html');
 const sw = read('sw.js');
 
+// Game detail copy now lives in the shared game dictionary. Load its en
+// baseline once so the legacy per-language assertions can be replaced with
+// canonical key assertions (and no private table can creep back in).
+const gameManifest = JSON.parse(read('scripts/checks/game-i18n-manifest.json'));
+const gameEn = (function () {
+    const sandbox = {
+        window: {}, console,
+        navigator: { language: 'en' },
+        document: {
+            documentElement: { setAttribute() {} }, querySelectorAll: () => [],
+            querySelector: () => null, getElementById: () => null,
+            createElement: () => ({}), addEventListener() {}, head: { appendChild() {} }
+        }
+    };
+    sandbox.globalThis = sandbox;
+    vm.createContext(sandbox);
+    vm.runInContext(read('js/translations.js') + '\n' + read('js/game-translations.js') +
+        '\n;globalThis.__gameEn = gameTranslations.en;', sandbox);
+    return sandbox.__gameEn;
+})();
+function gameKey(jsRel, legacyKey) {
+    const entry = gameManifest.pages.find((p) => p.js === jsRel);
+    return entry && entry.keys[legacyKey];
+}
+function gameValue(jsRel, legacyKey) {
+    const key = gameKey(jsRel, legacyKey);
+    return key ? gameEn[key] : '';
+}
+function gamePageHas(jsRel, re) {
+    const entry = gameManifest.pages.find((p) => p.js === jsRel);
+    return !!entry && Object.values(entry.keys || {}).some((k) => re.test(gameEn[k] || ''));
+}
+
 
 // 1. Vita back navigation must return to the emulator category.
 check(/game\.html\?category=emulator/.test(vita), 'Vita back link does not use category=emulator');
@@ -51,14 +85,10 @@ check(
 );
 
 // 3. Embedded players must not promise persistent browser storage.
-for (const [name, source, baseConst] of [['ps2', read('js/tops2.js'), 'PS2_BASE'], ['vita', vita, 'VITA_BASE']]) {
-    check(new RegExp('link\\.href = ' + baseConst).test(source), name + ' new-tab link is not wired to ' + baseConst);
-    const hints = source.match(/demoHint:\s*(['"])(.*?)\1/g) || [];
-    check(hints.length === 8, name + ' should have 8 translated demoHint strings, found ' + hints.length);
-    hints.forEach((hint, i) => {
-        check(/tab/i.test(hint) || /标签页|タブ|탭|onglet|Tab|pestaña|ВКЛАДКЕ/i.test(hint),
-            name + ' demoHint[' + i + '] does not explain the persistent new-tab option');
-    });
+for (const [name, jsRel] of [['ps2', 'js/tops2.js'], ['vita', 'js/tovita.js']]) {
+    check(/link\.href = \w+/.test(read(jsRel)), name + ' new-tab link is not wired to its URL constant');
+    const hint = gameValue(jsRel, 'demoHint');
+    check(/tab/i.test(hint), name + ' demoHint does not explain the persistent new-tab option');
 }
 for (const [name, html] of [['ps2', ps2Html], ['vita', vitaHtml]]) {
     check(/open in a new tab/i.test(html), name + ' static HTML fallback lacks new-tab guidance');
@@ -67,7 +97,7 @@ check(!/nothing is uploaded\);[\s\S]{0,200}stay in your browser/.test(readme), '
 
 // 4. Unknown Web Game keys must be reported, not silently replaced by 2048.
 check(!/return WEBGAME_REGISTRY\['2048'\]/.test(webgame), 'towebgame.js still silently falls back to 2048');
-check(/invalidGame|gameNotFound/.test(webgame), 'towebgame.js has no invalid-game i18n key');
+check(Boolean(gameKey('js/towebgame.js', 'invalidGame')), 'towebgame.js has no invalid-game i18n key');
 check(/demoOpenBtn.*disabled|disabled.*demoOpenBtn/.test(webgame), 'towebgame.js does not disable launch on invalid game key');
 
 // 5. Cosmetic and documentation drift.
@@ -162,15 +192,12 @@ check(!fs.existsSync(path.join(root, 'routes', 'bios', 'neogeo.zip')),
     'routes/bios/neogeo.zip is an unused duplicate - keep only routes/neogeo.zip');
 check(!/routes\/bios\//.test(emulatorJs),
     'emulatorjs.js still points users at routes/bios/, the BIOS lives in routes/');
-const biosMissingLines = emulatorJs.match(/biosMissing:[^\n]*/g) || [];
-check(biosMissingLines.length >= 8, 'expected a biosMissing string per locale, found ' + biosMissingLines.length);
-check(biosMissingLines.every((l) => /routes\//.test(l)),
-    'every biosMissing string must name the routes/ folder that actually holds the BIOS');
+const biosMissing = gameValue('js/emulatorjs.js', 'biosMissing');
+check(/routes\//.test(biosMissing), 'every BIOS message must name the routes/ folder that actually holds the BIOS');
 
 
-// The engine pages keep their own i18n tables; check-i18n.js validates them
-// (CI runs it for todos/toflash/tov86/towasm4/emulatorjs), so this file does
-// not keep a second table parser.
+// Engine page copy is validated through the shared canonical dictionary by
+// check-i18n.js; this file only pins the migration-specific invariants.
 
 // 10. Preset JSON files. ZX81 has a curated freeware/homebrew set; Thomson and
 // CD-i intentionally ship with empty lists so the preset control can hide cleanly.
@@ -225,8 +252,7 @@ check(/open in a new tab/i.test(rkHtml), 'rk86.html static HTML fallback lacks n
 check(i18nPairsRaw.indexOf('js/tork86.js') !== -1 && i18nPairsRaw.indexOf('routes/rk86.html') !== -1, 'checks.yml does not run i18n pairs for the Radio-86RK page');
 check(syntaxGlobOk, 'checks.yml does not syntax-check js/tork86.js');
 check(!/allowfullscreen/.test(rkHtml), 'rk86.html iframe has redundant allowfullscreen attribute');
-const rkHints = rkJs.match(/demoHint:\s*(['\"])(.*?)\1/g) || [];
-check(rkHints.length === 8, 'tork86.js should have 8 translated demoHint strings, found ' + rkHints.length);
+check(Boolean(gameKey('js/tork86.js', 'demoHint')), 'tork86.js demoHint must come from the shared game dictionary');
 const estyJs = maybeRead('js/toesty.js');
 const estyHtml = maybeRead('routes/esty.html');
 const estyCard = games.filter((g) => g.platform === 'Atari ST');
@@ -258,7 +284,8 @@ check(/V86_RUNTIME\s*=\s*'..\/vendor\/v86\/libv86\.js'/.test(androidJs), 'toandr
 check(/V86_WASM\s*=\s*'..\/vendor\/v86\/v86\.wasm'/.test(androidJs), 'toandroid.js does not load the vendored v86 WASM binary');
 check(/bios:\s*\{\s*url:\s*'..\/vendor\/v86\/seabios\.bin'/.test(androidJs), 'toandroid.js does not load the vendored SeaBIOS');
 check(/vga_bios:\s*\{\s*url:\s*'..\/vendor\/v86\/vgabios\.bin'/.test(androidJs), 'toandroid.js does not load the vendored VGA BIOS');
-check(/BYO|Bring your own|own Android/i.test(androidJs), 'toandroid.js does not explain BYO image support');
+check(gamePageHas('js/toandroid.js', /BYO|Bring your own|own Android/i),
+    'toandroid.js dictionary must explain BYO image support');
 check(/game\.html\?category=mobile/.test(androidJs), 'Android back link does not use category=mobile');
 check(i18nPairsRaw.indexOf('js/toandroid.js') !== -1 && i18nPairsRaw.indexOf('routes/android.html') !== -1, 'checks.yml does not run i18n pairs for the Android page');
 check(syntaxGlobOk, 'checks.yml does not syntax-check js/toandroid.js');
@@ -484,17 +511,15 @@ n64RecompGames.forEach((game) => {
 check(/N64HUB_HOME\s*=\s*'https:\/\/n64hub\.com\/'/.test(n64Js), 'ton64recomp.js has no N64HUB_HOME');
 check(/credentialless/.test(n64Html), 'n64recomp.html iframe lacks credentialless isolation');
 check(/cross-origin-isolated/.test(n64Html), 'n64recomp.html iframe lacks cross-origin-isolated permission');
-check(/WebGPU/.test(n64Js), 'ton64recomp.js does not explain WebGPU requirements');
-check(/bring[- ]your[- ]own|Bring your own/i.test(n64Js), 'ton64recomp.js does not explain BYO ROM requirement');
+check(gamePageHas('js/ton64recomp.js', /WebGPU/),
+    'ton64recomp.js dictionary must explain WebGPU requirements');
+check(gamePageHas('js/ton64recomp.js', /bring[- ]your[- ]own|Bring your own/i),
+    'ton64recomp.js dictionary must explain BYO ROM requirement');
 check(/Nintendo/.test(n64Js), 'ton64recomp.js has no Nintendo-unsupported notice');
 check(/Object\.prototype\.hasOwnProperty\.call\(N64_REGISTRY,\s*currentGameKey\)/.test(n64Js),
     'N64 game key validation must use an own-property check');
-const n64I18n = new Function('localStorage', 'HotlinkPlayer', n64JsHead + '; return i18n;')(
-    n64Sandbox.localStorage,
-    { ensureIsolated: function () {} }
-);
-check(Object.keys(n64I18n).every((lang) => typeof n64I18n[lang].invalidGame === 'string' && n64I18n[lang].invalidGame.length > 0),
-    'every N64 recomp language must have an invalidGame message');
+check(Boolean(gameKey('js/ton64recomp.js', 'invalidGame')),
+    'N64 recomp invalidGame message must come from the shared game dictionary');
 check(!/Super Mario 64 \/ F-Zero X \/ Mario Party/.test(n64Js) && !/Super Mario 64 \/ F-Zero X \/ Mario Party/.test(n64Html),
     'N64 recomp ROM guidance must not mention only three supported games');
 const n64DivOpens = (n64Html.match(/<div\b/g) || []).length;
@@ -534,8 +559,10 @@ const TEXT_GAMES = [
 // on the file text is satisfied by any other entry (e.g. 'MIT' appears on the
 // 2048 line), so it cannot detect a wrong value in a specific game entry.
 const wgRegistry = eval('(' + (webgame.match(/var WEBGAME_REGISTRY = (\{[\s\S]*?\n\});/) || ['', '{}'])[1] + ')');
-const wgI18n = eval('(' + (webgame.match(/var i18n = (\{[\s\S]*?\n\});/) || ['', '{}'])[1] + ')');
-check(Object.keys(wgI18n).length === 8, 'towebgame.js must keep 8 UI languages, found ' + Object.keys(wgI18n).length);
+const wgAbout = gameValue('js/towebgame.js', 'aboutHint');
+const wgHint = gameValue('js/towebgame.js', 'demoHint');
+check(Boolean(gameKey('js/towebgame.js', 'invalidGame')),
+    'towebgame.js invalidGame message must come from the shared game dictionary');
 
 for (const [key, name, url, repo, license] of TEXT_GAMES) {
     const card = games.filter((g) => g.url === '../routes/webgame.html?game=' + key);
@@ -553,22 +580,78 @@ for (const [key, name, url, repo, license] of TEXT_GAMES) {
 // Every language must list the new text games in aboutHint and must not claim
 // that all works are open source (Xiuxian Cultivation is CC BY-NC 4.0).
 const TEXT_GAME_MENTIONS = ['A Dark Room', 'Candy Box 2', 'Antimatter Dimensions'];
+const NEW_WEB_GAME_MENTIONS = ['Tetris', 'Solitaire', 'Reacteroids', 'Chinese Chess', 'Sudoku'];
 // Keyed by language so adding or reordering a language cannot silently skip a check.
 const FREE_LICENSE_HINT = {
     zh: /自由许可/, en: /free-licensed/, ja: /フリーライセンス/, ko: /자유 라이선스/,
     fr: /licence libre/, de: /frei lizenziert/, es: /licencia libre/, ru: /свободную лицензию/
 };
-Object.keys(wgI18n).forEach((lang) => {
-    const about = wgI18n[lang].aboutHint || '';
-    const hint = wgI18n[lang].demoHint || '';
-    TEXT_GAME_MENTIONS.forEach((n) => check(about.indexOf(n) !== -1, lang + ' aboutHint is missing ' + n));
-    check(/人生重开|人生重開|Life Restart/.test(about), lang + ' aboutHint is missing Life Restart');
-    check(/文字修仙|Xiuxian/.test(about), lang + ' aboutHint is missing Xiuxian Cultivation');
-    check(FREE_LICENSE_HINT[lang] && FREE_LICENSE_HINT[lang].test(hint),
-        lang + ' demoHint does not say the works are open source or free-licensed');
-});
+TEXT_GAME_MENTIONS.forEach((n) => check(wgAbout.indexOf(n) !== -1, 'webgame aboutHint is missing ' + n));
+check(/Life Restart/.test(wgAbout), 'webgame aboutHint is missing Life Restart');
+check(/Xiuxian/.test(wgAbout), 'webgame aboutHint is missing Xiuxian Cultivation');
+NEW_WEB_GAME_MENTIONS.forEach((n) => check(wgAbout.indexOf(n) !== -1,
+    'webgame aboutHint is missing new web game ' + n));
+check(/free-licensed/i.test(wgHint),
+    'webgame demoHint does not say the works are open source or free-licensed');
 
 check(/A Dark Room/.test(webgameHtml), 'webgame.html fallback aboutHint does not mention the text games');
+NEW_WEB_GAME_MENTIONS.forEach((n) => check(webgameHtml.indexOf(n) !== -1,
+    'webgame.html fallback aboutHint is missing new web game ' + n));
+
+// v8.6.4: curated web-games refresh. Every new card is hot-linked from an
+// official demo and has a verifiable open-source licence. Cards keep the same
+// fields and markup as every other card; provenance is shown only in the
+// player page, where the CI upstream-check date is also displayed.
+const STANDARD_CARD_FIELDS = ['category', 'id', 'image', 'name', 'platform', 'url'];
+const NEW_WEB_GAMES_865 = [
+    ['connectfour', 187, 'Connect Four',   'https://kenrick95.github.io/c4/',                  'kenrick95/c4',                    'MIT',       'https://raw.githubusercontent.com/kenrick95/c4/master/browser/public/logo.svg'],
+    ['minesweeper', 188, 'Minesweeper',    'https://michaelbutler.github.io/minesweeper/',      'michaelbutler/minesweeper',       'GPL-3.0',   'https://raw.githubusercontent.com/michaelbutler/minesweeper/master/images/paused.png'],
+    ['fifteenpuzzle', 189, 'Fifteen Puzzle', 'https://kirilllive.github.io/Fifteen_puzzle_maker/', 'Kirilllive/Fifteen_puzzle_maker', 'MIT',       'https://raw.githubusercontent.com/Kirilllive/Fifteen_puzzle_maker/main/icon.jpg'],
+    ['snake', 190, 'Snake',                 'https://ramazancetinkaya.github.io/snake-game/',    'ramazancetinkaya/snake-game',     'MIT',       '../images/snake.svg'],
+    ['civis', 191, 'Civis',                 'https://venerons.github.io/civis/',                 'Venerons/civis',                  'GPL-3.0',   'https://raw.githubusercontent.com/Venerons/civis/master/img/logo-flat.png']
+];
+const NEW_WEB_GAMES_865B = [
+    ['tetris', 192, 'Tetris',        'https://binaryify.github.io/vue-tetris/?lan=en',              'Binaryify/vue-tetris', 'MIT',       '../images/tetris.svg'],
+    ['solitaire', 193, 'Solitaire',  'https://gcedo.github.io/react-solitaire/dist/index.html',     'gcedo/react-solitaire', 'MIT',     '../images/solitaire.svg'],
+    ['reacteroids', 194, 'Reacteroids', 'https://chriz001.github.io/Reacteroids/',                 'chriz001/Reacteroids', 'CC0-1.0',   '../images/reacteroids.svg'],
+    ['chinesechess', 195, 'Chinese Chess', 'https://itlwei.github.io/Chess/',                      'itlwei/Chess',         'MIT',       '../images/chinesechess.svg'],
+    ['sudoku', 196, 'Sudoku',        'https://sudoku.js.org/',                                     'andreynering/sudoku',  'MIT',       '../images/sudoku.svg']
+];
+const ALL_NEW_WEB_GAMES_865 = NEW_WEB_GAMES_865.concat(NEW_WEB_GAMES_865B);
+for (const [key, id, name, url, repo, license, image] of ALL_NEW_WEB_GAMES_865) {
+    const card = games.filter((g) => g.url === '../routes/webgame.html?game=' + key);
+    check(card.length === 1 && card[0].id === id, name + ' card should use id ' + id);
+    check(card.length === 1 && card[0].name === name, name + ' card name is wrong');
+    check(card.length === 1 && card[0].category === 'webgames', name + ' is not in webgames');
+    check(card.length === 1 && card[0].image === image, name + ' card image is wrong');
+    check(card.length === 1 && Object.keys(card[0]).sort().join(',') === STANDARD_CARD_FIELDS.join(','),
+        name + ' card has fields that ordinary game cards do not have');
+
+    const entry = wgRegistry[key];
+    check(Boolean(entry), 'towebgame.js has no ' + name + ' registry entry for key ' + key);
+    if (!entry) continue;
+    check(entry.name === name && entry.url === url && entry.repo === repo && entry.license === license,
+        name + ' registry entry has wrong name/url/repo/licence');
+}
+check(/var WEBGAME_CHECKED_AT\s*=\s*'2026-12-01'/.test(webgame),
+    'towebgame.js has no explicit upstream check date');
+check(/function renderSourceStatus\s*\(/.test(webgame) && /renderSourceStatus\(\);/.test(webgame),
+    'web game player does not render the source/licence/upstream status panel');
+check(/id="sourceStatus"/.test(webgameHtml) && /id="sourceLink"/.test(webgameHtml) &&
+      /id="licenseValue"/.test(webgameHtml) && /id="upstreamValue"/.test(webgameHtml),
+    'webgame.html has no source/licence/upstream status panel');
+check(/data-i18n="game_shared_source_label"/.test(webgameHtml) &&
+      /data-i18n="game_shared_license_label"/.test(webgameHtml) &&
+      /data-i18n="game_shared_upstream_label"/.test(webgameHtml),
+    'webgame source panel labels are not translated');
+check(!/class="game-source"/.test(togame) && !/game\.checkedAt/.test(togame) && !/game\.license/.test(togame),
+    'game cards still render licence and upstream check metadata');
+check(!/\.game-source/.test(gameHtml), 'game card stylesheet still contains source-status styles');
+ALL_NEW_WEB_GAMES_865.forEach(([, , name, , repo, license]) => {
+    check(readme.includes('[' + name + '](https://github.com/' + repo + ')') && readme.includes(license),
+        'README is missing the source/licence credit for ' + name);
+});
+
 check(/free-licensed/.test(webgameHtml), 'webgame.html fallback demoHint still claims every game is open source');
 check(/Text games \(hot-linked embeds\)/.test(readme), 'README has no text-games credit entry');
 check(i18nPairsRaw.indexOf('js/towebgame.js') !== -1, 'i18n-pairs.json misses js/towebgame.js');
@@ -634,7 +717,7 @@ check(/function playDemo\s*\([\s\S]*?currentJ2meUrl\s*=\s*J2ME_BASE;[\s\S]*?play
     'J2ME playDemo() must load J2ME_BASE in the embedded player');
 check(!/window\.open\(\s*J2ME_BASE/.test(j2meJs),
     'J2ME official demo still opens a new browser tab');
-check(/<i class="fas fa-play"><\/i>[\s\S]{0,160}data-i18n="demoOpen"/.test(j2meHtml),
+check(/<i class="fas fa-play"><\/i>[\s\S]{0,160}data-i18n="game_j2me_demo_open"/.test(j2meHtml),
     'J2ME demo button icon does not signal in-page playback');
 
 // J2meJS runs on rosabis.github.io. A blob: URL created by this page belongs to
@@ -732,6 +815,35 @@ check(/document\.title = t\('pageTitle'\)/.test(togame),
     'the games page keeps an English <title> after a language switch');
 check(/setAttribute\('aria-current'/.test(togame),
     'the selected sidebar category is conveyed by colour only (no aria-current)');
+
+// 16. Game detail i18n migration guards (96-locale unification).
+const i18nPairs = JSON.parse(i18nPairsRaw);
+check(i18nPairs.length === 29,
+    'i18n-pairs.json must contain all 29 game detail pairs, found ' + i18nPairs.length);
+i18nPairs.forEach(function (pair) {
+    const jsRel = pair[0];
+    const htmlRel = pair[1];
+    const src = maybeRead(jsRel);
+    const html = maybeRead(htmlRel);
+    check(!!src && !/var\s+i18n\s*=\s*\{/.test(src),
+        jsRel + ' still carries a private i18n dictionary');
+    check(!!src && !/ewtv-lang['"]/.test(src),
+        jsRel + ' still reads the legacy ewtv-lang storage key');
+    check(!!html && html.indexOf('js/game-translations.js') !== -1 && html.indexOf('js/game-i18n.js') !== -1,
+        htmlRel + ' does not load the shared game translation stack');
+});
+const hotlinkSrc = read('js/hotlink-player.js');
+check(!/var\s+COPY\s*=/.test(hotlinkSrc), 'hotlink-player.js still carries a private COPY dictionary');
+check(!/ewtv-lang['"]/.test(hotlinkSrc), 'hotlink-player.js still reads the legacy ewtv-lang storage key');
+check(/ewtv-languagechange/.test(hotlinkSrc), 'hotlink-player.js must refresh copy on ewtv-languagechange');
+const translatorSrc = read('js/translator.js');
+check(/ensureGameLocale/.test(translatorSrc), 'translator.js must wait for the game dictionary');
+check(/\/(?:js\/)?game-translations\.js/.test(sw), 'sw.js must precache js/game-translations.js');
+check(/\/(?:js\/)?game-i18n\.js/.test(sw), 'sw.js must precache js/game-i18n.js');
+check(fs.existsSync(path.join(root, 'scripts', 'checks', 'game-i18n-manifest.json')),
+    'missing scripts/checks/game-i18n-manifest.json');
+check(fs.existsSync(path.join(root, 'js', 'game-translations.js')),
+    'missing js/game-translations.js');
 
 if (failures.length) {
     failures.forEach((f) => console.log('FAIL: ' + f));

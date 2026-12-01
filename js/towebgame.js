@@ -27,199 +27,61 @@ var WEBGAME_REGISTRY = {
     'cubecomposer':  { name: 'Cube Composer',   url: 'https://david-peter.de/cube-composer/',       repo: 'sharkdp/cube-composer',   license: 'MIT' },
     'hexapipes':     { name: 'Hexapipes',       url: 'https://hexapipes.vercel.app/hexagonal/5',   repo: 'gereleth/hexapipes',      license: 'MIT' },
     'mimstris':      { name: 'Mimstris',        url: 'https://mimstris.onrender.com/',              repo: 'mimshwright/mimstris',    license: 'MIT' },
-    'esviji':        { name: 'Esviji',          url: 'https://esviji.com/',                        repo: 'esviji/esviji',           license: 'MIT' }
+    'esviji':        { name: 'Esviji',          url: 'https://esviji.com/',                        repo: 'esviji/esviji',           license: 'MIT' },
+    // Curated web-games batch (v8.6.4): official demos, open-source licences,
+    // upstream URLs checked by scripts/checks/check-webgame-urls.js.
+    'connectfour':   { name: 'Connect Four',    url: 'https://kenrick95.github.io/c4/',            repo: 'kenrick95/c4',                     license: 'MIT' },
+    'minesweeper':   { name: 'Minesweeper',     url: 'https://michaelbutler.github.io/minesweeper/', repo: 'michaelbutler/minesweeper',      license: 'GPL-3.0' },
+    'fifteenpuzzle': { name: 'Fifteen Puzzle',  url: 'https://kirilllive.github.io/Fifteen_puzzle_maker/', repo: 'Kirilllive/Fifteen_puzzle_maker', license: 'MIT' },
+    'snake':         { name: 'Snake',           url: 'https://ramazancetinkaya.github.io/snake-game/', repo: 'ramazancetinkaya/snake-game',  license: 'MIT' },
+    'civis':         { name: 'Civis',           url: 'https://venerons.github.io/civis/',          repo: 'Venerons/civis',                   license: 'GPL-3.0' },
+    // Classic web-games batch (v8.6.4 continuation): official demos, open-source
+    // licences, and local card art; provenance remains player-page only.
+    'tetris':        { name: 'Tetris',          url: 'https://binaryify.github.io/vue-tetris/?lan=en',          repo: 'Binaryify/vue-tetris',  license: 'MIT' },
+    'solitaire':     { name: 'Solitaire',       url: 'https://gcedo.github.io/react-solitaire/dist/index.html', repo: 'gcedo/react-solitaire',  license: 'MIT' },
+    'reacteroids':   { name: 'Reacteroids',     url: 'https://chriz001.github.io/Reacteroids/',                repo: 'chriz001/Reacteroids',  license: 'CC0-1.0' },
+    'chinesechess':  { name: 'Chinese Chess',   url: 'https://itlwei.github.io/Chess/',                        repo: 'itlwei/Chess',          license: 'MIT' },
+    'sudoku':        { name: 'Sudoku',          url: 'https://sudoku.js.org/',                               repo: 'andreynering/sudoku',   license: 'MIT' }
 };
 
-// Internationalization (8 languages, same key set as topalm.js)
-var i18n = {
-    zh: {
-        pageTitle: '网页游戏',
-        reset: '重置',
-        tabDemo: '游戏',
-        demoTitle: '网页游戏',
-        demoDesc: '在浏览器里游玩开源网页游戏和互动作品，热链嵌入各项目官方演示站点。本应用不内置任何游戏——每款作品都直接从作者的托管构建加载。',
-        demoOpen: '启动游戏',
-        demoHint: '所有作品均为开源或自由许可项目。游戏清单与许可见应用 README。与任何作者无隶属关系。',
-        invalidGame: '找不到这个游戏，请从游戏列表中重新选择。',
-        loading: '游戏启动中，请稍候...',
-        loadingTip: '游戏从其托管站点加载，首次启动可能较慢',
-        instructions: '使用说明',
-        controlsTitle: '操作方式',
-        controlsHint1: '大多数游戏使用方向键加空格/回车，部分游戏支持触摸',
-        controlsHint2: '先点击游戏区域让游戏获得键盘输入；按 Esc 或使用重置按钮返回本页',
-        aboutTitle: '关于',
-        aboutHint: '开源网页游戏与互动作品合集：2048、吃豆人、T-Rex Runner、太空侵略者、SkiFree、Flappy Bird、HexGL、Astray、Q1K3、Underrun、Papertrails、雾锁山门，以及文字游戏 A Dark Room、人生重开模拟器、Candy Box 2、Antimatter Dimensions、文字修仙，以及 Cube Composer、Hexapipes、Mimstris、Esviji——全部热链自官方演示站点。',
-        playing: '正在运行：',
-        fullscreen: '全屏'
-    },
-    en: {
-        pageTitle: 'Web Game',
-        reset: 'Reset',
-        tabDemo: 'Game',
-        demoTitle: 'Web Game',
-        demoDesc: "Play open-source web games and interactive works in your browser, embedded by hotlink from each project's official demo site. Nothing is bundled - every work runs directly from its author's hosted build.",
-        demoOpen: 'Launch Game',
-        demoHint: 'All works are open source or free-licensed. The list and licenses are in the app README. Not affiliated with any author.',
-        invalidGame: 'That game was not found. Please choose one from the game list.',
-        loading: 'Starting the game, please wait...',
-        loadingTip: 'The game loads from its host site; first launch can take a while',
-        instructions: 'Instructions',
-        controlsTitle: 'Controls',
-        controlsHint1: 'Most games use the arrow keys plus Space/Enter; some also support touch',
-        controlsHint2: 'Click inside the game area first so it receives keyboard input; press Esc or use the Reset button to come back here',
-        aboutTitle: 'About',
-        aboutHint: 'A collection of open-source web games and interactive works: 2048, Pac-Man, T-Rex Runner, Space Invaders, SkiFree, Flappy Bird, HexGL, Astray, Q1K3, Underrun, Papertrails, Mist Gate (雾锁山门), plus the text games A Dark Room, Life Restart (人生重开模拟器), Candy Box 2, Antimatter Dimensions and Xiuxian Cultivation (文字修仙), plus Cube Composer, Hexapipes, Mimstris and Esviji - all hot-linked from their official demo sites.',
-        playing: 'Now running: ',
-        fullscreen: 'Fullscreen'
-    },ja: {
-        pageTitle: 'Web ゲーム',
-        reset: 'リセット',
-        tabDemo: 'ゲーム',
-        demoTitle: 'Web ゲーム',
-        demoDesc: 'オープンソースの Web ゲームとインタラクティブ作品をブラウザで直接プレイ。各プロジェクトの公式デモサイトへのホットリンク埋め込みで、アプリ本体には何も同梱されていません。',
-        demoOpen: 'ゲームを起動',
-        demoHint: 'すべての作品はオープンソースまたはフリーライセンスです。一覧とライセンスはアプリの README を参照してください。各作者とは無関係です。',
-        invalidGame: 'そのゲームは見つかりません。ゲーム一覧から選び直してください。',
-        loading: 'ゲームを起動中...',
-        loadingTip: 'ゲームはホストサイトから読み込まれます。初回は時間がかかることがあります',
-        instructions: '使い方',
-        controlsTitle: '操作方法',
-        controlsHint1: '多くのゲームは矢印キーと Space/Enter で操作します。タッチ対応のものもあります',
-        controlsHint2: '先にゲーム領域をクリックしてキーボード入力を渡してください。Esc またはリセットボタンでこの画面に戻ります',
-        aboutTitle: 'について',
-        aboutHint: 'オープンソースの Web ゲームとインタラクティブ作品集：2048、パックマン、T-Rex Runner、スペースインベーダー、SkiFree、Flappy Bird、HexGL、Astray、Q1K3、Underrun、Papertrails、雾锁山门、さらにテキストゲーム A Dark Room、人生重開模擬器（Life Restart）、Candy Box 2、Antimatter Dimensions、文字修仙、さらに Cube Composer、Hexapipes、Mimstris、Esviji - すべて公式デモサイトへのホットリンク。',
-        playing: '実行中：',
-        fullscreen: '全画面'
-    },
-    ko: {
-        pageTitle: '웹 게임',
-        reset: '재설정',
-        tabDemo: '게임',
-        demoTitle: '웹 게임',
-        demoDesc: '오픈소스 웹 게임과 인터랙티브 작품을 브라우저에서 바로 즐기세요. 각 프로젝트의 공식 데모 사이트를 핫링크로 임베드하며, 앱에는 어떤 작품도 포함되어 있지 않습니다.',
-        demoOpen: '게임 실행',
-        demoHint: '모든 작품은 오픈소스 또는 자유 라이선스입니다. 목록과 라이선스는 앱 README를 참고하세요. 각 작가와는 무관합니다.',
-        invalidGame: '해당 게임을 찾을 수 없습니다. 게임 목록에서 다시 선택하세요.',
-        loading: '게임 시작 중...',
-        loadingTip: '게임은 호스트 사이트에서 로드되며 첫 실행은 느릴 수 있습니다',
-        instructions: '사용 방법',
-        controlsTitle: '조작 방법',
-        controlsHint1: '대부분의 게임은 방향키와 Space/Enter로 조작하며, 일부는 터치도 지원합니다',
-        controlsHint2: '먼저 게임 영역을 클릭해 키보드 입력을 받게 하세요. Esc 또는 재설정 버튼으로 돌아옵니다',
-        aboutTitle: '정보',
-        aboutHint: '오픈소스 웹 게임과 인터랙티브 작품 모음: 2048, 팩맨, T-Rex Runner, 스페이스 인베이더, SkiFree, Flappy Bird, HexGL, Astray, Q1K3, Underrun, Papertrails, 雾锁山门, 그리고 텍스트 게임 A Dark Room, 인생 리스타트(Life Restart), Candy Box 2, Antimatter Dimensions, 문자수련(文字修仙), Cube Composer, Hexapipes, Mimstris, Esviji - 모두 공식 데모 사이트 핫링크.',
-        playing: '실행 중: ',
-        fullscreen: '전체 화면'
-    },fr: {
-        pageTitle: 'Jeu Web',
-        reset: 'Réinitialiser',
-        tabDemo: 'Jeu',
-        demoTitle: 'Jeu Web',
-        demoDesc: "Jouez à des jeux web open source et des œuvres interactives directement dans votre navigateur, intégrés par lien direct depuis le site de démonstration officiel de chaque projet. Rien n'est embarqué - chaque œuvre s'exécute depuis le build hébergé par son auteur.",
-        demoOpen: 'Lancer le jeu',
-        demoHint: "Toutes les œuvres sont open source ou sous licence libre. La liste et les licences figurent dans le README de l'application. Sans affiliation avec les auteurs.",
-        invalidGame: "Jeu introuvable. Choisissez-en un dans la liste des jeux.",
-        loading: 'Démarrage du jeu, veuillez patienter...',
-        loadingTip: "Le jeu se charge depuis son site hôte ; le premier lancement peut être long",
-        instructions: 'Instructions',
-        controlsTitle: 'Commandes',
-        controlsHint1: "La plupart des jeux utilisent les flèches plus Espace/Entrée ; certains gèrent le tactile",
-        controlsHint2: "Cliquez d'abord dans la zone de jeu pour qu'elle reçoive le clavier ; Échap ou le bouton Réinitialiser revient ici",
-        aboutTitle: 'À propos',
-        aboutHint: 'Une collection de jeux web open source et d’œuvres interactives : 2048, Pac-Man, T-Rex Runner, Space Invaders, SkiFree, Flappy Bird, HexGL, Astray, Q1K3, Underrun, Papertrails, Mist Gate (雾锁山门), plus les jeux texte A Dark Room, Life Restart (人生重开模拟器), Candy Box 2, Antimatter Dimensions et Xiuxian Cultivation (文字修仙), Cube Composer, Hexapipes, Mimstris et Esviji - tous en lien direct depuis leurs sites de démonstration officiels.',
-        playing: 'En cours : ',
-        fullscreen: 'Plein écran'
-    },
-    de: {
-        pageTitle: 'Web-Spiel',
-        reset: 'Zurücksetzen',
-        tabDemo: 'Spiel',
-        demoTitle: 'Web-Spiel',
-        demoDesc: 'Spiele Open-Source-Webgames und interaktive Werke direkt im Browser, per Hotlink von der offiziellen Demo-Seite jedes Projekts eingebettet. Nichts ist mitgeliefert - jedes Werk läuft direkt aus dem vom Autor gehosteten Build.',
-        demoOpen: 'Spiel starten',
-        demoHint: 'Alle Werke sind Open Source oder frei lizenziert. Die Liste und Lizenzen stehen in der README der App. Keine Verbindung zu den Autoren.',
-        invalidGame: 'Spiel nicht gefunden. Bitte wähle ein Spiel aus der Liste.',
-        loading: 'Spiel wird gestartet, bitte warten...',
-        loadingTip: 'Das Spiel lädt von seiner Host-Seite; der erste Start kann dauern',
-        instructions: 'Anleitung',
-        controlsTitle: 'Steuerung',
-        controlsHint1: 'Die meisten Spiele nutzen die Pfeiltasten plus Leertaste/Enter; einige unterstützen Touch',
-        controlsHint2: 'Klicke zuerst in den Spielbereich, damit er Tastatureingaben erhält; Esc oder der Zurücksetzen-Knopf führt hierher zurück',
-        aboutTitle: 'Über',
-        aboutHint: 'Eine Sammlung von Open-Source-Webgames und interaktiven Werken: 2048, Pac-Man, T-Rex Runner, Space Invaders, SkiFree, Flappy Bird, HexGL, Astray, Q1K3, Underrun, Papertrails, Mist Gate (雾锁山门), dazu die Textspiele A Dark Room, Life Restart (人生重开模拟器), Candy Box 2, Antimatter Dimensions und Xiuxian Cultivation (文字修仙), plus Cube Composer, Hexapipes, Mimstris und Esviji - alle per Hotlink von ihren offiziellen Demo-Seiten.',
-        playing: 'Läuft: ',
-        fullscreen: 'Vollbild'
-    },es: {
-        pageTitle: 'Juego Web',
-        reset: 'Reiniciar',
-        tabDemo: 'Juego',
-        demoTitle: 'Juego Web',
-        demoDesc: 'Juega a juegos web de código abierto y obras interactivas directamente en tu navegador, incrustados por enlace directo desde el sitio de demostración oficial de cada proyecto. Nada está incluido: cada obra se ejecuta desde el build alojado por su autor.',
-        demoOpen: 'Iniciar juego',
-        demoHint: 'Todas las obras son de código abierto o de licencia libre. La lista y las licencias están en el README de la app. Sin afiliación con los autores.',
-        invalidGame: 'No se encontró ese juego. Elige uno de la lista de juegos.',
-        loading: 'Iniciando el juego, espera por favor...',
-        loadingTip: 'El juego se carga desde su sitio anfitrión; el primer arranque puede tardar',
-        instructions: 'Instrucciones',
-        controlsTitle: 'Controles',
-        controlsHint1: 'La mayoría de los juegos usan las flechas más Espacio/Enter; algunos también soportan táctil',
-        controlsHint2: 'Haz clic primero en el área del juego para que reciba el teclado; Esc o el botón Reiniciar vuelve aquí',
-        aboutTitle: 'Acerca de',
-        aboutHint: 'Una colección de juegos web de código abierto y obras interactivas: 2048, Pac-Man, T-Rex Runner, Space Invaders, SkiFree, Flappy Bird, HexGL, Astray, Q1K3, Underrun, Papertrails, Mist Gate (雾锁山门), más los juegos de texto A Dark Room, Life Restart (人生重开模拟器), Candy Box 2, Antimatter Dimensions y Xiuxian Cultivation (文字修仙), además de Cube Composer, Hexapipes, Mimstris y Esviji, todos con enlace directo desde sus sitios de demostración oficiales.',
-        playing: 'En ejecución: ',
-        fullscreen: 'Pantalla completa'
-    },
-    ru: {
-        pageTitle: 'Веб-игра',
-        reset: 'Сброс',
-        tabDemo: 'Игра',
-        demoTitle: 'Веб-игра',
-        demoDesc: 'Играйте в веб-игры с открытым кодом и интерактивные работы прямо в браузере - встраивание горячей ссылкой с официального демо-сайта каждого проекта. Ничего не поставляется в комплекте: каждая работа загружается прямо из сборки автора.',
-        demoOpen: 'Запустить игру',
-        demoHint: 'Все работы имеют открытый код или свободную лицензию. Список и лицензии есть в README приложения. Проект не связан с авторами.',
-        invalidGame: 'Игра не найдена. Выберите игру из списка.',
-        loading: 'Запуск игры, подождите...',
-        loadingTip: 'Игра загружается с сайта-хоста; первый запуск может быть долгим',
-        instructions: 'Инструкции',
-        controlsTitle: 'Управление',
-        controlsHint1: 'Большинство игр используют стрелки плюс Space/Enter; некоторые поддерживают касания',
-        controlsHint2: 'Сначала кликните в области игры, чтобы она получала ввод с клавиатуры; Esc или кнопка сброса вернут вас сюда',
-        aboutTitle: 'О игре',
-        aboutHint: 'Коллекция веб-игр с открытым кодом и интерактивных работ: 2048, Pac-Man, T-Rex Runner, Space Invaders, SkiFree, Flappy Bird, HexGL, Astray, Q1K3, Underrun, Papertrails, Mist Gate (雾锁山门), а также текстовые игры A Dark Room, Life Restart (人生重开模拟器), Candy Box 2, Antimatter Dimensions и Xiuxian Cultivation (文字修仙), а также Cube Composer, Hexapipes, Mimstris и Esviji - все по горячей ссылке с официальных демо-сайтов.',
-        playing: 'Запущено: ',
-        fullscreen: 'Полный экран'
-    }
-};// ---- helpers -----------------------------------------------------------
+// Date of the CI upstream audit for the curated hot-linked games. Shown as a
+// checked-at label, never as a promise that the third-party host is live now.
+var WEBGAME_CHECKED_AT = '2026-12-01';
+
+// ---- helpers -----------------------------------------------------------
 function $(id) { return document.getElementById(id); }
-var currentLang = (localStorage.getItem('ewtv-lang') || 'en').split('-')[0];
-if (!i18n[currentLang]) currentLang = 'en';
-
-function t(key) { return (i18n[currentLang] && i18n[currentLang][key]) || i18n.en[key] || key; }
-
-function applyI18n() {
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
-        var key = el.getAttribute('data-i18n');
-        if (i18n[currentLang] && i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
-    });
-    document.documentElement.lang = currentLang;
-}
-
-function showToast(msg) {
-    var toast = $('toast');
-    if (!toast) return;
-    $('toastMessage').textContent = msg;
-    toast.classList.remove('hidden');
-    clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(function () { toast.classList.add('hidden'); }, 3000);
-}
 
 // ---- game resolution ----------------------------------------------------
 // Resolve ?game=<key> from the URL. A missing/unknown key is an explicit
 // invalid state: never silently launch a different game such as 2048.
 var currentGameKey = new URLSearchParams(window.location.search).get('game');
 var isCurrentGameValid = Boolean(currentGameKey && WEBGAME_REGISTRY[currentGameKey]);
-var currentGame = isCurrentGameValid ? WEBGAME_REGISTRY[currentGameKey] : { name: t('invalidGame'), url: '' };
+var currentGame = isCurrentGameValid ? WEBGAME_REGISTRY[currentGameKey] : { name: t('game_webgame_invalid_game'), url: '' };
 var WEBGAME_BASE = currentGame.url;
+
+// Render the provenance panel from the registry so every page copy shares the
+// same source/licence/check metadata. The date is a CI audit timestamp, not a
+// live status probe: an unavailable third-party host is handled by the player.
+function renderSourceStatus() {
+    var panel = document.getElementById('sourceStatus');
+    if (!panel) return;
+    if (!isCurrentGameValid || !currentGame.repo) {
+        panel.classList.add('hidden');
+        return;
+    }
+    var link = document.getElementById('sourceLink');
+    if (link) {
+        link.href = 'https://github.com/' + currentGame.repo;
+        link.textContent = currentGame.repo;
+    }
+    var license = document.getElementById('licenseValue');
+    if (license) license.textContent = currentGame.license || '-';
+    var checked = document.getElementById('upstreamValue');
+    if (checked) {
+        gameI18nSetText(checked, 'game_shared_upstream_checked', ' ' + WEBGAME_CHECKED_AT);
+    }
+    panel.classList.remove('hidden');
+}
 
 // ---- tab switching (single tab, kept for structural parity) -----------
 document.querySelectorAll('.upload-tab').forEach(function (el) {
@@ -240,7 +102,7 @@ var player = HotlinkPlayer.createPlayer({
 function showPlayer(title) {
     document.getElementById('uploadSection').classList.add('hidden');
     document.getElementById('playerSection').classList.add('active');
-    document.getElementById('pageTitle').textContent = t('playing') + (title || currentGame.name);
+    gameI18nSetText(document.getElementById('pageTitle'), 'game_diablo_playing', title || currentGame.name);
     document.getElementById('resetBtn').style.display = '';
     document.getElementById('fullscreenBtn').style.display = '';
 }
@@ -248,7 +110,7 @@ function showPlayer(title) {
 function playWebgame() {
     if (!document.getElementById('webgameFrame')) return;
     if (!isCurrentGameValid) {
-        showToast(t('invalidGame'));
+        gameI18nToast('game_webgame_invalid_game');
         return;
     }
     showPlayer(currentGame.name);
@@ -259,7 +121,7 @@ function stopPlayback() {
     player.stop();
     document.getElementById('playerSection').classList.remove('active');
     document.getElementById('uploadSection').classList.remove('hidden');
-    document.getElementById('pageTitle').textContent = t('pageTitle');
+    gameI18nSetText(document.getElementById('pageTitle'), 'game_webgame_page_title');
     document.getElementById('resetBtn').style.display = 'none';
     document.getElementById('fullscreenBtn').style.display = 'none';
 }
@@ -285,8 +147,9 @@ if (isCurrentGameValid) {
     demoOpenBtn.addEventListener('click', playWebgame);
 } else {
     demoOpenBtn.disabled = true;
-    demoOpenBtn.title = t('invalidGame');
-    showToast(t('invalidGame'));
+    demoOpenBtn.setAttribute('data-i18n-title', 'game_webgame_invalid_game');
+    demoOpenBtn.title = t('game_webgame_invalid_game');
+    gameI18nToast('game_webgame_invalid_game');
 }
 
 // ---- back / reset ------------------------------------------------------
@@ -308,13 +171,30 @@ document.getElementById('instructionsHeader').addEventListener('click', function
 
 // ---- init --------------------------------------------------------------
 // Show the resolved game name on the start screen and document.title.
-var pageTitle = isCurrentGameValid ? currentGame.name + ' - Easy Web TV' : t('pageTitle') + ' - Easy Web TV';
-document.title = pageTitle;
+// A valid game title is the registry name (data, not UI copy). The invalid
+// state is UI copy, so register it with gameI18nSetTitle() to repaint the tab
+// after a language switch instead of freezing the English baseline.
+if (isCurrentGameValid) {
+    document.title = currentGame.name + ' - Easy Web TV';
+} else {
+    gameI18nSetTitle('game_webgame_page_title', ' - Easy Web TV');
+}
 (function () {
     var title = document.querySelector('.upload-title');
-    if (title) title.textContent = isCurrentGameValid ? currentGame.name : t('pageTitle');
+    if (title) {
+        if (isCurrentGameValid) {
+            // The game name is data, not UI copy: without removing the static
+            // data-i18n attribute a language switch would replace it with
+            // "Web Game" and lose the selected game.
+            title.removeAttribute('data-i18n');
+            title.textContent = currentGame.name;
+        } else {
+            gameI18nSetText(title, 'game_webgame_page_title');
+        }
+    }
     var icon = document.querySelector('.upload-icon i');
     if (icon) icon.className = 'fas fa-gamepad';
 })();
 
 applyI18n();
+renderSourceStatus();

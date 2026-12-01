@@ -55,7 +55,7 @@
             </div>
             <div class="header-title">
                 <i class="fas fa-keyboard"></i>
-                <span id="pageTitle" data-i18n="pageTitle">BBC Micro</span>
+                <span id="pageTitle" data-i18n="game_jsbeeb_page_title">BBC Micro</span>
             </div>
         </div>
     </header>
@@ -68,37 +68,37 @@
                 <div class="upload-icon">
                     <i class="fas fa-keyboard"></i>
                 </div>
-                <h2 class="upload-title" data-i18n="introTitle">BBC Micro Emulator (jsbeeb)</h2>
-                <p class="upload-desc" data-i18n="introDesc">jsbeeb emulates the classic 1981 BBC Micro home computer (Model B), including its BASIC interpreter, cassette games and disc system.</p>
+                <h2 class="upload-title" data-i18n="game_jsbeeb_intro_title">BBC Micro Emulator (jsbeeb)</h2>
+                <p class="upload-desc" data-i18n="game_jsbeeb_intro_desc">jsbeeb emulates the classic 1981 BBC Micro home computer (Model B), including its BASIC interpreter, cassette games and disc system.</p>
                 <div class="embed-actions">
                     <button class="embed-action-btn" id="startBtn">
                         <i class="fas fa-play"></i>
-                        <span data-i18n="startEmulator">Start Emulator</span>
+                        <span data-i18n="game_shared_start_emulator">Start Emulator</span>
                     </button>
                     <a class="embed-action-btn" href="https://bbc.godbolt.org/" target="_blank" rel="noopener">
                         <i class="fas fa-external-link-alt"></i>
-                        <span data-i18n="openStandalone">Open Standalone</span>
+                        <span data-i18n="game_shared_open_standalone">Open Standalone</span>
                     </a>
                 </div>
                 <p class="upload-desc" style="margin-top:10px;">
                     <i class="fas fa-info-circle"></i>
-                    <span data-i18n="introHint">Powered by jsbeeb (GPL-3.0 by Matt Godbolt and contributors), embedded from the official bbc.godbolt.org deployment. Discs and cassettes load inside the emulator UI.</span>
+                    <span data-i18n="game_jsbeeb_intro_hint">Powered by jsbeeb (GPL-3.0 by Matt Godbolt and contributors), embedded from the official bbc.godbolt.org deployment. Discs and cassettes load inside the emulator UI.</span>
                 </p>
             </div>
             <div class="instructions-panel" id="instructionsPanel">
                 <div class="instructions-header" id="instructionsHeader">
                     <h3 class="instructions-title">
                         <i class="fas fa-info-circle"></i>
-                        <span data-i18n="instructions">Instructions</span>
+                        <span data-i18n="game_palm_instructions">Instructions</span>
                     </h3>
                     <i class="fas fa-chevron-down instructions-toggle" id="instructionsToggle"></i>
                 </div>
                 <div class="instructions-content" id="instructionsContent">
                     <div class="instruction-card">
-                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="controlsTitle">Controls</span></h4>
+                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="game_palm_controls_title">Controls</span></h4>
                         <ul>
-                            <li><i class="fas fa-check"></i> <span data-i18n="controlsHint">Click inside the emulator screen, then type like on a real BBC Micro keyboard</span></li>
-                            <li><i class="fas fa-gamepad"></i> <span data-i18n="gamesHint">Type CHAIN"GAMES" and press Enter at the BASIC prompt for the built-in game menu</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="game_jsbeeb_controls_hint">Click inside the emulator screen, then type like on a real BBC Micro keyboard</span></li>
+                            <li><i class="fas fa-gamepad"></i> <span data-i18n="game_jsbeeb_games_hint">Type CHAIN"GAMES" and press Enter at the BASIC prompt for the built-in game menu</span></li>
                         </ul>
                     </div>
                 </div>
@@ -112,7 +112,7 @@
                 <div class="loading-overlay" id="embedLoading">
                     <div class="loading-spinner"></div>
                     <div class="loading-text">
-                        <span data-i18n="embedLoading">Loading the official emulator site - the first visit may take a while...</span>
+                        <span data-i18n="game_shared_embed_loading">Loading the official emulator site - the first visit may take a while...</span>
                     </div>
                 </div>
             </div>
@@ -125,6 +125,10 @@
         <span id="toastMessage"></span>
     </div>
 
+    <script src="../js/translations.js"></script>
+    <script src="../js/game-translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/game-i18n.js"></script>
     <script src="../js/hotlink-player.js"></script>
     <script src="../js/tojsbeeb.js"></script>
 </body>

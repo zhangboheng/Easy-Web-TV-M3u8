@@ -25,7 +25,7 @@
         <div class="header-right">
             <div class="header-action-btn" id="resetBtn" style="display: none;">
                 <i class="fas fa-redo"></i>
-                <span data-i18n="reset">Reset</span>
+                <span data-i18n="game_emulatorjs_reset">Reset</span>
             </div>
         </div>
     </header>
@@ -38,15 +38,15 @@
             <div class="upload-tabs">
                 <div class="upload-tab active" id="tabFile" data-tab="file">
                     <i class="fas fa-file-upload"></i>
-                    <span data-i18n="tabFile">File Upload</span>
+                    <span data-i18n="game_dos_tab_file">File Upload</span>
                 </div>
                 <div class="upload-tab" id="tabUrl" data-tab="url">
                     <i class="fas fa-link"></i>
-                    <span data-i18n="tabUrl">URL Input</span>
+                    <span data-i18n="game_dos_tab_url">URL Input</span>
                 </div>
                 <div class="upload-tab" id="tabSearch" data-tab="search">
                     <i class="fas fa-search"></i>
-                    <span data-i18n="tabSearch">Search ROM</span>
+                    <span data-i18n="game_emulatorjs_tab_search">Search ROM</span>
                 </div>
             </div>
 
@@ -55,13 +55,13 @@
                 <div class="upload-icon">
                     <i class="fas fa-microchip"></i>
                 </div>
-                <h2 class="upload-title" data-i18n="biosTitle">BIOS Required</h2>
-                <p class="upload-desc" data-i18n="biosDesc">This platform needs a BIOS file dumped from your own console. Select it before loading a game.</p>
+                <h2 class="upload-title" data-i18n="game_shared_bios_title">BIOS Required</h2>
+                <p class="upload-desc" data-i18n="game_shared_bios_desc">This platform needs a BIOS file dumped from your own console. Select it before loading a game.</p>
                 <p class="upload-desc bios-requirement" id="biosFileName"></p>
                 <input type="file" class="upload-input" id="biosInput">
                 <button class="upload-btn" id="biosBtn">
                     <i class="fas fa-file-upload"></i>
-                    <span data-i18n="selectBios">Select BIOS File</span>
+                    <span data-i18n="game_shared_select_bios">Select BIOS File</span>
                 </button>
                 <p class="upload-desc hidden" id="biosStatus" style="color:#7dff7d;"></p>
             </div>
@@ -71,12 +71,12 @@
                 <div class="upload-icon">
                     <i class="fas fa-upload"></i>
                 </div>
-                <h2 class="upload-title" data-i18n="uploadTitle">Upload ROM File</h2>
-                <p class="upload-desc" data-i18n="uploadDesc">Drag and drop your ROM file here or click to select</p>
+                <h2 class="upload-title" data-i18n="game_emulatorjs_upload_title">Upload ROM File</h2>
+                <p class="upload-desc" data-i18n="game_emulatorjs_upload_desc">Drag and drop your ROM file here or click to select</p>
                 <input type="file" class="upload-input" id="romInput" accept=".nes,.zip,.gba,.gbc,.gb,.sfc,.smc,.z64,.v64,.n64,.iso,.bin,.cso,.pbp,.md,.smd,.gen,.sms,.gg,.sg,.cue,.chd,.nds,.a26,.a78,.a52,.col,.rom,.j64,.jag,.lyx,.lnx,.vb,.prg,.d64,.tap,.t64,.crt,.g64,.p00,.p,.tzx,.t81,.dsk,.kcr,.sna,.cdt,.voc,.cpr,.adf,.adz,.32x,.7z">
                 <button class="upload-btn" id="uploadBtn">
                     <i class="fas fa-file-upload"></i>
-                    <span data-i18n="selectRom">Select ROM File</span>
+                    <span data-i18n="game_shared_select_rom">Select ROM File</span>
                 </button>
             </div>
 
@@ -85,17 +85,17 @@
                 <div class="upload-icon">
                     <i class="fas fa-link"></i>
                 </div>
-                <h2 class="upload-title" data-i18n="urlTitle">Load ROM from URL</h2>
-                <p class="upload-desc" data-i18n="urlDesc">Enter the direct URL of a ROM file to load</p>
+                <h2 class="upload-title" data-i18n="game_emulatorjs_url_title">Load ROM from URL</h2>
+                <p class="upload-desc" data-i18n="game_emulatorjs_url_desc">Enter the direct URL of a ROM file to load</p>
                 <div class="url-input-group">
-                    <input type="url" class="url-input" id="romUrlInput" placeholder="https://example.com/game.nes" data-i18n-placeholder="urlPlaceholder">
+                    <input type="url" class="url-input" id="romUrlInput" placeholder="https://example.com/game.nes" data-i18n-placeholder="game_emulatorjs_url_placeholder">
                     <button class="url-load-btn" id="urlLoadBtn">
                         <i class="fas fa-download"></i>
-                        <span data-i18n="loadRom">Load ROM</span>
+                        <span data-i18n="game_emulatorjs_load_rom">Load ROM</span>
                     </button>
                 </div>
                 <div class="url-preset-group">
-                    <label class="url-preset-label" data-i18n="urlPreset">Preset ROMs:</label>
+                    <label class="url-preset-label" data-i18n="game_emulatorjs_url_preset">Preset ROMs:</label>
                     <select class="url-preset-select" id="romPresetSelect">
                         <option value="">-- Select a ROM --</option>
                     </select>
@@ -103,7 +103,7 @@
                 <div class="url-load-error hidden" id="urlLoadError" role="alert"></div>
                 <p class="url-tip">
                     <i class="fas fa-info-circle"></i>
-                    <span data-i18n="urlTip">Tip: Enter a direct link to the ROM file. Make sure the URL points to a downloadable file.</span>
+                    <span data-i18n="game_emulatorjs_url_tip">Tip: Enter a direct link to the ROM file. Make sure the URL points to a downloadable file.</span>
                 </p>
             </div>
 
@@ -112,24 +112,24 @@
                 <div class="upload-icon">
                     <i class="fas fa-search"></i>
                 </div>
-                <h2 class="upload-title" data-i18n="searchTitle">Search ROMs</h2>
-                <p class="upload-desc" data-i18n="searchDesc">Search archive.org for game ROMs</p>
+                <h2 class="upload-title" data-i18n="game_emulatorjs_search_title">Search ROMs</h2>
+                <p class="upload-desc" data-i18n="game_emulatorjs_search_desc">Search archive.org for game ROMs</p>
                 <div class="search-input-group">
-                    <input type="text" class="search-input" id="romSearchInput" placeholder="Super Mario Bros" data-i18n-placeholder="searchPlaceholder">
+                    <input type="text" class="search-input" id="romSearchInput" placeholder="Super Mario Bros" data-i18n-placeholder="game_emulatorjs_search_placeholder">
                     <button class="search-btn" id="romSearchBtn">
                         <i class="fas fa-search"></i>
-                        <span data-i18n="search">Search</span>
+                        <span data-i18n="game_shared_search">Search</span>
                     </button>
                 </div>
                 <div class="search-source-group">
-                    <label class="search-source-label" data-i18n="searchSource">Search Source:</label>
+                    <label class="search-source-label" data-i18n="game_shared_search_source">Search Source:</label>
                     <select class="search-source-select" id="searchSource">
                         <option value="archive.org">archive.org</option>
                         </select>
                 </div>
                 <p class="search-disclaimer">
                     <i class="fas fa-balance-scale"></i>
-                    <span data-i18n="searchDisclaimer">Results from archive.org. Ensure you own the original cartridge/disc before downloading.</span>
+                    <span data-i18n="game_emulatorjs_search_disclaimer">Results from archive.org. Ensure you own the original cartridge/disc before downloading.</span>
                 </p>
                 <div class="search-results" id="searchResults"></div>
             </div>
@@ -139,7 +139,7 @@
                 <div class="gamepad-status-header">
                     <div class="gamepad-status-title">
                         <i class="fas fa-gamepad"></i>
-                        <span data-i18n="gamepadSupport">Gamepad Support</span>
+                        <span data-i18n="game_shared_gamepad_support">Gamepad Support</span>
                     </div>
                     <div class="gamepad-indicator disconnected" id="gamepadIndicator">
                         <i class="fas fa-circle"></i>
@@ -149,12 +149,12 @@
                 <div class="gamepad-list" id="gamepadList">
                     <div class="gamepad-no-devices" id="gamepadNoDevices">
                         <i class="fas fa-unlink"></i>
-                        <span data-i18n="noGamepadDetected">No gamepad connected</span>
+                        <span data-i18n="game_shared_no_gamepad_detected">No gamepad connected</span>
                     </div>
                 </div>
                 <div class="gamepad-tip">
                     <i class="fas fa-lightbulb"></i>
-                    <span data-i18n="gamepadTip">Connect gamepad before loading game</span>
+                    <span data-i18n="game_shared_gamepad_tip">Connect gamepad before loading game</span>
                 </div>
             </div>
             
@@ -167,8 +167,8 @@
                 <div class="loading-overlay" id="loadingOverlay">
                     <div class="loading-spinner"></div>
                     <div class="loading-text">
-                        <span data-i18n="loading">Loading game, please wait...</span>
-                        <small data-i18n="loadingTip">This may take a few seconds</small>
+                        <span data-i18n="game_emulatorjs_loading">Loading game, please wait...</span>
+                        <small data-i18n="game_emulatorjs_loading_tip">This may take a few seconds</small>
                     </div>
                 </div>
             </div>
@@ -178,56 +178,56 @@
                 <div class="instructions-header" id="instructionsHeader">
                     <h3 class="instructions-title">
                         <i class="fas fa-info-circle"></i>
-                        <span data-i18n="instructions">Instructions</span>
+                        <span data-i18n="game_emulatorjs_instructions">Instructions</span>
                     </h3>
                     <i class="fas fa-chevron-down instructions-toggle" id="instructionsToggle"></i>
                 </div>
                 <div class="instructions-content" id="instructionsContent">
                     <!-- Keyboard Controls -->
                     <div class="instruction-card">
-                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="keyboardControls">Keyboard Controls</span></h4>
+                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="game_shared_keyboard_controls">Keyboard Controls</span></h4>
                         <ul>
-                            <li><i class="fas fa-arrows-alt"></i> <span data-i18n="arrowKeys">Arrow Keys</span> <span class="key-badge">↑↓←→</span> - <span data-i18n="move">Move</span></li>
-                            <li><i class="fas fa-circle"></i> <span data-i18n="aButton">A Button</span> <span class="key-badge">Z</span></li>
-                            <li><i class="fas fa-circle"></i> <span data-i18n="bButton">B Button</span> <span class="key-badge">X</span></li>
-                            <li><i class="fas fa-circle"></i> <span data-i18n="xButton">X Button</span> <span class="key-badge">A</span></li>
-                            <li><i class="fas fa-circle"></i> <span data-i18n="yButton">Y Button</span> <span class="key-badge">S</span></li>
-                            <li><i class="fas fa-play"></i> <span data-i18n="start">Start</span> <span class="key-badge">Enter</span></li>
-                            <li><i class="fas fa-bars"></i> <span data-i18n="select">Select</span> <span class="key-badge">Shift</span></li>
+                            <li><i class="fas fa-arrows-alt"></i> <span data-i18n="game_shared_arrow_keys">Arrow Keys</span> <span class="key-badge">↑↓←→</span> - <span data-i18n="game_shared_move">Move</span></li>
+                            <li><i class="fas fa-circle"></i> <span data-i18n="game_shared_a_button">A Button</span> <span class="key-badge">Z</span></li>
+                            <li><i class="fas fa-circle"></i> <span data-i18n="game_shared_b_button">B Button</span> <span class="key-badge">X</span></li>
+                            <li><i class="fas fa-circle"></i> <span data-i18n="game_shared_x_button">X Button</span> <span class="key-badge">A</span></li>
+                            <li><i class="fas fa-circle"></i> <span data-i18n="game_shared_y_button">Y Button</span> <span class="key-badge">S</span></li>
+                            <li><i class="fas fa-play"></i> <span data-i18n="game_shared_start">Start</span> <span class="key-badge">Enter</span></li>
+                            <li><i class="fas fa-bars"></i> <span data-i18n="game_shared_select">Select</span> <span class="key-badge">Shift</span></li>
                         </ul>
                     </div>
                     
                     <!-- Gamepad Support -->
                     <div class="instruction-card">
-                        <h4><i class="fas fa-gamepad"></i> <span data-i18n="gamepadSupport">Gamepad Support</span></h4>
+                        <h4><i class="fas fa-gamepad"></i> <span data-i18n="game_shared_gamepad_support">Gamepad Support</span></h4>
                         <ul>
-                            <li><i class="fas fa-check"></i> <span data-i18n="gamepadDesc">USB gamepads are automatically detected</span></li>
-                            <li><i class="fas fa-check"></i> <span data-i18n="gamepadMapping">Standard mapping is supported</span></li>
-                            <li><i class="fas fa-check"></i> <span data-i18n="gamepadTip">Connect gamepad before loading game</span></li>
-                            <li><i class="fas fa-cog"></i> <span data-i18n="gamepadSettingsDesc">Click Settings button, then select "Gamepad" to configure buttons</span></li>
-                            <li><i class="fas fa-hand-pointer"></i> <span data-i18n="clickGameToFocus">Click game screen to get focus</span></li>
-                            <li><i class="fas fa-gamepad"></i> <span data-i18n="pressGamepadBtn">Press any gamepad button to activate</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="game_shared_gamepad_desc">USB gamepads are automatically detected</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="game_shared_gamepad_mapping">Standard mapping is supported</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="game_shared_gamepad_tip">Connect gamepad before loading game</span></li>
+                            <li><i class="fas fa-cog"></i> <span data-i18n="game_shared_gamepad_settings_desc">Click Settings button, then select "Gamepad" to configure buttons</span></li>
+                            <li><i class="fas fa-hand-pointer"></i> <span data-i18n="game_shared_click_game_to_focus">Click game screen to get focus</span></li>
+                            <li><i class="fas fa-gamepad"></i> <span data-i18n="game_shared_press_gamepad_btn">Press any gamepad button to activate</span></li>
                         </ul>
                     </div>
                     
                     <!-- Save/Load - Use EmulatorJS built-in -->
                     <div class="instruction-card">
-                        <h4><i class="fas fa-save"></i> <span data-i18n="saveLoadTitle">Save & Load</span></h4>
+                        <h4><i class="fas fa-save"></i> <span data-i18n="game_shared_save_load_title">Save & Load</span></h4>
                         <ul>
                             <li><i class="fas fa-keyboard"></i> <span class="key-badge">F5</span> Quick Save</li>
                             <li><i class="fas fa-keyboard"></i> <span class="key-badge">F7</span> Quick Load</li>
                             <li><i class="fas fa-cog"></i> Use emulator settings menu for more options</li>
-                            <li><i class="fas fa-hdd"></i> <span data-i18n="storageDesc">Saves stored in browser</span></li>
+                            <li><i class="fas fa-hdd"></i> <span data-i18n="game_shared_storage_desc">Saves stored in browser</span></li>
                         </ul>
                     </div>
                     
                     <!-- Fullscreen -->
                     <div class="instruction-card">
-                        <h4><i class="fas fa-expand"></i> <span data-i18n="fullscreenTitle">Fullscreen</span></h4>
+                        <h4><i class="fas fa-expand"></i> <span data-i18n="game_shared_fullscreen_title">Fullscreen</span></h4>
                         <ul>
-                            <li><i class="fas fa-expand-arrows-alt"></i> <span data-i18n="fullscreenDesc">Click "Fullscreen" button to enter</span></li>
-                            <li><i class="fas fa-compress-arrows-alt"></i> <span data-i18n="exitFullscreen">Press ESC to exit fullscreen</span></li>
-                            <li><i class="fas fa-keyboard"></i> <span class="key-badge">F11</span> <span data-i18n="browserFullscreen">Browser fullscreen</span></li>
+                            <li><i class="fas fa-expand-arrows-alt"></i> <span data-i18n="game_emulatorjs_fullscreen_desc">Click "Fullscreen" button to enter</span></li>
+                            <li><i class="fas fa-compress-arrows-alt"></i> <span data-i18n="game_emulatorjs_exit_fullscreen">Press ESC to exit fullscreen</span></li>
+                            <li><i class="fas fa-keyboard"></i> <span class="key-badge">F11</span> <span data-i18n="game_shared_browser_fullscreen">Browser fullscreen</span></li>
                         </ul>
                     </div>
                 </div>
@@ -260,6 +260,10 @@
     </div>
     
     <!-- EmulatorJS JavaScript -->
+    <script src="../js/translations.js"></script>
+    <script src="../js/game-translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/game-i18n.js"></script>
     <script src="../js/proxy-config.js"></script>
     <script src="../js/emulatorjs.js?v=20261121a"></script>
 </body>

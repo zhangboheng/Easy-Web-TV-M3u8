@@ -33,15 +33,15 @@
             <div class="header-btn" id="backBtn" title="Back"><i class="fas fa-arrow-left"></i></div>
             <div class="header-title">
                 <i class="fas fa-gamepad"></i>
-                <span id="pageTitle" data-i18n="pageTitle">N64 Recomp</span>
+                <span id="pageTitle" data-i18n="game_n64recomp_page_title">N64 Recomp</span>
             </div>
         </div>
         <div class="header-right">
             <div class="header-action-btn" id="fullscreenBtn" style="display: none;">
-                <i class="fas fa-expand"></i><span data-i18n="fullscreen">Fullscreen</span>
+                <i class="fas fa-expand"></i><span data-i18n="game_palm_fullscreen">Fullscreen</span>
             </div>
             <div class="header-action-btn" id="resetBtn" style="display: none;">
-                <i class="fas fa-redo"></i><span data-i18n="reset">Reset</span>
+                <i class="fas fa-redo"></i><span data-i18n="game_diablo_reset">Reset</span>
             </div>
         </div>
     </header>
@@ -50,19 +50,19 @@
         <section class="upload-section" id="uploadSection">
             <div class="upload-tabs">
                 <div class="upload-tab active" id="tabDemo" data-tab="demo">
-                    <i class="fas fa-globe"></i><span data-i18n="tabDemo">Game</span>
+                    <i class="fas fa-globe"></i><span data-i18n="game_webgame_tab_demo">Game</span>
                 </div>
             </div>
             <div class="search-box" id="demoBox">
                 <div class="upload-icon"><i class="fas fa-gamepad"></i></div>
-                <h2 class="upload-title" data-i18n="demoTitle">N64 Static Recomp</h2>
-                <p class="upload-desc" data-i18n="demoDesc">Run n64hub static recompilations of Nintendo 64 games in your browser. Game code is recompiled by N64Recomp with RT64 graphics and runs via WASM/WebGPU, embedded by hotlink from each project official page. Nothing is bundled here.</p>
+                <h2 class="upload-title" data-i18n="game_n64recomp_demo_title">N64 Static Recomp</h2>
+                <p class="upload-desc" data-i18n="game_n64recomp_demo_desc">Run n64hub static recompilations of Nintendo 64 games in your browser. Game code is recompiled by N64Recomp with RT64 graphics and runs via WASM/WebGPU, embedded by hotlink from each project official page. Nothing is bundled here.</p>
                 <button class="upload-btn" id="demoOpenBtn" style="margin: 10px auto;">
-                    <i class="fas fa-play"></i><span data-i18n="demoOpen">Launch Game</span>
+                    <i class="fas fa-play"></i><span data-i18n="game_ra2_demo_open">Launch Game</span>
                 </button>
                 <p class="upload-desc" style="margin-top:14px;">
                     <i class="fas fa-info-circle"></i>
-                    <span data-i18n="demoHint">Bring your own lawfully obtained ROM and select the matching game version inside n64hub. Pick the ROM inside the n64hub page on first launch; nothing is uploaded to this app. Requires a recent desktop Chrome/Edge with WebGPU and cross-origin isolation. Independent, unofficial projects not endorsed by Nintendo.</span>
+                    <span data-i18n="game_n64recomp_demo_hint">Bring your own lawfully obtained ROM and select the matching game version inside n64hub. Pick the ROM inside the n64hub page on first launch; nothing is uploaded to this app. Requires a recent desktop Chrome/Edge with WebGPU and cross-origin isolation. Independent, unofficial projects not endorsed by Nintendo.</span>
                 </p>
                 <a class="upload-desc" id="demoOpenNewTab" href="https://n64hub.com/" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;color:#33ff66;text-decoration:underline;">Open the game in a new tab ↗</a>
             </div>
@@ -71,22 +71,22 @@
                 <div class="instructions-header" id="instructionsHeader">
                     <h3 class="instructions-title">
                         <i class="fas fa-info-circle"></i>
-                        <span data-i18n="instructions">Instructions</span>
+                        <span data-i18n="game_diablo_instructions">Instructions</span>
                     </h3>
                     <i class="fas fa-chevron-down instructions-toggle" id="instructionsToggle"></i>
                 </div>
                 <div class="instructions-content" id="instructionsContent">
                     <div class="instruction-card">
-                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="controlsTitle">Controls</span></h4>
+                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="game_palm_controls_title">Controls</span></h4>
                         <ul>
-                            <li><i class="fas fa-check"></i> <span data-i18n="controlsHint1">Use a keyboard or gamepad; click inside the game area first so it receives input, and press Esc to release the keyboard</span></li>
-                            <li><i class="fas fa-gamepad"></i> <span data-i18n="controlsHint2">On first launch choose your own USA ROM inside the n64hub page; ROMs, settings and saves may not survive closing or reloading the embedded page</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="game_n64recomp_controls_hint1">Use a keyboard or gamepad; click inside the game area first so it receives input, and press Esc to release the keyboard</span></li>
+                            <li><i class="fas fa-gamepad"></i> <span data-i18n="game_n64recomp_controls_hint2">On first launch choose your own USA ROM inside the n64hub page; ROMs, settings and saves may not survive closing or reloading the embedded page</span></li>
                         </ul>
                     </div>
                     <div class="instruction-card">
-                        <h4><i class="fas fa-bolt"></i> <span data-i18n="aboutTitle">About</span></h4>
+                        <h4><i class="fas fa-bolt"></i> <span data-i18n="game_n64recomp_about_title">About</span></h4>
                         <ul>
-                            <li><i class="fas fa-info-circle"></i> <span data-i18n="aboutHint">N64Recomp (GPL-3.0) statically recompiles N64 game code; RT64 provides rendering and the browser build uses Emscripten/WASM with WebGPU. This page hot-links n64hub builds, is not affiliated with Nintendo and ships no ROMs.</span></li>
+                            <li><i class="fas fa-info-circle"></i> <span data-i18n="game_n64recomp_about_hint">N64Recomp (GPL-3.0) statically recompiles N64 game code; RT64 provides rendering and the browser build uses Emscripten/WASM with WebGPU. This page hot-links n64hub builds, is not affiliated with Nintendo and ships no ROMs.</span></li>
                         </ul>
                     </div>
                 </div>
@@ -98,8 +98,8 @@
                 <div class="loading-overlay hidden" id="loadingOverlay">
                     <div class="loading-spinner"></div>
                     <div class="loading-text">
-                        <span data-i18n="loading">Starting the game, please wait...</span>
-                        <small data-i18n="loadingTip">The game loads from n64hub; first launch can take a while</small>
+                        <span data-i18n="game_webgame_loading">Starting the game, please wait...</span>
+                        <small data-i18n="game_n64recomp_loading_tip">The game loads from n64hub; first launch can take a while</small>
                     </div>
                 </div>
             </div>
@@ -111,6 +111,10 @@
         <span id="toastMessage"></span>
     </div>
 
+    <script src="../js/translations.js"></script>
+    <script src="../js/game-translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/game-i18n.js"></script>
     <script src="../js/hotlink-player.js"></script>
     <script src="../js/ton64recomp.js"></script>
 </body>

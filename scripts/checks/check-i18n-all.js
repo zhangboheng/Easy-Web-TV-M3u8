@@ -8,8 +8,8 @@ const dir = __dirname;
 const root = path.resolve(dir, '..', '..');
 const pairs = JSON.parse(fs.readFileSync(path.join(dir, 'i18n-pairs.json'), 'utf8'));
 
-if (!Array.isArray(pairs) || pairs.length < 24) {
-    console.log('FAIL: i18n-pairs.json must contain at least 24 pairs, found ' + (pairs.length || 0));
+if (!Array.isArray(pairs) || pairs.length < 29) {
+    console.log('FAIL: i18n-pairs.json must contain at least 29 pairs, found ' + (pairs.length || 0));
     process.exit(1);
 }
 

@@ -56,6 +56,27 @@ const en = sandbox.__t.en;
 // Legacy page keys are valid names resolved through the alias table; their
 // values still live only under canonical keys in translations.js/locales.
 const enKeys = new Set([...Object.keys(en), ...Object.keys(sandbox.__aliases), 'localTitle', 'localDesc']);
+// Game detail pages use the canonical keys from the game extension.
+const gameManifest = JSON.parse(read('scripts/checks/game-i18n-manifest.json'));
+const gameSandbox = {
+    window: {}, console, navigator: { language: 'en' },
+    document: {
+        documentElement: { setAttribute() {} }, querySelectorAll: () => [],
+        querySelector: () => null, getElementById: () => null,
+        createElement: () => ({}), addEventListener() {}, head: { appendChild() {} }
+    }
+};
+gameSandbox.globalThis = gameSandbox;
+vm.createContext(gameSandbox);
+vm.runInContext(read('js/translations.js') + '\n' + read('js/game-translations.js') +
+    '\n;globalThis.__gameEn = gameTranslations.en;', gameSandbox);
+Object.keys(gameSandbox.__gameEn || {}).forEach((key) => enKeys.add(key));
+const DETAIL_MODULE_SCRIPT = {};
+gameManifest.pages.forEach((page) => {
+    PAGES.push(page.html);
+    if (page.keys && page.keys.pageTitle) REQUIRED_KEYS[page.html] = [page.keys.pageTitle];
+    DETAIL_MODULE_SCRIPT[page.html] = page.js;
+});
 const directionOf = sandbox.__dir;
 
 const KEY_RE = /data-i18n(?:-[a-z-]+)?="([^"]+)"|data-tc="([^"]+)"/g;
@@ -93,7 +114,7 @@ PAGES.forEach((page) => {
     // 4) module scripts must read from the shared dictionary, not a private
     //    8-language table (that silently shows English for language 9+).
     if (page.startsWith('routes/')) {
-        const moduleScript = ({
+        const moduleScript = Object.assign({
             'routes/comprehensive.html': 'js/tocomprehensive.js',
             'routes/novel.html': 'js/tonovel.js',
             'routes/manga.html': 'js/tomanga.js',
@@ -102,7 +123,7 @@ PAGES.forEach((page) => {
             'routes/tv.html': 'js/totv.js',
             'routes/radio.html': 'js/toradio.js',
             'routes/adult.html': 'js/toadult.js'
-        })[page];
+        }, DETAIL_MODULE_SCRIPT)[page];
         if (fs.existsSync(path.join(root, moduleScript))) {
             const js = read(moduleScript);
             check(!/TC_I18N|LOCAL_I18N|var i18n\s*=\s*\{/.test(js),

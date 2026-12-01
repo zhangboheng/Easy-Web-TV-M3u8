@@ -163,6 +163,9 @@
         if (typeof applyPlayerI18n === 'function') {
             applyPlayerI18n(lang);
         }
+        // A deferred initial-state toast waits for this flag/event, so it is
+        // shown in the selected language rather than the English baseline.
+        window.ewtvI18nReady = true;
         window.dispatchEvent(new CustomEvent('ewtv-languagechange', { detail: { lang: lang } }));
 
         // Update both selectors display. A stored legacy value can be an alias
@@ -182,6 +185,25 @@
     }
 
     /**
+     * Wait for both dictionaries before any translation is applied. A cached
+     * locale resolves in the same tick; a first visit resolves only after the
+     * game dictionary has registered, so static and dynamic copy are painted
+     * once, in the selected language, with no English-to-X swap.
+     */
+    function ensureDictionaries(lang) {
+        var main = (typeof ensureLocale === 'function') ? ensureLocale(lang) : Promise.resolve('en');
+        var game = (typeof ensureGameLocale === 'function') ? ensureGameLocale(lang) : Promise.resolve('en');
+        return Promise.all([main, game]).then(function (codes) {
+            // The main dictionary decides the page language. A missing game
+            // extension must only fall back for game_* keys; it must not turn
+            // the whole page English when the main locale did load.
+            var code = codes[0] || 'en';
+            if (typeof mergeGameLocale === 'function') mergeGameLocale(code);
+            return code;
+        });
+    }
+
+    /**
      * Initialize translation
      *
      * Locale dictionaries are lazy: only `en` is in the initial bundle, every
@@ -191,16 +213,11 @@
      */
     function initTranslation() {
         const lang = getStoredLanguage();
-        const apply = function () {
-            applyLanguage(lang);
+        ensureDictionaries(lang).then(function (code) {
+            applyLanguage(code);
             // Initialize language selector
             initLanguageSelector();
-        };
-        if (typeof ensureLocale === 'function') {
-            ensureLocale(lang).then(apply);
-        } else {
-            apply();
-        }
+        });
     }
 
     // Initialize after DOM is loaded
@@ -221,16 +238,10 @@
         safeSetItem('languages', lang);
         pendingLang = lang;
 
-        const apply = function () {
+        ensureDictionaries(lang).then(function (code) {
             if (pendingLang !== lang) return;
-            applyLanguage(lang);
-        };
-
-        if (typeof ensureLocale === 'function') {
-            ensureLocale(lang).then(apply);
-        } else {
-            apply();
-        }
+            applyLanguage(code);
+        });
     };
 
     window.getCurrentLanguage = function() {

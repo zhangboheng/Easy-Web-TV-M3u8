@@ -21,47 +21,47 @@
             <div class="header-btn" id="backBtn" title="Back"><i class="fas fa-arrow-left"></i></div>
             <div class="header-title">
                 <i class="fas fa-gamepad"></i>
-                <span id="pageTitle" data-i18n="pageTitle">Classic Mac</span>
+                <span id="pageTitle" data-i18n="game_mac_page_title">Classic Mac</span>
             </div>
         </div>
         <div class="header-right">
-            <div class="header-action-btn" id="fullscreenBtn" style="display: none;"><i class="fas fa-expand"></i><span data-i18n="fullscreen">Fullscreen</span></div>
-            <div class="header-action-btn" id="resetBtn" style="display: none;"><i class="fas fa-redo"></i><span data-i18n="reset">Reset</span></div>
+            <div class="header-action-btn" id="fullscreenBtn" style="display: none;"><i class="fas fa-expand"></i><span data-i18n="game_palm_fullscreen">Fullscreen</span></div>
+            <div class="header-action-btn" id="resetBtn" style="display: none;"><i class="fas fa-redo"></i><span data-i18n="game_palm_reset">Reset</span></div>
         </div>
     </header>
 
     <main class="main-container">
         <section class="upload-section" id="uploadSection">
             <div class="upload-tabs">
-                <div class="upload-tab active" id="tabDemo" data-tab="demo"><i class="fas fa-globe"></i><span data-i18n="tabDemo">Emulator</span></div>
+                <div class="upload-tab active" id="tabDemo" data-tab="demo"><i class="fas fa-globe"></i><span data-i18n="game_palm_tab_demo">Emulator</span></div>
             </div>
 
             <div class="search-box" id="demoBox">
                 <div class="upload-icon"><i class="fas fa-desktop"></i></div>
-                <h2 class="upload-title" data-i18n="demoTitle">Classic Macintosh Emulator</h2>
-                <p class="upload-desc" data-i18n="demoDesc">Run a classic Macintosh in your browser with Infinite Mac (embedded by hotlink to the official web app). System 7.1 boots by default, with the Infinite HD bonus software disk mounted.</p>
-                <button class="upload-btn" id="demoOpenBtn" style="margin: 10px auto;"><i class="fas fa-play"></i><span data-i18n="demoOpen">Launch Emulator</span></button>
-                <p class="upload-desc" style="margin-top:14px;"><i class="fas fa-info-circle"></i><span data-i18n="demoHint">No ROMs and no software are bundled - the emulator runs System 7.1 from the Infinite Mac project inside your browser; nothing is uploaded. Your disks and preferences persist in your browser&apos;s storage, and you can switch to other classic Mac OS versions from the emulator&apos;s own menu; the &ldquo;Open in a new tab&rdquo; link gives you the full standalone experience.</span></p>
+                <h2 class="upload-title" data-i18n="game_mac_demo_title">Classic Macintosh Emulator</h2>
+                <p class="upload-desc" data-i18n="game_mac_demo_desc">Run a classic Macintosh in your browser with Infinite Mac (embedded by hotlink to the official web app). System 7.1 boots by default, with the Infinite HD bonus software disk mounted.</p>
+                <button class="upload-btn" id="demoOpenBtn" style="margin: 10px auto;"><i class="fas fa-play"></i><span data-i18n="game_palm_demo_open">Launch Emulator</span></button>
+                <p class="upload-desc" style="margin-top:14px;"><i class="fas fa-info-circle"></i><span data-i18n="game_mac_demo_hint">No ROMs and no software are bundled - the emulator runs System 7.1 from the Infinite Mac project inside your browser; nothing is uploaded. Your disks and preferences persist in your browser&apos;s storage, and you can switch to other classic Mac OS versions from the emulator&apos;s own menu; the &ldquo;Open in a new tab&rdquo; link gives you the full standalone experience.</span></p>
                 <a class="upload-desc" id="demoOpenNewTab" href="https://infinitemac.org/" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;color:#33ff66;text-decoration:underline;">Open in a new tab ↗</a>
             </div>
 
             <div class="instructions-panel" id="instructionsPanel">
                 <div class="instructions-header" id="instructionsHeader">
-                    <h3 class="instructions-title"><i class="fas fa-info-circle"></i><span data-i18n="instructions">Instructions</span></h3>
+                    <h3 class="instructions-title"><i class="fas fa-info-circle"></i><span data-i18n="game_palm_instructions">Instructions</span></h3>
                     <i class="fas fa-chevron-down instructions-toggle" id="instructionsToggle"></i>
                 </div>
                 <div class="instructions-content" id="instructionsContent">
                     <div class="instruction-card">
-                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="controlsTitle">Controls</span></h4>
+                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="game_palm_controls_title">Controls</span></h4>
                         <ul>
-                            <li><i class="fas fa-check"></i> <span data-i18n="controlsHint1">The Mac desktop is controlled with your mouse and keyboard inside the embedded screen; use the emulator&apos;s own menu to pause, reset or change the emulated machine</span></li>
-                            <li><i class="fas fa-floppy-disk"></i> <span data-i18n="controlsHint2">System 7.1 boots by default with the Infinite HD software disk mounted; open the emulator&apos;s disk menu to mount your own disk images or switch to another classic Mac OS release</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="game_mac_controls_hint1">The Mac desktop is controlled with your mouse and keyboard inside the embedded screen; use the emulator&apos;s own menu to pause, reset or change the emulated machine</span></li>
+                            <li><i class="fas fa-floppy-disk"></i> <span data-i18n="game_mac_controls_hint2">System 7.1 boots by default with the Infinite HD software disk mounted; open the emulator&apos;s disk menu to mount your own disk images or switch to another classic Mac OS release</span></li>
                         </ul>
                     </div>
                     <div class="instruction-card">
-                        <h4><i class="fas fa-bolt"></i> <span data-i18n="aboutTitle">About</span></h4>
+                        <h4><i class="fas fa-bolt"></i> <span data-i18n="game_ra2_about_title">About</span></h4>
                         <ul>
-                            <li><i class="fas fa-info-circle"></i> <span data-i18n="aboutHint">Classic Macintosh: Apple&apos;s 1984-2001 personal computers. Emulated by Infinite Mac (Apache 2.0), embedded by hotlink to the official web app. This host page runs cross-origin isolated, so SharedArrayBuffer stays available for full-speed emulation.</span></li>
+                            <li><i class="fas fa-info-circle"></i> <span data-i18n="game_mac_about_hint">Classic Macintosh: Apple&apos;s 1984-2001 personal computers. Emulated by Infinite Mac (Apache 2.0), embedded by hotlink to the official web app. This host page runs cross-origin isolated, so SharedArrayBuffer stays available for full-speed emulation.</span></li>
                         </ul>
                     </div>
                 </div>
@@ -74,8 +74,8 @@
                 <div class="loading-overlay hidden" id="loadingOverlay">
                     <div class="loading-spinner"></div>
                     <div class="loading-text">
-                        <span data-i18n="loading">Starting Infinite Mac, please wait...</span>
-                        <small data-i18n="loadingTip">The emulator loads from its host site; the first boot can take a while</small>
+                        <span data-i18n="game_mac_loading">Starting Infinite Mac, please wait...</span>
+                        <small data-i18n="game_mac_loading_tip">The emulator loads from its host site; the first boot can take a while</small>
                     </div>
                 </div>
             </div>
@@ -84,6 +84,10 @@
 
     <div class="toast hidden" id="toast"><i class="fas fa-info-circle"></i><span id="toastMessage"></span></div>
 
+    <script src="../js/translations.js"></script>
+    <script src="../js/game-translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/game-i18n.js"></script>
     <script src="../js/hotlink-player.js"></script>
     <script src="../js/tomac.js"></script>
 </body>

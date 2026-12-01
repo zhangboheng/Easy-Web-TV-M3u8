@@ -27,7 +27,9 @@ const CACHE_NAME = 'easy-web-tv-v8.6.4';
 // Sword and Fairy (DOS) player with per-page isolation, and online game card art.
 // v8.6.4: consolidated all main-module, playback-shell and home Adult card copy into
 // the shared 96-locale dictionary, refreshed late-injected player text, consumed ?lang
-// once so in-page switches stick, and cache-busted precache installs on version bumps.
+// once so in-page switches stick, cache-busted precache installs on version bumps, and
+// corrected the catalogue counters above to the 34 files actually shipped in data/roms/
+// (the cache name follows js/version.js automatically).
 // v8.6.3: rebuilt Games catalogue cards (wrapper div + inner link, favourites and
 // card actions menu, IME-safe search, sort/URL state, d-pad ring) and added the
 // standalone catalogues/gameplay.html shell for the four local web games.
@@ -47,12 +49,14 @@ const PRECACHE_ASSETS = [
   '/js/translator.js',
   '/js/player-i18n.js',
   // Only the translation core (infrastructure + the `en` baseline) is
-  // precached. The 95 other locales live in /js/locales/<code>.js and are
-  // fetched on demand by ensureLocale(); the network-first handler below caches
-  // them on first use, so a language used once stays available offline. Listing
+  // precached. The 95 other languages live in /js/locales/<code>.js and the
+  // game detail extension in /js/game-locales/<code>.js; both are fetched on
+  // demand and cached on first use by the network-first handler below. Listing
   // all of them here would move ~530KB of gzip back into the install step,
   // which is exactly what the split removed from the first visit.
   '/js/translations.js',
+  '/js/game-translations.js',
+  '/js/game-i18n.js',
   '/js/dom.js',
   '/js/changelog.js',
   '/images/logo.png',

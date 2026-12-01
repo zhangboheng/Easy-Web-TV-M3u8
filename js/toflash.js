@@ -2,398 +2,10 @@
 // Ruffle is selfhosted at vendor/ruffle (MIT OR Apache-2.0).
 
 // Internationalization (same language set as emulatorjs.js)
-var i18n = {
-    zh: {
-        pageTitle: 'Flash 游戏',
-        reset: '重置',
-        instructions: '使用说明',
-        flashUploadTitle: '上传 SWF 文件',
-        flashUploadDesc: '拖拽 .swf Flash 游戏到此处或点击选择',
-        flashSelect: '选择 SWF 文件',
-        flashHint: 'Flash 游戏使用键盘和鼠标操作，移动端能否游玩取决于游戏本身',
-        flashLoading: '正在加载 Flash 播放器，请稍候...',
-        flashLoadingTip: '首次使用需下载约 14MB 组件，可能需要一些时间',
-        flashPlaying: '正在播放：',
-        flashInvalid: '请选择 .swf 文件',
-        flashLoadError: 'Flash 播放器加载失败',
-        flashControlsTitle: '操作方式',
-        flashRightClick: '右键点击画面打开 Flash 播放器菜单',
-        flashFullscreen: '全屏',
-        flashFullscreenDesc: '右键点击游戏画面并选择"进入全屏"',
-        exitFullscreen: '按 ESC 退出全屏',
-        flashSoundTitle: '声音',
-        flashSoundDesc: '在播放器菜单（右键）中点击喇叭图标取消静音',
-        tabFile: '文件上传',
-        tabUrl: 'URL 输入',
-        tabSearch: '搜索 Flash',
-        urlTitle: '从 URL 加载 SWF',
-        urlDesc: '输入 .swf 文件的直接链接地址',
-        urlPlaceholder: 'https://example.com/game.swf',
-        loadRom: '加载 SWF',
-        urlTip: '提示：请输入 .swf 文件的直接下载链接。运行时需要加载额外文件的 Flash 游戏，从其原始站点加载效果最佳。',
-        urlLoading: '正在从 URL 下载 SWF...',
-        urlInvalid: '请输入有效的 URL 地址',
-        urlFetchFailed: '下载 SWF 文件失败，请检查 URL 是否正确。',
-        urlFetchError: '网络错误，无法下载 SWF 文件。',
-        urlPreset: '预设 Flash 游戏：',
-        searchTitle: '搜索 Flash 游戏',
-        searchDesc: '在 archive.org 中搜索 .swf Flash 游戏',
-        searchPlaceholder: '输入游戏名称，例如 Pac-Man flash game',
-        search: '搜索',
-        searchDisclaimer: '结果来自 archive.org，部分 Flash 游戏 Ruffle 可能尚未完全支持。',
-        searchLoading: '正在搜索...',
-        searchFailed: '搜索失败，请稍后再试。',
-        searchNoResults: '未找到匹配的游戏。',
-        searchDownloading: '正在下载：',
-        searchDownloadFailed: '下载失败，请重试。',
-        searchManualDownload: '手动下载',
-        searchManualTip: '下载失败，请点击上方链接手动下载，然后用文件上传加载 SWF。'
-    },
-    en: {
-        pageTitle: 'Flash Player',
-        reset: 'Reset',
-        instructions: 'Instructions',
-        flashUploadTitle: 'Upload SWF File',
-        flashUploadDesc: 'Drag and drop a .swf Flash game here or click to select',
-        flashSelect: 'Select SWF File',
-        flashHint: 'Flash games use keyboard and mouse. On mobile, playability depends on the game itself.',
-        flashLoading: 'Loading Flash player, please wait...',
-        flashLoadingTip: 'The first launch downloads ~14MB of components and may take a while',
-        flashPlaying: 'Now playing: ',
-        flashInvalid: 'Please select a .swf file',
-        flashLoadError: 'Failed to load the Flash player',
-        flashControlsTitle: 'Controls',
-        flashRightClick: 'Right-click on the screen to open the Flash player menu',
-        flashFullscreen: 'Fullscreen',
-        flashFullscreenDesc: 'Right-click the game screen and choose "Enter Fullscreen"',
-        exitFullscreen: 'Press ESC to exit fullscreen',
-        flashSoundTitle: 'Sound',
-        flashSoundDesc: 'Use the speaker icon in the player menu (right-click) to unmute',
-        tabFile: 'File Upload',
-        tabUrl: 'URL Input',
-        tabSearch: 'Search Flash',
-        urlTitle: 'Load SWF from URL',
-        urlDesc: 'Enter the direct URL of a .swf file to load',
-        urlPlaceholder: 'https://example.com/game.swf',
-        loadRom: 'Load SWF',
-        urlTip: 'Tip: Enter a direct link to the .swf file. Games that load extra files at runtime work best when loaded from their original host.',
-        urlLoading: 'Downloading SWF from URL...',
-        urlInvalid: 'Please enter a valid URL',
-        urlFetchFailed: 'Failed to download SWF file. Please check the URL.',
-        urlFetchError: 'Network error, unable to download SWF file.',
-        urlPreset: 'Preset Flash games:',
-        searchTitle: 'Search Flash Games',
-        searchDesc: 'Search archive.org for .swf Flash games',
-        searchPlaceholder: 'Enter game name, e.g. Pac-Man flash game',
-        search: 'Search',
-        searchDisclaimer: 'Results from archive.org. Some Flash games may not be fully supported by Ruffle yet.',
-        searchLoading: 'Searching...',
-        searchFailed: 'Search failed. Please try again later.',
-        searchNoResults: 'No matching games found.',
-        searchDownloading: 'Downloading:',
-        searchDownloadFailed: 'Download failed. Please try again.',
-        searchManualDownload: 'Manual download',
-        searchManualTip: 'Download failed. Click the link above to download manually, then use File Upload to load the SWF.'
-    },
-    ja: {
-        pageTitle: 'Flash プレイヤー',
-        reset: 'リセット',
-        instructions: '使い方',
-        flashUploadTitle: 'SWF ファイルをアップロード',
-        flashUploadDesc: '.swf Flash ゲームをここにドラッグ＆ドロップ、またはクリックして選択',
-        flashSelect: 'SWF ファイルを選択',
-        flashHint: 'Flash ゲームはキーボードとマウスで操作します。モバイルで遊べるかはゲーム次第です。',
-        flashLoading: 'Flash プレイヤーを読み込み中...',
-        flashLoadingTip: '初回は約 14MB のコンポーネントをダウンロードするため時間がかかることがあります',
-        flashPlaying: '再生中：',
-        flashInvalid: '.swf ファイルを選択してください',
-        flashLoadError: 'Flash プレイヤーの読み込みに失敗しました',
-        flashControlsTitle: '操作方法',
-        flashRightClick: '画面を右クリックして Flash プレイヤーメニューを開く',
-        flashFullscreen: '全画面',
-        flashFullscreenDesc: 'ゲーム画面を右クリックして「全画面表示」を選択',
-        exitFullscreen: 'ESC キーで全画面を解除',
-        flashSoundTitle: 'サウンド',
-        flashSoundDesc: 'プレイヤーメニュー（右クリック）のスピーカーアイコンでミュート解除',
-        tabFile: 'ファイルアップロード',
-        tabUrl: 'URL入力',
-        tabSearch: 'Flash検索',
-        urlTitle: 'URLからSWFを読み込む',
-        urlDesc: '.swfファイルの直接URLを入力',
-        urlPlaceholder: 'https://example.com/game.swf',
-        loadRom: 'SWFを読み込む',
-        urlTip: 'ヒント：.swfファイルの直接ダウンロードリンクを入力してください。実行時に追加ファイルを読み込むFlashゲームは、元のサイトから読み込むのが最適です。',
-        urlLoading: 'URLからSWFをダウンロード中...',
-        urlInvalid: '有効なURLを入力してください',
-        urlFetchFailed: 'SWFファイルのダウンロードに失敗しました。URLを確認してください。',
-        urlFetchError: 'ネットワークエラー、SWFファイルをダウンロードできません。',
-        urlPreset: 'Flashゲームプリセット：',
-        searchTitle: 'Flashゲーム検索',
-        searchDesc: 'archive.orgで.swf Flashゲームを検索',
-        searchPlaceholder: 'ゲーム名を入力（例：Pac-Man flash game）',
-        search: '検索',
-        searchDisclaimer: 'archive.orgの検索結果です。一部のFlashゲームはRuffleでまだ完全にサポートされていない場合があります。',
-        searchLoading: '検索中...',
-        searchFailed: '検索に失敗しました。後でもう一度お試しください。',
-        searchNoResults: '一致するゲームが見つかりませんでした。',
-        searchDownloading: 'ダウンロード中：',
-        searchDownloadFailed: 'ダウンロードに失敗しました。',
-        searchManualDownload: '手動ダウンロード',
-        searchManualTip: 'ダウンロードに失敗しました。上のリンクをクリックして手動でダウンロードし、ファイルアップロードでSWFを読み込んでください。'
-    },
-    ko: {
-        pageTitle: 'Flash 플레이어',
-        reset: '재설정',
-        instructions: '사용 방법',
-        flashUploadTitle: 'SWF 파일 업로드',
-        flashUploadDesc: '.swf Flash 게임을 여기로 드래그하거나 클릭하여 선택',
-        flashSelect: 'SWF 파일 선택',
-        flashHint: 'Flash 게임은 키보드와 마우스로 조작합니다. 모바일에서의 플레이 가능 여부는 게임에 따라 다릅니다.',
-        flashLoading: 'Flash 플레이어를 불러오는 중...',
-        flashLoadingTip: '첫 실행 시 약 14MB의 구성 요소를 다운로드하므로 시간이 걸릴 수 있습니다',
-        flashPlaying: '재생 중: ',
-        flashInvalid: '.swf 파일을 선택하세요',
-        flashLoadError: 'Flash 플레이어를 불러오지 못했습니다',
-        flashControlsTitle: '조작 방법',
-        flashRightClick: '화면을 우클릭하여 Flash 플레이어 메뉴 열기',
-        flashFullscreen: '전체 화면',
-        flashFullscreenDesc: '게임 화면을 우클릭하고 "전체 화면" 선택',
-        exitFullscreen: 'ESC 키로 전체 화면 종료',
-        flashSoundTitle: '소리',
-        flashSoundDesc: '플레이어 메뉴(우클릭)의 스피커 아이콘을 클릭하여 음소거 해제',
-        tabFile: '파일 업로드',
-        tabUrl: 'URL 입력',
-        tabSearch: 'Flash 검색',
-        urlTitle: 'URL에서 SWF 로드',
-        urlDesc: '.swf 파일의 직접 URL을 입력',
-        urlPlaceholder: 'https://example.com/game.swf',
-        loadRom: 'SWF 로드',
-        urlTip: '팁: .swf 파일의 직접 다운로드 링크를 입력하세요. 실행 시 추가 파일을 불러오는 Flash 게임은 원본 사이트에서 로드하는 것이 가장 좋습니다.',
-        urlLoading: 'URL에서 SWF 다운로드 중...',
-        urlInvalid: '유효한 URL을 입력하세요',
-        urlFetchFailed: 'SWF 파일 다운로드 실패. URL을 확인하세요.',
-        urlFetchError: '네트워크 오류, SWF 파일을 다운로드할 수 없습니다.',
-        urlPreset: 'Flash 게임 프리셋:',
-        searchTitle: 'Flash 게임 검색',
-        searchDesc: 'archive.org에서 .swf Flash 게임 검색',
-        searchPlaceholder: '게임 이름 입력 (예: Pac-Man flash game)',
-        search: '검색',
-        searchDisclaimer: 'archive.org 검색 결과입니다. 일부 Flash 게임은 Ruffle에서 아직 완전히 지원되지 않을 수 있습니다.',
-        searchLoading: '검색 중...',
-        searchFailed: '검색 실패. 나중에 다시 시도하세요.',
-        searchNoResults: '일치하는 게임을 찾을 수 없습니다.',
-        searchDownloading: '다운로드 중:',
-        searchDownloadFailed: '다운로드 실패. 다시 시도하세요.',
-        searchManualDownload: '수동 다운로드',
-        searchManualTip: '다운로드 실패. 위 링크를 클릭하여 수동으로 다운로드한 후 파일 업로드로 SWF를 로드하세요.'
-    },
-    fr: {
-        pageTitle: 'Lecteur Flash',
-        reset: 'Réinitialiser',
-        instructions: 'Instructions',
-        flashUploadTitle: 'Téléverser un fichier SWF',
-        flashUploadDesc: 'Glissez-déposez un jeu Flash .swf ici ou cliquez pour sélectionner',
-        flashSelect: 'Sélectionner un fichier SWF',
-        flashHint: 'Les jeux Flash se jouent au clavier et à la souris. Sur mobile, la jouabilité dépend du jeu.',
-        flashLoading: 'Chargement du lecteur Flash, veuillez patienter...',
-        flashLoadingTip: 'Le premier lancement télécharge environ 14 Mo de composants, cela peut prendre du temps',
-        flashPlaying: 'Lecture en cours : ',
-        flashInvalid: 'Veuillez sélectionner un fichier .swf',
-        flashLoadError: 'Échec du chargement du lecteur Flash',
-        flashControlsTitle: 'Commandes',
-        flashRightClick: 'Clic droit sur l\'écran pour ouvrir le menu du lecteur Flash',
-        flashFullscreen: 'Plein écran',
-        flashFullscreenDesc: 'Clic droit sur l\'écran de jeu puis choisissez « Plein écran »',
-        exitFullscreen: 'Appuyez sur ÉCHAP pour quitter le plein écran',
-        flashSoundTitle: 'Son',
-        flashSoundDesc: 'Utilisez l\'icône haut-parleur dans le menu du lecteur (clic droit) pour réactiver le son',
-        tabFile: 'Fichier',
-        tabUrl: 'URL',
-        tabSearch: 'Recherche Flash',
-        urlTitle: 'Charger un SWF depuis une URL',
-        urlDesc: 'Entrez l\'URL directe d\'un fichier .swf',
-        urlPlaceholder: 'https://example.com/game.swf',
-        loadRom: 'Charger le SWF',
-        urlTip: 'Astuce : entrez un lien direct vers le fichier .swf. Les jeux qui chargent des fichiers supplémentaires fonctionnent mieux depuis leur site d\'origine.',
-        urlLoading: 'Téléchargement du SWF depuis l\'URL...',
-        urlInvalid: 'Veuillez entrer une URL valide',
-        urlFetchFailed: 'Échec du téléchargement du fichier SWF. Vérifiez l\'URL.',
-        urlFetchError: 'Erreur réseau, impossible de télécharger le fichier SWF.',
-        urlPreset: 'Jeux Flash prédéfinis :',
-        searchTitle: 'Rechercher des jeux Flash',
-        searchDesc: 'Rechercher des jeux Flash .swf sur archive.org',
-        searchPlaceholder: 'Entrez le nom du jeu, ex : Pac-Man flash game',
-        search: 'Rechercher',
-        searchDisclaimer: 'Résultats de archive.org. Certains jeux Flash ne sont pas encore entièrement pris en charge par Ruffle.',
-        searchLoading: 'Recherche...',
-        searchFailed: 'Recherche échouée. Réessayez plus tard.',
-        searchNoResults: 'Aucun jeu correspondant trouvé.',
-        searchDownloading: 'Téléchargement : ',
-        searchDownloadFailed: 'Échec du téléchargement. Réessayez.',
-        searchManualDownload: 'Téléchargement manuel',
-        searchManualTip: 'Échec du téléchargement. Cliquez sur le lien ci-dessus pour télécharger manuellement, puis utilisez le téléversement de fichier pour charger le SWF.'
-    },
-    de: {
-        pageTitle: 'Flash-Player',
-        reset: 'Zurücksetzen',
-        instructions: 'Anleitung',
-        flashUploadTitle: 'SWF-Datei hochladen',
-        flashUploadDesc: '.swf-Flashspiel hierher ziehen oder klicken zum Auswählen',
-        flashSelect: 'SWF-Datei auswählen',
-        flashHint: 'Flash-Spiele werden mit Tastatur und Maus gespielt. Auf Mobilgeräten hängt die Spielbarkeit vom Spiel ab.',
-        flashLoading: 'Flash-Player wird geladen, bitte warten...',
-        flashLoadingTip: 'Beim ersten Start werden ca. 14 MB Komponenten heruntergeladen, das kann dauern',
-        flashPlaying: 'Wird abgespielt: ',
-        flashInvalid: 'Bitte eine .swf-Datei auswählen',
-        flashLoadError: 'Flash-Player konnte nicht geladen werden',
-        flashControlsTitle: 'Steuerung',
-        flashRightClick: 'Rechtsklick auf den Bildschirm öffnet das Flash-Player-Menü',
-        flashFullscreen: 'Vollbild',
-        flashFullscreenDesc: 'Rechtsklick auf das Spielfeld und "Vollbild" wählen',
-        exitFullscreen: 'ESC drücken, um den Vollbildmodus zu verlassen',
-        flashSoundTitle: 'Ton',
-        flashSoundDesc: 'Lautsprechersymbol im Player-Menü (Rechtsklick) verwenden, um den Ton zu aktivieren',
-        tabFile: 'Datei',
-        tabUrl: 'URL',
-        tabSearch: 'Flash suchen',
-        urlTitle: 'SWF von URL laden',
-        urlDesc: 'Geben Sie die direkte URL einer .swf-Datei ein',
-        urlPlaceholder: 'https://example.com/game.swf',
-        loadRom: 'SWF laden',
-        urlTip: 'Tipp: Geben Sie einen direkten Link zur .swf-Datei ein. Spiele, die zur Laufzeit zusätzliche Dateien laden, funktionieren am besten von ihrer ursprünglichen Website.',
-        urlLoading: 'SWF wird von URL heruntergeladen...',
-        urlInvalid: 'Bitte geben Sie eine gültige URL ein',
-        urlFetchFailed: 'SWF-Download fehlgeschlagen. Bitte URL prüfen.',
-        urlFetchError: 'Netzwerkfehler, SWF kann nicht heruntergeladen werden.',
-        urlPreset: 'Flash-Spiel-Vorlagen:',
-        searchTitle: 'Flash-Spiele suchen',
-        searchDesc: 'Durchsuchen Sie archive.org nach .swf-Flashspielen',
-        searchPlaceholder: 'Spielnamen eingeben, z.B. Pac-Man flash game',
-        search: 'Suchen',
-        searchDisclaimer: 'Ergebnisse von archive.org. Einige Flash-Spiele werden von Ruffle noch nicht vollständig unterstützt.',
-        searchLoading: 'Suche läuft...',
-        searchFailed: 'Suche fehlgeschlagen. Bitte versuchen Sie es später.',
-        searchNoResults: 'Keine passenden Spiele gefunden.',
-        searchDownloading: 'Herunterladen:',
-        searchDownloadFailed: 'Download fehlgeschlagen. Bitte versuchen Sie es erneut.',
-        searchManualDownload: 'Manueller Download',
-        searchManualTip: 'Download fehlgeschlagen. Klicken Sie auf den Link oben zum manuellen Download, dann laden Sie das SWF über Datei-Upload.'
-    },
-    es: {
-        pageTitle: 'Reproductor Flash',
-        reset: 'Restablecer',
-        instructions: 'Instrucciones',
-        flashUploadTitle: 'Subir archivo SWF',
-        flashUploadDesc: 'Arrastra un juego Flash .swf aquí o haz clic para seleccionar',
-        flashSelect: 'Seleccionar archivo SWF',
-        flashHint: 'Los juegos Flash se juegan con teclado y ratón. En móvil, la jugabilidad depende del juego.',
-        flashLoading: 'Cargando el reproductor Flash, espera...',
-        flashLoadingTip: 'El primer inicio descarga ~14 MB de componentes, puede tardar un rato',
-        flashPlaying: 'Reproduciendo: ',
-        flashInvalid: 'Selecciona un archivo .swf',
-        flashLoadError: 'No se pudo cargar el reproductor Flash',
-        flashControlsTitle: 'Controles',
-        flashRightClick: 'Clic derecho en la pantalla para abrir el menú del reproductor Flash',
-        flashFullscreen: 'Pantalla completa',
-        flashFullscreenDesc: 'Clic derecho en la pantalla del juego y elige "Pantalla completa"',
-        exitFullscreen: 'Pulsa ESC para salir de pantalla completa',
-        flashSoundTitle: 'Sonido',
-        flashSoundDesc: 'Usa el icono de altavoz en el menú del reproductor (clic derecho) para activar el sonido',
-        tabFile: 'Archivo',
-        tabUrl: 'URL',
-        tabSearch: 'Buscar Flash',
-        urlTitle: 'Cargar SWF desde URL',
-        urlDesc: 'Ingrese la URL directa de un archivo .swf',
-        urlPlaceholder: 'https://example.com/game.swf',
-        loadRom: 'Cargar SWF',
-        urlTip: 'Consejo: Ingrese un enlace directo al archivo .swf. Los juegos que cargan archivos adicionales funcionan mejor desde su sitio original.',
-        urlLoading: 'Descargando SWF desde URL...',
-        urlInvalid: 'Por favor, ingrese una URL válida',
-        urlFetchFailed: 'Error al descargar el archivo SWF. Verifique la URL.',
-        urlFetchError: 'Error de red, no se puede descargar el archivo SWF.',
-        urlPreset: 'Juegos Flash predefinidos:',
-        searchTitle: 'Buscar juegos Flash',
-        searchDesc: 'Buscar juegos Flash .swf en archive.org',
-        searchPlaceholder: 'Ingrese el nombre del juego, ej: Pac-Man flash game',
-        search: 'Buscar',
-        searchDisclaimer: 'Resultados de archive.org. Algunos juegos Flash aún no están totalmente compatibles con Ruffle.',
-        searchLoading: 'Buscando...',
-        searchFailed: 'Búsqueda fallida. Inténtelo de nuevo.',
-        searchNoResults: 'No se encontraron juegos coincidentes.',
-        searchDownloading: 'Descargando:',
-        searchDownloadFailed: 'Descarga fallida. Inténtelo de nuevo.',
-        searchManualDownload: 'Descarga manual',
-        searchManualTip: 'Descarga fallida. Haga clic en el enlace de arriba para descargar manualmente, luego use la carga de archivos para cargar el SWF.'
-    },
-    ru: {
-        pageTitle: 'Flash-плеер',
-        reset: 'Сброс',
-        instructions: 'Инструкция',
-        flashUploadTitle: 'Загрузить SWF-файл',
-        flashUploadDesc: 'Перетащите Flash-игру .swf сюда или нажмите для выбора',
-        flashSelect: 'Выбрать SWF-файл',
-        flashHint: 'Flash-игры управляются клавиатурой и мышью. На мобильных устройствах играбельность зависит от игры.',
-        flashLoading: 'Загрузка Flash-плеера, подождите...',
-        flashLoadingTip: 'При первом запуске загружается около 14 МБ компонентов, это может занять время',
-        flashPlaying: 'Воспроизводится: ',
-        flashInvalid: 'Выберите файл .swf',
-        flashLoadError: 'Не удалось загрузить Flash-плеер',
-        flashControlsTitle: 'Управление',
-        flashRightClick: 'Правый клик по экрану открывает меню Flash-плеера',
-        flashFullscreen: 'Полный экран',
-        flashFullscreenDesc: 'Правый клик по игровому экрану и выбор «Полный экран»',
-        exitFullscreen: 'Нажмите ESC, чтобы выйти из полного экрана',
-        flashSoundTitle: 'Звук',
-        flashSoundDesc: 'Используйте значок динамика в меню плеера (правый клик), чтобы включить звук',
-        tabFile: 'Файл',
-        tabUrl: 'URL',
-        tabSearch: 'Поиск Flash',
-        urlTitle: 'Загрузить SWF по URL',
-        urlDesc: 'Введите прямой URL файла .swf',
-        urlPlaceholder: 'https://example.com/game.swf',
-        loadRom: 'Загрузить SWF',
-        urlTip: 'Совет: введите прямую ссылку на файл .swf. Игры, загружающие дополнительные файлы во время работы, лучше запускать с их исходного сайта.',
-        urlLoading: 'Загрузка SWF по URL...',
-        urlInvalid: 'Пожалуйста, введите корректный URL',
-        urlFetchFailed: 'Ошибка загрузки SWF. Проверьте URL.',
-        urlFetchError: 'Сетевая ошибка, невозможно загрузить файл SWF.',
-        urlPreset: 'Предустановленные Flash-игры:',
-        searchTitle: 'Поиск Flash-игр',
-        searchDesc: 'Поиск .swf Flash-игр на archive.org',
-        searchPlaceholder: 'Введите название игры, например: Pac-Man flash game',
-        search: 'Поиск',
-        searchDisclaimer: 'Результаты с archive.org. Некоторые Flash-игры ещё не полностью поддерживаются Ruffle.',
-        searchLoading: 'Поиск...',
-        searchFailed: 'Поиск не удался. Попробуйте позже.',
-        searchNoResults: 'Подходящих игр не найдено.',
-        searchDownloading: 'Загрузка:',
-        searchDownloadFailed: 'Загрузка не удалась. Попробуйте снова.',
-        searchManualDownload: 'Ручная загрузка',
-        searchManualTip: 'Загрузка не удалась. Нажмите на ссылку выше, чтобы загрузить вручную, затем используйте загрузку файла для загрузки SWF.'
-    }
-};
 
 // Get current language (same mechanism as emulatorjs.js)
-function getLang() {
-    var lang = localStorage.getItem('languages') || 'en';
-    return i18n[lang] ? lang : 'en';
-}
-
 // Get translated text
-function t(key) {
-    var lang = getLang();
-    return i18n[lang][key] || i18n['en'][key] || key;
-}
-
 // Apply translations
-function applyTranslations() {
-    document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        var key = el.getAttribute('data-i18n');
-        el.textContent = t(key);
-    });
-    document.documentElement.lang = getLang() === 'zh' ? 'zh-CN' : getLang();
-}
-
 // Toast
 var toastTimer = null;
 function showToast(message) {
@@ -433,7 +45,7 @@ async function startSwf(objectUrl, name) {
     }
 
     if (!window.RufflePlayer || typeof window.RufflePlayer.newest !== 'function') {
-        showToast(t('flashLoadError'));
+        showToast(t('game_shared_flash_load_error'));
         return;
     }
 
@@ -466,11 +78,11 @@ async function startSwf(objectUrl, name) {
             autoplay: 'on',
             letterbox: 'on'
         });
-        showToast(t('flashPlaying') + name);
+        showToast(t('game_shared_flash_playing') + name);
         console.log('SWF loaded successfully:', name);
     } catch (err) {
         console.error('Ruffle load failed:', err);
-        showToast(t('flashLoadError'));
+        showToast(t('game_shared_flash_load_error'));
     } finally {
         setOverlay(false);
     }
@@ -479,7 +91,7 @@ async function startSwf(objectUrl, name) {
 // Load a local SWF file (file upload / drag & drop)
 async function playSwf(file) {
     if (!/\.swf$/i.test(file.name)) {
-        showToast(t('flashInvalid'));
+        showToast(t('game_shared_flash_invalid'));
         return;
     }
     startSwf(URL.createObjectURL(file), file.name);
@@ -685,7 +297,7 @@ function tryFetchWithProxy(originalUrl, proxyIndex, filename, onFinalError, dire
                 if (typeof onFinalError === 'function') {
                     onFinalError(originalUrl, filename);
                 } else {
-                    showToast(t('urlFetchError'));
+                    showToast(t('game_flash_url_fetch_error'));
                 }
             }
         });
@@ -694,14 +306,14 @@ function tryFetchWithProxy(originalUrl, proxyIndex, filename, onFinalError, dire
 // Handle SWF from a user-provided URL
 function handleSwfFromUrl(url) {
     if (!url || (!url.startsWith('http://') && !url.startsWith('https://'))) {
-        showToast(t('urlInvalid'));
+        showToast(t('game_shared_url_invalid'));
         return;
     }
 
     var urlLoadBtn = document.getElementById('urlLoadBtn');
     urlLoadBtn.disabled = true;
     clearUrlError();
-    showToast(t('urlLoading'));
+    showToast(t('game_flash_url_loading'));
 
     var filename = url.split('/').pop().split('?')[0] || 'game.swf';
 
@@ -714,7 +326,7 @@ function handleSwfFromUrl(url) {
         }
         tryFetchWithProxy(url, 0, filename, function(finalUrl, finalFilename) {
             showUrlManualDownload(finalUrl, finalFilename);
-            showToast(t('urlFetchError'));
+            showToast(t('game_flash_url_fetch_error'));
         });
     });
 }
@@ -733,11 +345,11 @@ function escapeHtml(s) {
 function showUrlManualDownload(url, filename) {
     var el = document.getElementById('urlLoadError');
     if (!el) return;
-    el.innerHTML = "<div class='search-error'>" + t('urlFetchFailed') + "</div>" +
+    el.innerHTML = "<div class='search-error'>" + t('game_flash_url_fetch_failed') + "</div>" +
         "<div class='search-manual'>" +
         "<a href='" + escapeHtml(url) + "' download target='_blank' rel='noopener' class='search-manual-link'>" +
-        "<i class='fas fa-download'></i> " + t('searchManualDownload') + ": " + escapeHtml(filename) + "</a>" +
-        "<p class='search-manual-tip'>" + t('searchManualTip') + "</p>" +
+        "<i class='fas fa-download'></i> " + t('game_shared_search_manual_download') + ": " + escapeHtml(filename) + "</a>" +
+        "<p class='search-manual-tip'>" + t('game_flash_search_manual_tip') + "</p>" +
         "</div>";
     el.classList.remove('hidden');
 }
@@ -750,12 +362,12 @@ function clearUrlError() {
 // Search archive.org for .swf Flash games
 function searchSwf(query) {
     if (!query || query.trim().length < 2) {
-        showToast(t('searchNoResults'));
+        showToast(t('game_shared_search_no_results'));
         return;
     }
 
     var resultsDiv = document.getElementById('searchResults');
-    resultsDiv.innerHTML = '<div class="search-loading">' + t('searchLoading') + '</div>';
+    resultsDiv.innerHTML = '<div class="search-loading">' + t('game_dos_search_loading') + '</div>';
 
     var searchBtn = document.getElementById('romSearchBtn');
     searchBtn.disabled = true;
@@ -768,7 +380,7 @@ function searchSwf(query) {
         .catch(function(err) {
             searchBtn.disabled = false;
             console.error('Archive.org search failed:', err);
-            resultsDiv.innerHTML = '<div class="search-error">' + t('searchFailed') + '</div>';
+            resultsDiv.innerHTML = '<div class="search-error">' + t('game_dos_search_failed') + '</div>';
         });
 }
 
@@ -837,7 +449,7 @@ function renderSearchResults(data) {
 
     var docs = data.response && data.response.docs ? data.response.docs : [];
     if (docs.length === 0) {
-        resultsDiv.innerHTML = '<div class="search-empty">' + t('searchNoResults') + '</div>';
+        resultsDiv.innerHTML = '<div class="search-empty">' + t('game_shared_search_no_results') + '</div>';
         return;
     }
 
@@ -869,7 +481,7 @@ function renderSearchResults(data) {
 // Select a search result and get its .swf files
 function selectSearchResult(identifier, title) {
     var resultsDiv = document.getElementById('searchResults');
-    resultsDiv.innerHTML = '<div class="search-loading">' + t('searchDownloading') + ' ' + escapeHtml(title) + '</div>';
+    resultsDiv.innerHTML = '<div class="search-loading">' + t('game_dos_search_downloading') + ' ' + escapeHtml(title) + '</div>';
 
     var metaUrl = 'https://archive.org/metadata/' + encodeURIComponent(identifier);
 
@@ -877,7 +489,7 @@ function selectSearchResult(identifier, title) {
         .then(function(meta) {
             var swfFile = findSwfFile(meta);
             if (!swfFile) {
-                resultsDiv.innerHTML = '<div class="search-error">' + t('searchNoResults') + '</div>';
+                resultsDiv.innerHTML = '<div class="search-error">' + t('game_shared_search_no_results') + '</div>';
                 return;
             }
             var downloadUrl = 'https://archive.org/download/' + encodeURIComponent(identifier) + '/' + encodeURIComponent(swfFile.name);
@@ -885,7 +497,7 @@ function selectSearchResult(identifier, title) {
         })
         .catch(function(err) {
             console.error('Metadata fetch failed:', err);
-            resultsDiv.innerHTML = '<div class="search-error">' + t('searchDownloadFailed') + '</div>';
+            resultsDiv.innerHTML = '<div class="search-error">' + t('game_dos_search_download_failed') + '</div>';
         });
 }
 
@@ -911,7 +523,7 @@ function findSwfFile(meta) {
 // Download SWF and load it
 function downloadAndLoadSwf(url, filename) {
     var resultsDiv = document.getElementById('searchResults');
-    resultsDiv.innerHTML = '<div class="search-loading">' + t('searchDownloading') + ' ' + escapeHtml(filename) + '</div>';
+    resultsDiv.innerHTML = '<div class="search-loading">' + t('game_dos_search_downloading') + ' ' + escapeHtml(filename) + '</div>';
 
     cacheGetSwf(url).then(function(cachedBlob) {
         if (cachedBlob && cachedBlob.size > 0) {
@@ -928,10 +540,10 @@ function downloadAndLoadSwf(url, filename) {
 // Show manual download link in the search results when auto-download fails
 function showManualDownload(url, filename) {
     var resultsDiv = document.getElementById('searchResults');
-    resultsDiv.innerHTML = "<div class='search-error'>" + t("searchDownloadFailed") + "</div>" +
+    resultsDiv.innerHTML = "<div class='search-error'>" + t("game_dos_search_download_failed") + "</div>" +
         "<div class='search-manual'>" +
-            "<a href='" + escapeHtml(url) + "' download target='_blank' rel='noopener' class='search-manual-link'>" + t("searchManualDownload") + ": " + escapeHtml(filename) + "</a>" +
-            "<p class='search-manual-tip'>" + t("searchManualTip") + "</p>" +
+            "<a href='" + escapeHtml(url) + "' download target='_blank' rel='noopener' class='search-manual-link'>" + t("game_shared_search_manual_download") + ": " + escapeHtml(filename) + "</a>" +
+            "<p class='search-manual-tip'>" + t("game_flash_search_manual_tip") + "</p>" +
         "</div>";
 }
 

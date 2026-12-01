@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <rect width="320" height="180" rx="18" fill="#05070d"/>
+  <g fill="none" stroke="#7bf1ff" stroke-width="3" stroke-linecap="round">
+    <path d="M30 35 L70 45 L105 30 L140 50 L175 35 L210 55 L245 40 L285 55"/>
+    <path d="M45 78 L82 92 L118 74 L154 96 L190 76 L226 98 L270 82"/>
+    <path d="M35 122 L75 108 L112 128 L150 110 L188 130 L225 112 L275 126"/>
+  </g>
+  <circle cx="242" cy="40" r="7" fill="#ff5c8a"/>
+  <circle cx="128" cy="92" r="6" fill="#ff5c8a"/>
+  <text x="160" y="164" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#fff">REACTEROIDS</text>
+</svg>

@@ -32,8 +32,12 @@ const localesDir = path.join(root, 'js', 'locales');
 
 // The eager core holds the en baseline plus the lazy-loading helpers; a locale
 // file is one dictionary and nothing else.
-const CORE_SIZE_BUDGET = 40 * 1024;
+const CORE_SIZE_BUDGET = 48 * 1024;
 const LOCALE_SIZE_BUDGET = 48 * 1024;
+// 144KB per game locale: 525 UTF-8 strings in scripts such as Malayalam and
+// Tamil legitimately reach ~127KB. The budget still catches a regression to a
+// second monolithic bundle while leaving headroom for translated UI growth.
+const GAME_LOCALE_SIZE_BUDGET = 144 * 1024;
 
 let failed = 0;
 function check(cond, msg) {
@@ -146,6 +150,73 @@ files.forEach((code) => {
         phProblems.length + ' value(s): ' + phProblems.slice(0, 5).join(', '));
 });
 
+// --- game detail dictionaries ----------------------------------------------
+// The game extension uses the same lazy-locale contract. It is a separate
+// dictionary, so parity has to be checked against gameTranslations.en, not the
+// module baseline above.
+const gameDir = path.join(root, 'js', 'game-locales');
+const gameFiles = fs.existsSync(gameDir)
+    ? fs.readdirSync(gameDir).filter((f) => f.endsWith('.js')).map((f) => f.replace(/\.js$/, '')).sort()
+    : [];
+const gameSandbox = {
+    window: {}, console, navigator: { language: 'en' },
+    document: {
+        documentElement: { setAttribute() {} }, querySelectorAll: () => [],
+        querySelector: () => null, getElementById: () => null,
+        createElement: () => ({}), addEventListener() {}, head: { appendChild() {} }
+    }
+};
+gameSandbox.globalThis = gameSandbox;
+vm.createContext(gameSandbox);
+vm.runInContext(fs.readFileSync(localesPath, 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'js', 'game-translations.js'), 'utf8') +
+    '\n;globalThis.__game = gameTranslations;', gameSandbox);
+const gameEn = gameSandbox.__game && gameSandbox.__game.en ? gameSandbox.__game.en : {};
+const gameEnKeys = Object.keys(gameEn);
+check(gameEnKeys.length > 0, 'js/game-translations.js must expose the en game baseline');
+check(gameFiles.length === knownLocales.length,
+    'js/game-locales/ must contain ' + knownLocales.length + ' locale files, found ' + gameFiles.length);
+knownLocales.forEach((code) => {
+    check(gameFiles.indexOf(code) !== -1, 'game locale "' + code + '" has no js/game-locales/' + code + '.js');
+});
+gameFiles.forEach((code) => {
+    check(knownLocales.indexOf(code) !== -1,
+        'js/game-locales/' + code + '.js exists but "' + code + '" is not a known locale');
+    const file = path.join(gameDir, code + '.js');
+    const source = fs.readFileSync(file, 'utf8');
+    const size = Buffer.byteLength(source);
+    check(size <= GAME_LOCALE_SIZE_BUDGET, 'js/game-locales/' + code + '.js is ' + Math.round(size / 1024) +
+        'KB, over the ' + Math.round(GAME_LOCALE_SIZE_BUDGET / 1024) + 'KB budget');
+    const declared = source.match(/^\s*registerGameLocale\(\s*['"]([^'"]+)['"]/m);
+    check(!!declared && declared[1] === code,
+        'js/game-locales/' + code + '.js must call registerGameLocale("' + code + '", {}) first');
+    try {
+        vm.runInContext(source, gameSandbox, { filename: file });
+    } catch (e) {
+        check(false, 'js/game-locales/' + code + '.js failed to evaluate: ' + e.message);
+        return;
+    }
+    const dict = gameSandbox.__game[code];
+    check(!!dict && typeof dict === 'object', 'game locale "' + code + '" did not register a dictionary');
+    if (!dict) return;
+    const missing = gameEnKeys.filter((k) => !(k in dict));
+    check(missing.length === 0, 'game locale "' + code + '" is missing ' + missing.length +
+        ' key(s): ' + missing.slice(0, 5).join(', '));
+    const extra = Object.keys(dict).filter((k) => !(k in gameEn));
+    check(extra.length === 0, 'game locale "' + code + '" has ' + extra.length +
+        ' unknown key(s): ' + extra.slice(0, 5).join(', '));
+    const empty = Object.keys(dict).filter((k) => !String(dict[k] === undefined ? '' : dict[k]).trim());
+    check(empty.length === 0, 'game locale "' + code + '" has empty value(s): ' + empty.slice(0, 5).join(', '));
+    const tokenRe = /https?:\/\/[^\s]+|\{[A-Za-z0-9_]+\}|\.(?:iso|jar|zip|swf|wasm)\b|index\.html/g;
+    const tokenProblems = gameEnKeys.filter((k) => {
+        const want = (String(gameEn[k]).match(tokenRe) || []).sort().join(',');
+        const got = (String(dict[k] === undefined ? '' : dict[k]).match(tokenRe) || []).sort().join(',');
+        return want !== got;
+    });
+    check(tokenProblems.length === 0, 'game locale "' + code + '" breaks protected tokens in ' +
+        tokenProblems.length + ' value(s): ' + tokenProblems.slice(0, 5).join(', '));
+});
+
 // --- selector --------------------------------------------------------------
 const langs = ['en'].concat(knownLocales);
 const indexSrc = fs.readFileSync(indexPath, 'utf8');
@@ -209,6 +280,8 @@ if (fs.existsSync(translatorPath)) {
     const translatorSrc = fs.readFileSync(translatorPath, 'utf8');
     check(/searchParams\.delete\(['"]lang['"]\)/.test(translatorSrc),
         'translator.js must consume ?lang once so UI language switches are not overwritten by the URL');
+    check(/ensureGameLocale/.test(translatorSrc),
+        'translator.js must wait for ensureGameLocale before applying game copy');
 }
 
 if (failed) {

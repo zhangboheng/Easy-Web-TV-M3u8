@@ -41,17 +41,17 @@
             </div>
             <div class="header-title">
                 <i class="fas fa-fire"></i>
-                <span id="pageTitle" data-i18n="pageTitle">Diablo</span>
+                <span id="pageTitle" data-i18n="game_diablo_page_title">Diablo</span>
             </div>
         </div>
         <div class="header-right">
             <div class="header-action-btn" id="fullscreenBtn" style="display: none;">
                 <i class="fas fa-expand"></i>
-                <span data-i18n="fullscreen">Fullscreen</span>
+                <span data-i18n="game_palm_fullscreen">Fullscreen</span>
             </div>
             <div class="header-action-btn" id="resetBtn" style="display: none;">
                 <i class="fas fa-redo"></i>
-                <span data-i18n="reset">Reset</span>
+                <span data-i18n="game_diablo_reset">Reset</span>
             </div>
         </div>
     </header>
@@ -64,22 +64,22 @@
             <div class="upload-tabs">
                 <div class="upload-tab active" id="tabDemo" data-tab="demo">
                     <i class="fas fa-globe"></i>
-                    <span data-i18n="tabDemo">Emulator</span>
+                    <span data-i18n="game_palm_tab_demo">Emulator</span>
                 </div>
             </div>
 
             <!-- Demo Box -->
             <div class="search-box" id="demoBox">
                 <div class="upload-icon"><i class="fas fa-fire"></i></div>
-                <h2 class="upload-title" data-i18n="demoTitle">Diablo</h2>
-                <p class="upload-desc" data-i18n="demoDesc">Play the original Diablo in your browser with diabloweb - a WebAssembly port built on the source-released Devilution engine, embedded by hotlink to its official demo site. The shareware episode is included and starts instantly.</p>
+                <h2 class="upload-title" data-i18n="game_diablo_demo_title">Diablo</h2>
+                <p class="upload-desc" data-i18n="game_diablo_demo_desc">Play the original Diablo in your browser with diabloweb - a WebAssembly port built on the source-released Devilution engine, embedded by hotlink to its official demo site. The shareware episode is included and starts instantly.</p>
                 <button class="upload-btn" id="demoOpenBtn" style="margin: 10px auto;">
                     <i class="fas fa-play"></i>
-                    <span data-i18n="demoOpen">Launch Game</span>
+                    <span data-i18n="game_ra2_demo_open">Launch Game</span>
                 </button>
                 <p class="upload-desc" style="margin-top:14px;">
                     <i class="fas fa-info-circle"></i>
-                    <span data-i18n="demoHint">The shareware episode plays right away. For the full game you must supply your own DIABDAT.MPQ from a copy of Diablo you own.</span>
+                    <span data-i18n="game_diablo_demo_hint">The shareware episode plays right away. For the full game you must supply your own DIABDAT.MPQ from a copy of Diablo you own.</span>
                 </p>
             </div>
 
@@ -88,22 +88,22 @@
                 <div class="instructions-header" id="instructionsHeader">
                     <h3 class="instructions-title">
                         <i class="fas fa-info-circle"></i>
-                        <span data-i18n="instructions">Instructions</span>
+                        <span data-i18n="game_diablo_instructions">Instructions</span>
                     </h3>
                     <i class="fas fa-chevron-down instructions-toggle" id="instructionsToggle"></i>
                 </div>
                 <div class="instructions-content" id="instructionsContent">
                     <div class="instruction-card">
-                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="controlsTitle">Controls</span></h4>
+                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="game_palm_controls_title">Controls</span></h4>
                         <ul>
-                            <li><i class="fas fa-check"></i> <span data-i18n="controlsHint1">Move and attack with the mouse, or use the keyboard shortcuts from the in-game menu</span></li>
-                            <li><i class="fas fa-fire"></i> <span data-i18n="controlsHint2">Pick a class, then click to move and click a monster to attack; press Esc for the menu and open the character sheet to spend skill points</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="game_diablo_controls_hint1">Move and attack with the mouse, or use the keyboard shortcuts from the in-game menu</span></li>
+                            <li><i class="fas fa-fire"></i> <span data-i18n="game_diablo_controls_hint2">Pick a class, then click to move and click a monster to attack; press Esc for the menu and open the character sheet to spend skill points</span></li>
                         </ul>
                     </div>
                     <div class="instruction-card">
-                        <h4><i class="fas fa-bolt"></i> <span data-i18n="aboutTitle">About</span></h4>
+                        <h4><i class="fas fa-bolt"></i> <span data-i18n="game_diablo_about_title">About</span></h4>
                         <ul>
-                            <li><i class="fas fa-info-circle"></i> <span data-i18n="aboutHint">Diablo: the 1996 action RPG from Blizzard. The browser build is diabloweb (WebAssembly, based on the open-source Devilution engine), embedded by hotlink to its official demo page.</span></li>
+                            <li><i class="fas fa-info-circle"></i> <span data-i18n="game_diablo_about_hint">Diablo: the 1996 action RPG from Blizzard. The browser build is diabloweb (WebAssembly, based on the open-source Devilution engine), embedded by hotlink to its official demo page.</span></li>
                         </ul>
                     </div>
                 </div>
@@ -116,8 +116,8 @@
                 <div class="loading-overlay hidden" id="loadingOverlay">
                     <div class="loading-spinner"></div>
                     <div class="loading-text">
-                        <span data-i18n="loading">Starting diabloweb, please wait...</span>
-                        <small data-i18n="loadingTip">The emulator loads from its host; first launch can take a while</small>
+                        <span data-i18n="game_diablo_loading">Starting diabloweb, please wait...</span>
+                        <small data-i18n="game_diablo_loading_tip">The emulator loads from its host; first launch can take a while</small>
                     </div>
                 </div>
             </div>
@@ -131,6 +131,10 @@
     </div>
 
     <!-- Diablo page logic -->
+    <script src="../js/translations.js"></script>
+    <script src="../js/game-translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/game-i18n.js"></script>
     <script src="../js/hotlink-player.js"></script>
     <script src="../js/todiablo.js"></script>
 </body>

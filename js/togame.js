@@ -742,6 +742,87 @@ var games = [
         url: '../routes/webgame.html?game=esviji'
     },
     {
+        id: 187,
+        name: 'Connect Four',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/kenrick95/c4/master/browser/public/logo.svg',
+        url: '../routes/webgame.html?game=connectfour'
+    },
+    {
+        id: 188,
+        name: 'Minesweeper',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/michaelbutler/minesweeper/master/images/paused.png',
+        url: '../routes/webgame.html?game=minesweeper'
+    },
+    {
+        id: 189,
+        name: 'Fifteen Puzzle',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/Kirilllive/Fifteen_puzzle_maker/main/icon.jpg',
+        url: '../routes/webgame.html?game=fifteenpuzzle'
+    },
+    {
+        id: 190,
+        name: 'Snake',
+        platform: 'PC',
+        category: 'webgames',
+        image: '../images/snake.svg',
+        url: '../routes/webgame.html?game=snake'
+    },
+    {
+        id: 191,
+        name: 'Civis',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/Venerons/civis/master/img/logo-flat.png',
+        url: '../routes/webgame.html?game=civis'
+    },
+    {
+        id: 192,
+        name: 'Tetris',
+        platform: 'PC',
+        category: 'webgames',
+        image: '../images/tetris.svg',
+        url: '../routes/webgame.html?game=tetris'
+    },
+    {
+        id: 193,
+        name: 'Solitaire',
+        platform: 'PC',
+        category: 'webgames',
+        image: '../images/solitaire.svg',
+        url: '../routes/webgame.html?game=solitaire'
+    },
+    {
+        id: 194,
+        name: 'Reacteroids',
+        platform: 'PC',
+        category: 'webgames',
+        image: '../images/reacteroids.svg',
+        url: '../routes/webgame.html?game=reacteroids'
+    },
+    {
+        id: 195,
+        name: 'Chinese Chess',
+        platform: 'PC',
+        category: 'webgames',
+        image: '../images/chinesechess.svg',
+        url: '../routes/webgame.html?game=chinesechess'
+    },
+    {
+        id: 196,
+        name: 'Sudoku',
+        platform: 'PC',
+        category: 'webgames',
+        image: '../images/sudoku.svg',
+        url: '../routes/webgame.html?game=sudoku'
+    },
+
+    {
         id: 134,
         name: 'Super Mario 64',
         platform: 'Nintendo 64',

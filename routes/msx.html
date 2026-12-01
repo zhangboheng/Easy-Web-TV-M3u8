@@ -78,17 +78,17 @@
             </div>
             <div class="header-title">
                 <i class="fas fa-desktop"></i>
-                <span id="pageTitle" data-i18n="pageTitle">MSX</span>
+                <span id="pageTitle" data-i18n="game_msx_page_title">MSX</span>
             </div>
         </div>
         <div class="header-right">
             <div class="header-action-btn" id="fullscreenBtn" style="display: none;">
                 <i class="fas fa-expand"></i>
-                <span data-i18n="fullscreen">Fullscreen</span>
+                <span data-i18n="game_palm_fullscreen">Fullscreen</span>
             </div>
             <div class="header-action-btn" id="resetBtn" style="display: none;">
                 <i class="fas fa-redo"></i>
-                <span data-i18n="reset">Reset</span>
+                <span data-i18n="game_diablo_reset">Reset</span>
             </div>
         </div>
     </header>
@@ -101,23 +101,23 @@
             <div class="upload-tabs">
                 <div class="upload-tab active" id="tabPreset" data-tab="preset">
                     <i class="fas fa-star"></i>
-                    <span data-i18n="tabPreset">Featured Homebrew</span>
+                    <span data-i18n="game_msx_tab_preset">Featured Homebrew</span>
                 </div>
                 <div class="upload-tab" id="tabUrl" data-tab="url">
                     <i class="fas fa-link"></i>
-                    <span data-i18n="tabUrl">Media URL</span>
+                    <span data-i18n="game_msx_tab_url">Media URL</span>
                 </div>
                 <div class="upload-tab" id="tabFile" data-tab="file">
                     <i class="fas fa-file-upload"></i>
-                    <span data-i18n="tabFile">Local File</span>
+                    <span data-i18n="game_msx_tab_file">Local File</span>
                 </div>
             </div>
 
             <!-- Preset Box -->
             <div class="search-box" id="presetBox">
                 <div class="upload-icon"><i class="fas fa-desktop"></i></div>
-                <h2 class="upload-title" data-i18n="presetTitle">MSX Homebrew Games</h2>
-                <p class="upload-desc" data-i18n="presetDesc">Featured free/open MSX games, loaded from each author's official GitHub release into the WebMSX emulator (embedded by hotlink). Commercial ROMs are not included - use your own legally dumped files.</p>
+                <h2 class="upload-title" data-i18n="game_msx_preset_title">MSX Homebrew Games</h2>
+                <p class="upload-desc" data-i18n="game_msx_preset_desc">Featured free/open MSX games, loaded from each author's official GitHub release into the WebMSX emulator (embedded by hotlink). Commercial ROMs are not included - use your own legally dumped files.</p>
                 <div class="preset-list" id="presetList"></div>
             </div>
 
@@ -126,19 +126,19 @@
                 <div class="upload-icon">
                     <i class="fas fa-link"></i>
                 </div>
-                <h2 class="upload-title" data-i18n="urlTitle">Load Media from URL</h2>
-                <p class="upload-desc" data-i18n="urlDesc">Enter the direct URL of a ROM (.rom), disk (.dsk/.zip) or tape (.cas) image - format is auto-detected</p>
+                <h2 class="upload-title" data-i18n="game_msx_url_title">Load Media from URL</h2>
+                <p class="upload-desc" data-i18n="game_msx_url_desc">Enter the direct URL of a ROM (.rom), disk (.dsk/.zip) or tape (.cas) image - format is auto-detected</p>
                 <div class="url-input-group">
-                    <input type="url" class="url-input" id="mediaUrlInput" placeholder="https://example.com/game.rom" data-i18n-placeholder="urlPlaceholder">
+                    <input type="url" class="url-input" id="mediaUrlInput" placeholder="https://example.com/game.rom" data-i18n-placeholder="game_msx_url_placeholder">
                     <button class="url-load-btn" id="urlLoadBtn">
                         <i class="fas fa-play"></i>
-                        <span data-i18n="loadMedia">Load Media</span>
+                        <span data-i18n="game_shared_load_media">Load Media</span>
                     </button>
                 </div>
                 <div class="url-load-error hidden" id="urlLoadError" role="alert"></div>
                 <p class="url-tip">
                     <i class="fas fa-info-circle"></i>
-                    <span data-i18n="urlTip">Tip: the file server must allow cross-origin access (CORS). GitHub raw and release links work.</span>
+                    <span data-i18n="game_j2me_url_tip">Tip: the file server must allow cross-origin access (CORS). GitHub raw and release links work.</span>
                 </p>
             </div>
 
@@ -147,16 +147,16 @@
                 <div class="upload-icon">
                     <i class="fas fa-gamepad"></i>
                 </div>
-                <h2 class="upload-title" data-i18n="uploadTitle">Play a Local Media File</h2>
-                <p class="upload-desc" data-i18n="uploadDesc">Select your own ROM (.rom), disk (.dsk/.zip) or tape (.cas) image</p>
+                <h2 class="upload-title" data-i18n="game_msx_upload_title">Play a Local Media File</h2>
+                <p class="upload-desc" data-i18n="game_msx_upload_desc">Select your own ROM (.rom), disk (.dsk/.zip) or tape (.cas) image</p>
                 <input type="file" class="upload-input" id="mediaInput" accept=".rom,.dsk,.cas,.zip,.gz">
                 <button class="upload-btn" id="uploadBtn">
                     <i class="fas fa-file-upload"></i>
-                    <span data-i18n="uploadSelect">Select File</span>
+                    <span data-i18n="game_msx_upload_select">Select File</span>
                 </button>
                 <p class="upload-desc" style="margin-top:14px;">
                     <i class="fas fa-info-circle"></i>
-                    <span data-i18n="uploadHint">Only run software you own or that is freely distributed. The file stays in your browser - nothing is uploaded to any server.</span>
+                    <span data-i18n="game_msx_upload_hint">Only run software you own or that is freely distributed. The file stays in your browser - nothing is uploaded to any server.</span>
                 </p>
             </div>
 
@@ -165,22 +165,22 @@
                 <div class="instructions-header" id="instructionsHeader">
                     <h3 class="instructions-title">
                         <i class="fas fa-info-circle"></i>
-                        <span data-i18n="instructions">Instructions</span>
+                        <span data-i18n="game_palm_instructions">Instructions</span>
                     </h3>
                     <i class="fas fa-chevron-down instructions-toggle" id="instructionsToggle"></i>
                 </div>
                 <div class="instructions-content" id="instructionsContent">
                     <div class="instruction-card">
-                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="controlsTitle">Controls</span></h4>
+                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="game_palm_controls_title">Controls</span></h4>
                         <ul>
-                            <li><i class="fas fa-check"></i> <span data-i18n="controlsHint1">Arrow keys = cursor keys, Z or Space = SPACE key, X = ESC/STOP, Enter = RETURN</span></li>
-                            <li><i class="fas fa-mouse"></i> <span data-i18n="controlsHint2">Click inside the emulator first so it captures the keyboard; F1 opens the WebMSX menu</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="game_msx_controls_hint1">Arrow keys = cursor keys, Z or Space = SPACE key, X = ESC/STOP, Enter = RETURN</span></li>
+                            <li><i class="fas fa-mouse"></i> <span data-i18n="game_msx_controls_hint2">Click inside the emulator first so it captures the keyboard; F1 opens the WebMSX menu</span></li>
                         </ul>
                     </div>
                     <div class="instruction-card">
-                        <h4><i class="fas fa-bolt"></i> <span data-i18n="aboutTitle">About</span></h4>
+                        <h4><i class="fas fa-bolt"></i> <span data-i18n="game_msx_about_title">About</span></h4>
                         <ul>
-                            <li><i class="fas fa-info-circle"></i> <span data-i18n="aboutHint">MSX: Z80-based 8-bit home computer standard (MSX1/2/2+/turbo R) by ASCII &amp; Microsoft, 1983. Emulation via WebMSX by ppeccin, embedded by hotlink.</span></li>
+                            <li><i class="fas fa-info-circle"></i> <span data-i18n="game_msx_about_hint">MSX: Z80-based 8-bit home computer standard (MSX1/2/2+/turbo R) by ASCII &amp; Microsoft, 1983. Emulation via WebMSX by ppeccin, embedded by hotlink.</span></li>
                         </ul>
                     </div>
                 </div>
@@ -194,8 +194,8 @@
                 <div class="loading-overlay hidden" id="loadingOverlay">
                     <div class="loading-spinner"></div>
                     <div class="loading-text">
-                        <span data-i18n="loading">Booting MSX, please wait...</span>
-                        <small data-i18n="loadingTip">The media file downloads from its host; first load can take a while</small>
+                        <span data-i18n="game_msx_loading">Booting MSX, please wait...</span>
+                        <small data-i18n="game_msx_loading_tip">The media file downloads from its host; first load can take a while</small>
                     </div>
                 </div>
             </div>
@@ -209,6 +209,10 @@
     </div>
 
     <!-- MSX page logic -->
+    <script src="../js/translations.js"></script>
+    <script src="../js/game-translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/game-i18n.js"></script>
     <script src="../js/hotlink-player.js"></script>
     <script src="../js/tomsx.js"></script>
 </body>

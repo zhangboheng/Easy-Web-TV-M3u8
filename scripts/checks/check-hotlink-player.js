@@ -17,13 +17,15 @@ check(/function createPlayer\(/.test(helper), 'hotlink-player.js must define cre
 check(/\bcreatePlayer\s*:\s*createPlayer\b/.test(helper), 'HotlinkPlayer must export createPlayer');
 check(/return\s*\{[\s\S]*\bstart\s*[\s\S]*\bstop\s*[\s\S]*\bretry\s*/.test(helper),
     'createPlayer must return start/stop/retry controls');
-['zh', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru'].forEach((lang) => {
-    check(new RegExp('\\b' + lang + '\\s*:\\s*\\{').test(helper),
-        'shared hotlink copy is missing language ' + lang);
+const hotlinkKeys = ['loadingSlow', 'upstreamUnavailable', 'retry', 'upstreamHint'];
+hotlinkKeys.forEach((key) => {
+    const canonical = 'hotlink_' + key.replace(/[A-Z]/g, (c) => '_' + c.toLowerCase());
+    check(new RegExp("(?:gameT|ewtvT)\\(\\s*['\"]" + canonical + "['\"]").test(helper),
+        'shared hotlink copy must use canonical key ' + canonical);
 });
-['loadingSlow', 'upstreamUnavailable', 'retry', 'upstreamHint'].forEach((key) => {
-    check(new RegExp('\\b' + key + '\\s*:').test(helper), 'shared hotlink copy is missing ' + key);
-});
+check(/ewtv-languagechange/.test(helper),
+    'shared hotlink copy must refresh on ewtv-languagechange');
+check(!/var\s+COPY\s*=/.test(helper), 'shared hotlink player still carries a private COPY table');
 check(/15000/.test(helper), 'shared hotlink player must surface the slow-load hint at 15s');
 check(/30000/.test(helper), 'shared hotlink player must surface stalled upstream state at 30s');
 check(/hotlinkRetry/.test(helper), 'shared hotlink player must create a retry control');
@@ -139,6 +141,21 @@ pages.forEach((p) => {
 const stylesheet = read('css/style.css');
 check(/\.hotlink-retry\b/.test(stylesheet), 'css/style.css is missing .hotlink-retry styles');
 check(!/\.hotlink-fallback-link\b/.test(stylesheet), 'css/style.css still has unused .hotlink-fallback-link styles');
+
+// The shared player reads hotlink_* keys through gameT(), so every page that
+// loads it must load the game translation stack first - including the local
+// game shell, which is not an iframe route in hotlink-pages.json.
+[].concat(pages.map((p) => p.route), ['catalogues/gameplay.html']).forEach((route) => {
+    const html = read(route);
+    const helperMatch = /<script[^>]+src="[^"]*js\/hotlink-player\.js"/.exec(html);
+    const helperPos = helperMatch ? helperMatch.index : -1;
+    ['game-translations.js', 'translator.js', 'game-i18n.js'].forEach((name) => {
+        const scriptMatch = new RegExp('<script[^>]+src="[^"]*js\\/' + name.replace('.', '\\.') + '"').exec(html);
+        const pos = scriptMatch ? scriptMatch.index : -1;
+        check(pos !== -1 && helperPos !== -1 && pos < helperPos,
+            route + ' must load ' + name + ' before hotlink-player.js');
+    });
+});
 
 
 // Pages that need cross-origin isolation must use the shared helper.
