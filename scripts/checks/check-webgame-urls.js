@@ -120,13 +120,15 @@ if (preflightFailures.length) {
 }
 
 // itch.io rejects direct Node fetch connections in this environment (verified
-// reachable through a normal browser/HTTP client). Do not call those upstreams
-// dead; report them as unverifiable instead of failing the whole audit.
-const UNVERIFIABLE_HOSTS = new Set(['itch.io']);
+// reachable through a normal browser/HTTP client). passer-by.com serves the
+// official Gobang demo to browsers but returns HTTP 403 to GitHub Actions
+// egress. Do not call those upstreams dead; report them as unverifiable
+// instead of failing the whole audit.
+const UNVERIFIABLE_HOSTS = new Set(['itch.io', 'passer-by.com']);
 function isUnverifiable(url) {
     try {
         const host = new URL(url).hostname.toLowerCase();
-        return UNVERIFIABLE_HOSTS.has(host) || host.endsWith('.itch.io');
+        return UNVERIFIABLE_HOSTS.has(host) || host.endsWith('.itch.io') || host.endsWith('.passer-by.com');
     } catch (e) {
         return false;
     }
@@ -209,5 +211,5 @@ async function checkUrl(url) {
         failures.forEach((f) => console.log('FAIL: ' + f));
         process.exit(1);
     }
-    console.log('checked ' + targets.length + ' hot-linked game/new-tab URLs across ' + manifestPages.length + ' pages (' + registryKeys.length + ' registry entries) | ALL OK' + (skipped.length ? ' (' + skipped.length + ' itch.io URLs unverifiable by Node fetch)' : ''));
+    console.log('checked ' + targets.length + ' hot-linked game/new-tab URLs across ' + manifestPages.length + ' pages (' + registryKeys.length + ' registry entries) | ALL OK' + (skipped.length ? ' (' + skipped.length + ' upstream URLs unverifiable by Node fetch)' : ''));
 })();
