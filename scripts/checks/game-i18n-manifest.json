@@ -911,6 +911,54 @@
         "invalidFile": "game_pico8_invalid_file",
         "fileProtocolHint": "game_pico8_file_protocol_hint"
       }
+    },
+    {
+      "js": "js/tochip8.js",
+      "html": "routes/chip8.html",
+      "slug": "chip8",
+      "keys": {
+        "pageTitle": "game_chip8_page_title",
+        "reset": "game_palm_reset",
+        "tabDemo": "game_palm_tab_demo",
+        "demoTitle": "game_chip8_demo_title",
+        "demoDesc": "game_chip8_demo_desc",
+        "demoHint": "game_chip8_demo_hint",
+        "demoOpen": "game_palm_demo_open",
+        "loading": "game_chip8_loading",
+        "loadingTip": "game_chip8_loading_tip",
+        "instructions": "game_palm_instructions",
+        "controlsTitle": "game_palm_controls_title",
+        "controlsHint1": "game_chip8_controls_hint1",
+        "controlsHint2": "game_chip8_controls_hint2",
+        "aboutTitle": "game_ra2_about_title",
+        "aboutHint": "game_chip8_about_hint",
+        "playing": "game_palm_playing",
+        "fullscreen": "game_palm_fullscreen"
+      }
+    },
+    {
+      "js": "js/tovectrex.js",
+      "html": "routes/vectrex.html",
+      "slug": "vectrex",
+      "keys": {
+        "pageTitle": "game_vectrex_page_title",
+        "reset": "game_palm_reset",
+        "tabDemo": "game_palm_tab_demo",
+        "demoTitle": "game_vectrex_demo_title",
+        "demoDesc": "game_vectrex_demo_desc",
+        "demoHint": "game_vectrex_demo_hint",
+        "demoOpen": "game_palm_demo_open",
+        "loading": "game_vectrex_loading",
+        "loadingTip": "game_vectrex_loading_tip",
+        "instructions": "game_palm_instructions",
+        "controlsTitle": "game_palm_controls_title",
+        "controlsHint1": "game_vectrex_controls_hint1",
+        "controlsHint2": "game_vectrex_controls_hint2",
+        "aboutTitle": "game_ra2_about_title",
+        "aboutHint": "game_vectrex_about_hint",
+        "playing": "game_palm_playing",
+        "fullscreen": "game_palm_fullscreen"
+      }
     }
   ],
   "hotlink": {

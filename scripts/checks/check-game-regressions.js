@@ -580,7 +580,7 @@ for (const [key, name, url, repo, license] of TEXT_GAMES) {
 // Every language must list the new text games in aboutHint and must not claim
 // that all works are open source (Xiuxian Cultivation is CC BY-NC 4.0).
 const TEXT_GAME_MENTIONS = ['A Dark Room', 'Candy Box 2', 'Antimatter Dimensions'];
-const NEW_WEB_GAME_MENTIONS = ['Tetris', 'Solitaire', 'Reacteroids', 'Chinese Chess', 'Sudoku'];
+const NEW_WEB_GAME_MENTIONS = ['Tetris', 'Solitaire', 'Reacteroids', 'Chinese Chess', 'Sudoku', 'Arcomage HD', 'OS13k', 'Backgammonics', 'Space Huggers', 'LittleJS Arcade', 'GoYomi', 'Reversiology', 'Hue Jumper 2k', 'Bounce Back', 'Dr1v3n Wild', 'L1TTLE PAWS', 'NoteCraft', 'Sunshine Golf', 'Egg Time Rewind', 'SP13KTRA', 'Arcobaleno', 'Emoji High School', 'THE BINDING 地下室的束缚', '五子棋 Gobang', '汉字学习闯关', '3D 中国象棋'];
 // Keyed by language so adding or reordering a language cannot silently skip a check.
 const FREE_LICENSE_HINT = {
     zh: /自由许可/, en: /free-licensed/, ja: /フリーライセンス/, ko: /자유 라이선스/,
@@ -617,7 +617,41 @@ const NEW_WEB_GAMES_865B = [
     ['chinesechess', 195, 'Chinese Chess', 'https://itlwei.github.io/Chess/',                      'itlwei/Chess',         'MIT',       '../images/chinesechess.svg'],
     ['sudoku', 196, 'Sudoku',        'https://sudoku.js.org/',                                     'andreynering/sudoku',  'MIT',       '../images/sudoku.svg']
 ];
-const ALL_NEW_WEB_GAMES_865 = NEW_WEB_GAMES_865.concat(NEW_WEB_GAMES_865B);
+const ONLINE_WEB_GAMES = [
+    ['arcomage', 197, 'Arcomage HD', 'https://arcomage.github.io/', 'arcomage/arcomage-hd', 'MIT (code); assets © 2001 The 3DO Company', 'https://raw.githubusercontent.com/arcomage/arcomage-hd/main/assets/logo/logo.svg'],
+    ['backgammonics', 199, 'Backgammonics', 'https://killedbyapixel.github.io/Backgammonics/', 'KilledByAPixel/Backgammonics', 'GPL-3.0', 'https://raw.githubusercontent.com/KilledByAPixel/Backgammonics/master/icon-192.png'],
+    ['spacehuggers', 200, 'Space Huggers', 'https://killedbyapixel.github.io/SpaceHuggers/', 'KilledByAPixel/SpaceHuggers', 'GPL-3.0', 'https://raw.githubusercontent.com/KilledByAPixel/SpaceHuggers/main/screenshot.png'],
+    ['littlejsarcade', 201, 'LittleJS Arcade', 'https://killedbyapixel.github.io/LittleJSArcade/', 'KilledByAPixel/LittleJSArcade', 'MIT', 'https://raw.githubusercontent.com/KilledByAPixel/LittleJSArcade/main/images/screenshots.png'],
+    ['goyomi', 202, 'GoYomi', 'https://killedbyapixel.github.io/GoYomi/', 'KilledByAPixel/GoYomi', 'GPL-3.0', 'https://raw.githubusercontent.com/KilledByAPixel/GoYomi/master/icon-180.png'],
+    ['reversiology', 203, 'Reversiology', 'https://killedbyapixel.github.io/Reversiology/', 'KilledByAPixel/Reversiology', 'GPL-3.0', 'https://raw.githubusercontent.com/KilledByAPixel/Reversiology/main/icon-192.png'],
+    ['huejumper2k', 204, 'Hue Jumper 2k', 'https://killedbyapixel.github.io/HueJumper2k/', 'KilledByAPixel/HueJumper2k', 'GPL-3.0', 'https://raw.githubusercontent.com/KilledByAPixel/HueJumper2k/master/screenshot.jpg'],
+    ['bounceback', 205, 'Bounce Back', 'https://killedbyapixel.github.io/BounceBack/', 'KilledByAPixel/BounceBack', 'All rights reserved (JS13K competition demo; hot-linked only)', 'https://raw.githubusercontent.com/KilledByAPixel/BounceBack/master/screenshot.png'],
+    ['drive13k', 206, 'Dr1v3n Wild', 'https://killedbyapixel.github.io/Drive13K/', 'KilledByAPixel/Drive13K', 'All rights reserved (JS13K competition demo; hot-linked only)', 'https://raw.githubusercontent.com/KilledByAPixel/Drive13K/main/screenshot.png'],
+    ['l1ttpaws', 207, 'L1TTLE PAWS', 'https://killedbyapixel.github.io/JS13K2025/', 'KilledByAPixel/JS13K2025', 'All rights reserved (JS13K competition demo; hot-linked only)', 'https://raw.githubusercontent.com/KilledByAPixel/JS13K2025/main/game/screenshot.png'],
+    ['notecraft', 208, 'NoteCraft', 'https://killedbyapixel.github.io/NoteCraft/', 'KilledByAPixel/NoteCraft', 'All rights reserved (JS13K competition demo; hot-linked only)', 'https://raw.githubusercontent.com/KilledByAPixel/NoteCraft/master/screenshotSmall.png'],
+    ['golf13k', 209, 'Sunshine Golf', 'https://killedbyapixel.github.io/Golf13K/', 'KilledByAPixel/Golf13K', 'All rights reserved (JS13K competition demo; hot-linked only)', 'https://raw.githubusercontent.com/KilledByAPixel/Golf13K/main/cover.png'],
+    ['eggtimerewind', 210, 'Egg Time Rewind', 'https://killedbyapixel.github.io/EggTimeRewind13k/', 'KilledByAPixel/EggTimeRewind13k', 'All rights reserved (JS13K competition demo; hot-linked only)', 'https://raw.githubusercontent.com/KilledByAPixel/EggTimeRewind13k/main/screen1.png'],
+    ['sp13ktra', 211, 'SP13KTRA', 'https://killedbyapixel.github.io/SP13KTRA/', 'KilledByAPixel/SP13KTRA', 'All rights reserved (JS13K competition demo; hot-linked only)', 'https://raw.githubusercontent.com/KilledByAPixel/SP13KTRA/main/cover.jpg'],
+    ['arcobaleno', 212, 'Arcobaleno', 'https://killedbyapixel.github.io/Arcobaleno/', 'KilledByAPixel/Arcobaleno', 'All rights reserved (JS13K competition demo; hot-linked only)', 'https://raw.githubusercontent.com/KilledByAPixel/Arcobaleno/main/cover.png'],
+    ['emojihighschool', 213, 'Emoji High School', 'https://killedbyapixel.github.io/EmojiHighSchool/', 'KilledByAPixel/EmojiHighSchool', 'All rights reserved (JS13K competition demo; hot-linked only)', 'https://raw.githubusercontent.com/KilledByAPixel/EmojiHighSchool/master/cover.png'],
+    ['thebinding', 214, 'THE BINDING 地下室的束缚', 'https://yisa.codefather.cn/', 'liyupi/binding-of-isaac-webgame', 'MIT', 'https://raw.githubusercontent.com/liyupi/binding-of-isaac-webgame/main/screenshots/03-shooting.png'],
+    ['gobang', 215, '五子棋 Gobang', 'https://passer-by.com/gobang/', 'mumuy/gobang', 'MIT', 'https://raw.githubusercontent.com/mumuy/gobang/main/favicon.png'],
+    ['hanzistudy', 216, '汉字学习闯关', 'https://dhjz.github.io/hanzi-study/', 'dhjz/hanzi-study', 'MIT', 'https://raw.githubusercontent.com/dhjz/hanzi-study/master/appimg/app1.jpg'],
+    ['chesscn3d', 217, '3D 中国象棋', 'https://tsonglew.github.io/chess-cn/', 'tsonglew/chess-cn', 'MIT', 'https://raw.githubusercontent.com/tsonglew/chess-cn/master/docs/godot-preview/board.png']
+];
+const NEW_GITHUB_WEB_GAMES = [
+    ['nonogram', 223, 'Nonogram', 'https://monkeyarms.github.io/nonogram/', 'monkeyArms/nonogram', 'MIT', 'https://raw.githubusercontent.com/monkeyArms/nonogram/master/example/images/icon-generate.svg'],
+    ['norman', 224, 'Norman the Necromancer', 'https://norman-the-necromancer.netlify.app/', 'danprince/norman-the-necromancer', 'Unlicense', 'https://opengraph.githubassets.com/1/danprince/norman-the-necromancer'],
+    ['blackholesquare', 225, 'Black Hole Square', 'https://quinten.github.io/black-hole-square/', 'Quinten/black-hole-square', 'MIT', 'https://raw.githubusercontent.com/Quinten/black-hole-square/master/src/assets/icon.png'],
+    ['skylinerunner', 226, 'Skyline Runner', 'https://wjd0011.github.io/skyline-runner/', 'Wjd0011/skyline-runner', 'MIT', 'https://raw.githubusercontent.com/Wjd0011/skyline-runner/main/docs/preview.png'],
+    ['civicnightmare', 227, 'Civic Nightmare', 'https://daniele-cangi.github.io/civic-nightmare/', 'Daniele-Cangi/civic-nightmare', 'MIT', 'https://raw.githubusercontent.com/Daniele-Cangi/civic-nightmare/main/asset_sources/marketing/civic_nightmare_itch_cover_v1.png'],
+    ['chessai', 228, 'Chess AI', 'https://zeyu2001.github.io/chess-ai', 'zeyu2001/chess-ai', 'MIT', 'https://opengraph.githubassets.com/1/zeyu2001/chess-ai'],
+    ['trivia', 229, 'Trivia Game', 'https://glauberm.github.io/trivia-game/', 'glauberm/a_trivia_game', 'MIT', 'https://opengraph.githubassets.com/1/glauberm/a_trivia_game']
+];
+NEW_GITHUB_WEB_GAMES.forEach(([, , name, , , , image]) => {
+    check(/^https:\/\//.test(image), name + ' cover image must be hot-linked, not a local SVG');
+});
+const ALL_NEW_WEB_GAMES_865 = NEW_WEB_GAMES_865.concat(NEW_WEB_GAMES_865B, ONLINE_WEB_GAMES, NEW_GITHUB_WEB_GAMES);
 for (const [key, id, name, url, repo, license, image] of ALL_NEW_WEB_GAMES_865) {
     const card = games.filter((g) => g.url === '../routes/webgame.html?game=' + key);
     check(card.length === 1 && card[0].id === id, name + ' card should use id ' + id);
@@ -633,7 +667,47 @@ for (const [key, id, name, url, repo, license, image] of ALL_NEW_WEB_GAMES_865) 
     check(entry.name === name && entry.url === url && entry.repo === repo && entry.license === license,
         name + ' registry entry has wrong name/url/repo/licence');
 }
-check(/var WEBGAME_CHECKED_AT\s*=\s*'2026-12-01'/.test(webgame),
+// Fantasy Console shells (not single cartridges): tiny browser consoles that
+// live beside PICO-8 and WASM-4 but reuse the generic web game player, so they
+// need their own category assertion.
+const FANTASY_WEB_GAMES = [
+    ['os13k', 198, 'OS13k Tiny OS', 'https://killedbyapixel.github.io/OS13k/', 'KilledByAPixel/OS13k', 'GPL-3.0', 'https://raw.githubusercontent.com/KilledByAPixel/OS13k/master/games/bounceBack.png'],
+    ['quadplay', 218, 'quadplay Fantasy Console', 'https://factory797.github.io/quadplay/console/quadplay.html?game=quad://console/launcher', 'factory797/quadplay', 'LGPL-3.0 (runtime/IDE); bundled games CC', 'https://raw.githubusercontent.com/factory797/quadplay/main/console/gamepad.png'],
+    ['script8', 221, 'SCRIPT-8 Los Hermanos Bros.', 'https://script-8.github.io/?id=cd8d6811adb3afb472aaf7505729cf01', 'script-8/script-8.github.io', 'MIT (console; cassette © Javier Guerrero)', 'https://raw.githubusercontent.com/script-8/script-8.github.io/main/static/media/loshermanosbros-lite.c3b13663.gif'],
+    ['raccoon', 222, 'Raccoon Fantasy Console', 'https://raccoon.computer/', 'lut0pia/raccoon', 'Unlicense', 'https://raw.githubusercontent.com/lut0pia/raccoon/master/favicon.png'],
+    ['tiny', 230, 'Tiny Virtual Console', 'https://minigdx.github.io/tiny/editor.html', 'minigdx/tiny', 'MIT', 'https://raw.githubusercontent.com/minigdx/tiny/main/tiny-samples/breakout/game.png']
+];
+for (const [key, id, name, url, repo, license, image] of FANTASY_WEB_GAMES) {
+    const card = games.filter((g) => g.url === '../routes/webgame.html?game=' + key);
+    check(card.length === 1 && card[0].id === id, name + ' card should use id ' + id);
+    check(card.length === 1 && card[0].name === name, name + ' card name is wrong');
+    check(card.length === 1 && card[0].category === 'fantasy', name + ' is not in fantasy');
+    check(card.length === 1 && card[0].image === image, name + ' card image is wrong');
+    check(card.length === 1 && Object.keys(card[0]).sort().join(',') === STANDARD_CARD_FIELDS.join(','),
+        name + ' card has fields that ordinary game cards do not have');
+
+    const entry = wgRegistry[key];
+    check(Boolean(entry), 'towebgame.js has no ' + name + ' registry entry for key ' + key);
+    if (!entry) continue;
+    check(entry.name === name && entry.url === url && entry.repo === repo && entry.license === license,
+        name + ' registry entry has wrong name/url/repo/licence');
+}
+FANTASY_WEB_GAMES.forEach(([key, , name]) => {
+    const entry = wgRegistry[key];
+    check(Boolean(entry) && entry.category === 'fantasy',
+        name + ' registry entry must mark category=fantasy for the back link');
+});
+check(/^https:\/\//.test(FANTASY_WEB_GAMES.find((entry) => entry[0] === 'tiny')[6]),
+    'Tiny Virtual Console cover image must be hot-linked, not a local SVG');
+ALL_NEW_WEB_GAMES_865.forEach(([key, , name]) => {
+    const entry = wgRegistry[key];
+    check(Boolean(entry) && entry.category !== 'fantasy',
+        name + ' is a Web Game and must not set category=fantasy');
+});
+check(/var WEBGAME_BACK_CATEGORY\s*=/.test(webgame) &&
+      /game\.html\?category=' \+ WEBGAME_BACK_CATEGORY/.test(webgame),
+    'webgame back link must use the resolved WEBGAME_BACK_CATEGORY');
+check(/var WEBGAME_CHECKED_AT\s*=\s*'2026-12-03'/.test(webgame),
     'towebgame.js has no explicit upstream check date');
 check(/function renderSourceStatus\s*\(/.test(webgame) && /renderSourceStatus\(\);/.test(webgame),
     'web game player does not render the source/licence/upstream status panel');
@@ -648,6 +722,11 @@ check(!/class="game-source"/.test(togame) && !/game\.checkedAt/.test(togame) && 
     'game cards still render licence and upstream check metadata');
 check(!/\.game-source/.test(gameHtml), 'game card stylesheet still contains source-status styles');
 ALL_NEW_WEB_GAMES_865.forEach(([, , name, , repo, license]) => {
+    check(readme.includes('[' + name + '](https://github.com/' + repo + ')') && readme.includes(license),
+        'README is missing the source/licence credit for ' + name);
+});
+
+FANTASY_WEB_GAMES.forEach(([, , name, , repo, license]) => {
     check(readme.includes('[' + name + '](https://github.com/' + repo + ')') && readme.includes(license),
         'README is missing the source/licence credit for ' + name);
 });
@@ -818,8 +897,8 @@ check(/setAttribute\('aria-current'/.test(togame),
 
 // 16. Game detail i18n migration guards (96-locale unification).
 const i18nPairs = JSON.parse(i18nPairsRaw);
-check(i18nPairs.length === 29,
-    'i18n-pairs.json must contain all 29 game detail pairs, found ' + i18nPairs.length);
+check(i18nPairs.length === 31,
+    'i18n-pairs.json must contain all 31 game detail pairs, found ' + i18nPairs.length);
 i18nPairs.forEach(function (pair) {
     const jsRel = pair[0];
     const htmlRel = pair[1];
@@ -844,6 +923,91 @@ check(fs.existsSync(path.join(root, 'scripts', 'checks', 'game-i18n-manifest.jso
     'missing scripts/checks/game-i18n-manifest.json');
 check(fs.existsSync(path.join(root, 'js', 'game-translations.js')),
     'missing js/game-translations.js');
+
+// 17. Verified open-source emulators: Chip8.js and Vectrex Phosphor.
+// Both are dedicated hot-linked player pages under the emulator category; no
+// BIOS/cart/ROM files are bundled by this host.
+const chip8Js = maybeRead('js/tochip8.js');
+const chip8Html = maybeRead('routes/chip8.html');
+const vectrexJs = maybeRead('js/tovectrex.js');
+const vectrexHtml = maybeRead('routes/vectrex.html');
+const chip8Card = games.filter((g) => g.name === 'Chip8.js');
+const vectrexCard = games.filter((g) => g.name === 'Vectrex Phosphor');
+check(chip8Card.length === 1, 'expected exactly one Chip8.js card, found ' + chip8Card.length);
+check(chip8Card.length === 1 && chip8Card[0].id === 231, 'Chip8.js card should use id 231');
+check(chip8Card.length === 1 && chip8Card[0].platform === 'CHIP-8', 'Chip8.js platform is wrong');
+check(chip8Card.length === 1 && chip8Card[0].category === 'emulator', 'Chip8.js is not in the emulator category');
+check(chip8Card.length === 1 && chip8Card[0].image === 'https://opengraph.githubassets.com/1/taniarascia/chip8', 'Chip8.js card image is wrong');
+check(chip8Card.length === 1 && chip8Card[0].url === '../routes/chip8.html', 'Chip8.js route is wrong');
+check(vectrexCard.length === 1, 'expected exactly one Vectrex Phosphor card, found ' + vectrexCard.length);
+check(vectrexCard.length === 1 && vectrexCard[0].id === 232, 'Vectrex Phosphor card should use id 232');
+check(vectrexCard.length === 1 && vectrexCard[0].platform === 'Vectrex', 'Vectrex Phosphor platform is wrong');
+check(vectrexCard.length === 1 && vectrexCard[0].category === 'emulator', 'Vectrex Phosphor is not in the emulator category');
+check(vectrexCard.length === 1 && vectrexCard[0].image === 'https://raw.githubusercontent.com/jimmykurc/vectrex-phosphor/main/docs/screenshot.png', 'Vectrex Phosphor card image is wrong');
+check(vectrexCard.length === 1 && vectrexCard[0].url === '../routes/vectrex.html', 'Vectrex Phosphor route is wrong');
+[chip8Card, vectrexCard].forEach(function (cards) {
+    check(cards.length === 1 && /^https:\/\//.test(cards[0].image) && !/\.svg(?:\?|$)/.test(cards[0].image),
+        'emulator card images must be remote non-SVG URLs');
+});
+check(/CHIP8_HOME\s*=\s*'https:\/\/taniarascia\.github\.io\/chip8\/'/.test(chip8Js),
+    'tochip8.js has no official CHIP8_HOME');
+check(/VECTREX_HOME\s*=\s*'https:\/\/jimmykurc\.github\.io\/vectrex-phosphor\/'/.test(vectrexJs),
+    'tovectrex.js has no official VECTREX_HOME');
+check(/link\.href = CHIP8_HOME/.test(chip8Js) && /newTabUrl: CHIP8_HOME/.test(chip8Js),
+    'tochip8.js new-tab link does not use the official demo URL');
+check(/link\.href = VECTREX_HOME/.test(vectrexJs) && /newTabUrl: VECTREX_HOME/.test(vectrexJs),
+    'tovectrex.js new-tab link does not use the official demo URL');
+check(/game\.html\?category=emulator/.test(chip8Js) && /game\.html\?category=emulator/.test(vectrexJs),
+    'emulator players do not return to category=emulator');
+check(/href="https:\/\/taniarascia\.github\.io\/chip8\/"/.test(chip8Html),
+    'chip8.html static new-tab link is not the official Chip8.js demo');
+check(/href="https:\/\/jimmykurc\.github\.io\/vectrex-phosphor\/"/.test(vectrexHtml),
+    'vectrex.html static new-tab link is not the official Phosphor demo');
+check(/open in a new tab/i.test(chip8Html) && /open in a new tab/i.test(vectrexHtml),
+    'emulator player pages lack static new-tab guidance');
+check(/allow="[^"]*fullscreen/.test(chip8Html) && /allow="[^"]*fullscreen/.test(vectrexHtml),
+    'emulator iframes lack fullscreen permission');
+check(!/allowfullscreen/.test(chip8Html) && !/allowfullscreen/.test(vectrexHtml),
+    'emulator iframes have redundant allowfullscreen attribute');
+check(i18nPairsRaw.indexOf('js/tochip8.js') !== -1 && i18nPairsRaw.indexOf('routes/chip8.html') !== -1,
+    'checks.yml/i18n pairs miss the Chip8.js page');
+check(i18nPairsRaw.indexOf('js/tovectrex.js') !== -1 && i18nPairsRaw.indexOf('routes/vectrex.html') !== -1,
+    'checks.yml/i18n pairs miss the Vectrex Phosphor page');
+check(syntaxGlobOk, 'checks.yml does not syntax-check the new emulator scripts');
+check(gameManifest.pages.some((p) => p.slug === 'chip8' && p.html === 'routes/chip8.html'),
+    'game-i18n-manifest.json has no chip8 page entry');
+check(gameManifest.pages.some((p) => p.slug === 'vectrex' && p.html === 'routes/vectrex.html'),
+    'game-i18n-manifest.json has no vectrex page entry');
+['chip8', 'vectrex'].forEach(function (slug) {
+    const entry = gameManifest.pages.find((p) => p.slug === slug);
+    check(!!entry, 'game-i18n-manifest.json has no ' + slug + ' entry');
+    if (entry) {
+        Object.keys(entry.keys).forEach(function (role) {
+            const key = entry.keys[role];
+            check(key in gameEn, slug + ' uses i18n key missing from gameTranslations.en: ' + key);
+        });
+    }
+});
+const localeFiles = fs.readdirSync(path.join(root, 'js', 'game-locales')).filter((f) => f.endsWith('.js'));
+check(localeFiles.length === 95, 'expected 95 game locale files, found ' + localeFiles.length);
+localeFiles.forEach(function (file) {
+    const src = maybeRead('js/game-locales/' + file);
+    check(src.indexOf('"game_chip8_page_title"') !== -1 && src.indexOf('"game_vectrex_page_title"') !== -1,
+        file + ' has no Chip8.js / Vectrex Phosphor i18n fallback keys');
+});
+check(readme.indexOf('| Emulator | CHIP-8 (Chip8.js, MIT, hot-linked demo)') !== -1,
+    'README platform table has no CHIP-8 / Chip8.js row');
+check(readme.indexOf('| Emulator | Vectrex (Phosphor, MIT, hot-linked demo)') !== -1,
+    'README platform table has no Vectrex / Phosphor row');
+check(readme.indexOf('[chip8](https://github.com/taniarascia/chip8)') !== -1,
+    'README has no chip8 credit');
+check(readme.indexOf('[Vectrex Phosphor](https://github.com/jimmykurc/vectrex-phosphor)') !== -1,
+    'README has no Vectrex Phosphor credit');
+const hotlinkPages = JSON.parse(read('scripts/checks/hotlink-pages.json'));
+check(hotlinkPages.some((p) => p.route === 'routes/chip8.html' && p.frameId === 'chip8Frame' && p.script === 'js/tochip8.js'),
+    'hotlink-pages.json has no Chip8.js page entry');
+check(hotlinkPages.some((p) => p.route === 'routes/vectrex.html' && p.frameId === 'vectrexFrame' && p.script === 'js/tovectrex.js'),
+    'hotlink-pages.json has no Vectrex Phosphor page entry');
 
 if (failures.length) {
     failures.forEach((f) => console.log('FAIL: ' + f));

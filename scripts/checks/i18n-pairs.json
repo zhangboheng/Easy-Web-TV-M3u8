@@ -114,5 +114,13 @@
   [
     "js/topico8.js",
     "routes/pico8.html"
+  ],
+  [
+    "js/tochip8.js",
+    "routes/chip8.html"
+  ],
+  [
+    "js/tovectrex.js",
+    "routes/vectrex.html"
   ]
 ]

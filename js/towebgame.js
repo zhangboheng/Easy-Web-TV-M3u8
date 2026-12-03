@@ -41,12 +41,72 @@ var WEBGAME_REGISTRY = {
     'solitaire':     { name: 'Solitaire',       url: 'https://gcedo.github.io/react-solitaire/dist/index.html', repo: 'gcedo/react-solitaire',  license: 'MIT' },
     'reacteroids':   { name: 'Reacteroids',     url: 'https://chriz001.github.io/Reacteroids/',                repo: 'chriz001/Reacteroids',  license: 'CC0-1.0' },
     'chinesechess':  { name: 'Chinese Chess',   url: 'https://itlwei.github.io/Chess/',                        repo: 'itlwei/Chess',          license: 'MIT' },
-    'sudoku':        { name: 'Sudoku',          url: 'https://sudoku.js.org/',                               repo: 'andreynering/sudoku',   license: 'MIT' }
+    'sudoku':        { name: 'Sudoku',          url: 'https://sudoku.js.org/',                               repo: 'andreynering/sudoku',   license: 'MIT' },
+    // Online P2P batch: Arcomage HD connects players over WebRTC (PeerJS
+    // signalling + STUN) with no game server of our own. The game code is MIT,
+    // but the original 2001 game assets/text are copyrighted by 3DO and used
+    // by the upstream author under fair use; do not bundle or redistribute
+    // them - we only hot-link the official static build.
+    'arcomage':      { name: 'Arcomage HD',     url: 'https://arcomage.github.io/',                           repo: 'arcomage/arcomage-hd',  license: 'MIT (code); assets © 2001 The 3DO Company' },
+    // Fantasy Console batch: a tiny browser OS / mini game engine with built-in
+    // games; only the official static demo of the author is hot-linked (GPL-3.0).
+    // category drives the back link so it returns to the right shelf.
+    'os13k':         { name: 'OS13k Tiny OS',   url: 'https://killedbyapixel.github.io/OS13k/',               repo: 'KilledByAPixel/OS13k',    category: 'fantasy', license: 'GPL-3.0' },
+    // Board games: Backgammonics runs fully in the browser with a nine-level
+    // GNU Backgammon AI; the GPL-3.0 weights and ported evaluation code are
+    // credited in the upstream THIRD_PARTY_NOTICES.txt (hot-link only).
+    'backgammonics': { name: 'Backgammonics',   url: 'https://killedbyapixel.github.io/Backgammonics/',       repo: 'KilledByAPixel/Backgammonics', license: 'GPL-3.0' },
+    // KilledByAPixel arcade batch: five browser games hot-linked from the
+    // author static demos; no code, weights or assets are bundled here.
+    // LittleJS Arcade is MIT, the other four are GPL-3.0; GoYomi and
+    // Reversiology credit their third-party networks in the app README.
+    'spacehuggers':   { name: 'Space Huggers',   url: 'https://killedbyapixel.github.io/SpaceHuggers/',  repo: 'KilledByAPixel/SpaceHuggers',    license: 'GPL-3.0' },
+    'littlejsarcade': { name: 'LittleJS Arcade', url: 'https://killedbyapixel.github.io/LittleJSArcade/', repo: 'KilledByAPixel/LittleJSArcade', license: 'MIT' },
+    'goyomi':         { name: 'GoYomi',          url: 'https://killedbyapixel.github.io/GoYomi/',        repo: 'KilledByAPixel/GoYomi',         license: 'GPL-3.0' },
+    'reversiology':   { name: 'Reversiology',    url: 'https://killedbyapixel.github.io/Reversiology/',  repo: 'KilledByAPixel/Reversiology',   license: 'GPL-3.0' },
+    'huejumper2k':    { name: 'Hue Jumper 2k',   url: 'https://killedbyapixel.github.io/HueJumper2k/',   repo: 'KilledByAPixel/HueJumper2k',    license: 'GPL-3.0' },
+    // KilledByAPixel JS13K competition builds: all-rights-reserved sources,
+    // published by the author so the games can be viewed and played. We only
+    // hot-link the official demos and copy no code or assets into this repo.
+    'bounceback':     { name: 'Bounce Back',      url: 'https://killedbyapixel.github.io/BounceBack/',       repo: 'KilledByAPixel/BounceBack',        license: 'All rights reserved (JS13K competition demo; hot-linked only)' },
+    'drive13k':       { name: 'Dr1v3n Wild',      url: 'https://killedbyapixel.github.io/Drive13K/',        repo: 'KilledByAPixel/Drive13K',          license: 'All rights reserved (JS13K competition demo; hot-linked only)' },
+    'l1ttpaws':       { name: 'L1TTLE PAWS',      url: 'https://killedbyapixel.github.io/JS13K2025/',      repo: 'KilledByAPixel/JS13K2025',         license: 'All rights reserved (JS13K competition demo; hot-linked only)' },
+    'notecraft':      { name: 'NoteCraft',        url: 'https://killedbyapixel.github.io/NoteCraft/',       repo: 'KilledByAPixel/NoteCraft',         license: 'All rights reserved (JS13K competition demo; hot-linked only)' },
+    'golf13k':        { name: 'Sunshine Golf',    url: 'https://killedbyapixel.github.io/Golf13K/',        repo: 'KilledByAPixel/Golf13K',           license: 'All rights reserved (JS13K competition demo; hot-linked only)' },
+    'eggtimerewind':  { name: 'Egg Time Rewind',  url: 'https://killedbyapixel.github.io/EggTimeRewind13k/', repo: 'KilledByAPixel/EggTimeRewind13k', license: 'All rights reserved (JS13K competition demo; hot-linked only)' },
+    'sp13ktra':       { name: 'SP13KTRA',         url: 'https://killedbyapixel.github.io/SP13KTRA/',       repo: 'KilledByAPixel/SP13KTRA',          license: 'All rights reserved (JS13K competition demo; hot-linked only)' },
+    'arcobaleno':     { name: 'Arcobaleno',       url: 'https://killedbyapixel.github.io/Arcobaleno/',     repo: 'KilledByAPixel/Arcobaleno',        license: 'All rights reserved (JS13K competition demo; hot-linked only)' },
+    'emojihighschool':{ name: 'Emoji High School',url: 'https://killedbyapixel.github.io/EmojiHighSchool/', repo: 'KilledByAPixel/EmojiHighSchool',  license: 'All rights reserved (JS13K competition demo; hot-linked only)' },
+    // Chinese open-source web games: MIT-licensed, static, official hosted
+    // demos only; no code or assets are copied into this repository.
+    'thebinding':     { name: 'THE BINDING 地下室的束缚', url: 'https://yisa.codefather.cn/',              repo: 'liyupi/binding-of-isaac-webgame', license: 'MIT' },
+    'gobang':         { name: '五子棋 Gobang',           url: 'https://passer-by.com/gobang/',            repo: 'mumuy/gobang',                    license: 'MIT' },
+    'hanzistudy':     { name: '汉字学习闯关',             url: 'https://dhjz.github.io/hanzi-study/',      repo: 'dhjz/hanzi-study',                license: 'MIT' },
+    'chesscn3d':      { name: '3D 中国象棋',             url: 'https://tsonglew.github.io/chess-cn/',     repo: 'tsonglew/chess-cn',               license: 'MIT' },
+    // quadplay Fantasy Console: the official launcher cartridge is loaded
+    // directly (quad://console/launcher), which opens the console game picker
+    // (Games / Online / System tabs) in a single iframe. TIC-80 is excluded:
+    // tic80.com sets X-Frame-Options: SAMEORIGIN and cannot be embedded here.
+    'quadplay':      { name: 'quadplay Fantasy Console', url: 'https://factory797.github.io/quadplay/console/quadplay.html?game=quad://console/launcher', repo: 'factory797/quadplay', category: 'fantasy', license: 'LGPL-3.0 (runtime/IDE); bundled games CC' },
+    'script8':       { name: 'SCRIPT-8 Los Hermanos Bros.', url: 'https://script-8.github.io/?id=cd8d6811adb3afb472aaf7505729cf01', repo: 'script-8/script-8.github.io', category: 'fantasy', license: 'MIT (console; cassette © Javier Guerrero)' },
+    'raccoon':       { name: 'Raccoon Fantasy Console', url: 'https://raccoon.computer/',                  repo: 'lut0pia/raccoon',                 category: 'fantasy', license: 'Unlicense' },
+    // GitHub open-source web games (2026-12-03 batch): official static demos
+    // only; source/licence metadata is shown in the player, nothing is bundled.
+    'nonogram':      { name: 'Nonogram', url: 'https://monkeyarms.github.io/nonogram/',                     repo: 'monkeyArms/nonogram',             license: 'MIT' },
+    'norman':        { name: 'Norman the Necromancer', url: 'https://norman-the-necromancer.netlify.app/', repo: 'danprince/norman-the-necromancer', license: 'Unlicense' },
+    'blackholesquare': { name: 'Black Hole Square', url: 'https://quinten.github.io/black-hole-square/',   repo: 'Quinten/black-hole-square',       license: 'MIT' },
+    'skylinerunner': { name: 'Skyline Runner', url: 'https://wjd0011.github.io/skyline-runner/',             repo: 'Wjd0011/skyline-runner',          license: 'MIT' },
+    'civicnightmare':{ name: 'Civic Nightmare', url: 'https://daniele-cangi.github.io/civic-nightmare/',   repo: 'Daniele-Cangi/civic-nightmare',   license: 'MIT' },
+    'chessai':       { name: 'Chess AI', url: 'https://zeyu2001.github.io/chess-ai',                      repo: 'zeyu2001/chess-ai',               license: 'MIT' },
+    'trivia':        { name: 'Trivia Game', url: 'https://glauberm.github.io/trivia-game/',                repo: 'glauberm/a_trivia_game',          license: 'MIT' },
+    // Tiny Virtual Console: the browser editor includes a sample-project picker
+    // and a live Lua canvas, so it belongs beside the other fantasy consoles.
+    'tiny':          { name: 'Tiny Virtual Console', url: 'https://minigdx.github.io/tiny/editor.html',    repo: 'minigdx/tiny',                    category: 'fantasy', license: 'MIT' }
 };
 
 // Date of the CI upstream audit for the curated hot-linked games. Shown as a
 // checked-at label, never as a promise that the third-party host is live now.
-var WEBGAME_CHECKED_AT = '2026-12-01';
+var WEBGAME_CHECKED_AT = '2026-12-03';
 
 // ---- helpers -----------------------------------------------------------
 function $(id) { return document.getElementById(id); }
@@ -58,6 +118,9 @@ var currentGameKey = new URLSearchParams(window.location.search).get('game');
 var isCurrentGameValid = Boolean(currentGameKey && WEBGAME_REGISTRY[currentGameKey]);
 var currentGame = isCurrentGameValid ? WEBGAME_REGISTRY[currentGameKey] : { name: t('game_webgame_invalid_game'), url: '' };
 var WEBGAME_BASE = currentGame.url;
+// Registry entries can opt into another shelf (e.g. Fantasy Console entries
+// reuse this generic player but must return to the Fantasy Console tab).
+var WEBGAME_BACK_CATEGORY = isCurrentGameValid && currentGame.category === 'fantasy' ? 'fantasy' : 'webgames';
 
 // Render the provenance panel from the registry so every page copy shares the
 // same source/licence/check metadata. The date is a CI audit timestamp, not a
@@ -156,7 +219,7 @@ if (isCurrentGameValid) {
 document.getElementById('backBtn').addEventListener('click', function () {
     var playerSection = document.getElementById('playerSection');
     if (playerSection.classList.contains('active')) { stopPlayback(); return; }
-    window.location.href = '../routes/game.html?category=webgames';
+    window.location.href = '../routes/game.html?category=' + WEBGAME_BACK_CATEGORY;
 });
 document.getElementById('resetBtn').addEventListener('click', stopPlayback);
 

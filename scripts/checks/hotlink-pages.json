@@ -18,6 +18,15 @@
     "isolated": false
   },
   {
+    "route": "routes/chip8.html",
+    "script": "js/tochip8.js",
+    "frameId": "chip8Frame",
+    "overlayId": "loadingOverlay",
+    "resolver": { "type": "const", "name": "CHIP8_HOME" },
+    "newTabResolver": { "type": "const", "name": "CHIP8_HOME" },
+    "isolated": false
+  },
+  {
     "route": "routes/casa.html",
     "script": "js/tocasa.js",
     "frameId": "casaFrame",
@@ -168,6 +177,15 @@
     "overlayId": "loadingOverlay",
     "resolver": { "type": "const", "name": "TAMAWEB_HOME" },
     "newTabResolver": { "type": "const", "name": "TAMAWEB_HOME" },
+    "isolated": false
+  },
+  {
+    "route": "routes/vectrex.html",
+    "script": "js/tovectrex.js",
+    "frameId": "vectrexFrame",
+    "overlayId": "loadingOverlay",
+    "resolver": { "type": "const", "name": "VECTREX_HOME" },
+    "newTabResolver": { "type": "const", "name": "VECTREX_HOME" },
     "isolated": false
   },
   {

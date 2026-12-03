@@ -821,6 +821,304 @@ var games = [
         image: '../images/sudoku.svg',
         url: '../routes/webgame.html?game=sudoku'
     },
+    // Arcomage HD: online P2P card game, hot-linked from the author's official
+    // static build (MIT code, original game assets © 2001 The 3DO Company).
+    {
+        id: 197,
+        name: 'Arcomage HD',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/arcomage/arcomage-hd/main/assets/logo/logo.svg',
+        url: '../routes/webgame.html?game=arcomage'
+    },
+    // OS13k Tiny OS: a 13KB browser OS / mini game engine listed under Fantasy
+    // Console beside PICO-8 and WASM-4, played through the generic hot-link
+    // player. Only the official static demo of the author is loaded (GPL-3.0).
+    {
+        id: 198,
+        name: 'OS13k Tiny OS',
+        platform: 'OS13k',
+        category: 'fantasy',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/OS13k/master/games/bounceBack.png',
+        url: '../routes/webgame.html?game=os13k'
+    },
+    // Backgammonics: browser backgammon with a nine-level GNU Backgammon AI
+    // and a move-by-move coach; hot-linked from the official static demo,
+    // GPL-3.0 with third-party notices credited in the README.
+    {
+        id: 199,
+        name: 'Backgammonics',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/Backgammonics/master/icon-192.png',
+        url: '../routes/webgame.html?game=backgammonics'
+    },
+    // Five more KilledByAPixel browser games: an action platformer, an arcade
+    // collection, two board games with built-in coaches, and a tiny 3D racer.
+    // Every card loads the official static demo in the generic web player.
+    {
+        id: 200,
+        name: 'Space Huggers',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/SpaceHuggers/main/screenshot.png',
+        url: '../routes/webgame.html?game=spacehuggers'
+    },
+    {
+        id: 201,
+        name: 'LittleJS Arcade',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/LittleJSArcade/main/images/screenshots.png',
+        url: '../routes/webgame.html?game=littlejsarcade'
+    },
+    {
+        id: 202,
+        name: 'GoYomi',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/GoYomi/master/icon-180.png',
+        url: '../routes/webgame.html?game=goyomi'
+    },
+    {
+        id: 203,
+        name: 'Reversiology',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/Reversiology/main/icon-192.png',
+        url: '../routes/webgame.html?game=reversiology'
+    },
+    {
+        id: 204,
+        name: 'Hue Jumper 2k',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/HueJumper2k/master/screenshot.jpg',
+        url: '../routes/webgame.html?game=huejumper2k'
+    },
+    // KilledByAPixel JS13K competition games: all-rights-reserved sources,
+    // loaded only from the official hosted demos (no bundled code or assets).
+    {
+        id: 205,
+        name: 'Bounce Back',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/BounceBack/master/screenshot.png',
+        url: '../routes/webgame.html?game=bounceback'
+    },
+    {
+        id: 206,
+        name: 'Dr1v3n Wild',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/Drive13K/main/screenshot.png',
+        url: '../routes/webgame.html?game=drive13k'
+    },
+    {
+        id: 207,
+        name: 'L1TTLE PAWS',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/JS13K2025/main/game/screenshot.png',
+        url: '../routes/webgame.html?game=l1ttpaws'
+    },
+    {
+        id: 208,
+        name: 'NoteCraft',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/NoteCraft/master/screenshotSmall.png',
+        url: '../routes/webgame.html?game=notecraft'
+    },
+    {
+        id: 209,
+        name: 'Sunshine Golf',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/Golf13K/main/cover.png',
+        url: '../routes/webgame.html?game=golf13k'
+    },
+    {
+        id: 210,
+        name: 'Egg Time Rewind',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/EggTimeRewind13k/main/screen1.png',
+        url: '../routes/webgame.html?game=eggtimerewind'
+    },
+    {
+        id: 211,
+        name: 'SP13KTRA',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/SP13KTRA/main/cover.jpg',
+        url: '../routes/webgame.html?game=sp13ktra'
+    },
+    {
+        id: 212,
+        name: 'Arcobaleno',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/Arcobaleno/main/cover.png',
+        url: '../routes/webgame.html?game=arcobaleno'
+    },
+    {
+        id: 213,
+        name: 'Emoji High School',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/KilledByAPixel/EmojiHighSchool/master/cover.png',
+        url: '../routes/webgame.html?game=emojihighschool'
+    },
+    // Chinese MIT-licensed browser games: fan-made roguelike, Gomoku AI,
+    // Chinese-character learning and a 3D Chinese chess variant.
+    {
+        id: 214,
+        name: 'THE BINDING 地下室的束缚',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/liyupi/binding-of-isaac-webgame/main/screenshots/03-shooting.png',
+        url: '../routes/webgame.html?game=thebinding'
+    },
+    {
+        id: 215,
+        name: '五子棋 Gobang',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/mumuy/gobang/main/favicon.png',
+        url: '../routes/webgame.html?game=gobang'
+    },
+    {
+        id: 216,
+        name: '汉字学习闯关',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/dhjz/hanzi-study/master/appimg/app1.jpg',
+        url: '../routes/webgame.html?game=hanzistudy'
+    },
+    {
+        id: 217,
+        name: '3D 中国象棋',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/tsonglew/chess-cn/master/docs/godot-preview/board.png',
+        url: '../routes/webgame.html?game=chesscn3d'
+    },
+    // Fantasy Console shells: SCRIPT-8 boots a cassette inside its console UI,
+    // Raccoon opens its browser console/editor, and quadplay's app.html opens
+    // the console game picker (Games / Online / System tabs). TIC-80 is absent
+    // because tic80.com sets X-Frame-Options: SAMEORIGIN and cannot be embedded.
+    {
+        id: 218,
+        name: 'quadplay Fantasy Console',
+        platform: 'quadplay',
+        category: 'fantasy',
+        image: 'https://raw.githubusercontent.com/factory797/quadplay/main/console/gamepad.png',
+        url: '../routes/webgame.html?game=quadplay'
+    },
+    {
+        id: 221,
+        name: 'SCRIPT-8 Los Hermanos Bros.',
+        platform: 'SCRIPT-8',
+        category: 'fantasy',
+        image: 'https://raw.githubusercontent.com/script-8/script-8.github.io/main/static/media/loshermanosbros-lite.c3b13663.gif',
+        url: '../routes/webgame.html?game=script8'
+    },
+    {
+        id: 222,
+        name: 'Raccoon Fantasy Console',
+        platform: 'Raccoon',
+        category: 'fantasy',
+        image: 'https://raw.githubusercontent.com/lut0pia/raccoon/master/favicon.png',
+        url: '../routes/webgame.html?game=raccoon'
+    },
+    // GitHub open-source web games (2026-12-03 batch): MIT/Unlicense demos
+    // hot-linked from the authors' official static builds; no assets bundled.
+    // Cover images are hot-linked from each upstream repository too.
+    {
+        id: 223,
+        name: 'Nonogram',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/monkeyArms/nonogram/master/example/images/icon-generate.svg',
+        url: '../routes/webgame.html?game=nonogram'
+    },
+    {
+        id: 224,
+        name: 'Norman the Necromancer',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://opengraph.githubassets.com/1/danprince/norman-the-necromancer',
+        url: '../routes/webgame.html?game=norman'
+    },
+    {
+        id: 225,
+        name: 'Black Hole Square',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/Quinten/black-hole-square/master/src/assets/icon.png',
+        url: '../routes/webgame.html?game=blackholesquare'
+    },
+    {
+        id: 226,
+        name: 'Skyline Runner',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/Wjd0011/skyline-runner/main/docs/preview.png',
+        url: '../routes/webgame.html?game=skylinerunner'
+    },
+    {
+        id: 227,
+        name: 'Civic Nightmare',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://raw.githubusercontent.com/Daniele-Cangi/civic-nightmare/main/asset_sources/marketing/civic_nightmare_itch_cover_v1.png',
+        url: '../routes/webgame.html?game=civicnightmare'
+    },
+    {
+        id: 228,
+        name: 'Chess AI',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://opengraph.githubassets.com/1/zeyu2001/chess-ai',
+        url: '../routes/webgame.html?game=chessai'
+    },
+    {
+        id: 229,
+        name: 'Trivia Game',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://opengraph.githubassets.com/1/glauberm/a_trivia_game',
+        url: '../routes/webgame.html?game=trivia'
+    },
+    // Tiny Virtual Console: MIT fantasy console editor with a sample-game
+    // picker and live Lua canvas; uses the generic hot-link player.
+    {
+        id: 230,
+        name: 'Tiny Virtual Console',
+        platform: 'Tiny',
+        category: 'fantasy',
+        image: 'https://raw.githubusercontent.com/minigdx/tiny/main/tiny-samples/breakout/game.png',
+        url: '../routes/webgame.html?game=tiny'
+    },
+    // Verified open-source emulators: official MIT demos hot-linked in dedicated
+    // players. No BIOS, cartridge or ROM images are bundled by this host.
+    {
+        id: 231,
+        name: 'Chip8.js',
+        platform: 'CHIP-8',
+        category: 'emulator',
+        image: 'https://opengraph.githubassets.com/1/taniarascia/chip8',
+        url: '../routes/chip8.html'
+    },
+    {
+        id: 232,
+        name: 'Vectrex Phosphor',
+        platform: 'Vectrex',
+        category: 'emulator',
+        image: 'https://raw.githubusercontent.com/jimmykurc/vectrex-phosphor/main/docs/screenshot.png',
+        url: '../routes/vectrex.html'
+    },
 
     {
         id: 134,

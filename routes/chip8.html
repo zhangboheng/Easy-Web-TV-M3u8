@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>CHIP-8 Player - Easy Web TV</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="author" content="Zhang Boheng">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/emulatorjs.css">
+    <style>
+        .chip8-wrapper { position: relative; max-width: 1024px; margin: 0 auto; background: #000; }
+        .chip8-wrapper iframe { display: block; width: 100%; height: min(78vh, 600px); border: 2px solid rgba(51,255,102,0.4); border-radius: 10px; background: #111; }
+        .chip8-wrapper iframe:fullscreen { width: 100vw; height: 100vh; border: none; border-radius: 0; background: #000; }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-left">
+            <div class="header-btn" id="backBtn" title="Back"><i class="fas fa-arrow-left"></i></div>
+            <div class="header-title">
+                <i class="fas fa-gamepad"></i>
+                <span id="pageTitle" data-i18n="game_chip8_page_title">Chip8.js</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-action-btn" id="fullscreenBtn" style="display: none;"><i class="fas fa-expand"></i><span data-i18n="game_palm_fullscreen">Fullscreen</span></div>
+            <div class="header-action-btn" id="resetBtn" style="display: none;"><i class="fas fa-redo"></i><span data-i18n="game_palm_reset">Reset</span></div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="upload-section" id="uploadSection">
+            <div class="upload-tabs">
+                <div class="upload-tab active" id="tabDemo" data-tab="demo"><i class="fas fa-globe"></i><span data-i18n="game_palm_tab_demo">Emulator</span></div>
+            </div>
+
+            <div class="search-box" id="demoBox">
+                <div class="upload-icon"><i class="fas fa-gamepad"></i></div>
+                <h2 class="upload-title" data-i18n="game_chip8_demo_title">CHIP-8 Emulator</h2>
+                <p class="upload-desc" data-i18n="game_chip8_demo_desc">Play classic CHIP-8 programs in your browser, hot-linked from the official Chip8.js demo. Ten built-in ROMs are selectable and no upload is required.</p>
+                <button class="upload-btn" id="demoOpenBtn" style="margin: 10px auto;"><i class="fas fa-play"></i><span data-i18n="game_palm_demo_open">Launch Emulator</span></button>
+                <p class="upload-desc" style="margin-top:14px;"><i class="fas fa-info-circle"></i><span data-i18n="game_chip8_demo_hint">The engine is MIT licensed. Built-in programs are classic/homebrew CHIP-8 games served by the author's demo site; nothing is bundled here.</span></p>
+                <a class="upload-desc" id="demoOpenNewTab" href="https://taniarascia.github.io/chip8/" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;color:#33ff66;text-decoration:underline;">Open in a new tab ↗</a>
+            </div>
+
+            <div class="instructions-panel" id="instructionsPanel">
+                <div class="instructions-header" id="instructionsHeader">
+                    <h3 class="instructions-title"><i class="fas fa-info-circle"></i><span data-i18n="game_palm_instructions">Instructions</span></h3>
+                    <i class="fas fa-chevron-down instructions-toggle" id="instructionsToggle"></i>
+                </div>
+                <div class="instructions-content" id="instructionsContent">
+                    <div class="instruction-card">
+                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="game_palm_controls_title">Controls</span></h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> <span data-i18n="game_chip8_controls_hint1">Pick a ROM from the dropdown, then use the hex keypad: 1-4 / QWER / ASDF / ZXCV.</span></li>
+                            <li><i class="fas fa-globe"></i> <span data-i18n="game_chip8_controls_hint2">Click inside the game area first so it receives keyboard input.</span></li>
+                        </ul>
+                    </div>
+                    <div class="instruction-card">
+                        <h4><i class="fas fa-bolt"></i> <span data-i18n="game_ra2_about_title">About</span></h4>
+                        <ul>
+                            <li><i class="fas fa-info-circle"></i> <span data-i18n="game_chip8_about_hint">CHIP-8 is a 1970s interpreted virtual machine. Chip8.js by Tania Rascia (MIT) is hot-linked from the official demo; built-in ROMs are classic/homebrew programs.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="emulator-section" id="playerSection">
+            <div class="chip8-wrapper" id="chip8Wrapper">
+                <iframe id="chip8Frame" title="CHIP-8 emulator" allow="fullscreen; autoplay"></iframe>
+                <div class="loading-overlay hidden" id="loadingOverlay">
+                    <div class="loading-spinner"></div>
+                    <div class="loading-text">
+                        <span data-i18n="game_chip8_loading">Starting Chip8.js, please wait...</span>
+                        <small data-i18n="game_chip8_loading_tip">The emulator loads from GitHub Pages; the first launch can take a while</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast hidden" id="toast"><i class="fas fa-info-circle"></i><span id="toastMessage"></span></div>
+
+    <script src="../js/translations.js"></script>
+    <script src="../js/game-translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/game-i18n.js"></script>
+    <script src="../js/hotlink-player.js"></script>
+    <script src="../js/tochip8.js"></script>
+</body>
+
+</html>
+
