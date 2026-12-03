@@ -2667,7 +2667,13 @@ function hideSensitiveContent() {
 function getUserIp() {
     LoadingManager.show();
     
-    fetch('https://api.ipdata.co/?api-key=7910661894e758448cbebb4a636485005498427178dea6ef0e911311', {
+    var ipdataKey = (typeof window !== 'undefined' && window.IPDATA_API_KEY) || '';
+    if (!ipdataKey) {
+        LoadingManager.hide();
+        getCoordintes();
+        return;
+    }
+    fetch('https://api.ipdata.co/?api-key=' + encodeURIComponent(ipdataKey), {
         method: 'GET',
         headers: {
             'Accept': 'application/json'
@@ -2712,7 +2718,8 @@ function getCoordintes() {
         var lat = crd.latitude.toString();
         var lng = crd.longitude.toString();
         
-        fetch("https://us1.locationiq.com/v1/reverse.php?key=pk.dd067483fe694f72f04c0fdd2d312091&lat=" + lat + "&lon=" + lng + "&format=json", {
+        var locationiqKey = (typeof window !== 'undefined' && window.LOCATIONIQ_API_KEY) || '';
+        fetch("https://us1.locationiq.com/v1/reverse.php?key=" + encodeURIComponent(locationiqKey) + "&lat=" + lat + "&lon=" + lng + "&format=json", {
             signal: AbortSignal.timeout(8000)
         })
         .then(function(response) {
