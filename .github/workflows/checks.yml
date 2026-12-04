@@ -30,6 +30,8 @@ jobs:
         run: node scripts/checks/check-player-shell.js
       - name: Hot-link player helper
         run: node scripts/checks/check-hotlink-player.js
+      - name: Podcast episode list
+        run: node scripts/checks/check-podcast-list.js
       - name: Version consistency
         run: node scripts/checks/check-version.js
       - name: Proxy config

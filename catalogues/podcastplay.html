@@ -145,7 +145,6 @@
             flex: 1;
             min-height: 0;
             overflow-y: auto;
-            padding: 10px 0;
         }
         
         .episode-list::-webkit-scrollbar {
@@ -160,9 +159,26 @@
             background: linear-gradient(180deg, #a3001b 0%, #8a0016 100%);
             border-radius: 3px;
         }
-        
+
+        /* Virtual scrolling: the spacer reserves the full list height while the
+           window only holds the rows around the current scroll position. */
+        .episode-virtual-spacer {
+            position: relative;
+            width: 100%;
+        }
+
+        .episode-window {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            will-change: transform;
+        }
+
         .episode-item {
-            padding: 12px 15px;
+            height: 56px;
+            box-sizing: border-box;
+            padding: 8px 15px;
             border-bottom: 1px solid rgba(255,255,255,0.1);
             cursor: pointer;
             transition: all 0.2s ease;
@@ -229,6 +245,8 @@
             display: flex;
             gap: 8px;
             margin-top: 3px;
+            white-space: nowrap;
+            overflow: hidden;
         }
         
         .episode-item .ep-meta i {
@@ -1000,9 +1018,13 @@
                 
                 <!-- Episode List -->
                 <div class="episode-list" id="episodeList">
-                    <div class="loading-state">
+                    <div class="loading-state" id="episodeLoading">
                         <i class="fas fa-spinner"></i>
                         <span data-i18n="play_loading_episodes">Loading episodes...</span>
+                    </div>
+                    <div class="episode-error" id="episodeError" style="display: none;"></div>
+                    <div class="episode-virtual-spacer" id="episodeSpacer">
+                        <div class="episode-window" id="episodeWindow"></div>
                     </div>
                 </div>
             </div>
