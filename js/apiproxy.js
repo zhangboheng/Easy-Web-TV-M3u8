@@ -33,7 +33,9 @@ var directHosts = [
     'bible-api.com',
     'api.jikan.moe',
     'api.github.com',
-    'archive.org'
+    'archive.org',
+    // Apple Podcasts search/lookup: CORS=* verified, used by podcast discovery.
+    'itunes.apple.com'
 ];
 
 // Hosts that also accept credentialed requests (Access-Control-Allow-Credentials

@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     // Handle the Taiwan name
                     var displayName = name === 'Taiwan Province Of China' ? 'Taiwan' : name;
                     var stationcount = country.stationcount;
-                    var link = '../catalogues/radioplay.html?tab=' + encodeURIComponent(name) + '&t=1';
+                    var link = '../catalogues/radioplay.html?tab=' + encodeURIComponent(name) + '&t=1&count=' + encodeURIComponent(stationcount);
                     var cardHtml = '<div class="item-card">' +
                         '<a href="' + link + '">' + displayName + '</a>' +
                         '<span class="station-count">' + stationcount + ' stations</span>' +
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     var lang = data[i];
                     var name = lang.name;
                     var stationcount = lang.stationcount;
-                    var link = '../catalogues/radioplay.html?tab=' + encodeURIComponent(name) + '&t=2';
+                    var link = '../catalogues/radioplay.html?tab=' + encodeURIComponent(name) + '&t=2&count=' + encodeURIComponent(stationcount);
                     var cardHtml = '<div class="item-card">' +
                         '<a href="' + link + '">' + name + '</a>' +
                         '<span class="station-count">' + stationcount + ' stations</span>' +
@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     var tag = data[i];
                     var name = tag.name;
                     var stationcount = tag.stationcount;
-                    var link = '../catalogues/radioplay.html?tab=' + encodeURIComponent(name) + '&t=3';
+                    var link = '../catalogues/radioplay.html?tab=' + encodeURIComponent(name) + '&t=3&count=' + encodeURIComponent(stationcount);
                     var cardHtml = '<div class="item-card">' +
                         '<a href="' + link + '">' + name + '</a>' +
                         '<span class="station-count">' + stationcount + ' stations</span>' +

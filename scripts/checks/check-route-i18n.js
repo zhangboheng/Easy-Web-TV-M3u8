@@ -143,6 +143,37 @@ PAGES.forEach((page) => {
     }
 });
 
+// The music page used to translate only its tab labels; the podcast manager
+// stayed in hardcoded English. Static copy must carry data-i18n keys and the
+// dynamic copy must be rebuilt on a UI language change.
+const musicHtml = read('routes/music.html');
+const musicJs = read('js/tomusic.js');
+check(/data-i18n(?:-text|-placeholder)?="music_search_podcasts"/.test(musicHtml),
+    'routes/music.html podcast search must use the shared dictionary');
+check(/ewtv-languagechange/.test(musicJs),
+    'js/tomusic.js must refresh dynamic podcast copy on ewtv-languagechange');
+check(!musicHtml.includes('<h3>No Podcasts Yet</h3>') && !(musicHtml.includes('placeholder="Search podcasts..."') && !musicHtml.includes('data-i18n-placeholder="music_search_podcasts"')) && !musicJs.includes("showConfirm('Are you sure you want to remove all podcast"),
+    'music/podcast UI must not keep hardcoded English copy');
+
+// Podcast discovery: users must be able to search the Apple/iTunes catalogue
+// and add a result as a subscription, not only paste RSS/OPML manually.
+const discoveryPath = path.join(root, 'js/podcast-discovery.js');
+const discoveryJs = fs.existsSync(discoveryPath) ? read('js/podcast-discovery.js') : '';
+check(musicHtml.includes('id="podcastSearchInput"') && musicHtml.includes('id="podcastDiscoveryResults"') &&
+    musicHtml.includes('data-podcast-scope="online"') && !musicHtml.includes('id="podcastDiscoverInput"'),
+    'routes/music.html must use one header search box with a local/online scope switch for discovery');
+check(musicHtml.includes('js/podcast-discovery.js') && musicHtml.indexOf('js/podcast-discovery.js') < musicHtml.indexOf('js/tomusic.js'),
+    'routes/music.html must load podcast-discovery.js before tomusic.js');
+check(musicJs.includes('PodcastDiscovery.search(') && musicJs.includes('addDiscoveredPodcast('),
+    'js/tomusic.js must wire podcast search results into subscriptions');
+check(musicJs.includes('setPodcastSearchScope(') && musicJs.includes("data-podcast-scope") &&
+    !musicJs.includes('podcastDiscoverInput'),
+    'js/tomusic.js must drive discovery from the header search box scope switch');
+check(discoveryJs.includes('itunes.apple.com/search') && discoveryJs.includes('feedUrl'),
+    'js/podcast-discovery.js must query iTunes and expose feedUrl');
+check(read('js/apiproxy.js').includes("'itunes.apple.com'"),
+    'js/apiproxy.js must allow direct CORS fetch for itunes.apple.com');
+
 // Catalogue playback shells must use the same shared dictionary. Check each
 // page loads translations.js -> translator.js -> player-i18n.js and that every
 // data-i18n key it uses exists in the shared dictionary/alias table.

@@ -226,5 +226,34 @@ check(/data-adult="true"[\s\S]{0,400}data-i18n="button"/.test(js) &&
       /data-adult="true"[\s\S]{0,400}data-i18n="mobile_p7"/.test(js),
     'the dynamic adult card must use shared keys button / mobile_p7');
 
+// Favicon coverage: with no <link rel="icon">, browsers request /favicon.ico
+// from the GitHub Pages site root, which is outside this repository's subpath
+// and returns 404. Every HTML entry must declare an app-relative icon that
+// actually resolves to a file.
+(function faviconCoverage() {
+    const htmlFiles = [];
+    (function walk(dir) {
+        fs.readdirSync(dir, { withFileTypes: true }).forEach((entry) => {
+            if (entry.name === '.git' || entry.name === 'node_modules') return;
+            const abs = path.join(dir, entry.name);
+            if (entry.isDirectory()) walk(abs);
+            else if (entry.isFile() && entry.name.endsWith('.html')) {
+                htmlFiles.push(path.relative(root, abs));
+            }
+        });
+    })(root);
+    htmlFiles.forEach((rel) => {
+        const page = fs.readFileSync(path.join(root, rel), 'utf8');
+        const match = page.match(/<link[^>]+rel=["']icon["'][^>]*href=["']([^"']+)["']/i) ||
+            page.match(/<link[^>]+href=["']([^"']+)["'][^>]*rel=["']icon["']/i);
+        check(!!match, rel + ' has no <link rel="icon">; browser will request site-root /favicon.ico');
+        if (!match) return;
+        check(!/^https?:\/\//.test(match[1]) && !match[1].startsWith('/'),
+            rel + ' icon href must be app-relative: ' + match[1]);
+        const resolved = path.resolve(path.dirname(path.join(root, rel)), match[1]);
+        check(fs.existsSync(resolved), rel + ' icon href does not resolve: ' + match[1]);
+    });
+})();
+
 console.log(failed === 0 ? 'index DOM check: ALL OK' : 'index DOM check: ' + failed + ' problem(s)');
 process.exit(failed === 0 ? 0 : 1);

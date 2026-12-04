@@ -114,7 +114,27 @@ const MODULE_KEYS = [
     'novel_local_title', 'novel_local_desc', 'novel_no_text_files',
     'manga_local_title', 'manga_local_desc', 'manga_no_image_files',
     'music_tab_podcast', 'music_tab_music', 'music_local_title', 'music_local_desc',
-    'music_no_audio_files', 'music_songs_ready', 'game_page_title', 'game_back',
+    'music_no_audio_files', 'music_songs_ready', 'music_page_title', 'music_search_podcasts',
+    'music_scope_local', 'music_scope_online',
+    'music_import_opml', 'music_paste_opml', 'music_rss_placeholder', 'music_add',
+    'music_export', 'music_clear_all', 'music_no_podcasts', 'music_no_podcasts_desc',
+    'music_no_results', 'music_search_no_podcasts', 'music_opml_paste_empty',
+    'music_opml_url_empty', 'music_clear_confirm', 'music_cleared',
+    'music_opml_all_exists', 'music_opml_no_feeds', 'music_opml_imported',
+    'music_opml_parse_failed', 'music_rss_required', 'music_url_invalid_example',
+    'music_url_scheme_invalid', 'music_url_invalid', 'music_podcast_exists',
+    'music_podcast_adding', 'music_loading', 'music_podcast_details_failed',
+    'music_export_empty', 'music_opml_fetch_empty', 'music_opml_fetch_failed',
+    'music_opml_title', 'music_opml_tab_paste', 'music_opml_tab_url',
+    'music_opml_paste_placeholder', 'music_opml_paste_hint', 'music_opml_paste_import',
+    'music_opml_url_placeholder', 'music_opml_url_hint', 'music_opml_url_import',
+    'music_fetching',
+    'music_discover_title', 'music_discover_hint', 'music_discover_placeholder',
+    'music_discover_search', 'music_discover_searching', 'music_discover_empty',
+    'music_discover_failed', 'music_discover_add', 'music_discover_added',
+    'music_discover_added_toast', 'music_discover_episodes', 'music_discover_short',
+    'music_discover_found',
+    'game_page_title', 'game_back',
     'game_menu', 'game_search_placeholder', 'game_cat_all', 'game_cat_recent',
     'game_cat_favorites', 'game_cat_emulator', 'game_cat_retro_pc', 'game_cat_recomp',
     'game_cat_fantasy', 'game_cat_computers', 'game_cat_mobile', 'game_cat_web_games',
@@ -204,14 +224,22 @@ const HAND_OVERRIDES = {
         shortcuts_games: 'Lîstik',
         shortcuts_actions: 'Çalakî',
         tip_title: 'Şîretên Bilez',
-        install_btn: 'Saz bike'
+        install_btn: 'Saz bike',
+        music_import_opml: 'OPML împort bike',
+        music_export: 'Eksport bike',
+        music_opml_title: 'OPML împort bike',
+        music_discover_search: 'Lêgerîn',
+        music_scope_online: 'Kifş bikin'
     },
     fy: {
         age_title: 'Leeftydsferifikaasje',
         loading_text: 'Lade...',
         shortcuts_tv: 'TV-kanalen',
         shortcuts_games: 'Spultsjes',
-        tip_title: 'Flugge tips'
+        tip_title: 'Flugge tips',
+        music_add: 'Tafoegje',
+        music_discover_add: 'Tafoegje',
+        music_discover_added: 'Tafoege'
     },
     // Route-header labels. The machine reads the probe "search channels." as a
     // noun phrase ("channel search") in these languages, flips the word order,
@@ -231,13 +259,13 @@ const HAND_OVERRIDES = {
     },
     it: {
         tv_search_placeholder: 'Cerca canali...',
-        radio_search_placeholder: 'Cerca stazioni...'
+        radio_search_placeholder: 'Cerca stazioni...',
     },
     de: {
-        radio_search_placeholder: 'Sender suchen...'
+        radio_search_placeholder: 'Sender suchen...',
     },
     ru: {
-        radio_search_placeholder: 'Поиск станций...'
+        radio_search_placeholder: 'Поиск станций...',
     },
     ja: {
         tv_search_placeholder: 'チャンネルを検索...',
@@ -252,27 +280,159 @@ const HAND_OVERRIDES = {
     ar: {
         aria_back: 'رجوع',
         tv_search_placeholder: 'بحث القنوات...',
-        radio_search_placeholder: 'بحث المحطات...'
+        radio_search_placeholder: 'بحث المحطات...',
+        music_discover_episodes: '{n} حلقات',
+        music_scope_online: 'اكتشف'
     },
     hi: {
-        radio_search_placeholder: 'स्टेशन खोजें...'
+        radio_search_placeholder: 'स्टेशन खोजें...',
+        music_discover_episodes: '{n} एपिसोड',
+        music_scope_online: 'खोजें'
     },
     tr: {
-        radio_search_placeholder: 'İstasyon ara...'
+        radio_search_placeholder: 'İstasyon ara...',
     },
     vi: {
         aria_back: 'Quay lại',
         tv_search_placeholder: 'Tìm kênh...',
-        radio_search_placeholder: 'Tìm đài...'
+        radio_search_placeholder: 'Tìm đài...',
     },
     id: {
         tv_search_placeholder: 'Cari saluran...',
-        radio_search_placeholder: 'Cari stasiun...'
+        radio_search_placeholder: 'Cari stasiun...',
     },
     th: {
         tv_search_placeholder: 'ค้นหาช่อง...',
-        radio_search_placeholder: 'ค้นหาสถานี...'
-    }
+        radio_search_placeholder: 'ค้นหาสถานี...',
+    },
+    co: {
+        music_add: 'Aghjunghje',
+        music_discover_add: 'Aghjunghje'
+    },
+    la: {
+        music_page_title: 'Musica et podcast',
+        music_add: 'Adde',
+        music_loading: 'Oneratur...',
+        music_rss_required: 'Quaeso indicem RSS validum ingredi.',
+        music_opml_tab_paste: 'Contentum conglutinandum',
+        music_discover_title: 'Detegere podcasts',
+        music_discover_add: 'Adde',
+        music_scope_online: 'Invenire'
+    },
+    od: {
+        music_search_no_podcasts: '「{n}」 ସହିତ ମେଳ ଖାଉଥିବା କୌଣସି ପୋଡକାଷ୍ଟ ନାହିଁ',
+        music_podcast_details_failed: 'ପୋଡକାଷ୍ଟର ବିବରଣୀ {n} ପାଇଁ ଆଣିପାରିଲା ନାହିଁ। RSS ଫିଡ୍ ଉପଲବ୍ଧ ନଥିବାରୁ ହୋଇପାରେ।',
+        music_discover_found: '{n} ପୋଡକାଷ୍ଟ ମିଳିଲା',
+        music_scope_online: 'ଆବିଷ୍କାର କରନ୍ତୁ'
+    },
+    ro: {
+        music_import_opml: 'Importă OPML',
+        music_opml_title: 'Importă OPML',
+    },
+    sn: {
+        music_export: 'Tumira kunze',
+        music_loading: 'Kuri kutakurwa...',
+        music_opml_tab_paste: 'Namira zviri mukati',
+        music_discover_search: 'Tsvaga',
+        music_discover_added: 'Yakawedzerwa',
+        music_scope_online: 'Tsvaga'
+    },
+    st: {
+        music_export: 'Romela kantle',
+    },
+    tg: {
+        music_loading: 'Бор карда истодааст...',
+    },
+    ml: {
+        music_no_podcasts_desc: 'OPML ഇറക്കുമതി ചെയ്യുക അല്ലെങ്കിൽ RSS URL ചേർക്കുക.',
+        music_opml_fetch_failed: 'URL പരിശോധിക്കുക; ഉള്ളടക്കം ഒട്ടിക്കുക.',
+        music_opml_paste_hint: 'OPML ഉള്ളടക്കം ഇവിടെ ഒട്ടിക്കുക.',
+        music_opml_url_hint: 'OPML URL നൽകുക.',
+        music_podcast_details_failed: 'വിവരങ്ങൾ ലഭിച്ചില്ല: {n}. RSS ലഭ്യമല്ലായിരിക്കാം.',
+        music_opml_all_exists: 'എല്ലാം ഇതിനകം ചേർത്തിട്ടുണ്ട്.',
+        music_url_invalid_example: 'പൂർണ്ണ URL നൽകുക.',
+        music_discover_title: 'പോഡ്‍കാസ്റ്റ് കണ്ടെത്തുക',
+        music_discover_hint: 'Apple Podcasts തിരയുക',
+        music_discover_placeholder: 'ഓൺലൈനിൽ തിരയുക...',
+        music_discover_search: 'തിരയുക',
+        music_discover_searching: 'തിരയുന്നു...',
+        music_discover_empty: 'ഫലങ്ങളില്ല',
+        music_discover_failed: 'തിരയൽ പരാജയപ്പെട്ടു',
+        music_discover_add: 'ചേർക്കുക',
+        music_discover_added: 'ചേർത്തു',
+        music_discover_added_toast: 'സബ്‍സ്‍ക്രിപ്‍ഷനിൽ ചേർത്തു',
+        music_discover_episodes: '{n} എണ്ണം',
+        music_discover_short: '2 അക്ഷരങ്ങളെങ്കിലും നൽകുക',
+        music_discover_found: '{n} എണ്ണം കണ്ടെത്തി',
+    },
+    ta: {
+        music_no_podcasts_desc: 'OPML இறக்குமதி செய்யவும் அல்லது RSS URL சேர்க்கவும்.',
+        music_opml_paste_hint: 'OPML உள்ளடக்கம் ஒட்டவும்.',
+        music_opml_url_hint: 'OPML URL உள்ளிடவும்.',
+        music_opml_fetch_failed: 'URL சரிபார்க்கவும்.',
+        music_podcast_details_failed: 'விவரங்கள் இல்லை: {n}. RSS சிக்கல்.',
+        music_opml_all_exists: 'அனைத்தும் ஏற்கனவே உள்ளது.',
+        music_url_invalid_example: 'முழுமையான URL உள்ளிடவும்.',
+        music_discover_title: 'பாட்காஸ்ட் கண்டறி',
+        music_discover_hint: 'ஆப்பிள் பாட்காஸ்டில் தேடு',
+        music_discover_placeholder: 'இணையத்தில் தேடு...',
+        music_discover_search: 'தேடு',
+        music_discover_searching: 'தேடுகிறது...',
+        music_discover_empty: 'முடிவுகள் இல்லை',
+        music_discover_failed: 'தேடல் தோல்வி',
+        music_discover_add: 'சேர்',
+        music_discover_added: 'சேர்க்கப்பட்டது',
+        music_discover_added_toast: 'சேர்க்கப்பட்டது',
+        music_discover_episodes: '{n} அத்தியாயம்',
+        music_discover_short: '2 எழுத்துகள்',
+        music_discover_found: '{n} கண்டு',
+    },
+    ug: {
+        music_page_title: 'مۇزىكا ۋە پودكاست',
+        music_loading: 'يۈكلىنىۋاتىدۇ...',
+        music_fetching: 'ئېلىنىۋاتىدۇ...',
+        music_discover_found: '{n} podcasts تېپىلدى',
+        music_scope_local: 'مېنىڭ پودكاستلىرىم'
+    },
+    sr: {
+        music_discover_episodes: '{n} епизода',
+        music_discover_found: 'Пронађено је {n} подцаста'
+    },
+    tk: {
+        music_discover_found: '{n} podkastlar tapyldy'
+    },
+    tt: {
+        music_discover_found: '{n} подкастлары табылды'
+    },
+    af: {
+        music_discover_episodes: '{n} aflewerings',
+        music_scope_local: 'My podsendings'
+    },
+    gd: {
+        music_discover_episodes: '{n} prògraman'
+    },
+    ha: {
+        music_discover_episodes: '{n} sasshe'
+    },
+    ga: {
+        music_scope_online: 'Aimsigh'
+    },
+    haw: {
+        music_scope_online: 'Tūhura'
+    },
+    he: {
+        music_scope_online: 'גלה'
+    },
+    hy: {
+        music_scope_local: 'Իմ փոդքասթները'
+    },
+    mt: {
+        music_scope_online: 'Skopri'
+    },
+    so: {
+        music_scope_local: 'Podcastskayga',
+        music_scope_online: 'Soo hel'
+    },
 };
 
 // MyMemory speaks a few codes differently. Anything not listed is sent as-is.

@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8">
+    <link rel="icon" type="image/png" href="../images/logo.png">
     <title>Radio Stations - Easy Web TV</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="author" content="Zhang Boheng">
@@ -246,6 +247,10 @@
             overflow-y: auto;
             padding: 15px;
             height: calc(100vh - var(--header-height, 72px) - 50px);
+            /* Keep cards at their natural height when a search leaves one row:
+               without this, the viewport-height grid stretches that row into
+               tall strips. */
+            align-content: start;
             position: relative;
         }
         

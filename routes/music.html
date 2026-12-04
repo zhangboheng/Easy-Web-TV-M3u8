@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8">
+    <link rel="icon" type="image/png" href="../images/logo.png">
     <title>Music & Podcast - Easy Web TV</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="author" content="Zhang Boheng">
@@ -157,7 +158,7 @@
             gap: 15px;
             /* Reserve the search-box width so the tab-nav stays centered when
                the Local tab hides both search boxes */
-            min-width: 250px;
+            min-width: 380px;
         }
         
         /* Search Box */
@@ -195,7 +196,43 @@
             color: rgba(255,255,255,0.5);
             cursor: pointer;
         }
-        
+
+        .podcast-search-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .podcast-search-mode {
+            display: flex;
+            gap: 2px;
+            padding: 3px;
+            background: rgba(0,0,0,0.35);
+            border: 1px solid rgba(163,0,27,0.4);
+            border-radius: 20px;
+            flex-shrink: 0;
+        }
+
+        .podcast-mode-btn {
+            border: 0;
+            background: transparent;
+            color: rgba(255,255,255,0.65);
+            padding: 5px 10px;
+            border-radius: 16px;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .podcast-mode-btn.active {
+            background: #a3001b;
+            color: #fff;
+        }
+
+        .podcast-search-field { position: relative; }
+        .podcast-search-field input { width: 220px; }
+        .podcast-search-field input:focus { width: 240px; }
+
         /* Tab Content Wrapper */
         .tab-content-wrapper {
             flex: 1;
@@ -234,6 +271,12 @@
             align-items: center;
             gap: 15px;
             flex-wrap: wrap;
+        }
+
+        .import-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
         
         .import-btn {
@@ -346,6 +389,154 @@
             border-color: rgba(255,0,0,0.4);
         }
         
+        /* Podcast discovery (Apple Podcasts search) */
+        .podcast-discovery-area {
+            padding: 16px 30px;
+            border-bottom: 1px solid rgba(163,0,27,0.25);
+            background: rgba(0,0,0,0.18);
+        }
+
+        #podcast.discovery-open .podcast-discovery-area {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #podcast.discovery-open .podcast-grid.discovery-results {
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+
+        #podcast.discovery-open .podcast-empty,
+        #podcast.discovery-open #podcastGrid {
+            display: none !important;
+        }
+
+        #podcast:not(.scope-online) .podcast-discovery-area {
+            display: none !important;
+        }
+
+        .discovery-heading {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.85);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .discovery-heading i { color: #a3001b; }
+
+        .discovery-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .discovery-row input {
+            flex: 1;
+            min-width: 220px;
+            padding: 10px 15px;
+            border: 2px solid rgba(163,0,27,0.3);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .discovery-row input:focus { border-color: #a3001b; }
+        .discovery-row input::placeholder { color: rgba(255,255,255,0.5); }
+
+        .discovery-search-btn {
+            padding: 10px 18px;
+            background: linear-gradient(135deg, #a3001b 0%, #8a0016 100%);
+            border: 2px solid #a3001b;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .discovery-status {
+            min-height: 16px;
+            margin-top: 8px;
+            color: rgba(255,255,255,0.55);
+            font-size: 12px;
+        }
+
+        .podcast-grid.discovery-results {
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+            padding: 16px 30px 28px;
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .card-item.discovery-card {
+            height: auto;
+            min-height: 320px;
+            cursor: default;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-item.discovery-card .card-image { height: 170px; }
+
+        .card-item.discovery-card .card-info {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            padding: 14px 15px 15px;
+        }
+
+        .card-item.discovery-card .card-type {
+            max-width: 100%;
+            margin-bottom: 8px;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .card-item.discovery-card .card-title {
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .card-item.discovery-card .card-subtitle {
+            margin-top: 8px;
+            color: rgba(255,255,255,0.65);
+            font-size: 12px;
+            line-height: 1.45;
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
+            overflow-wrap: anywhere;
+        }
+
+        .discovery-add-btn {
+            width: 100%;
+            margin: auto 0 0;
+            padding: 9px 12px;
+            border: 1px solid #a3001b;
+            border-radius: 8px;
+            background: rgba(163,0,27,0.18);
+            color: #fff;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .discovery-add-btn:hover { background: #a3001b; }
+        .discovery-add-btn:disabled { opacity: 0.6; cursor: default; background: rgba(255,255,255,0.1); }
+
         /* Podcast Empty State */
         .podcast-empty {
             display: flex;
@@ -384,6 +575,10 @@
             overflow-y: auto;
             flex: 1;
             min-height: 0;
+            /* Keep cards at their natural height when a search leaves one row:
+               without this, the stretched grid row turns short results into
+               tall strips. */
+            align-content: start;
             width: 100%;
         }
         
@@ -886,6 +1081,24 @@
             .search-box input:focus {
                 width: 100%;
             }
+
+            .podcast-search-control {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .podcast-search-mode {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .podcast-mode-btn { flex: 1; }
+
+            .podcast-search-field input,
+            .podcast-search-field input:focus {
+                width: 100%;
+            }
             
             /* Fix tab-content-wrapper margin for wrapped header */
             .tab-content-wrapper {
@@ -895,22 +1108,54 @@
             /* Fix podcast import area on mobile */
             .podcast-import-area {
                 padding: 12px 15px;
+                background: rgba(0,0,0,0.55);
             }
+
+            .podcast-discovery-area {
+                padding: 12px 15px;
+            }
+
+            .discovery-row input {
+                min-width: 0;
+                width: 100%;
+            }
+
+            .discovery-search-btn {
+                width: 100%;
+            }
+
+            .podcast-grid.discovery-results {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 16px;
+                padding: 10px 15px 20px;
+            }
+
+            .card-item.discovery-card { min-height: 300px; }
+            .card-item.discovery-card .card-image { height: 150px; }
             
             .import-row {
-                flex-direction: column;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 align-items: stretch;
+                gap: 10px;
+            }
+
+            .import-actions {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 10px;
             }
             
             .import-btn {
                 width: 100%;
                 justify-content: center;
-                padding: 10px 15px;
+                padding: 10px 8px;
                 font-size: 13px;
             }
             
             .rss-input-group {
+                grid-column: 1 / -1;
                 min-width: 0;
                 flex-direction: column;
                 gap: 8px;
@@ -929,6 +1174,7 @@
             }
             
             .podcast-actions {
+                grid-column: 1 / -1;
                 margin-left: 0;
                 justify-content: center;
                 width: 100%;
@@ -1753,7 +1999,7 @@
                 </div>
                 <div class="header-title">
                     <i class="fas fa-music"></i>
-                    <span>Music & Podcast</span>
+                    <span data-i18n="music_page_title">Music & Podcast</span>
                 </div>
             </div>
             <!-- Tab Navigation in Header -->
@@ -1773,8 +2019,16 @@
             </nav>
             <div class="header-right">
                 <div class="search-box" id="podcastSearchBox" style="display: none;">
-                    <input type="text" id="podcastSearchInput" placeholder="Search podcasts...">
-                    <i class="fas fa-search search-icon" id="podcastSearchBtn"></i>
+                    <div class="podcast-search-control">
+                        <div class="podcast-search-mode" role="group" aria-label="Podcast search scope">
+                            <button type="button" class="podcast-mode-btn active" data-podcast-scope="local" aria-pressed="true"><span data-i18n="music_scope_local">My Podcasts</span></button>
+                            <button type="button" class="podcast-mode-btn" data-podcast-scope="online" aria-pressed="false"><span data-i18n="music_scope_online">Discover</span></button>
+                        </div>
+                        <div class="podcast-search-field">
+                            <input type="text" id="podcastSearchInput" placeholder="Search podcasts..." data-i18n-placeholder="music_search_podcasts">
+                            <i class="fas fa-search search-icon" id="podcastSearchBtn"></i>
+                        </div>
+                    </div>
                 </div>
                 <div class="search-box" id="musicSearchBox">
                     <input type="text" id="searchInput" placeholder="Search artists or songs...">
@@ -1786,44 +2040,56 @@
         <!-- Tab Content Wrapper -->
         <div class="tab-content-wrapper">
             <!-- Podcast Tab -->
-            <div class="tab-content active" id="podcast">
+            <div class="tab-content active scope-local" id="podcast">
                 <!-- Import Area -->
                 <div class="podcast-import-area">
                     <div class="import-row">
+                    <div class="import-actions">
                         <button class="import-btn" id="importOpmlBtn">
                             <i class="fas fa-file-import"></i>
-                            Import OPML
+                            <span data-i18n="music_import_opml">Import OPML</span>
                         </button>
                         <input type="file" id="opmlFileInput" accept=".opml,.xml" style="display: none;">
                         <button class="import-btn" id="pasteOpmlBtn">
                             <i class="fas fa-clipboard"></i>
-                            Paste OPML
+                            <span data-i18n="music_paste_opml">Paste OPML</span>
                         </button>
-                        <div class="rss-input-group">
-                            <input type="text" id="rssUrlInput" placeholder="Enter Podcast RSS feed URL...">
+                    </div>
+                    <div class="rss-input-group">
+                            <input type="text" id="rssUrlInput" placeholder="Enter Podcast RSS feed URL..." data-i18n-placeholder="music_rss_placeholder">
                             <button class="rss-add-btn" id="addRssBtn">
                                 <i class="fas fa-plus"></i>
-                                Add
+                                <span data-i18n="music_add">Add</span>
                             </button>
                         </div>
                         <div class="podcast-actions" id="podcastActions" style="display: none;">
                             <button class="podcast-action-btn" id="exportOpmlBtn">
                                 <i class="fas fa-file-export"></i>
-                                Export
+                                <span data-i18n="music_export">Export</span>
                             </button>
                             <button class="podcast-action-btn danger" id="clearPodcastsBtn">
                                 <i class="fas fa-trash-alt"></i>
-                                Clear All
+                                <span data-i18n="music_clear_all">Clear All</span>
                             </button>
                         </div>
                     </div>
                 </div>
                 
+                <!-- Podcast Discovery (Apple Podcasts) -->
+                <div class="podcast-discovery-area">
+                    <div class="discovery-heading">
+                        <i class="fas fa-magnifying-glass"></i>
+                        <span data-i18n="music_discover_title">Discover Podcasts</span>
+                    </div>
+                    <div class="discovery-status" id="podcastDiscoveryStatus" data-i18n="music_discover_hint">Search Apple Podcasts by name or topic.</div>
+                    <div class="podcast-grid discovery-results" id="podcastDiscoveryResults" style="display: none;"></div>
+                </div>
+
                 <!-- Podcast Empty State -->
                 <div class="podcast-empty" id="podcastEmpty">
                     <i class="fas fa-podcast"></i>
-                    <h3>No Podcasts Yet</h3>
-                    <p>Import an OPML file or add a Podcast RSS feed URL to get started. Your subscriptions will be saved locally.</p>
+                    <h3 data-i18n="music_no_podcasts">No Podcasts Yet</h3>
+                    <p data-i18n="music_no_podcasts_desc">Import an OPML file or add a Podcast RSS feed URL to get started. Your subscriptions will be saved locally.</p>
                 </div>
                 
                 <!-- Podcast Grid -->
@@ -1970,8 +2236,8 @@
                 </div>
                 <div class="confirm-message" id="confirmMessage">Are you sure?</div>
                 <div class="confirm-actions">
-                    <button class="confirm-btn confirm-cancel" id="confirmCancel">Cancel</button>
-                    <button class="confirm-btn confirm-ok" id="confirmOk">Confirm</button>
+                    <button class="confirm-btn confirm-cancel" id="confirmCancel" data-i18n="play_cancel">Cancel</button>
+                    <button class="confirm-btn confirm-ok" id="confirmOk" data-i18n="play_confirm">Confirm</button>
                 </div>
             </div>
         </div>
@@ -1982,7 +2248,7 @@
                 <div class="opml-import-header">
                     <div class="opml-import-title">
                         <i class="fas fa-file-import"></i>
-                        Import OPML
+                        <span data-i18n="music_opml_title">Import OPML</span>
                     </div>
                     <div class="opml-import-close" id="opmlImportClose">
                         <i class="fas fa-times"></i>
@@ -1991,35 +2257,35 @@
                 <div class="opml-import-tabs">
                     <div class="opml-import-tab active" data-opml-tab="paste" id="opmlTabPaste">
                         <i class="fas fa-clipboard"></i>
-                        Paste Content
+                        <span data-i18n="music_opml_tab_paste">Paste Content</span>
                     </div>
                     <div class="opml-import-tab" data-opml-tab="url" id="opmlTabUrl">
                         <i class="fas fa-link"></i>
-                        From URL
+                        <span data-i18n="music_opml_tab_url">From URL</span>
                     </div>
                 </div>
                 <!-- Paste Panel -->
                 <div class="opml-import-panel active" id="opmlPanelPaste">
-                    <textarea class="opml-textarea" id="opmlTextarea" placeholder="Paste OPML XML content here..."></textarea>
+                    <textarea class="opml-textarea" id="opmlTextarea" placeholder="Paste OPML XML content here..." data-i18n-placeholder="music_opml_paste_placeholder"></textarea>
                     <div class="opml-import-hint">
                         <i class="fas fa-info-circle"></i>
-                        Copy the content of your OPML file and paste it here. Works on TV browsers where file selection is not available.
+                        <span data-i18n="music_opml_paste_hint">Copy the content of your OPML file and paste it here. Works on TV browsers where file selection is not available.</span>
                     </div>
                     <button class="opml-import-submit" id="opmlPasteSubmit">
                         <i class="fas fa-check"></i>
-                        Import from Pasted Content
+                        <span data-i18n="music_opml_paste_import">Import from Pasted Content</span>
                     </button>
                 </div>
                 <!-- URL Panel -->
                 <div class="opml-import-panel" id="opmlPanelUrl">
-                    <input type="text" class="opml-url-input" id="opmlUrlInput" placeholder="Enter OPML file URL (e.g., https://example.com/subscriptions.opml)">
+                    <input type="text" class="opml-url-input" id="opmlUrlInput" placeholder="Enter OPML file URL (e.g., https://example.com/subscriptions.opml)" data-i18n-placeholder="music_opml_url_placeholder">
                     <div class="opml-import-hint">
                         <i class="fas fa-info-circle"></i>
-                        Enter the URL of an OPML file. The content will be fetched through a proxy. Works on TV browsers.
+                        <span data-i18n="music_opml_url_hint">Enter the URL of an OPML file. The content will be fetched through a proxy. Works on TV browsers.</span>
                     </div>
                     <button class="opml-import-submit" id="opmlUrlSubmit">
                         <i class="fas fa-download"></i>
-                        Import from URL
+                        <span data-i18n="music_opml_url_import">Import from URL</span>
                     </button>
                 </div>
             </div>
@@ -2040,6 +2306,7 @@
     <script src="../js/apiproxy.js"></script>
     <script src="../js/local-media-core.js"></script>
     <script src="../js/local-music.js"></script>
+    <script src="../js/podcast-discovery.js"></script>
     <script src="../js/tomusic.js"></script>
 </body>
 

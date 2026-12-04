@@ -1,4 +1,4 @@
-// Verify the application version is consistent everywhere (v8.6.4).
+// Verify the application version is consistent everywhere (v8.6.5).
 // Usage: node scripts/checks/check-version.js
 const fs = require('fs');
 const path = require('path');
@@ -57,7 +57,7 @@ if (!/new Request\(event\.request,\s*\{\s*cache:\s*'reload'\s*\}\)/.test(swSourc
 if (!/fetch\(networkRequest\)/.test(swSource)) {
     failures.push('sw.js must fetch the cache-busting networkRequest');
 }
-if (!/PRECACHE_ASSETS\.map\(\s*\(url\)\s*=>\s*new Request\(url,\s*\{\s*cache:\s*'reload'\s*\}\)/.test(swSource)) {
+if (!/PRECACHE_ASSETS\.map\(\s*\(url\)\s*=>\s*new Request\(APP_BASE \+ url,\s*\{\s*cache:\s*'reload'\s*\}\)/.test(swSource)) {
     failures.push('sw.js install must precache with cache:reload so a bump does not reinstall stale assets');
 }
 

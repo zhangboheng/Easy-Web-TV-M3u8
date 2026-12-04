@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8">
+    <link rel="icon" type="image/png" href="../images/logo.png">
     <title>Radio Player - Easy Web TV</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="author" content="Zhang Boheng">
@@ -161,6 +162,28 @@
         .station-list::-webkit-scrollbar-thumb {
             background: linear-gradient(180deg, #a3001b 0%, #8a0016 100%);
             border-radius: 3px;
+        }
+
+        .load-more-stations {
+            display: block;
+            width: calc(100% - 30px);
+            margin: 12px 15px;
+            padding: 10px 12px;
+            background: rgba(163, 0, 27, 0.25);
+            border: 1px solid rgba(163, 0, 27, 0.6);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .load-more-stations:hover {
+            background: rgba(163, 0, 27, 0.45);
+        }
+
+        .load-more-stations[hidden] {
+            display: none;
         }
         
         .station-item {

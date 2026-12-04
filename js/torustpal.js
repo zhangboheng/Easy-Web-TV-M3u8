@@ -1,6 +1,6 @@
 // Legend of Sword and Fairy (DOS) page: rustpal hot-linked iframe plus the
 // same cross-origin-isolation bootstrap used by the PS2 / Vita routes.
-var RUSTPAL_BASE = '/xianjian/web/';
+var RUSTPAL_BASE = '../xianjian/web/';
 var RUSTPAL_UPSTREAM = 'https://madeye.github.io/Legend-of-Sword-and-Fairy/web/';
 
 // The proxy path exists only while sw.js controls this page. Without it the
@@ -14,7 +14,7 @@ if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) {
 // sw.js injects COOP/COEP for /routes/rustpal.html, which gives the hot-linked
 // iframe the SharedArrayBuffer it needs. Reload once on first visit if the SW
 // was not controlling the initial navigation.
-HotlinkPlayer.ensureIsolated('rustpalIsoReload', '[rustpal]', '/sw.js');
+HotlinkPlayer.ensureIsolated('rustpalIsoReload', '[rustpal]', '../sw.js');
 
 
 function $(id) { return document.getElementById(id); }

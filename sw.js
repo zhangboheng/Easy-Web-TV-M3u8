@@ -3,7 +3,12 @@
 // after a CORS re-fetch confirms a real 2xx (an opaque no-cors 404 looks like
 // status 0 and would suppress the card's Games-icon onerror fallback).
 // Cache name is kept in sync with js/version.js by check-version.js.
-const CACHE_NAME = 'easy-web-tv-v8.6.4';
+const CACHE_NAME = 'easy-web-tv-v8.6.5';
+
+// GitHub Pages serves this app from /Easy-Web-TV-M3u8/ while local dev
+// serves it from /. Derive the app root from the SW scope so precache
+// URLs and the isolated-route checks work in both layouts.
+const APP_BASE = new URL(self.registration.scope).pathname.replace(/\/$/, '');
 
 // Assets to cache on install - only local assets that exist
 // v8.5.0: slimmed down to the index shell only; route pages, engines and
@@ -108,7 +113,7 @@ self.addEventListener('install', (event) => {
         // cache-busting request here too, otherwise install can precache the
         // previous release straight from the browser HTTP cache.
         return cache.addAll(PRECACHE_ASSETS.map(
-            (url) => new Request(url, { cache: 'reload' })
+            (url) => new Request(APP_BASE + url, { cache: 'reload' })
         ));
       })
       .then(() => self.skipWaiting())
@@ -171,8 +176,8 @@ self.addEventListener('fetch', (event) => {
   // GitHub Pages files under this origin so the iframe inherits COOP/COEP and
   // can use SharedArrayBuffer. No game files are bundled in this repository.
   const proxyUrl = requestUrl;
-  if (proxyUrl.origin === self.location.origin && proxyUrl.pathname.startsWith('/xianjian/')) {
-    const upstreamPath = proxyUrl.pathname.replace(/^\/xianjian\//, '') + proxyUrl.search;
+  if (proxyUrl.origin === self.location.origin && proxyUrl.pathname.startsWith(APP_BASE + '/xianjian/')) {
+    const upstreamPath = proxyUrl.pathname.slice((APP_BASE + '/xianjian/').length) + proxyUrl.search;
     const upstreamUrl = 'https://madeye.github.io/Legend-of-Sword-and-Fairy/' + upstreamPath;
     event.respondWith(
       fetch(upstreamUrl, { mode: 'cors', credentials: 'omit' }).then((response) => {
@@ -200,7 +205,7 @@ self.addEventListener('fetch', (event) => {
   if (
     event.request.mode === 'navigate' &&
     isoUrl.origin === self.location.origin &&
-    ISO_PATHS.includes(isoUrl.pathname)
+    ISO_PATHS.some((path) => isoUrl.pathname === APP_BASE + path)
   ) {
     event.respondWith(
       fetch(networkRequest)
@@ -282,7 +287,7 @@ self.addEventListener('fetch', (event) => {
       .catch(async () => {
         const cached = await caches.match(event.request);
         if (cached) return cached;
-        if (event.request.mode === 'navigate') return caches.match('/index.html');
+        if (event.request.mode === 'navigate') return caches.match(APP_BASE + '/index.html');
         return new Response('', { status: 504, statusText: 'Offline' });
       })
   );
@@ -294,11 +299,11 @@ self.addEventListener('push', (event) => {
     const data = event.data.json();
     const options = {
       body: data.body || 'New content available!',
-      icon: '/images/logo.png',
-      badge: '/images/logo.png',
+      icon: APP_BASE + '/images/logo.png',
+      badge: APP_BASE + '/images/logo.png',
       vibrate: [100, 50, 100],
       data: {
-        url: data.url || '/'
+        url: data.url || APP_BASE + '/'
       }
     };
 

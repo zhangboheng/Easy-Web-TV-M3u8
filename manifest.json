@@ -1,10 +1,10 @@
 {
   "name": "Easy Web TV - Online SmartTV",
   "short_name": "EasyTV",
-  "version": "8.6.4",
+  "version": "8.6.5",
   "description": "Watch 6000+ TV channels, movies, series, anime, listen to 28000+ radio stations, read novels, manga, and play games - all in one place.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#000000",
@@ -44,7 +44,7 @@
       "name": "TV Channels",
       "short_name": "TV",
       "description": "Watch TV channels",
-      "url": "/routes/countries.html",
+      "url": "routes/tv.html",
       "icons": [
         {
           "src": "images/tv.svg",
@@ -56,7 +56,7 @@
       "name": "Movies",
       "short_name": "Movies",
       "description": "Watch movies and series",
-      "url": "/routes/comprehensive.html",
+      "url": "routes/comprehensive.html",
       "icons": [
         {
           "src": "images/comprehensive.svg",
@@ -68,7 +68,7 @@
       "name": "Radio",
       "short_name": "Radio",
       "description": "Listen to radio stations",
-      "url": "/routes/radio.html",
+      "url": "routes/radio.html",
       "icons": [
         {
           "src": "images/radio.svg",

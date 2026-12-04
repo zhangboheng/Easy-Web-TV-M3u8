@@ -1,8 +1,9 @@
-// Version history for the About dialog and the version-history modal (v8.6.4).
+// Version history for the About dialog and the version-history modal (v8.6.5).
 // One "[YYYY-MM-DD] <text>" string per release, newest first. Rendered by
 // js/index.js and validated by scripts/checks/check-settings-p2.js, so the list
 // cannot drift from js/version.js or grow duplicate releases.
 window.EWTV_CHANGELOG = [
+    "[2026-12-04] V8.6.5 release Add Apple/iTunes online podcast discovery with a unified header search and My Podcasts / Discover scopes, complete music and podcast copy in all 96 languages, improve discovery cards and scrolling on narrow screens, fix podcast import layout and RSS artwork parsing, and keep radio pagination, TV lists, manifest shortcuts and subdirectory deployment fixes in this release",
     "[2026-11-29] V8.6.4 release Move every main-module, playback-shell and home Adult card copy into the shared 96-locale dictionary, refresh dynamic player text after late DOM injection, consume ?lang once so in-page language switches are not overwritten by the URL, add ten curated open-source Web Games (Connect Four, Minesweeper, Fifteen Puzzle, Snake, Civis, Tetris, Solitaire, Reacteroids, Chinese Chess and Sudoku) with each player page showing its source, licence and CI upstream-check date, and correct the README version link and catalogue counters",
     "[2026-11-27] V8.6.3 release Rebuild the Games catalogue cards (favorites, copy/open actions, Recently Played/Favorites views, search, sort), move local web games to gameplay.html, and fix the mobile drawer covered by the toolbar",
     "[2026-11-25] V8.6.2 release Add a YouTube tab to Settings > Source Control and harden the hot-linked player routes (J2ME, BBC Micro, Apple II, rustpal) against stale caching",

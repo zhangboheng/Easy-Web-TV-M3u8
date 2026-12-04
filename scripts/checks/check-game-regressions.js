@@ -1009,6 +1009,42 @@ check(hotlinkPages.some((p) => p.route === 'routes/chip8.html' && p.frameId === 
 check(hotlinkPages.some((p) => p.route === 'routes/vectrex.html' && p.frameId === 'vectrexFrame' && p.script === 'js/tovectrex.js'),
     'hotlink-pages.json has no Vectrex Phosphor page entry');
 
+// Eight module pages render cards in a grid whose container keeps a viewport
+// height. With few search hits, grid's default `align-content: stretch` turns
+// the single short row into tall strips. Every module grid must opt out.
+const moduleGrids = [
+    ['routes/adult.html', '.content-grid'],
+    ['routes/comprehensive.html', '.content-grid'],
+    ['routes/manga.html', '.content-grid'],
+    ['routes/music.html', '.podcast-grid'],
+    ['routes/novel.html', '.content-grid'],
+    ['routes/tv.html', '.items-grid'],
+    ['routes/radio.html', '.items-grid'],
+    ['routes/game.html', '.game-grid'],
+];
+moduleGrids.forEach(function (entry) {
+    const src = read(entry[0]);
+    const selectorPos = src.indexOf(entry[1] + ' {');
+    const block = selectorPos === -1 ? '' : src.slice(selectorPos, src.indexOf('}', selectorPos));
+    check(/\balign-content\s*:\s*start\b/.test(block),
+        entry[0] + ' ' + entry[1] + ' must use align-content:start so short search results keep natural card height');
+});
+
+// RadioBrowser caps station endpoints at 1000 rows unless limit/offset are
+// supplied. The module card advertises the real stationcount, so the player
+// must page through every station instead of silently stopping at the API
+// default first page.
+const radioJs = read('js/radio.js');
+check(/RADIO_PAGE_SIZE\s*=\s*1000/.test(radioJs),
+    'radio.js must define a 1000-station page size');
+check(/limit=.*offset=/.test(radioJs),
+    'radio.js must request stations with limit and offset so lists over 1000 are reachable');
+check(/function loadMoreStations/.test(radioJs),
+    'radio.js must expose a load-more handler for additional station pages');
+const radioJsCount = (read('js/toradio.js').match(/&count='\s*\+\s*encodeURIComponent\(stationcount\)/g) || []).length;
+check(radioJsCount === 3,
+    'toradio.js must pass stationcount to all three radio player links (found ' + radioJsCount + ')');
+
 if (failures.length) {
     failures.forEach((f) => console.log('FAIL: ' + f));
     process.exit(1);

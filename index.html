@@ -348,7 +348,7 @@
                         </div>
                         <div class="item-control">
                             <button type="button" id="version-history-btn" class="settings-version version-history-btn" aria-haspopup="dialog" title="View version history">
-                                <span id="app-version">8.6.4</span>
+                                <span id="app-version">8.6.5</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </button>
                         </div>
@@ -648,7 +648,7 @@
         // Register Service Worker
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', function() {
-                navigator.serviceWorker.register('/sw.js')
+                navigator.serviceWorker.register('sw.js')
                     .then(function(registration) {
                         // Settings > About reads this to offer "check update".
                         window.EWTV_SW_REG = registration;

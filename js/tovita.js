@@ -10,7 +10,7 @@ var VITA_BASE = 'https://cretz.github.io/vitaslop/';
 
 // ---- cross-origin isolation bootstrap (vita page only) -----------------
 // Run before createPlayer so no earlier exception can skip the SW reload.
-HotlinkPlayer.ensureIsolated('vitaIsoReload', '[vita]', '/sw.js');
+HotlinkPlayer.ensureIsolated('vitaIsoReload', '[vita]', '../sw.js');
 
 // Internationalization (8 languages, same key set as toj2me.js)
 

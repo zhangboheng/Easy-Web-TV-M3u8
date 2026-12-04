@@ -7,7 +7,7 @@ var PS2_BASE = 'https://tabstationtoo.github.io/TabStationToo/';
 
 // ---- cross-origin isolation bootstrap (ps2 page only) -------------------
 // Run before createPlayer so no earlier exception can skip the SW reload.
-HotlinkPlayer.ensureIsolated('ps2IsoReload', '[ps2]', '/sw.js');
+HotlinkPlayer.ensureIsolated('ps2IsoReload', '[ps2]', '../sw.js');
 
 // Internationalization (8 languages, same key set as tovita.js)
 

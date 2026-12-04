@@ -9,7 +9,7 @@ var MAC_EMBED_URL = MAC_BASE + '?disk=System%207.1&infinite_hd=true';
 
 // ---- cross-origin isolation bootstrap (mac page only) -------------------
 // Run before createPlayer so no earlier exception can skip the SW reload.
-HotlinkPlayer.ensureIsolated('macIsoReload', '[mac]', '/sw.js');
+HotlinkPlayer.ensureIsolated('macIsoReload', '[mac]', '../sw.js');
 
 // Internationalization (8 languages, same key set as tops2.js)
 

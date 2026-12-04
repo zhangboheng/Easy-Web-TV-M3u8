@@ -6,14 +6,14 @@
 [![Forks](https://img.shields.io/github/forks/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/network/members)
 [![Stars](https://img.shields.io/github/stars/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/stargazers)
 [![License](https://img.shields.io/github/license/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-8.6.4-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
+[![Version](https://img.shields.io/badge/version-8.6.5-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
 
 An all-in-one web entertainment platform to watch TV, movies, series, anime, shows, listen to music and radio, read novels and manga, and play games - all in one place.
 
 ## 📋 Table of Contents
 
 - [Demo](#-demo)
-- [What's New](#-whats-new-v864)
+- [What's New](#-whats-new-v865)
 - [Features](#-features)
 - [Screenshots](#-screenshots)
 - [Tech Stack](#-tech-stack)
@@ -24,13 +24,12 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - [Thanks](#-thanks)
 - [License](#-license)
 
-## ✨ What's New v8.6.4
+## ✨ What's New v8.6.5
 
-- Added ten curated open-source Web Games: Connect Four, Minesweeper, Fifteen Puzzle, Snake, Civis, Tetris, Solitaire, Reacteroids, Chinese Chess and Sudoku.
-- Each Web Game player page now shows its source repository, licence and CI upstream-check date.
-- The game catalogue now has 176 entries across 34 ROM JSON files, and the README version badge matches the application version.
-- Added eight GitHub open-source hot-linked games: Nonogram, Norman the Necromancer, Black Hole Square, Skyline Runner, Civic Nightmare, Chess AI, Trivia Game and Tiny Virtual Console (Fantasy Console).
-- Added two verified open-source emulators in dedicated hot-linked players: Chip8.js (CHIP-8) and Vectrex Phosphor (Vectrex). No BIOS, cartridge or ROM images are bundled by this host.
+- Added Apple/iTunes online podcast discovery and a unified header search with My Podcasts / Discover scopes; found podcasts can be added to subscriptions in one click.
+- Completed 96-language translations for music, podcast, discovery and settings copy, including dynamic status and placeholder text.
+- Improved podcast result cards, scrolling, narrow-screen import layout and mobile search controls.
+- Fixed podcast RSS artwork parsing, radio pagination, TV channel lists, manifest shortcuts, favicon/service-worker caching and subdirectory deployment.
 
 
 ## 🎬 Demo

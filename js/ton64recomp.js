@@ -7,7 +7,7 @@ var N64HUB_HOME = 'https://n64hub.com/';
 
 // ---- cross-origin isolation bootstrap ------------------------------------
 // Run before createPlayer so no earlier exception can skip the SW reload.
-HotlinkPlayer.ensureIsolated('n64IsoReload', '[n64recomp]', '/sw.js');
+HotlinkPlayer.ensureIsolated('n64IsoReload', '[n64recomp]', '../sw.js');
 
 // Only these keys are accepted; an unknown/missing ?game= never silently
 // launches a different title. Metadata follows n64hub's Games table; "repo"

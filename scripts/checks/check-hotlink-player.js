@@ -109,8 +109,8 @@ if (Array.isArray(pages)) {
                     resolver.name + ' must be a literal https:// URL in ' + p.script);
             }
             if (resolver.type === 'proxy') {
-                check(new RegExp('\\bvar\\s+' + resolver.name + "\\s*=\\s*'/").test(src),
-                    resolver.name + ' must be a literal same-origin path in ' + p.script);
+                check(new RegExp('\\bvar\\s+' + resolver.name + "\\s*=\\s*'(?:\\.\\./|/)[^']+'").test(src),
+                    resolver.name + ' must be a literal app-relative proxy path in ' + p.script);
             }
         });
         if (p.isolated) {
@@ -191,6 +191,59 @@ fs.readdirSync(jsDir).filter((f) => f.endsWith('.js') && f !== 'hotlink-player.j
         check(/HotlinkPlayer\.ensureIsolated\(/.test(src),
             'js/' + f + ' uses crossOriginIsolated without the shared helper');
     }
+});
+
+// GitHub Pages serves this repository from /Easy-Web-TV-M3u8/, not from the
+// site root. A root-relative /sw.js registration 404s there, so isolation (and
+// SharedArrayBuffer for PS2 / Vita) never starts. Every registration must be
+// resolved relative to the page; sw.js must treat its registration scope
+// as the app base for precache URLs, isolated routes and the proxy path.
+const SUBPATH_SW_URL = "'../sw.js'";
+Object.keys(isolated).forEach((js) => {
+    check(read(js).indexOf(SUBPATH_SW_URL) !== -1,
+        js + ' must register sw.js relative to the page for GitHub Pages subpaths');
+});
+const indexSource = read('index.html');
+check(indexSource.indexOf("navigator.serviceWorker.register('sw.js')") !== -1,
+    'index.html must register sw.js relative to the page');
+check(!/navigator\.serviceWorker\.register\(['"]\/sw\.js['"]\)/.test(indexSource),
+    'index.html must not register /sw.js from the site root');
+const swSource = read('sw.js');
+check(swSource.indexOf("const APP_BASE = new URL(self.registration.scope).pathname.replace(/\\/$/, '');") !== -1,
+    'sw.js must derive APP_BASE from the registration scope');
+check(swSource.indexOf("new Request(APP_BASE + url, { cache: 'reload' })") !== -1,
+    'sw.js precache requests must be relative to the app base');
+check(swSource.indexOf('ISO_PATHS.some((path) => isoUrl.pathname === APP_BASE + path)') !== -1,
+    'sw.js isolated-route matching must include the app base');
+check(swSource.indexOf("proxyUrl.pathname.startsWith(APP_BASE + '/xianjian/')") !== -1,
+    'sw.js proxy matching must include the app base');
+check(swSource.indexOf("caches.match(APP_BASE + '/index.html')") !== -1,
+    'sw.js offline navigation fallback must include the app base');
+
+const rustpalBaseSource = read('js/torustpal.js');
+check(rustpalBaseSource.indexOf("var RUSTPAL_BASE = '../xianjian/web/';") !== -1,
+    'js/torustpal.js must use a subpath-relative SW proxy URL');
+check(swSource.indexOf("icon: APP_BASE + '/images/logo.png'") !== -1,
+    'sw.js notification icon must include the app base');
+check(swSource.indexOf("badge: APP_BASE + '/images/logo.png'") !== -1,
+    'sw.js notification badge must include the app base');
+check(swSource.indexOf("data.url || APP_BASE + '/'") !== -1,
+    'sw.js notification fallback URL must include the app base');
+
+const pwaManifest = JSON.parse(read('manifest.json'));
+check(pwaManifest.start_url === './',
+    'manifest.json start_url must be relative to the deployed app directory');
+check(pwaManifest.scope === './',
+    'manifest.json scope must be relative to the deployed app directory');
+(pwaManifest.shortcuts || []).forEach((shortcut) => {
+    check(!shortcut.url.startsWith('/') && /^(?:\.\/)?routes\//.test(shortcut.url),
+        'manifest.json shortcut must be app-relative: ' + shortcut.url);
+    check(fs.existsSync(path.join(root, shortcut.url)),
+        'manifest.json shortcut target does not exist: ' + shortcut.url);
+});
+(pwaManifest.icons || []).forEach((icon) => {
+    check(!icon.src.startsWith('/') && fs.existsSync(path.join(root, icon.src)),
+        'manifest.json icon must be an existing app-relative file: ' + icon.src);
 });
 
 if (failures.length) {

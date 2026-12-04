@@ -73,7 +73,7 @@ function collectResolver(page, role, resolver) {
     const name = resolver && resolver.name;
     if (!name) return 0;
     if (PROXIED_RESOLVERS.has(name)) {
-        const proxyMatch = src.match(new RegExp('\\bvar\\s+' + name + "\\s*=\\s*'(/[^']+)'"));
+        const proxyMatch = src.match(new RegExp('\\bvar\\s+' + name + "\\s*=\\s*'(?:\\.\\./|/)[^']+'"));
         if (proxyMatch) {
             collectedResolvers.add(name);
             return 1;

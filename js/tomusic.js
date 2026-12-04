@@ -28,6 +28,16 @@ var isPlaying = false;
 // Podcast state
 var podcastSubscriptions = [];
 var PODCAST_STORAGE_KEY = 'podcast_subscriptions';
+// In-memory discovery state: results are API data and are never persisted.
+var discoverySeq = 0;
+var discoveryCache = {};
+var discoveryResults = [];
+var discoveryStatusKey = '';
+var discoveryStatusCount = null;
+// The header search box serves both local subscription filtering and online
+// discovery; this scope decides which one handles the current query.
+var podcastSearchScope = 'local';
+var discoveryDebounce = null;
 
 // Helper functions
 function $(selector) {
@@ -41,6 +51,13 @@ function $$(selector) {
 
 // UI strings live in the shared dictionary; no module-local translations.
 function localT(key) { return ewtvT(key); }
+
+// Placeholder subscriptions use a stable internal name. The visible label is
+// translated at render time, so switching language never leaves an old-language
+// placeholder in the grid.
+function isLoadingPodcast(podcast) {
+    return !!podcast && (podcast.name === 'Loading...' || podcast.name === '加载中...' || podcast.name === '載入中...');
+}
 
 
 function applyLocalI18n() {
@@ -61,6 +78,16 @@ document.addEventListener('DOMContentLoaded', function () {
     // Initialize audio player
     audioPlayer = document.getElementById('audioPlayer');
     applyLocalI18n();
+    window.addEventListener('ewtv-languagechange', function () {
+        applyLocalI18n();
+        syncPodcastSearchScopeUI();
+        renderPodcastList();
+        var discoveryGrid = $('#podcastDiscoveryResults');
+        if (discoveryGrid && discoveryGrid.style.display !== 'none') {
+            renderDiscoveryResults(discoveryResults);
+            refreshDiscoveryStatus();
+        }
+    });
     
     // Back button
     $('#backBtn').addEventListener('click', function () {
@@ -92,6 +119,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 $('#podcastSearchBox').style.display = 'none';
             }
             
+            if (tabId === 'podcast') {
+                syncPodcastSearchScopeUI();
+            } else {
+                clearTimeout(discoveryDebounce);
+                discoverySeq++;
+            }
+
             // Load music data on first switch if needed
             if (tabId === 'music' && artists.length === 0 && !isLoading) {
                 loadArtists();
@@ -191,7 +225,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('#opmlPasteSubmit').addEventListener('click', function () {
         var content = $('#opmlTextarea').value.trim();
         if (!content) {
-            showToast('Please paste OPML content first.', 'warning');
+            showToast(localT('music_opml_paste_empty'), 'warning');
             return;
         }
         parseOpml(content);
@@ -203,7 +237,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('#opmlUrlSubmit').addEventListener('click', function () {
         var url = $('#opmlUrlInput').value.trim();
         if (!url) {
-            showToast('Please enter an OPML URL first.', 'warning');
+            showToast(localT('music_opml_url_empty'), 'warning');
             return;
         }
         if (!url.startsWith('http://') && !url.startsWith('https://')) {
@@ -252,11 +286,11 @@ document.addEventListener('DOMContentLoaded', function () {
     
     // Clear all podcasts
     $('#clearPodcastsBtn').addEventListener('click', function () {
-        showConfirm('Are you sure you want to remove all podcast subscriptions?', function () {
+        showConfirm(localT('music_clear_confirm'), function () {
             podcastSubscriptions = [];
             savePodcastSubscriptions();
             renderPodcastList();
-            showToast('All podcast subscriptions have been removed.', 'success');
+            showToast(localT('music_cleared'), 'success');
         }, true);
     });
     
@@ -360,15 +394,37 @@ document.addEventListener('DOMContentLoaded', function () {
     // Player controls
     initPlayerControls();
     
-    // Podcast search functionality
+    // Unified podcast search: local subscriptions or online discovery.
+    $$('.podcast-mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            setPodcastSearchScope(this.getAttribute('data-podcast-scope'));
+        });
+    });
+
     $('#podcastSearchInput').addEventListener('keypress', function (e) {
         if (e.key === 'Enter' || e.which === 13) {
-            performPodcastSearch();
+            e.preventDefault();
+            clearTimeout(discoveryDebounce);
+            if (podcastSearchScope === 'online') runPodcastDiscovery();
+            else performPodcastSearch();
         }
     });
     
     $('#podcastSearchBtn').addEventListener('click', function () {
-        performPodcastSearch();
+        clearTimeout(discoveryDebounce);
+        if (podcastSearchScope === 'online') runPodcastDiscovery();
+        else performPodcastSearch();
+    });
+
+    $('#podcastSearchInput').addEventListener('input', function () {
+        if (podcastSearchScope !== 'online') return;
+        clearTimeout(discoveryDebounce);
+        discoveryDebounce = setTimeout(runPodcastDiscovery, 500);
+    });
+
+    $('#podcastDiscoveryResults').addEventListener('click', function (e) {
+        var btn = e.target.closest('.discovery-add-btn');
+        if (btn) addDiscoveredPodcast(btn);
     });
     
     // ============ INITIAL LOAD ============
@@ -380,6 +436,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Show podcast search box, hide music search box (default tab is podcast)
     $('#podcastSearchBox').style.display = '';
     $('#musicSearchBox').style.display = 'none';
+    syncPodcastSearchScopeUI();
     
     // Dynamic margin-top for tab-content-wrapper based on header height
     function updateContentMargin() {
@@ -533,22 +590,22 @@ function parseOpml(xmlContent) {
         }
         
         if (newPodcasts.length === 0 && outlines.length > 0) {
-            showToast('All podcasts from this OPML are already in your subscriptions.', 'warning');
+            showToast(localT('music_opml_all_exists'), 'warning');
         } else if (outlines.length === 0) {
-            showToast('No RSS feeds found in this OPML file.', 'warning');
+            showToast(localT('music_opml_no_feeds'), 'warning');
         } else {
-            showToast('Successfully imported ' + newPodcasts.length + ' podcast(s).', 'success');
+            showToast(localT('music_opml_imported').replace('{n}', String(newPodcasts.length)), 'success');
         }
     } catch (e) {
         console.error('Failed to parse OPML:', e);
-        showToast('Failed to parse OPML file. Please check the file format.', 'error');
+        showToast(localT('music_opml_parse_failed'), 'error');
     }
 }
 
 function addRssFeed() {
     var url = $('#rssUrlInput').value.trim();
     if (!url) {
-        showToast('Please enter a valid RSS feed URL.', 'warning');
+        showToast(localT('music_rss_required'), 'warning');
         return;
     }
     
@@ -562,28 +619,28 @@ function addRssFeed() {
         var urlObj = new URL(url);
         // Must have a valid hostname with at least one dot (not just a single word)
         if (!urlObj.hostname || urlObj.hostname.indexOf('.') === -1) {
-            showToast('Invalid URL format. Please enter a complete URL (e.g., https://example.com/feed.xml)', 'error');
+            showToast(localT('music_url_invalid_example'), 'error');
             return;
         }
         // Must use http or https protocol
         if (urlObj.protocol !== 'http:' && urlObj.protocol !== 'https:') {
-            showToast('URL must use http:// or https:// protocol.', 'error');
+            showToast(localT('music_url_scheme_invalid'), 'error');
             return;
         }
     } catch (e) {
-        showToast('Invalid URL format. Please enter a valid URL.', 'error');
+        showToast(localT('music_url_invalid'), 'error');
         return;
     }
     
     // Check if already subscribed
     var exists = podcastSubscriptions.some(function (p) { return p.feedUrl === url; });
     if (exists) {
-        showToast('This podcast is already in your subscriptions.', 'warning');
+        showToast(localT('music_podcast_exists'), 'warning');
         return;
     }
     
     var podcast = {
-        name: 'Loading...', // Will be updated after fetching
+        name: 'Loading...', // Internal sentinel; rendered via localT('music_loading')
         feedUrl: url,
         category: '',
         imageUrl: ''
@@ -594,7 +651,7 @@ function addRssFeed() {
     renderPodcastList();
     $('#rssUrlInput').value = '';
     
-    showToast('Adding podcast... Fetching details from RSS feed.', 'info');
+    showToast(localT('music_podcast_adding'), 'info');
     
     // Fetch podcast details
     fetchPodcastInfo(podcast);
@@ -614,7 +671,8 @@ function extractPodcastImage(channel, xmlText) {
     
     // Method 2: itunes:image href attribute
     if (!imageUrl) {
-        var itunesImage = channel.querySelector('itunes:image');
+        // Escape the namespace colon so this is a valid CSS selector (same as podcast.js).
+        var itunesImage = channel.querySelector('itunes\\:image');
         if (itunesImage) {
             imageUrl = itunesImage.getAttribute('href') || '';
         }
@@ -622,7 +680,7 @@ function extractPodcastImage(channel, xmlText) {
     
     // Method 3: Check all children for itunes:image (namespaced)
     if (!imageUrl) {
-        channel.children.forEach(function (child) {
+        Array.prototype.forEach.call(channel.children, function (child) {
             if (child.tagName && child.tagName.toLowerCase().indexOf('itunes:image') !== -1) {
                 imageUrl = child.getAttribute('href') || '';
             }
@@ -675,20 +733,210 @@ function fetchPodcastInfo(podcast) {
         .catch(function() {
             // Failed to fetch - update name to show it's unavailable
             var idx = podcastSubscriptions.findIndex(function (p) { return p.feedUrl === podcast.feedUrl; });
-            if (idx !== -1 && podcastSubscriptions[idx].name === 'Loading...') {
+            if (idx !== -1 && isLoadingPodcast(podcastSubscriptions[idx])) {
                 // Extract domain name as fallback display
                 try {
                     var urlObj = new URL(podcast.feedUrl);
                     podcastSubscriptions[idx].name = urlObj.hostname;
                 } catch (e) {
-                    podcastSubscriptions[idx].name = 'Unknown Podcast';
+                    podcastSubscriptions[idx].name = localT('play_unknown_podcast');
                 }
                 savePodcastSubscriptions();
                 renderPodcastList();
-                showToast('Could not fetch podcast details for: ' + podcastSubscriptions[idx].name + '. The RSS feed may be unavailable.', 'error', 5000);
+                showToast(localT('music_podcast_details_failed').replace('{n}', podcastSubscriptions[idx].name), 'error', 5000);
             }
             console.error('Failed to fetch podcast info for:', podcast.feedUrl);
         });
+}
+
+function normalizeFeedUrl(url) {
+    return String(url || '').trim().replace(/\/+$/, '').toLowerCase();
+}
+
+function isPodcastSubscribed(feedUrl) {
+    var key = normalizeFeedUrl(feedUrl);
+    return !!key && podcastSubscriptions.some(function (p) {
+        return normalizeFeedUrl(p.feedUrl) === key;
+    });
+}
+
+function setDiscoveryStatus(key, count) {
+    discoveryStatusKey = key;
+    discoveryStatusCount = (count === undefined || count === null) ? null : count;
+    var text = localT(key);
+    if (discoveryStatusCount !== null) text = text.replace('{n}', String(discoveryStatusCount));
+    var el = $('#podcastDiscoveryStatus');
+    if (el) el.textContent = text;
+}
+
+function refreshDiscoveryStatus() {
+    if (discoveryStatusKey) setDiscoveryStatus(discoveryStatusKey, discoveryStatusCount);
+}
+
+function setDiscoveryOpen(open) {
+    var tab = $('#podcast');
+    if (tab) tab.classList.toggle('discovery-open', !!open);
+}
+
+function updatePodcastSearchPlaceholder() {
+    var input = $('#podcastSearchInput');
+    if (!input) return;
+    var key = podcastSearchScope === 'online' ? 'music_discover_placeholder' : 'music_search_podcasts';
+    // Keep the translation attribute in sync so the global translator cannot
+    // restore the local-scope placeholder after a language switch.
+    input.setAttribute('data-i18n-placeholder', key);
+    input.setAttribute('placeholder', localT(key));
+}
+
+function syncPodcastSearchScopeUI() {
+    var tab = $('#podcast');
+    if (tab) {
+        tab.classList.toggle('scope-local', podcastSearchScope === 'local');
+        tab.classList.toggle('scope-online', podcastSearchScope === 'online');
+    }
+    $$('.podcast-mode-btn').forEach(function (btn) {
+        var active = btn.getAttribute('data-podcast-scope') === podcastSearchScope;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    updatePodcastSearchPlaceholder();
+}
+
+function setPodcastSearchScope(scope) {
+    podcastSearchScope = scope === 'online' ? 'online' : 'local';
+    clearTimeout(discoveryDebounce);
+    discoverySeq++;
+    discoveryResults = [];
+    discoveryStatusKey = '';
+    discoveryStatusCount = null;
+
+    var grid = $('#podcastDiscoveryResults');
+    if (grid) {
+        grid.innerHTML = '';
+        grid.style.display = 'none';
+    }
+    var input = $('#podcastSearchInput');
+    if (input) input.value = '';
+
+    setDiscoveryOpen(false);
+    setDiscoveryStatus('music_discover_hint');
+    syncPodcastSearchScopeUI();
+    if (podcastSearchScope === 'local') renderPodcastList();
+}
+
+function renderDiscoveryResults(results) {
+    if (podcastSearchScope !== 'online') return;
+    discoveryResults = Array.isArray(results) ? results : [];
+    var grid = $('#podcastDiscoveryResults');
+    if (!grid) return;
+    setDiscoveryOpen(true);
+
+    if (discoveryResults.length === 0) {
+        grid.innerHTML = '<div class="podcast-empty"><i class="fas fa-search"></i><h3>' +
+            localT('music_discover_empty') + '</h3></div>';
+        grid.style.display = '';
+        return;
+    }
+
+    var html = '';
+    discoveryResults.forEach(function (result) {
+        var art = /^https?:\/\//i.test(result.imageUrl || '')
+            ? result.imageUrl : '../images/noimage.jpeg';
+        var subscribed = isPodcastSubscribed(result.feedUrl);
+        html += '<div class="card-item discovery-card">';
+        html += '  <img class="card-image" src="' + escapeHtml(art) + '" alt="' + escapeHtml(result.name) +
+            '" onerror="this.src=\'../images/noimage.jpeg\'">';
+        html += '  <div class="card-info">';
+        if (result.category) {
+            html += '    <div class="card-type">' + escapeHtml(result.category) + '</div>';
+        }
+        html += '    <div class="card-title">' + escapeHtml(result.name) + '</div>';
+        html += '    <div class="card-subtitle">' + escapeHtml(result.artist) +
+            (result.episodes ? ' · ' + localT('music_discover_episodes').replace('{n}', String(result.episodes)) : '') +
+            '</div>';
+        html += '    <button type="button" class="discovery-add-btn" data-feed="' + escapeHtml(result.feedUrl) +
+            '" data-name="' + escapeHtml(result.name) + '" data-art="' + escapeHtml(art) +
+            '" data-category="' + escapeHtml(result.category) + '"' + (subscribed ? ' disabled' : '') + '>' +
+            localT(subscribed ? 'music_discover_added' : 'music_discover_add') + '</button>';
+        html += '  </div>';
+        html += '</div>';
+    });
+    grid.innerHTML = html;
+    grid.style.display = '';
+}
+
+function runPodcastDiscovery() {
+    if (podcastSearchScope !== 'online') return;
+    var input = $('#podcastSearchInput');
+    var grid = $('#podcastDiscoveryResults');
+    if (!input || !grid) return;
+
+    var query = input.value.trim();
+    if (query.length < 2) {
+        discoverySeq++;
+        discoveryResults = [];
+        grid.style.display = 'none';
+        setDiscoveryOpen(false);
+        setDiscoveryStatus('music_discover_short');
+        return;
+    }
+
+    var seq = ++discoverySeq;
+    var lang = (typeof window.getCurrentLanguage === 'function') ? window.getCurrentLanguage() : 'en';
+    var cacheKey = lang + '|' + query.toLowerCase();
+    if (discoveryCache[cacheKey]) {
+        renderDiscoveryResults(discoveryCache[cacheKey]);
+        setDiscoveryStatus('music_discover_found', discoveryResults.length);
+        return;
+    }
+
+    setDiscoveryStatus('music_discover_searching');
+    grid.style.display = 'none';
+    setDiscoveryOpen(false);
+    if (typeof window.PodcastDiscovery === 'undefined') {
+        setDiscoveryOpen(false);
+        setDiscoveryStatus('music_discover_failed');
+        return;
+    }
+
+    window.PodcastDiscovery.search(query, lang).then(function (results) {
+        if (seq !== discoverySeq) return;
+        discoveryCache[cacheKey] = results;
+        renderDiscoveryResults(results);
+        setDiscoveryStatus('music_discover_found', results.length);
+    }).catch(function () {
+        if (seq !== discoverySeq) return;
+        discoveryResults = [];
+        grid.style.display = 'none';
+        setDiscoveryOpen(false);
+        setDiscoveryStatus('music_discover_failed');
+    });
+}
+
+function addDiscoveredPodcast(btn) {
+    var feedUrl = btn.getAttribute('data-feed');
+    if (!feedUrl) return;
+    if (isPodcastSubscribed(feedUrl)) {
+        showToast(localT('music_podcast_exists'), 'warning');
+        btn.disabled = true;
+        btn.textContent = localT('music_discover_added');
+        return;
+    }
+
+    var podcast = {
+        name: btn.getAttribute('data-name') || localT('play_unknown_podcast'),
+        feedUrl: feedUrl,
+        category: btn.getAttribute('data-category') || '',
+        imageUrl: btn.getAttribute('data-art') || ''
+    };
+    podcastSubscriptions.push(podcast);
+    savePodcastSubscriptions();
+    renderPodcastList();
+    showToast(localT('music_discover_added_toast'), 'success');
+    btn.disabled = true;
+    btn.textContent = localT('music_discover_added');
+    // Refresh title/artwork from the real RSS feed when it is reachable.
+    fetchPodcastInfo(podcast);
 }
 
 function renderPodcastList() {
@@ -706,16 +954,17 @@ function renderPodcastList() {
     var html = '';
     podcastSubscriptions.forEach(function (podcast) {
         var imgSrc = podcast.imageUrl || '../images/noimage.jpeg';
-        var isLoading = podcast.name === 'Loading...';
+        var isLoading = isLoadingPodcast(podcast);
+        var displayName = isLoading ? localT('music_loading') : podcast.name;
         html += '<a href="../catalogues/podcastplay.html?feed=' + encodeURIComponent(podcast.feedUrl) + '" class="card-item' + (isLoading ? ' loading' : '') + '">';
-        html += '  <img class="card-image" src="' + imgSrc + '" alt="' + escapeHtml(podcast.name) + '" onerror="this.src=\'../images/noimage.jpeg\'">';
+        html += '  <img class="card-image" src="' + imgSrc + '" alt="' + escapeHtml(displayName) + '" onerror="this.src=\'../images/noimage.jpeg\'">';
         html += '  <div class="card-overlay"></div>';
         html += '  <div class="card-play-icon"><i class="fas fa-play"></i></div>';
         html += '  <div class="card-info">';
         if (podcast.category) {
             html += '    <div class="card-type">' + escapeHtml(podcast.category) + '</div>';
         }
-        html += '    <div class="card-title">' + (isLoading ? '<i class="fas fa-spinner fa-spin" style="margin-right:6px;color:#a3001b;"></i>' : '') + escapeHtml(podcast.name) + '</div>';
+        html += '    <div class="card-title">' + (isLoading ? '<i class="fas fa-spinner fa-spin" style="margin-right:6px;color:#a3001b;"></i>' : '') + escapeHtml(displayName) + '</div>';
         html += '  </div>';
         html += '  <div class="podcast-remove" data-feed="' + escapeHtml(podcast.feedUrl) + '"><i class="fas fa-times"></i></div>';
         html += '</a>';
@@ -739,7 +988,7 @@ function performPodcastSearch() {
     });
     
     if (filtered.length === 0) {
-        $('#podcastGrid').innerHTML = '<div class="podcast-empty"><i class="fas fa-search"></i><h3>No Results</h3><p>No podcasts matching "' + escapeHtml(query) + '"</p></div>';
+        $('#podcastGrid').innerHTML = '<div class="podcast-empty"><i class="fas fa-search"></i><h3>' + localT('music_no_results') + '</h3><p>' + localT('music_search_no_podcasts').replace('{n}', escapeHtml(query)) + '</p></div>';
         $('#podcastGrid').style.display = '';
         $('#podcastEmpty').style.display = 'none';
         return;
@@ -749,16 +998,17 @@ function performPodcastSearch() {
     var html = '';
     filtered.forEach(function (podcast) {
         var imgSrc = podcast.imageUrl || '../images/noimage.jpeg';
-        var isLoading = podcast.name === 'Loading...';
+        var isLoading = isLoadingPodcast(podcast);
+        var displayName = isLoading ? localT('music_loading') : podcast.name;
         html += '<a href="../catalogues/podcastplay.html?feed=' + encodeURIComponent(podcast.feedUrl) + '" class="card-item' + (isLoading ? ' loading' : '') + '">';
-        html += '  <img class="card-image" src="' + imgSrc + '" alt="' + escapeHtml(podcast.name) + '" onerror="this.src=\'../images/noimage.jpeg\'">';
+        html += '  <img class="card-image" src="' + imgSrc + '" alt="' + escapeHtml(displayName) + '" onerror="this.src=\'../images/noimage.jpeg\'">';
         html += '  <div class="card-overlay"></div>';
         html += '  <div class="card-play-icon"><i class="fas fa-play"></i></div>';
         html += '  <div class="card-info">';
         if (podcast.category) {
             html += '    <div class="card-type">' + escapeHtml(podcast.category) + '</div>';
         }
-        html += '    <div class="card-title">' + (isLoading ? '<i class="fas fa-spinner fa-spin" style="margin-right:6px;color:#a3001b;"></i>' : '') + escapeHtml(podcast.name) + '</div>';
+        html += '    <div class="card-title">' + (isLoading ? '<i class="fas fa-spinner fa-spin" style="margin-right:6px;color:#a3001b;"></i>' : '') + escapeHtml(displayName) + '</div>';
         html += '  </div>';
         html += '  <div class="podcast-remove" data-feed="' + escapeHtml(podcast.feedUrl) + '"><i class="fas fa-times"></i></div>';
         html += '</a>';
@@ -769,7 +1019,7 @@ function performPodcastSearch() {
 
 function exportOpml() {
     if (podcastSubscriptions.length === 0) {
-        showToast('No podcasts to export.', 'warning');
+        showToast(localT('music_export_empty'), 'warning');
         return;
     }
     
@@ -859,25 +1109,25 @@ function hideOpmlImportModal() {
 function fetchOpmlFromUrl(url) {
     var btn = $('#opmlUrlSubmit');
     btn.disabled = true;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Fetching...';
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + localT('music_fetching');
     
     fetchWithProxy(url)
         .then(function(data) {
             btn.disabled = false;
-            btn.innerHTML = '<i class="fas fa-download"></i> Import from URL';
+            btn.innerHTML = '<i class="fas fa-download"></i> ' + localT('music_opml_url_import');
 
             if (data && data.trim()) {
                 parseOpml(data);
                 hideOpmlImportModal();
                 $('#opmlUrlInput').value = '';
             } else {
-                showToast('The fetched OPML content is empty.', 'warning');
+                showToast(localT('music_opml_fetch_empty'), 'warning');
             }
         })
         .catch(function() {
             btn.disabled = false;
-            btn.innerHTML = '<i class="fas fa-download"></i> Import from URL';
-            showToast('Failed to fetch OPML from URL. Please check the URL or try pasting the content directly.', 'error');
+            btn.innerHTML = '<i class="fas fa-download"></i> ' + localT('music_opml_url_import');
+            showToast(localT('music_opml_fetch_failed'), 'error');
         });
 }
 

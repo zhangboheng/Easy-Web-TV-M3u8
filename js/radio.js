@@ -6,6 +6,17 @@
 var stations = [];
 var player;
 
+// RadioBrowser caps a station query at 1000 rows unless limit/offset are sent.
+// Page through the list so a category advertising 2000+ stations really shows
+// all of them in the player sidebar instead of silently stopping at page 1.
+var RADIO_PAGE_SIZE = 1000;
+var radioTab = '';
+var radioEndpoint = '';
+var radioTotal = 0;
+var radioLoaded = 0;
+var radioLastPageCount = 0;
+var radioLoading = false;
+
 // Favorite prefix for localStorage - ensures only this app's favorites are shown
 const FAV_PREFIX = 'radio_fav_';
 
@@ -84,6 +95,8 @@ document.addEventListener('DOMContentLoaded', function() {
     var urlParams = new URLSearchParams(window.location.search);
     var tab = urlParams.get('tab');
     var type = urlParams.get('t');
+    var countParam = parseInt(urlParams.get('count'), 10);
+    radioTotal = (countParam > 0 && isFinite(countParam)) ? countParam : 0;
     
     // Set page title
     var displayName = tab === 'Taiwan Province Of China' ? 'Taiwan' : tab;
@@ -189,15 +202,25 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Station Search
+    // Station Search - runs again after each page is appended so new rows
+    // inherit the current filter.
     var stationSearch = document.getElementById('stationSearch');
     if (stationSearch) {
-        stationSearch.addEventListener('input', function() {
-            var searchTerm = this.value.toLowerCase();
-            document.querySelectorAll('#stationList .station-item').forEach(function(item) {
-                var name = item.querySelector('.station-name').textContent.toLowerCase();
-                item.style.display = name.indexOf(searchTerm) > -1 ? '' : 'none';
-            });
+        stationSearch.addEventListener('input', applyStationSearch);
+    }
+
+    // Delegated click handler covers both the first page and every page added
+    // by "Load more" (the old per-item listeners only covered page 1).
+    var stationList = document.getElementById('stationList');
+    if (stationList) {
+        stationList.addEventListener('click', function(e) {
+            var item = e.target.closest('.station-item');
+            if (!item) return;
+            if (e.target.classList.contains('favorite-btn')) {
+                toggleFavorite(item.dataset.url, item.dataset.name, e.target);
+            } else {
+                playStation(item.dataset.url, item.dataset.name, item.dataset.country);
+            }
         });
     }
     
@@ -221,17 +244,88 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// Load stations from API
-function loadStations(tab, endpoint) {
-    fetchRadio(endpoint + encodeURIComponent(tab))
+// Load stations from API - RadioBrowser only returns 1000 rows by default, so
+// each page is requested explicitly and appended to the same sidebar list.
+function applyStationSearch() {
+    var input = document.getElementById('stationSearch');
+    var searchTerm = input ? input.value.toLowerCase() : '';
+    document.querySelectorAll('#stationList .station-item').forEach(function(item) {
+        var name = item.querySelector('.station-name').textContent.toLowerCase();
+        item.style.display = name.indexOf(searchTerm) > -1 ? '' : 'none';
+    });
+}
+
+function stationItemHtml(station) {
+    return `
+        <div class="station-item" data-url="${escapeHtml(station.url)}" data-name="${escapeHtml(station.name)}" data-country="${escapeHtml(station.country)}">
+            <div class="station-icon">
+                <i class="fas fa-radio"></i>
+            </div>
+            <span class="station-name" title="${escapeHtml(station.name)}">${escapeHtml(station.name)}</span>
+            <i class="fas fa-heart favorite-btn ${localStorage.getItem(FAV_PREFIX + station.url) === station.name ? 'active' : ''}" title="Add to favorites" data-pt-title="play_add_favorite"></i>
+        </div>
+    `;
+}
+
+function updateStationCount() {
+    var el = document.getElementById('stationCount');
+    if (!el) return;
+    el.textContent = radioTotal > 0 ? radioLoaded + ' / ' + radioTotal : String(radioLoaded);
+}
+
+function updateLoadMoreButton() {
+    var list = document.getElementById('stationList');
+    if (!list) return;
+    var btn = document.getElementById('loadMoreStations');
+    if (!btn && radioLoaded > 0) {
+        btn = document.createElement('button');
+        btn.id = 'loadMoreStations';
+        btn.type = 'button';
+        btn.className = 'load-more-stations';
+        btn.addEventListener('click', loadMoreStations);
+        list.appendChild(btn);
+    }
+    if (!btn) return;
+
+    // A short page proves there is no more data even when stationcount is
+    // stale; a full page means there may be another one.
+    var hasMore = radioLastPageCount === RADIO_PAGE_SIZE || (radioTotal > 0 && radioLoaded < radioTotal);
+    btn.hidden = radioLoading || !hasMore;
+    if (radioLoading) {
+        btn.textContent = isZhUser() ? '加载中...' : 'Loading...';
+        return;
+    }
+    var remaining = radioTotal > radioLoaded ? radioTotal - radioLoaded : 0;
+    btn.textContent = (isZhUser() ? '加载更多' : 'Load more') + (remaining > 0 ? ' (' + remaining + ')' : '');
+}
+
+function loadMoreStations() {
+    if (radioLoading || !radioEndpoint) return;
+    fetchStationsPage(radioLoaded, false);
+}
+
+function fetchStationsPage(offset, replace) {
+    if (radioLoading || !radioEndpoint) return;
+    var stationList = document.getElementById('stationList');
+    if (!stationList) return;
+    radioLoading = true;
+    updateLoadMoreButton();
+
+    var path = radioEndpoint + encodeURIComponent(radioTab) +
+        '?limit=' + RADIO_PAGE_SIZE + '&offset=' + offset;
+    fetchRadio(path)
         .then(function(data) {
-            var stationList = document.getElementById('stationList');
-            stationList.innerHTML = '';
-            stations = [];
-            
-            if (data && data.length > 0) {
-                document.getElementById('stationCount').textContent = data.length;
-                
+            radioLoading = false;
+            if (!Array.isArray(data)) data = [];
+            radioLastPageCount = data.length;
+
+            if (replace) {
+                stationList.innerHTML = '';
+                stations = [];
+                radioLoaded = 0;
+            }
+            if (data.length) {
+                stationList.insertAdjacentHTML('beforeend', data.map(stationItemHtml).join(''));
                 data.forEach(function(station) {
                     stations.push({
                         url: station.url,
@@ -239,38 +333,10 @@ function loadStations(tab, endpoint) {
                         country: station.country,
                         favicon: station.favicon
                     });
-                    
-                    var isFavorite = localStorage.getItem(FAV_PREFIX + station.url) === station.name;
-                    var favoriteClass = isFavorite ? 'active' : '';
-                    
-                    var itemHtml = `
-                        <div class="station-item" data-url="${station.url}" data-name="${escapeHtml(station.name)}" data-country="${escapeHtml(station.country)}">
-                            <div class="station-icon">
-                                <i class="fas fa-radio"></i>
-                            </div>
-                            <span class="station-name" title="${escapeHtml(station.name)}">${escapeHtml(station.name)}</span>
-                            <i class="fas fa-heart favorite-btn ${favoriteClass}" title="Add to favorites" data-pt-title="play_add_favorite"></i>
-                        </div>
-                    `;
-                    stationList.insertAdjacentHTML('beforeend', itemHtml);
                 });
-                
-                // Auto-play first station
-                playStation(data[0].url, data[0].name, data[0].country);
-                
-                // Click handler for station items
-                document.querySelectorAll('.station-item').forEach(function(item) {
-                    item.addEventListener('click', function(e) {
-                        if (e.target.classList.contains('favorite-btn')) {
-                            // Handle favorite
-                            toggleFavorite(this.dataset.url, this.dataset.name, e.target);
-                        } else {
-                            // Play station
-                            playStation(this.dataset.url, this.dataset.name, this.dataset.country);
-                        }
-                    });
-                });
-            } else {
+                radioLoaded += data.length;
+                if (replace) playStation(data[0].url, data[0].name, data[0].country);
+            } else if (replace) {
                 stationList.innerHTML = `
                     <div class="no-stations">
                         <i class="fas fa-broadcast-tower"></i>
@@ -278,15 +344,32 @@ function loadStations(tab, endpoint) {
                     </div>
                 `;
             }
+            updateStationCount();
+            applyStationSearch();
+            updateLoadMoreButton();
         })
         .catch(function() {
-            document.getElementById('stationList').innerHTML = `
-                <div class="no-stations">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <p data-pt="play_failed_stations">Failed to load stations. Please check your internet connection.</p>
-                </div>
-            `;
+            radioLoading = false;
+            if (replace) {
+                stationList.innerHTML = `
+                    <div class="no-stations">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p data-pt="play_failed_stations">Failed to load stations. Please check your internet connection.</p>
+                    </div>
+                `;
+            }
+            updateLoadMoreButton();
         });
+}
+
+function loadStations(tab, endpoint) {
+    radioTab = tab;
+    radioEndpoint = endpoint;
+    radioLoaded = 0;
+    radioLastPageCount = 0;
+    radioLoading = false;
+    updateStationCount();
+    fetchStationsPage(0, true);
 }
 
 // Play station
