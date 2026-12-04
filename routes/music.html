@@ -22,7 +22,7 @@
         }
         
         body {
-            background-image: url("../images/bg.jpg");
+            background-image: var(--ewtv-background-image, url("../images/bg.jpg"));
             background-size: cover;
             background-attachment: fixed;
             height: 100vh;
@@ -229,9 +229,25 @@
             color: #fff;
         }
 
-        .podcast-search-field { position: relative; }
+        .podcast-search-field {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .podcast-search-input-wrap {
+            position: relative;
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
         .podcast-search-field input { width: 220px; }
         .podcast-search-field input:focus { width: 240px; }
+
+        .podcast-import-toggle {
+            flex: 0 0 40px;
+        }
 
         /* Tab Content Wrapper */
         .tab-content-wrapper {
@@ -264,6 +280,18 @@
             padding: 20px 30px;
             background: linear-gradient(90deg, rgba(163,0,27,0.1) 0%, rgba(163,0,27,0.05) 100%);
             border-bottom: 1px solid rgba(163,0,27,0.3);
+        }
+
+        .podcast-import-area.is-collapsed {
+            display: none;
+        }
+
+        .podcast-import-toggle i {
+            transition: transform 0.25s ease;
+        }
+
+        .podcast-import-toggle[aria-expanded="true"] i {
+            transform: rotate(180deg);
         }
         
         .import-row {
@@ -1061,6 +1089,21 @@
             .header-right {
                 order: 2;
                 width: 100%;
+                min-width: 0;
+            }
+
+            .search-box,
+            .podcast-search-control,
+            .podcast-search-field,
+            .podcast-search-mode,
+            .podcast-mode-btn {
+                min-width: 0;
+            }
+
+            .podcast-mode-btn span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
             }
             
             .tab-nav {
@@ -1225,6 +1268,11 @@
             
             .tab-btn i {
                 font-size: 14px;
+            }
+
+            .import-row,
+            .import-actions {
+                grid-template-columns: 1fr;
             }
         }
         
@@ -1987,6 +2035,7 @@
             }
         }
     </style>
+    <script src="../js/background-manager.js"></script>
 </head>
 
 <body>
@@ -2025,8 +2074,13 @@
                             <button type="button" class="podcast-mode-btn" data-podcast-scope="online" aria-pressed="false"><span data-i18n="music_scope_online">Discover</span></button>
                         </div>
                         <div class="podcast-search-field">
-                            <input type="text" id="podcastSearchInput" placeholder="Search podcasts..." data-i18n-placeholder="music_search_podcasts">
-                            <i class="fas fa-search search-icon" id="podcastSearchBtn"></i>
+                            <div class="podcast-search-input-wrap">
+                                <input type="text" id="podcastSearchInput" placeholder="Search podcasts..." data-i18n-placeholder="music_search_podcasts">
+                                <i class="fas fa-search search-icon" id="podcastSearchBtn"></i>
+                            </div>
+                            <div class="header-btn podcast-import-toggle" id="podcastImportToggle" role="button" tabindex="0" aria-controls="podcastImportArea" aria-expanded="true" data-i18n-title="music_import_toggle" title="Add Podcasts">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2042,7 +2096,7 @@
             <!-- Podcast Tab -->
             <div class="tab-content active scope-local" id="podcast">
                 <!-- Import Area -->
-                <div class="podcast-import-area">
+                <div class="podcast-import-area" id="podcastImportArea">
                     <div class="import-row">
                     <div class="import-actions">
                         <button class="import-btn" id="importOpmlBtn">

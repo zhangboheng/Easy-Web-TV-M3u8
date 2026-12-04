@@ -446,5 +446,17 @@ registerLocale("ug", {
     music_discover_short: "ئىزدەش ئۈچۈن كەم دېگەندە 2 ھەرپ كىرگۈزۈڭ.",
     music_discover_found: "{n} podcasts تېپىلدى",
     music_scope_local: "مېنىڭ پودكاستلىرىم",
-    music_scope_online: "بايقاش"
+    music_scope_online: "بايقاش",
+    music_import_toggle: "پودكاست قوشۇڭ",
+    settings_bg_label: "ئىختىيارى تەگلىك",
+    settings_bg_desc: "بېكەتنىڭ تەگلىكىنى ئالماشتۇرۇش ئۈچۈن يەرلىك رەسىم يۈكلەڭ. رەسىم بۇ ئۈسكۈنىدە قالىدۇ.",
+    settings_bg_upload: "رەسىمنى تاللاڭ",
+    settings_bg_reset: "سۈكۈتنى ئەسلىگە كەلتۈرۈڭ",
+    settings_bg_preview: "ئىختىيارى تەگلىك ئالدىن كۆرۈش",
+    settings_bg_none: "ئىختىيارى تەگلىك ئورنىتىلمىغان",
+    settings_bg_invalid: "قوللىمايدىغان رەسىم. PNG ، JPEG ياكى WebP نى ئىشلىتىڭ.",
+    settings_bg_too_large: "رەسىم بەك چوڭ. كىچىكرەك ھۆججەتنى سىناپ بېقىڭ.",
+    settings_bg_saved: "ئىختىيارى تەگلىك قوللىنىلدى",
+    settings_bg_reset_done: "كۆڭۈلدىكى تەگلىك ئەسلىگە كەلتۈرۈلدى",
+    aria_settings_bg_upload: "ئىختىيارى تەگلىك رەسىمىنى تاللاڭ"
 });

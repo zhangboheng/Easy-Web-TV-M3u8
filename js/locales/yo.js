@@ -446,5 +446,17 @@ registerLocale("yo", {
     music_discover_short: "Tẹ o kere ju awọn ohun kikọ 2 lati wa.",
     music_discover_found: "A ri awọn adarọ-ese {n}",
     music_scope_local: "Awọn adarọ-ese mi",
-    music_scope_online: "Iwari"
+    music_scope_online: "Iwari",
+    music_import_toggle: "Fi awọn adarọ-ese",
+    settings_bg_label: "Aṣa abẹlẹ",
+    settings_bg_desc: "Ṣe agbejade aworan agbegbe kan lati rọpo ẹhin aaye naa. Aworan naa duro lori ẹrọ yii.",
+    settings_bg_upload: "Yan Aworan",
+    settings_bg_reset: "Mu pada aiyipada",
+    settings_bg_preview: "Aṣa abẹlẹ awotẹlẹ",
+    settings_bg_none: "Ko si isale aṣa ti ṣeto",
+    settings_bg_invalid: "Aworan ti ko ni atilẹyin. Lo PNG, JPEG tabi WebP.",
+    settings_bg_too_large: "Aworan ti tobi ju. Gbiyanju faili kekere kan.",
+    settings_bg_saved: "Aṣa abẹlẹ loo",
+    settings_bg_reset_done: "Ipilẹṣẹ aiyipada pada",
+    aria_settings_bg_upload: "Yan aworan isale aṣa"
 });

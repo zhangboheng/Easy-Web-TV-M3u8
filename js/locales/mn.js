@@ -446,5 +446,17 @@ registerLocale("mn", {
     music_discover_short: "Хайхын тулд дор хаяж 2 тэмдэгт бичнэ үү.",
     music_discover_found: "{n} подкаст олдсон",
     music_scope_local: "Миний подкастууд",
-    music_scope_online: "Нээх"
+    music_scope_online: "Нээх",
+    music_import_toggle: "Подкаст нэмэх",
+    settings_bg_label: "Тусгай дэвсгэр",
+    settings_bg_desc: "Сайтын дэвсгэрийг солихын тулд орон нутгийн зургийг байршуулна уу. Зураг энэ төхөөрөмж дээр үлдэнэ.",
+    settings_bg_upload: "Зураг сонгоно уу",
+    settings_bg_reset: "Өгөгдмөлийг сэргээх",
+    settings_bg_preview: "Тусгай дэвсгэрийн урьдчилан харах",
+    settings_bg_none: "Захиалгат дэвсгэр тохируулаагүй байна",
+    settings_bg_invalid: "Дэмжигдээгүй зураг. PNG, JPEG эсвэл WebP ашиглана уу.",
+    settings_bg_too_large: "Зураг хэт том байна. Жижиг файлыг оролдож үзнэ үү.",
+    settings_bg_saved: "Тусгай дэвсгэр ашигласан",
+    settings_bg_reset_done: "Өгөгдмөл дэвсгэрийг сэргээсэн",
+    aria_settings_bg_upload: "Захиалгат дэвсгэр зургийг сонгоно уу"
 });

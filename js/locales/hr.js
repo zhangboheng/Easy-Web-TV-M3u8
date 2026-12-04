@@ -446,5 +446,17 @@ registerLocale("hr", {
     music_discover_short: "Unesite najmanje 2 znaka za pretraživanje.",
     music_discover_found: "Pronađeno {n} podcasta",
     music_scope_local: "Moji podcasti",
-    music_scope_online: "Otkriti"
+    music_scope_online: "Otkriti",
+    music_import_toggle: "Dodajte podcaste",
+    settings_bg_label: "Prilagođena pozadina",
+    settings_bg_desc: "Učitajte lokalnu sliku da biste zamijenili pozadinu stranice. Slika ostaje na ovom uređaju.",
+    settings_bg_upload: "Odaberite sliku",
+    settings_bg_reset: "Vrati zadano",
+    settings_bg_preview: "Prilagođeni pregled pozadine",
+    settings_bg_none: "Nije postavljena prilagođena pozadina",
+    settings_bg_invalid: "Nepodržana slika. Koristite PNG, JPEG ili WebP.",
+    settings_bg_too_large: "Slika je prevelika. Pokušajte s manjom datotekom.",
+    settings_bg_saved: "Primijenjena prilagođena pozadina",
+    settings_bg_reset_done: "Vraćena je zadana pozadina",
+    aria_settings_bg_upload: "Odaberite prilagođenu pozadinsku sliku"
 });

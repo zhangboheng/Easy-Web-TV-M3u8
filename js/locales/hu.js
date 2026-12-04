@@ -446,5 +446,17 @@ registerLocale("hu", {
     music_discover_short: "Írjon be legalább 2 karaktert a kereséshez.",
     music_discover_found: "{n} podcastot találtunk",
     music_scope_local: "A podcastjaim",
-    music_scope_online: "Felfedezni"
+    music_scope_online: "Felfedezni",
+    music_import_toggle: "Podcastok hozzáadása",
+    settings_bg_label: "Egyedi háttér",
+    settings_bg_desc: "Helyi kép feltöltése a webhely hátterének cseréjéhez. A kép ezen az eszközön marad.",
+    settings_bg_upload: "Válassza a Kép lehetőséget",
+    settings_bg_reset: "Alapértelmezés visszaállítása",
+    settings_bg_preview: "Egyéni háttér előnézet",
+    settings_bg_none: "Nincs egyéni háttér beállítva",
+    settings_bg_invalid: "Nem támogatott kép. Használjon PNG-t, JPEG-et vagy WebP-t.",
+    settings_bg_too_large: "A kép túl nagy. Próbáljon meg egy kisebb fájlt.",
+    settings_bg_saved: "Egyéni háttér alkalmazva",
+    settings_bg_reset_done: "Az alapértelmezett háttér visszaállítva",
+    aria_settings_bg_upload: "Válasszon egyéni háttérképet"
 });

@@ -446,5 +446,17 @@ registerLocale("ca", {
     music_discover_short: "Escriviu almenys 2 caràcters per cercar.",
     music_discover_found: "S'han trobat {n} podcasts",
     music_scope_local: "Els meus podcasts",
-    music_scope_online: "Descobrir"
+    music_scope_online: "Descobrir",
+    music_import_toggle: "Afegir podcasts",
+    settings_bg_label: "Fons personalitzat",
+    settings_bg_desc: "Pengeu una imatge local per substituir el fons del lloc. La imatge es manté en aquest dispositiu.",
+    settings_bg_upload: "Trieu Imatge",
+    settings_bg_reset: "Restaura el valor predeterminat",
+    settings_bg_preview: "Vista prèvia de fons personalitzada",
+    settings_bg_none: "No s'ha establert cap fons personalitzat",
+    settings_bg_invalid: "Imatge no compatible. Utilitzeu PNG, JPEG o WebP.",
+    settings_bg_too_large: "La imatge és massa gran. Prova amb un fitxer més petit.",
+    settings_bg_saved: "S'ha aplicat un fons personalitzat",
+    settings_bg_reset_done: "S'ha restaurat el fons predeterminat",
+    aria_settings_bg_upload: "Trieu una imatge de fons personalitzada"
 });

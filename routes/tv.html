@@ -29,7 +29,7 @@
         }
         
         body {
-            background-image: url("../images/bg.jpg");
+            background-image: var(--ewtv-background-image, url("../images/bg.jpg"));
             background-size: cover;
             background-attachment: fixed;
             min-height: 100vh;
@@ -557,6 +557,7 @@
     <script src="../js/header-height.js"></script>
     <script src="../js/apiproxy.js"></script>
     <script src="../js/tv.js"></script>
+    <script src="../js/background-manager.js"></script>
 </head>
 
 <body>

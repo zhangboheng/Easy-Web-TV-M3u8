@@ -446,5 +446,17 @@ registerLocale("tk", {
     music_discover_short: "Gözlemek üçin azyndan 2 simwol ýazyň.",
     music_discover_found: "{n} podkastlar tapyldy",
     music_scope_local: "Podkastlarym",
-    music_scope_online: "Tap"
+    music_scope_online: "Tap",
+    music_import_toggle: "Podkast goşuň",
+    settings_bg_label: "Omörite maglumat",
+    settings_bg_desc: "Sahypanyň fonuny çalyşmak üçin ýerli suraty ýükläň. Surat bu enjamda galýar.",
+    settings_bg_upload: "Surat saýlaň",
+    settings_bg_reset: "Dymmak",
+    settings_bg_preview: "Backgroundörite fon deslapky syn",
+    settings_bg_none: "Hususy fon kesgitlenmedi",
+    settings_bg_invalid: "Goldanmaýan surat. PNG, JPEG ýa-da WebP ulanyň.",
+    settings_bg_too_large: "Surat gaty uly. Has kiçi faýl synap görüň.",
+    settings_bg_saved: "Fonörite fon ulanylýar",
+    settings_bg_reset_done: "Bellenen fon dikeldildi",
+    aria_settings_bg_upload: "Adaty fon suratyny saýlaň"
 });

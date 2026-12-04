@@ -446,5 +446,17 @@ registerLocale("ku", {
     music_discover_short: "Ji bo lêgerînê herî kêm 2 tîpan binivîsin.",
     music_discover_found: "{n} podcast hatin dîtin",
     music_scope_local: "Podcastên min",
-    music_scope_online: "Kifş bikin"
+    music_scope_online: "Kifş bikin",
+    music_import_toggle: "Podcastan zêde bikin",
+    settings_bg_label: "Background Custom",
+    settings_bg_desc: "Wêneyek herêmî barkirin da ku paşxaneya malperê biguhezîne. Wêne li ser vê cîhazê dimîne.",
+    settings_bg_upload: "Wêne hilbijêrin",
+    settings_bg_reset: "Restore Default",
+    settings_bg_preview: "Pêşdîtina paşnavê ya xwerû",
+    settings_bg_none: "No paşperdeya xwerû nayê danîn",
+    settings_bg_invalid: "Wêneyê nayê piştgirî kirin. PNG, JPEG an WebP bikar bînin.",
+    settings_bg_too_large: "Wêne pir mezin e. Pelek piçûktir biceribînin.",
+    settings_bg_saved: "Paşgira xwerû hatî sepandin",
+    settings_bg_reset_done: "Paşgira xwerû hate vegerandin",
+    aria_settings_bg_upload: "Wêneyek paşîn a xwerû hilbijêrin"
 });

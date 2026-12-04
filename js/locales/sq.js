@@ -446,5 +446,17 @@ registerLocale("sq", {
     music_discover_short: "Shkruani të paktën 2 karaktere për të kërkuar.",
     music_discover_found: "U gjetën {n} podkaste",
     music_scope_local: "Podkastet e mia",
-    music_scope_online: "Zbuloni"
+    music_scope_online: "Zbuloni",
+    music_import_toggle: "Shtoni podkaste",
+    settings_bg_label: "Sfondi i personalizuar",
+    settings_bg_desc: "Ngarko një imazh lokal për të zëvendësuar sfondin e faqes. Imazhi qëndron në këtë pajisje.",
+    settings_bg_upload: "Zgjidhni imazhin",
+    settings_bg_reset: "Rivendos parazgjedhjen",
+    settings_bg_preview: "Pamje paraprake e personalizuar e sfondit",
+    settings_bg_none: "Nuk është vendosur sfond i personalizuar",
+    settings_bg_invalid: "Imazhi i pambështetur. Përdorni PNG, JPEG ose WebP.",
+    settings_bg_too_large: "Imazhi është shumë i madh. Provoni një skedar më të vogël.",
+    settings_bg_saved: "Sfondi i personalizuar u aplikua",
+    settings_bg_reset_done: "Sfondi i parazgjedhur u rivendos",
+    aria_settings_bg_upload: "Zgjidhni një imazh të personalizuar të sfondit"
 });

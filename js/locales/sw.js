@@ -446,5 +446,17 @@ registerLocale("sw", {
     music_discover_short: "Andika angalau vibambo 2 ili kutafuta.",
     music_discover_found: "Imepata podikasti {n}",
     music_scope_local: "Podikasti zangu",
-    music_scope_online: "Gundua"
+    music_scope_online: "Gundua",
+    music_import_toggle: "Ongeza podikasti",
+    settings_bg_label: "Mandharinyuma Maalum",
+    settings_bg_desc: "Pakia picha ya ndani ili kuchukua nafasi ya usuli wa tovuti. Picha inabaki kwenye kifaa hiki.",
+    settings_bg_upload: "Chagua Picha",
+    settings_bg_reset: "Rejesha Chaguomsingi",
+    settings_bg_preview: "Onyesho la kukagua mandharinyuma maalum",
+    settings_bg_none: "Hakuna usuli maalum umewekwa",
+    settings_bg_invalid: "Picha isiyotumika. Tumia PNG, JPEG au WebP.",
+    settings_bg_too_large: "Picha ni kubwa mno. Jaribu faili ndogo zaidi.",
+    settings_bg_saved: "Mandharinyuma maalum yametumika",
+    settings_bg_reset_done: "Mandhari-msingi yamerejeshwa",
+    aria_settings_bg_upload: "Chagua picha ya mandharinyuma maalum"
 });

@@ -446,5 +446,17 @@ registerLocale("lv", {
     music_discover_short: "Lai meklētu, ierakstiet vismaz 2 rakstzīmes.",
     music_discover_found: "Atrastas {n} aplādes",
     music_scope_local: "Mani podkāsti",
-    music_scope_online: "Atklāt"
+    music_scope_online: "Atklāt",
+    music_import_toggle: "Pievienot aplādes",
+    settings_bg_label: "Pielāgots fons",
+    settings_bg_desc: "Augšupielādējiet vietējo attēlu, lai aizstātu vietnes fonu. Attēls paliek šajā ierīcē.",
+    settings_bg_upload: "Izvēlieties Attēls",
+    settings_bg_reset: "Atjaunot noklusējumu",
+    settings_bg_preview: "Pielāgots fona priekšskatījums",
+    settings_bg_none: "Pielāgots fons nav iestatīts",
+    settings_bg_invalid: "Neatbalstīts attēls. Izmantojiet PNG, JPEG vai WebP.",
+    settings_bg_too_large: "Attēls ir pārāk liels. Izmēģiniet mazāku failu.",
+    settings_bg_saved: "Lietots pielāgots fons",
+    settings_bg_reset_done: "Atjaunots noklusējuma fons",
+    aria_settings_bg_upload: "Izvēlieties pielāgotu fona attēlu"
 });

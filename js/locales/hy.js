@@ -446,5 +446,17 @@ registerLocale("hy", {
     music_discover_short: "Որոնման համար մուտքագրեք առնվազն 2 նիշ:",
     music_discover_found: "Գտնվել է {n} փոդքասթ",
     music_scope_local: "Իմ փոդքասթները",
-    music_scope_online: "Բացահայտել"
+    music_scope_online: "Բացահայտել",
+    music_import_toggle: "Ավելացնել փոդքասթներ",
+    settings_bg_label: "Պատվերով ֆոն",
+    settings_bg_desc: "Վերբեռնեք տեղական պատկեր՝ կայքի ֆոնը փոխարինելու համար: Պատկերը մնում է այս սարքի վրա:",
+    settings_bg_upload: "Ընտրեք Պատկեր",
+    settings_bg_reset: "Վերականգնել կանխադրվածը",
+    settings_bg_preview: "Պատվերով ֆոնային նախադիտում",
+    settings_bg_none: "Հատուկ ֆոն սահմանված չէ",
+    settings_bg_invalid: "Չաջակցվող պատկեր: Օգտագործեք PNG, JPEG կամ WebP:",
+    settings_bg_too_large: "Պատկերը չափազանց մեծ է: Փորձեք ավելի փոքր ֆայլ:",
+    settings_bg_saved: "Կիրառվեց հատուկ ֆոն",
+    settings_bg_reset_done: "Նախնական ֆոնը վերականգնվեց",
+    aria_settings_bg_upload: "Ընտրեք հատուկ ֆոնային պատկեր"
 });

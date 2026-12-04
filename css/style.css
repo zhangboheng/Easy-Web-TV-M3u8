@@ -38,7 +38,10 @@ a:hover {
 
 /* Body background - moved from inline style */
 body {
-    background-image: url("../images/bg.jpg");
+    background-image: var(--ewtv-background-image, url("../images/bg.jpg"));
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
     overflow-x: hidden;
 }
 
@@ -1293,6 +1296,34 @@ button.stylebtn:active {
     opacity: 0.75;
 }
 
+/* Custom background row: the preview and status sit under the description so
+   the two action buttons stay aligned with the other Appearance controls. */
+.settings-bg-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.settings-bg-preview {
+    display: block;
+    width: 132px;
+    height: 76px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color, #555);
+    object-fit: cover;
+    background: #1a1a1a;
+}
+
+.settings-bg-status {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #9a9a9a;
+    max-width: 420px;
+    overflow-wrap: anywhere;
+}
+
 .settings-link {
     color: #a3001b;
     text-decoration: none;
@@ -1784,7 +1815,7 @@ button.stylebtn:active {
 }
 
 [data-theme="dark"] body {
-    background-image: none;
+    background-image: var(--ewtv-background-image, none);
     background-color: #1a1a1a;
 }
 

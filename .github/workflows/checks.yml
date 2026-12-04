@@ -46,6 +46,8 @@ jobs:
         run: node scripts/checks/check-settings-p1.js
       - name: Settings P2
         run: node scripts/checks/check-settings-p2.js
+      - name: Custom background
+        run: node scripts/checks/check-background-manager.js
       - name: TV player (M3U parse / proxy / cache / failover)
         run: node scripts/checks/check-tvplay.js
       - name: Language selector

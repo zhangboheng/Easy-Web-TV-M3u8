@@ -446,5 +446,17 @@ registerLocale("ps", {
     music_discover_short: "د لټون لپاره لږترلږه 2 حروف ټایپ کړئ.",
     music_discover_found: "موندل شوي {n} پوډکاسټونه",
     music_scope_local: "زما پوډکاسټونه",
-    music_scope_online: "کشف"
+    music_scope_online: "کشف",
+    music_import_toggle: "پوډکاسټونه اضافه کړئ",
+    settings_bg_label: "دودیز پس منظر",
+    settings_bg_desc: "د سایټ شالید بدلولو لپاره محلي عکس اپلوډ کړئ. عکس په دې وسیله پاتې کیږي.",
+    settings_bg_upload: "انځور غوره کړئ",
+    settings_bg_reset: "ډیفالټ بیرته راګرځول",
+    settings_bg_preview: "د دودیز پس منظر مخکتنه",
+    settings_bg_none: "هیڅ دودیز پس منظر نه دی ټاکل شوی",
+    settings_bg_invalid: "بې ملاتړه انځور. PNG، JPEG یا WebP وکاروئ.",
+    settings_bg_too_large: "انځور ډیر لوی دی. یوه کوچنۍ فایل هڅه وکړئ.",
+    settings_bg_saved: "دودیز پس منظر پلي شوی",
+    settings_bg_reset_done: "ډیفالټ شالید بیا رغول شوی",
+    aria_settings_bg_upload: "د دودیز پس منظر عکس غوره کړئ"
 });

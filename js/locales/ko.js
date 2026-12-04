@@ -448,5 +448,17 @@ registerLocale("ko", {
     music_discover_short: "검색하려면 2자 이상 입력하세요.",
     music_discover_found: "{n}개의 팟캐스트를 찾았습니다.",
     music_scope_local: "내 팟캐스트",
-    music_scope_online: "발견하다"
+    music_scope_online: "발견하다",
+    music_import_toggle: "팟캐스트를 추가하세요",
+    settings_bg_label: "사용자 정의 배경",
+    settings_bg_desc: "사이트 배경을 대체하려면 로컬 이미지를 업로드하세요. 이미지는 이 장치에 유지됩니다.",
+    settings_bg_upload: "이미지 선택",
+    settings_bg_reset: "기본값 복원",
+    settings_bg_preview: "맞춤 배경 미리보기",
+    settings_bg_none: "맞춤 배경이 설정되지 않았습니다.",
+    settings_bg_invalid: "지원되지 않는 이미지입니다. PNG, JPEG 또는 WebP를 사용하세요.",
+    settings_bg_too_large: "이미지가 너무 큽니다. 더 작은 파일을 사용해 보세요.",
+    settings_bg_saved: "맞춤 배경이 적용되었습니다.",
+    settings_bg_reset_done: "기본 배경이 복원되었습니다.",
+    aria_settings_bg_upload: "맞춤 배경 이미지를 선택하세요."
 });

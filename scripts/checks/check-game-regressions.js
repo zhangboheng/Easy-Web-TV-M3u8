@@ -417,7 +417,7 @@ check(/data-tc="dlgDesc"/.test(read('routes/comprehensive.html')),
 
 // Recomp cards must label a real platform, not repeat the game title.
 const recompCards = games.filter((g) => g.category === 'recomp');
-check(recompCards.length === 46, 'expected 46 recomp cards, found ' + recompCards.length);
+check(recompCards.length === 47, 'expected 47 recomp cards, found ' + recompCards.length);
 check(recompCards.every((g) => g.name !== g.platform),
     'recomp cards must not use the game name as the platform label');
 check(recompCards.every((g) => g.url.indexOf('n64recomp.html') === -1 || g.platform === 'Nintendo 64'),
@@ -580,7 +580,7 @@ for (const [key, name, url, repo, license] of TEXT_GAMES) {
 // Every language must list the new text games in aboutHint and must not claim
 // that all works are open source (Xiuxian Cultivation is CC BY-NC 4.0).
 const TEXT_GAME_MENTIONS = ['A Dark Room', 'Candy Box 2', 'Antimatter Dimensions'];
-const NEW_WEB_GAME_MENTIONS = ['Tetris', 'Solitaire', 'Reacteroids', 'Chinese Chess', 'Sudoku', 'Arcomage HD', 'OS13k', 'Backgammonics', 'Space Huggers', 'LittleJS Arcade', 'GoYomi', 'Reversiology', 'Hue Jumper 2k', 'Bounce Back', 'Dr1v3n Wild', 'L1TTLE PAWS', 'NoteCraft', 'Sunshine Golf', 'Egg Time Rewind', 'SP13KTRA', 'Arcobaleno', 'Emoji High School', 'THE BINDING 地下室的束缚', '五子棋 Gobang', '汉字学习闯关', '3D 中国象棋'];
+const NEW_WEB_GAME_MENTIONS = ['Tetris', 'Solitaire', 'Reacteroids', 'Chinese Chess', 'Sudoku', 'Arcomage HD', 'OS13k', 'Backgammonics', 'Space Huggers', 'LittleJS Arcade', 'GoYomi', 'Reversiology', 'Hue Jumper 2k', 'Bounce Back', 'Dr1v3n Wild', 'L1TTLE PAWS', 'NoteCraft', 'Sunshine Golf', 'Egg Time Rewind', 'SP13KTRA', 'Arcobaleno', 'Emoji High School', 'THE BINDING 地下室的束缚', '五子棋 Gobang', '汉字学习闯关', '3D 中国象棋', '单页三国杀 (SGS)'];
 // Keyed by language so adding or reordering a language cannot silently skip a check.
 const FREE_LICENSE_HINT = {
     zh: /自由许可/, en: /free-licensed/, ja: /フリーライセンス/, ko: /자유 라이선스/,
@@ -646,7 +646,8 @@ const NEW_GITHUB_WEB_GAMES = [
     ['skylinerunner', 226, 'Skyline Runner', 'https://wjd0011.github.io/skyline-runner/', 'Wjd0011/skyline-runner', 'MIT', 'https://raw.githubusercontent.com/Wjd0011/skyline-runner/main/docs/preview.png'],
     ['civicnightmare', 227, 'Civic Nightmare', 'https://daniele-cangi.github.io/civic-nightmare/', 'Daniele-Cangi/civic-nightmare', 'MIT', 'https://raw.githubusercontent.com/Daniele-Cangi/civic-nightmare/main/asset_sources/marketing/civic_nightmare_itch_cover_v1.png'],
     ['chessai', 228, 'Chess AI', 'https://zeyu2001.github.io/chess-ai', 'zeyu2001/chess-ai', 'MIT', 'https://opengraph.githubassets.com/1/zeyu2001/chess-ai'],
-    ['trivia', 229, 'Trivia Game', 'https://glauberm.github.io/trivia-game/', 'glauberm/a_trivia_game', 'MIT', 'https://opengraph.githubassets.com/1/glauberm/a_trivia_game']
+    ['trivia', 229, 'Trivia Game', 'https://glauberm.github.io/trivia-game/', 'glauberm/a_trivia_game', 'MIT', 'https://opengraph.githubassets.com/1/glauberm/a_trivia_game'],
+    ['sgs', 233, '单页三国杀 (SGS)', 'https://dreampuf.github.io/sgs/', 'dreampuf/sgs', 'MIT (code); GPL-3.0 (art assets)', 'https://opengraph.githubassets.com/1/dreampuf/sgs']
 ];
 NEW_GITHUB_WEB_GAMES.forEach(([, , name, , , , image]) => {
     check(/^https:\/\//.test(image), name + ' cover image must be hot-linked, not a local SVG');
@@ -697,6 +698,34 @@ FANTASY_WEB_GAMES.forEach(([key, , name]) => {
     check(Boolean(entry) && entry.category === 'fantasy',
         name + ' registry entry must mark category=fantasy for the back link');
 });
+
+// Clean-room recomp engines also reuse the generic hot-link player, but their
+// cards live on the Recomp shelf, so they need their own category assertion.
+const RECOMP_WEB_GAMES = [
+    ['pvzportable', 234, 'PvZ Portable', 'https://wszqkzqk.github.io/PvZ-Portable/pvz-portable.html', 'wszqkzqk/PvZ-Portable', 'LGPL-3.0-or-later (engine); original game assets © PopCap Games / EA, not included', 'https://raw.githubusercontent.com/wszqkzqk/PvZ-Portable/main/icon-readme.png']
+];
+for (const [key, id, name, url, repo, license, image] of RECOMP_WEB_GAMES) {
+    const card = games.filter((g) => g.url === '../routes/webgame.html?game=' + key);
+    check(card.length === 1 && card[0].id === id, name + ' card should use id ' + id);
+    check(card.length === 1 && card[0].name === name, name + ' card name is wrong');
+    check(card.length === 1 && card[0].category === 'recomp', name + ' is not in recomp');
+    check(card.length === 1 && card[0].image === image, name + ' card image is wrong');
+    check(card.length === 1 && Object.keys(card[0]).sort().join(',') === STANDARD_CARD_FIELDS.join(','),
+        name + ' card has fields that ordinary game cards do not have');
+
+    const entry = wgRegistry[key];
+    check(Boolean(entry), 'towebgame.js has no ' + name + ' registry entry for key ' + key);
+    if (!entry) continue;
+    check(entry.name === name && entry.url === url && entry.repo === repo && entry.license === license,
+        name + ' registry entry has wrong name/url/repo/licence');
+    check(entry.category === 'recomp', name + ' registry entry must mark category=recomp for the back link');
+}
+check(/'fantasy' \|\| currentGame\.category === 'recomp'/.test(webgame),
+    'generic web game player must send recomp cards back to the recomp shelf');
+check(/PvZ Portable/.test(readme) && /wszqkzqk\/PvZ-Portable/.test(readme),
+    'README has no PvZ Portable source/licence credit');
+check(/\*\*70 platforms\*\*/.test(readme),
+    'README platform total must count both the new SGS and PvZ rows (68 + 2)');
 check(/^https:\/\//.test(FANTASY_WEB_GAMES.find((entry) => entry[0] === 'tiny')[6]),
     'Tiny Virtual Console cover image must be hot-linked, not a local SVG');
 ALL_NEW_WEB_GAMES_865.forEach(([key, , name]) => {
@@ -707,7 +736,7 @@ ALL_NEW_WEB_GAMES_865.forEach(([key, , name]) => {
 check(/var WEBGAME_BACK_CATEGORY\s*=/.test(webgame) &&
       /game\.html\?category=' \+ WEBGAME_BACK_CATEGORY/.test(webgame),
     'webgame back link must use the resolved WEBGAME_BACK_CATEGORY');
-check(/var WEBGAME_CHECKED_AT\s*=\s*'2026-12-03'/.test(webgame),
+check(/var WEBGAME_CHECKED_AT\s*=\s*'2026-12-04'/.test(webgame),
     'towebgame.js has no explicit upstream check date');
 check(/function renderSourceStatus\s*\(/.test(webgame) && /renderSourceStatus\(\);/.test(webgame),
     'web game player does not render the source/licence/upstream status panel');
@@ -994,6 +1023,8 @@ localeFiles.forEach(function (file) {
     const src = maybeRead('js/game-locales/' + file);
     check(src.indexOf('"game_chip8_page_title"') !== -1 && src.indexOf('"game_vectrex_page_title"') !== -1,
         file + ' has no Chip8.js / Vectrex Phosphor i18n fallback keys');
+    check(src.indexOf('"game_webgame_about_hint"') !== -1 && src.indexOf('单页三国杀 (SGS)') !== -1,
+        file + ' has no 单页三国杀 (SGS) in game_webgame_about_hint');
 });
 check(readme.indexOf('| Emulator | CHIP-8 (Chip8.js, MIT, hot-linked demo)') !== -1,
     'README platform table has no CHIP-8 / Chip8.js row');

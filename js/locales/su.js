@@ -446,5 +446,17 @@ registerLocale("su", {
     music_discover_short: "Ketik sahenteuna 2 karakter pikeun milarian.",
     music_discover_found: "Kapanggih {n} podcast",
     music_scope_local: "Podcast abdi",
-    music_scope_online: "Manggihan"
+    music_scope_online: "Manggihan",
+    music_import_toggle: "Tambahkeun podcast",
+    settings_bg_label: "Kasang Tukang",
+    settings_bg_desc: "Unggah gambar lokal pikeun ngaganti latar tukang situs. Gambar tetep dina alat ieu.",
+    settings_bg_upload: "Pilih Gambar",
+    settings_bg_reset: "Mulangkeun Default",
+    settings_bg_preview: "Sawangan latar tukang",
+    settings_bg_none: "Teu aya latar tukang anu disetél",
+    settings_bg_invalid: "Gambar teu dirojong. Anggo PNG, JPEG atanapi WebP.",
+    settings_bg_too_large: "Gambar ageung teuing. Cobian file anu langkung alit.",
+    settings_bg_saved: "Latar latar khusus diterapkeun",
+    settings_bg_reset_done: "Latar standar disimpen deui",
+    aria_settings_bg_upload: "Pilih gambar latar tukang khusus"
 });

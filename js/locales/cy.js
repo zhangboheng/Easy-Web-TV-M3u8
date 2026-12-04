@@ -446,5 +446,17 @@ registerLocale("cy", {
     music_discover_short: "Teipiwch o leiaf 2 nod i chwilio.",
     music_discover_found: "Wedi dod o hyd i {n} bodlediadau",
     music_scope_local: "Fy podlediadau",
-    music_scope_online: "Darganfod"
+    music_scope_online: "Darganfod",
+    music_import_toggle: "Ychwanegu podlediadau",
+    settings_bg_label: "Cefndir Personol",
+    settings_bg_desc: "Uwchlwythwch ddelwedd leol i gymryd lle cefndir y safle. Mae'r ddelwedd yn aros ar y ddyfais hon.",
+    settings_bg_upload: "Dewiswch Delwedd",
+    settings_bg_reset: "Adfer Diofyn",
+    settings_bg_preview: "Rhagolwg cefndir personol",
+    settings_bg_none: "Nid oes cefndir personol wedi'i osod",
+    settings_bg_invalid: "Delwedd heb ei chefnogi. Defnyddiwch PNG, JPEG neu WebP.",
+    settings_bg_too_large: "Mae'r llun yn rhy fawr. Rhowch gynnig ar ffeil lai.",
+    settings_bg_saved: "Cefndir personol wedi'i gymhwyso",
+    settings_bg_reset_done: "Mae'r cefndir rhagosodedig wedi'i adfer",
+    aria_settings_bg_upload: "Dewiswch ddelwedd gefndir wedi'i haddasu"
 });

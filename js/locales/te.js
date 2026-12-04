@@ -446,5 +446,17 @@ registerLocale("te", {
     music_discover_short: "శోధించడానికి కనీసం 2 అక్షరాలను టైప్ చేయండి.",
     music_discover_found: "{n} పాడ్‌క్యాస్ట్‌లు కనుగొనబడ్డాయి",
     music_scope_local: "నా పాడ్‌కాస్ట్‌లు",
-    music_scope_online: "కనుగొనండి"
+    music_scope_online: "కనుగొనండి",
+    music_import_toggle: "పాడ్‌కాస్ట్‌లను జోడించండి",
+    settings_bg_label: "అనుకూల నేపథ్యం",
+    settings_bg_desc: "సైట్ నేపథ్యాన్ని భర్తీ చేయడానికి స్థానిక చిత్రాన్ని అప్‌లోడ్ చేయండి. చిత్రం ఈ పరికరంలో అలాగే ఉంటుంది.",
+    settings_bg_upload: "చిత్రాన్ని ఎంచుకోండి",
+    settings_bg_reset: "డిఫాల్ట్‌ని పునరుద్ధరించండి",
+    settings_bg_preview: "అనుకూల నేపథ్య పరిదృశ్యం",
+    settings_bg_none: "అనుకూల నేపథ్యం సెట్ చేయబడలేదు",
+    settings_bg_invalid: "మద్దతు లేని చిత్రం. PNG, JPEG లేదా WebPని ఉపయోగించండి.",
+    settings_bg_too_large: "చిత్రం చాలా పెద్దది. చిన్న ఫైల్‌ని ప్రయత్నించండి.",
+    settings_bg_saved: "అనుకూల నేపథ్యం వర్తింపజేయబడింది",
+    settings_bg_reset_done: "డిఫాల్ట్ నేపథ్యం పునరుద్ధరించబడింది",
+    aria_settings_bg_upload: "అనుకూల నేపథ్య చిత్రాన్ని ఎంచుకోండి"
 });

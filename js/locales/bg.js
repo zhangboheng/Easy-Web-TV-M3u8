@@ -446,5 +446,17 @@ registerLocale("bg", {
     music_discover_short: "Въведете поне 2 знака за търсене.",
     music_discover_found: "Намерени са {n} подкасти",
     music_scope_local: "Моите подкасти",
-    music_scope_online: "Откривам"
+    music_scope_online: "Откривам",
+    music_import_toggle: "Добавяне на подкасти",
+    settings_bg_label: "Персонализиран фон",
+    settings_bg_desc: "Качете локално изображение, което да замени фона на сайта. Изображението остава на това устройство.",
+    settings_bg_upload: "Изберете Изображение",
+    settings_bg_reset: "Възстановяване по подразбиране",
+    settings_bg_preview: "Персонализиран фонов преглед",
+    settings_bg_none: "Не е зададен персонализиран фон",
+    settings_bg_invalid: "Неподдържано изображение. Използвайте PNG, JPEG или WebP.",
+    settings_bg_too_large: "Изображението е твърде голямо. Опитайте с по-малък файл.",
+    settings_bg_saved: "Приложен персонализиран фон",
+    settings_bg_reset_done: "Фонът по подразбиране е възстановен",
+    aria_settings_bg_upload: "Изберете персонализирано фоново изображение"
 });

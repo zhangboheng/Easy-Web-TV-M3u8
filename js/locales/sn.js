@@ -446,5 +446,17 @@ registerLocale("sn", {
     music_discover_short: "Nyora mavara asingaite maviri kutsvaga.",
     music_discover_found: "Tawana {n} podcasts",
     music_scope_local: "Mapodcasts angu",
-    music_scope_online: "Tsvaga"
+    music_scope_online: "Tsvaga",
+    music_import_toggle: "Wedzera podcasts",
+    settings_bg_label: "Nzvimbo Yekumashure Yakasarudzika",
+    settings_bg_desc: "Isa mufananidzo wemunharaunda kuti utsive nzvimbo yekumashure. Mufananidzo unoramba uri pamudziyo uyu.",
+    settings_bg_upload: "Sarudza Mufananidzo",
+    settings_bg_reset: "Dzosera Zvakajairika",
+    settings_bg_preview: "Tarisa nzvimbo yekumashure yakasarudzika",
+    settings_bg_none: "Hapana nzvimbo yekumashure yakasarudzika yakasetwa",
+    settings_bg_invalid: "Mufananidzo usina kutsigirwa. Shandisa PNG, JPEG kana WebP.",
+    settings_bg_too_large: "Mufananidzo wakakurisa. Edza faira diki.",
+    settings_bg_saved: "Nzvimbo yekumashure yakasarudzika yaiswa",
+    settings_bg_reset_done: "Nzvimbo yekumashure yepasi yadzorerwa",
+    aria_settings_bg_upload: "Sarudza mufananidzo wekumashure"
 });

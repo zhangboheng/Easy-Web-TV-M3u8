@@ -446,5 +446,17 @@ registerLocale("st", {
     music_discover_short: "Ngola bonyane litlhaku tse 2 ho batla.",
     music_discover_found: "Ho fumanoe li-podcasts tse {n}",
     music_scope_local: "Li-podcasts tsa ka",
-    music_scope_online: "Sibolla"
+    music_scope_online: "Sibolla",
+    music_import_toggle: "Eketsa li-podcasts",
+    settings_bg_label: "Tloaelo e Tloaelehileng",
+    settings_bg_desc: "Kenya sets'oants'o sa lehae ho khutlisa bokamorao ba sebaka. Setšoantšo se lula sesebelisoa sena.",
+    settings_bg_upload: "Khetha Setšoantšo",
+    settings_bg_reset: "Khutlisa Default",
+    settings_bg_preview: "Tlhahlobo ea morao-rao e iketselitsoeng",
+    settings_bg_none: "Ha ho na bokamorao bo ikhethileng bo behiloeng",
+    settings_bg_invalid: "Setšoantšo se sa tšehetsoeng. Sebelisa PNG, JPEG kapa WebP.",
+    settings_bg_too_large: "Setšoantšo se seholo haholo. Leka faele e nyane.",
+    settings_bg_saved: "Mokhoa o ikhethileng o sebelisitsoe",
+    settings_bg_reset_done: "Mokhoa oa kamehla o khutliselitsoe",
+    aria_settings_bg_upload: "Khetha setšoantšo sa bokamorao ba tloaelo"
 });

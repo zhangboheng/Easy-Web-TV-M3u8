@@ -446,5 +446,17 @@ registerLocale("fy", {
     music_discover_short: "Typ op syn minst 2 tekens om te sykjen.",
     music_discover_found: "Fûn {n} podcasts",
     music_scope_local: "Myn podcasts",
-    music_scope_online: "Ûntdekke"
+    music_scope_online: "Ûntdekke",
+    music_import_toggle: "Tafoegje podcasts",
+    settings_bg_label: "Oanpaste eftergrûn",
+    settings_bg_desc: "Upload in lokale ôfbylding om de side eftergrûn te ferfangen. De ôfbylding bliuwt op dit apparaat.",
+    settings_bg_upload: "Kies ôfbylding",
+    settings_bg_reset: "Standert weromsette",
+    settings_bg_preview: "Oanpaste eftergrûnfoarbyld",
+    settings_bg_none: "Gjin oanpaste eftergrûn is ynsteld",
+    settings_bg_invalid: "Net-stipe ôfbylding. Brûk PNG, JPEG of WebP.",
+    settings_bg_too_large: "Ofbylding is te grut. Besykje in lytser bestân.",
+    settings_bg_saved: "Oanpaste eftergrûn tapast",
+    settings_bg_reset_done: "Standert eftergrûn weromset",
+    aria_settings_bg_upload: "Kies in oanpaste eftergrûnôfbylding"
 });

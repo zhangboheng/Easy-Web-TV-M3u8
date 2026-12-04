@@ -446,5 +446,17 @@ registerLocale("xh", {
     music_discover_short: "Chwetheza okungenani amagama ama-2 ukuze uphendle.",
     music_discover_found: "Ifunyenwe {n} iipodcasts",
     music_scope_local: "Iipodcasts zam",
-    music_scope_online: "Fumana"
+    music_scope_online: "Fumana",
+    music_import_toggle: "Yongeza iipodcasts",
+    settings_bg_label: "Imvelaphi eSiko",
+    settings_bg_desc: "Layisha umfanekiso wendawo ukuze ubuyisele indawo yangasemva yesiza. Umfanekiso uhlala kwesi sixhobo.",
+    settings_bg_upload: "Khetha uMfanekiso",
+    settings_bg_reset: "Buyisela Okuhlala kukho",
+    settings_bg_preview: "Isiko lokujonga ngasemva",
+    settings_bg_none: "Akukho mvelaphi yesiko isekiweyo",
+    settings_bg_invalid: "Umfanekiso ongaxhaswayo. Sebenzisa iPNG, iJPEG okanye iWebP.",
+    settings_bg_too_large: "Umfanekiso mkhulu kakhulu. Zama ifayile encinci.",
+    settings_bg_saved: "Imvelaphi emiselweyo isetyenzisiwe",
+    settings_bg_reset_done: "Ukungasemva okumiselweyo kubuyiselwe",
+    aria_settings_bg_upload: "Khetha umfanekiso ongasemva owenziweyo"
 });

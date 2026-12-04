@@ -25,7 +25,7 @@
         }
         
         body {
-            background-image: url("../images/bg.jpg");
+            background-image: var(--ewtv-background-image, url("../images/bg.jpg"));
             background-size: cover;
             background-attachment: fixed;
             min-height: 100vh;
@@ -775,6 +775,7 @@
         }
     </style>
     <link rel="stylesheet" href="../css/player-shell.css" />
+    <script src="../js/background-manager.js"></script>
 </head>
 
 <body>

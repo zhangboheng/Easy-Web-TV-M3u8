@@ -446,5 +446,17 @@ registerLocale("tr", {
     music_discover_short: "Aramak için en az 2 karakter yazın.",
     music_discover_found: "{n} podcast bulundu",
     music_scope_local: "Podcast'lerim",
-    music_scope_online: "Keşfetmek"
+    music_scope_online: "Keşfetmek",
+    music_import_toggle: "Podcast ekleyin",
+    settings_bg_label: "Özel Arka Plan",
+    settings_bg_desc: "Site arka planını değiştirmek için yerel bir resim yükleyin. Görüntü bu cihazda kalır.",
+    settings_bg_upload: "Resim Seç",
+    settings_bg_reset: "Varsayılanı Geri Yükle",
+    settings_bg_preview: "Özel arka plan önizlemesi",
+    settings_bg_none: "Özel arka plan ayarlanmadı",
+    settings_bg_invalid: "Desteklenmeyen resim. PNG, JPEG veya WebP kullanın.",
+    settings_bg_too_large: "Resim çok büyük. Daha küçük bir dosya deneyin.",
+    settings_bg_saved: "Özel arka plan uygulandı",
+    settings_bg_reset_done: "Varsayılan arka plan geri yüklendi",
+    aria_settings_bg_upload: "Özel bir arka plan resmi seçin"
 });

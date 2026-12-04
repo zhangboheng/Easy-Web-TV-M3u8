@@ -448,5 +448,17 @@ registerLocale("fr", {
     music_discover_short: "Tapez au moins 2 caractères pour effectuer la recherche.",
     music_discover_found: "{n} podcasts trouvés",
     music_scope_local: "Mes podcasts",
-    music_scope_online: "Découvrir"
+    music_scope_online: "Découvrir",
+    music_import_toggle: "Ajouter des podcasts",
+    settings_bg_label: "Arrière-plan personnalisé",
+    settings_bg_desc: "Téléchargez une image locale pour remplacer l'arrière-plan du site. L'image reste sur cet appareil.",
+    settings_bg_upload: "Choisir une image",
+    settings_bg_reset: "Restaurer les valeurs par défaut",
+    settings_bg_preview: "Aperçu d'arrière-plan personnalisé",
+    settings_bg_none: "Aucun arrière-plan personnalisé n'est défini",
+    settings_bg_invalid: "Image non prise en charge. Utilisez PNG, JPEG ou WebP.",
+    settings_bg_too_large: "L'image est trop grande. Essayez un fichier plus petit.",
+    settings_bg_saved: "Arrière-plan personnalisé appliqué",
+    settings_bg_reset_done: "Arrière-plan par défaut restauré",
+    aria_settings_bg_upload: "Choisissez une image d'arrière-plan personnalisée"
 });

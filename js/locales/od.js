@@ -446,5 +446,17 @@ registerLocale("od", {
     music_discover_short: "ସନ୍ଧାନ କରିବାକୁ ଅତିକମରେ 2 ଅକ୍ଷର ଟାଇପ୍ କରନ୍ତୁ |",
     music_discover_found: "{n} ପୋଡକାଷ୍ଟ ମିଳିଲା",
     music_scope_local: "ମୋର ପୋଡ଼କାଷ୍ଟ",
-    music_scope_online: "ଆବିଷ୍କାର କରନ୍ତୁ"
+    music_scope_online: "ଆବିଷ୍କାର କରନ୍ତୁ",
+    music_import_toggle: "ପୋଡକାଷ୍ଟ ଯୋଡନ୍ତୁ",
+    settings_bg_label: "କଷ୍ଟମ୍ ପୃଷ୍ଠଭୂମି",
+    settings_bg_desc: "ସାଇଟ୍ ପୃଷ୍ଠଭୂମି ବଦଳାଇବା ପାଇଁ ଏକ ସ୍ଥାନୀୟ ପ୍ରତିଛବି ଅପଲୋଡ୍ କରନ୍ତୁ | ପ୍ରତିଛବି ଏହି ଡିଭାଇସରେ ରହିଥାଏ |",
+    settings_bg_upload: "ପ୍ରତିଛବି ବାଛନ୍ତୁ",
+    settings_bg_reset: "ଡିଫଲ୍ଟ ପୁନରୁଦ୍ଧାର କରନ୍ତୁ",
+    settings_bg_preview: "କଷ୍ଟମ୍ ପୃଷ୍ଠଭୂମି ପୂର୍ବାବଲୋକନ",
+    settings_bg_none: "କୌଣସି କଷ୍ଟମ୍ ପୃଷ୍ଠଭୂମି ସେଟ୍ ହୋଇନାହିଁ",
+    settings_bg_invalid: "ଅସମର୍ଥିତ ପ୍ରତିଛବି | PNG, JPEG କିମ୍ବା WebP ବ୍ୟବହାର କରନ୍ତୁ",
+    settings_bg_too_large: "ପ୍ରତିଛବି ବହୁତ ବଡ | ଏକ ଛୋଟ ଫାଇଲ୍ ଚେଷ୍ଟା କରନ୍ତୁ",
+    settings_bg_saved: "କଷ୍ଟମ୍ ପୃଷ୍ଠଭୂମି ପ୍ରୟୋଗ ହୋଇଛି",
+    settings_bg_reset_done: "ଡିଫଲ୍ଟ ପୃଷ୍ଠଭୂମି ପୁନଃସ୍ଥାପିତ ହୋଇଛି",
+    aria_settings_bg_upload: "ଏକ କଷ୍ଟମ୍ ପୃଷ୍ଠଭୂମି ପ୍ରତିଛବି ବାଛନ୍ତୁ"
 });

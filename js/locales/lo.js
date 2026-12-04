@@ -446,5 +446,17 @@ registerLocale("lo", {
     music_discover_short: "ພິມຢ່າງໜ້ອຍ 2 ຕົວອັກສອນເພື່ອຊອກຫາ.",
     music_discover_found: "ພົບ {n} ພອດແຄສ",
     music_scope_local: "ພອດແຄສຂອງຂ້ອຍ",
-    music_scope_online: "ຄົ້ນພົບ"
+    music_scope_online: "ຄົ້ນພົບ",
+    music_import_toggle: "ເພີ່ມພອດແຄສ",
+    settings_bg_label: "ພື້ນຫຼັງແບບກຳນົດເອງ",
+    settings_bg_desc: "ອັບໂຫຼດຮູບພາບທ້ອງຖິ່ນເພື່ອປ່ຽນພື້ນຫຼັງຂອງເວັບໄຊ. ຮູບພາບຍັງຄົງຢູ່ໃນອຸປະກອນນີ້.",
+    settings_bg_upload: "ເລືອກຮູບພາບ",
+    settings_bg_reset: "ຟື້ນຟູຄ່າເລີ່ມຕົ້ນ",
+    settings_bg_preview: "ຕົວຢ່າງພື້ນຫຼັງແບບກຳນົດເອງ",
+    settings_bg_none: "ບໍ່ໄດ້ຕັ້ງພື້ນຫຼັງແບບກຳນົດເອງ",
+    settings_bg_invalid: "ບໍ່ຮອງຮັບຮູບພາບ. ໃຊ້ PNG, JPEG ຫຼື WebP.",
+    settings_bg_too_large: "ຮູບພາບໃຫຍ່ເກີນໄປ. ລອງໄຟລ໌ນ້ອຍກວ່າ.",
+    settings_bg_saved: "ນຳໃຊ້ພື້ນຫຼັງແບບກຳນົດເອງ",
+    settings_bg_reset_done: "ຟື້ນຟູພື້ນຫຼັງເລີ່ມຕົ້ນແລ້ວ",
+    aria_settings_bg_upload: "ເລືອກຮູບພື້ນຫຼັງແບບກຳນົດເອງ"
 });

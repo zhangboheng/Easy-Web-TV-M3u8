@@ -446,5 +446,17 @@ registerLocale("ar", {
     music_discover_short: "اكتب حرفين على الأقل للبحث.",
     music_discover_found: "تم العثور على {n} من ملفات البودكاست",
     music_scope_local: "المدونات الصوتية الخاصة بي",
-    music_scope_online: "اكتشف"
+    music_scope_online: "اكتشف",
+    music_import_toggle: "إضافة بودكاست",
+    settings_bg_label: "خلفية مخصصة",
+    settings_bg_desc: "قم بتحميل صورة محلية لتحل محل خلفية الموقع. تبقى الصورة على هذا الجهاز.",
+    settings_bg_upload: "اختر الصورة",
+    settings_bg_reset: "استعادة الافتراضي",
+    settings_bg_preview: "معاينة الخلفية المخصصة",
+    settings_bg_none: "لم يتم تعيين خلفية مخصصة",
+    settings_bg_invalid: "صورة غير مدعومة. استخدم PNG أو JPEG أو WebP.",
+    settings_bg_too_large: "الصورة كبيرة جدًا. جرب ملفًا أصغر.",
+    settings_bg_saved: "تم تطبيق الخلفية المخصصة",
+    settings_bg_reset_done: "تمت استعادة الخلفية الافتراضية",
+    aria_settings_bg_upload: "اختر صورة خلفية مخصصة"
 });

@@ -446,5 +446,17 @@ registerLocale("hi", {
     music_discover_short: "खोजने के लिए कम से कम 2 अक्षर टाइप करें।",
     music_discover_found: "{n} पॉडकास्ट मिला",
     music_scope_local: "मेरे पॉडकास्ट",
-    music_scope_online: "खोजें"
+    music_scope_online: "खोजें",
+    music_import_toggle: "पॉडकास्ट जोड़ें",
+    settings_bg_label: "कस्टम पृष्ठभूमि",
+    settings_bg_desc: "साइट पृष्ठभूमि को बदलने के लिए एक स्थानीय छवि अपलोड करें। छवि इस उपकरण पर रहती है.",
+    settings_bg_upload: "छवि चुनें",
+    settings_bg_reset: "डिफ़ॉल्ट पुनर्स्थापित करें",
+    settings_bg_preview: "कस्टम पृष्ठभूमि पूर्वावलोकन",
+    settings_bg_none: "कोई कस्टम पृष्ठभूमि सेट नहीं है",
+    settings_bg_invalid: "असमर्थित छवि. पीएनजी, जेपीईजी या वेबपी का प्रयोग करें।",
+    settings_bg_too_large: "छवि बहुत बड़ी है. छोटी फ़ाइल आज़माएँ.",
+    settings_bg_saved: "कस्टम पृष्ठभूमि लागू की गई",
+    settings_bg_reset_done: "डिफ़ॉल्ट पृष्ठभूमि पुनर्स्थापित की गई",
+    aria_settings_bg_upload: "एक कस्टम पृष्ठभूमि छवि चुनें"
 });

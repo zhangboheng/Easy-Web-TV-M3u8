@@ -446,5 +446,17 @@ registerLocale("sd", {
     music_discover_short: "ڳولهڻ لاءِ گهٽ ۾ گهٽ 2 اکر ٽائپ ڪريو.",
     music_discover_found: "مليو {n} پوڊ ڪاسٽ",
     music_scope_local: "منهنجا پوڊ ڪاسٽ",
-    music_scope_online: "دريافت ڪرڻ"
+    music_scope_online: "دريافت ڪرڻ",
+    music_import_toggle: "پوڊ ڪاسٽ شامل ڪريو",
+    settings_bg_label: "ڪسٽم پس منظر",
+    settings_bg_desc: "Upload a local image to replace the site background. تصوير هن ڊوائيس تي رهي ٿي.",
+    settings_bg_upload: "تصوير چونڊيو",
+    settings_bg_reset: "ڊفالٽ بحال ڪريو",
+    settings_bg_preview: "ڪسٽم پس منظر جو ڏيک",
+    settings_bg_none: "ڪابه ڪسٽم پس منظر مقرر نه آهي",
+    settings_bg_invalid: "اڻ سڌريل تصوير. PNG، JPEG يا WebP استعمال ڪريو.",
+    settings_bg_too_large: "تصوير تمام وڏي آهي. ڪوشش ڪريو ننڍڙي فائل.",
+    settings_bg_saved: "ڪسٽم پس منظر لاڳو ڪيو ويو",
+    settings_bg_reset_done: "ڊفالٽ پس منظر بحال ٿيو",
+    aria_settings_bg_upload: "ھڪڙو پس منظر واري تصوير چونڊيو"
 });

@@ -448,5 +448,17 @@ registerLocale("ru", {
     music_discover_short: "Введите не менее 2 символов для поиска.",
     music_discover_found: "Найдено {n} подкастов",
     music_scope_local: "Мои подкасты",
-    music_scope_online: "Обнаружить"
+    music_scope_online: "Обнаружить",
+    music_import_toggle: "Добавить подкасты",
+    settings_bg_label: "Пользовательский фон",
+    settings_bg_desc: "Загрузите локальное изображение, чтобы заменить фон сайта. Изображение останется на этом устройстве.",
+    settings_bg_upload: "Выберите изображение",
+    settings_bg_reset: "Восстановить настройки по умолчанию",
+    settings_bg_preview: "Предварительный просмотр пользовательского фона",
+    settings_bg_none: "Пользовательский фон не установлен",
+    settings_bg_invalid: "Неподдерживаемое изображение. Используйте PNG, JPEG или WebP.",
+    settings_bg_too_large: "Изображение слишком велико. Попробуйте файл меньшего размера.",
+    settings_bg_saved: "Применен собственный фон",
+    settings_bg_reset_done: "Фон по умолчанию восстановлен.",
+    aria_settings_bg_upload: "Выберите собственное фоновое изображение"
 });

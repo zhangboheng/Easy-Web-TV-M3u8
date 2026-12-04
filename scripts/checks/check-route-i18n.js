@@ -174,6 +174,21 @@ check(discoveryJs.includes('itunes.apple.com/search') && discoveryJs.includes('f
 check(read('js/apiproxy.js').includes("'itunes.apple.com'"),
     'js/apiproxy.js must allow direct CORS fetch for itunes.apple.com');
 
+// Podcast import panel: a translated toolbar toggle reveals/collapses the
+// inline panel, and the mobile breakpoint must remove the desktop min-width
+// that previously pushed the header past the right edge on 320px screens.
+check(musicHtml.includes('id="podcastImportToggle"') &&
+    musicHtml.includes('data-i18n-title="music_import_toggle"') &&
+    musicHtml.includes('aria-controls="podcastImportArea"') &&
+    musicHtml.includes('id="podcastImportArea"') &&
+    musicHtml.indexOf('id="podcastImportToggle"') > musicHtml.indexOf('id="podcastSearchBox"') &&
+    musicHtml.indexOf('id="podcastImportToggle"') < musicHtml.indexOf('id="musicSearchBox"') &&
+    musicJs.includes('setPodcastImportOpen('),
+    'music/podcast UI must expose a translated toolbar toggle for the import area');
+check(/\.podcast-import-area\.is-collapsed\s*\{\s*display:\s*none;\s*\}/.test(musicHtml) &&
+    /@media screen and \(max-width:\s*768px\)[\s\S]*?\.header-right\s*\{[^}]*min-width:\s*0/.test(musicHtml),
+    'music/podcast UI must collapse the import area and reset header-right min-width on mobile');
+
 // Catalogue playback shells must use the same shared dictionary. Check each
 // page loads translations.js -> translator.js -> player-i18n.js and that every
 // data-i18n key it uses exists in the shared dictionary/alias table.

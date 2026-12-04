@@ -446,5 +446,17 @@ registerLocale("be", {
     music_discover_short: "Увядзіце мінімум 2 сімвалы для пошуку.",
     music_discover_found: "Знойдзена {n} падкастаў",
     music_scope_local: "Мае падкасты",
-    music_scope_online: "Выявіць"
+    music_scope_online: "Выявіць",
+    music_import_toggle: "Дадаць падкасты",
+    settings_bg_label: "Нестандартны фон",
+    settings_bg_desc: "Загрузіце лакальную выяву, каб замяніць фон сайта. Выява застаецца на гэтай прыладзе.",
+    settings_bg_upload: "Выберыце малюнак",
+    settings_bg_reset: "Аднавіць стандартныя",
+    settings_bg_preview: "Карыстальніцкі папярэдні прагляд фону",
+    settings_bg_none: "Карыстальніцкі фон не ўстаноўлены",
+    settings_bg_invalid: "Відарыс не падтрымліваецца. Выкарыстоўвайце PNG, JPEG або WebP.",
+    settings_bg_too_large: "Відарыс занадта вялікі. Паспрабуйце меншы файл.",
+    settings_bg_saved: "Ужыты карыстальніцкі фон",
+    settings_bg_reset_done: "Стандартны фон адноўлены",
+    aria_settings_bg_upload: "Выберыце ўласны фонавы малюнак"
 });

@@ -446,5 +446,17 @@ registerLocale("kn", {
     music_discover_short: "ಹುಡುಕಲು ಕನಿಷ್ಠ 2 ಅಕ್ಷರಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ.",
     music_discover_found: "{n} ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳು ಕಂಡುಬಂದಿವೆ",
     music_scope_local: "ನನ್ನ ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳು",
-    music_scope_online: "ಅನ್ವೇಷಿಸಿ"
+    music_scope_online: "ಅನ್ವೇಷಿಸಿ",
+    music_import_toggle: "ಪಾಡ್‌ಕಾಸ್ಟ್‌ಗಳನ್ನು ಸೇರಿಸಿ",
+    settings_bg_label: "ಕಸ್ಟಮ್ ಹಿನ್ನೆಲೆ",
+    settings_bg_desc: "ಸೈಟ್ ಹಿನ್ನೆಲೆಯನ್ನು ಬದಲಾಯಿಸಲು ಸ್ಥಳೀಯ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ. ಚಿತ್ರವು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.",
+    settings_bg_upload: "ಚಿತ್ರವನ್ನು ಆರಿಸಿ",
+    settings_bg_reset: "ಡೀಫಾಲ್ಟ್ ಅನ್ನು ಮರುಸ್ಥಾಪಿಸಿ",
+    settings_bg_preview: "ಕಸ್ಟಮ್ ಹಿನ್ನೆಲೆ ಪೂರ್ವವೀಕ್ಷಣೆ",
+    settings_bg_none: "ಯಾವುದೇ ಕಸ್ಟಮ್ ಹಿನ್ನೆಲೆ ಹೊಂದಿಸಲಾಗಿಲ್ಲ",
+    settings_bg_invalid: "ಬೆಂಬಲವಿಲ್ಲದ ಚಿತ್ರ. PNG, JPEG ಅಥವಾ WebP ಬಳಸಿ.",
+    settings_bg_too_large: "ಚಿತ್ರ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ. ಚಿಕ್ಕ ಫೈಲ್ ಅನ್ನು ಪ್ರಯತ್ನಿಸಿ.",
+    settings_bg_saved: "ಕಸ್ಟಮ್ ಹಿನ್ನೆಲೆ ಅನ್ವಯಿಸಲಾಗಿದೆ",
+    settings_bg_reset_done: "ಡೀಫಾಲ್ಟ್ ಹಿನ್ನೆಲೆ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ",
+    aria_settings_bg_upload: "ಕಸ್ಟಮ್ ಹಿನ್ನೆಲೆ ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
 });

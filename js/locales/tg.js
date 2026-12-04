@@ -446,5 +446,17 @@ registerLocale("tg", {
     music_discover_short: "Барои ҷустуҷӯ ҳадди аққал 2 аломатро нависед.",
     music_discover_found: "{n} подкаст ёфт шуд",
     music_scope_local: "Подкастҳои ман",
-    music_scope_online: "Кашф"
+    music_scope_online: "Кашф",
+    music_import_toggle: "Подкастҳо илова кунед",
+    settings_bg_label: "Заминаи фармоишӣ",
+    settings_bg_desc: "Барои иваз кардани заминаи сайт тасвири маҳаллиро бор кунед. Тасвир дар ин дастгоҳ боқӣ мемонад.",
+    settings_bg_upload: "Тасвирро интихоб кунед",
+    settings_bg_reset: "Барқарорсозии пешфарз",
+    settings_bg_preview: "Пешнамоиши пасзаминаи фармоишӣ",
+    settings_bg_none: "Ягон заминаи фармоишӣ муқаррар карда нашудааст",
+    settings_bg_invalid: "Тасвири дастгирӣнашаванда. PNG, JPEG ё WebP-ро истифода баред.",
+    settings_bg_too_large: "Тасвир хеле калон аст. Файли хурдтарро санҷед.",
+    settings_bg_saved: "Заминаи фармоишӣ татбиқ карда мешавад",
+    settings_bg_reset_done: "Заминаи пешфарз барқарор карда шуд",
+    aria_settings_bg_upload: "Тасвири пасзаминаи фармоиширо интихоб кунед"
 });

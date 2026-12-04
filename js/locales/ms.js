@@ -446,5 +446,17 @@ registerLocale("ms", {
     music_discover_short: "Taip sekurang-kurangnya 2 aksara untuk dicari.",
     music_discover_found: "Menemui {n} podcast",
     music_scope_local: "Podcast saya",
-    music_scope_online: "Menemui"
+    music_scope_online: "Menemui",
+    music_import_toggle: "Tambah podcast",
+    settings_bg_label: "Latar Belakang Tersuai",
+    settings_bg_desc: "Muat naik imej setempat untuk menggantikan latar belakang tapak. Imej kekal pada peranti ini.",
+    settings_bg_upload: "Pilih Imej",
+    settings_bg_reset: "Pulihkan Lalai",
+    settings_bg_preview: "Pratonton latar belakang tersuai",
+    settings_bg_none: "Tiada latar belakang tersuai ditetapkan",
+    settings_bg_invalid: "Imej tidak disokong. Gunakan PNG, JPEG atau WebP.",
+    settings_bg_too_large: "Imej terlalu besar. Cuba fail yang lebih kecil.",
+    settings_bg_saved: "Latar belakang tersuai digunakan",
+    settings_bg_reset_done: "Latar belakang lalai dipulihkan",
+    aria_settings_bg_upload: "Pilih imej latar belakang tersuai"
 });

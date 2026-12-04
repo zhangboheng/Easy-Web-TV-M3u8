@@ -446,5 +446,17 @@ registerLocale("lt", {
     music_discover_short: "Norėdami ieškoti, įveskite bent 2 simbolius.",
     music_discover_found: "Rasta {n} tinklalaidės",
     music_scope_local: "Mano podcast'ai",
-    music_scope_online: "Atrasti"
+    music_scope_online: "Atrasti",
+    music_import_toggle: "Pridėti podcast'us",
+    settings_bg_label: "Pasirinktinis fonas",
+    settings_bg_desc: "Įkelkite vietinį vaizdą, kad pakeistumėte svetainės foną. Vaizdas lieka šiame įrenginyje.",
+    settings_bg_upload: "Pasirinkite Vaizdas",
+    settings_bg_reset: "Atkurti numatytuosius nustatymus",
+    settings_bg_preview: "Pasirinktinė fono peržiūra",
+    settings_bg_none: "Nenustatytas joks tinkintas fonas",
+    settings_bg_invalid: "Nepalaikomas vaizdas. Naudokite PNG, JPEG arba WebP.",
+    settings_bg_too_large: "Vaizdas per didelis. Išbandykite mažesnį failą.",
+    settings_bg_saved: "Pritaikytas tinkintas fonas",
+    settings_bg_reset_done: "Atkurtas numatytasis fonas",
+    aria_settings_bg_upload: "Pasirinkite tinkintą fono vaizdą"
 });

@@ -446,5 +446,17 @@ registerLocale("yi", {
     music_discover_short: "טיפּ בייַ מינדסטער 2 אותיות צו זוכן.",
     music_discover_found: "געפונען {n} פּאָדקאַסץ",
     music_scope_local: "מיין פּאָדקאַסץ",
-    music_scope_online: "אַנטדעקן"
+    music_scope_online: "אַנטדעקן",
+    music_import_toggle: "לייגן פּאָדקאַסץ",
+    settings_bg_label: "מנהג הינטערגרונט",
+    settings_bg_desc: "ופּלאָאַד אַ היגע בילד צו פאַרבייַטן די פּלאַץ הינטערגרונט. די בילד סטייז אויף דעם מיטל.",
+    settings_bg_upload: "קלייַבן בילד",
+    settings_bg_reset: "ומקערן דיפאָלט",
+    settings_bg_preview: "מנהג הינטערגרונט פאָרויסיקע ווייַזונג",
+    settings_bg_none: "קיין מנהג הינטערגרונט איז באַשטימט",
+    settings_bg_invalid: "ניט געשטיצט בילד. ניצן PNG, JPEG אָדער WebP.",
+    settings_bg_too_large: "בילד איז צו גרויס. פּרוּווט אַ קלענערער טעקע.",
+    settings_bg_saved: "מנהג הינטערגרונט איז געווענדט",
+    settings_bg_reset_done: "פעליקייַט הינטערגרונט געזונט",
+    aria_settings_bg_upload: "קלייַבן אַ מנהג הינטערגרונט בילד"
 });

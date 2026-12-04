@@ -446,5 +446,17 @@ registerLocale("ro", {
     music_discover_short: "Introduceți cel puțin 2 caractere pentru a căuta.",
     music_discover_found: "S-au găsit {n} podcasturi",
     music_scope_local: "Podcasturile mele",
-    music_scope_online: "Descoperi"
+    music_scope_online: "Descoperi",
+    music_import_toggle: "Adăugați podcasturi",
+    settings_bg_label: "Fundal personalizat",
+    settings_bg_desc: "Încărcați o imagine locală pentru a înlocui fundalul site-ului. Imaginea rămâne pe acest dispozitiv.",
+    settings_bg_upload: "Alegeți Imagine",
+    settings_bg_reset: "Restabiliți valoarea implicită",
+    settings_bg_preview: "Previzualizare de fundal personalizată",
+    settings_bg_none: "Nu este setat niciun fundal personalizat",
+    settings_bg_invalid: "Imagine neacceptată. Utilizați PNG, JPEG sau WebP.",
+    settings_bg_too_large: "Imaginea este prea mare. Încercați un fișier mai mic.",
+    settings_bg_saved: "Fundal personalizat aplicat",
+    settings_bg_reset_done: "Fundalul implicit a fost restaurat",
+    aria_settings_bg_upload: "Alegeți o imagine de fundal personalizată"
 });

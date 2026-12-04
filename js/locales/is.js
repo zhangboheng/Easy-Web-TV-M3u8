@@ -446,5 +446,17 @@ registerLocale("is", {
     music_discover_short: "Sláðu inn að minnsta kosti 2 stafi til að leita.",
     music_discover_found: "Fann {n} hlaðvarp",
     music_scope_local: "Podcastin mín",
-    music_scope_online: "Uppgötva"
+    music_scope_online: "Uppgötva",
+    music_import_toggle: "Bæta við hlaðvörpum",
+    settings_bg_label: "Sérsniðinn bakgrunnur",
+    settings_bg_desc: "Hladdu upp staðbundinni mynd til að skipta um bakgrunn síðunnar. Myndin verður áfram á þessu tæki.",
+    settings_bg_upload: "Veldu mynd",
+    settings_bg_reset: "Endurheimta sjálfgefið",
+    settings_bg_preview: "Sérsniðin bakgrunnssýn",
+    settings_bg_none: "Enginn sérsniðinn bakgrunnur er stilltur",
+    settings_bg_invalid: "Óstudd mynd. Notaðu PNG, JPEG eða WebP.",
+    settings_bg_too_large: "Myndin er of stór. Prófaðu minni skrá.",
+    settings_bg_saved: "Sérsniðinn bakgrunnur notaður",
+    settings_bg_reset_done: "Sjálfgefinn bakgrunnur endurheimtur",
+    aria_settings_bg_upload: "Veldu sérsniðna bakgrunnsmynd"
 });

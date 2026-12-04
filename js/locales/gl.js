@@ -446,5 +446,17 @@ registerLocale("gl", {
     music_discover_short: "Escribe polo menos 2 caracteres para buscar.",
     music_discover_found: "Atopáronse {n} podcasts",
     music_scope_local: "Meus podcasts",
-    music_scope_online: "Descubrir"
+    music_scope_online: "Descubrir",
+    music_import_toggle: "Engadir podcasts",
+    settings_bg_label: "Fondo personalizado",
+    settings_bg_desc: "Carga unha imaxe local para substituír o fondo do sitio. A imaxe permanece neste dispositivo.",
+    settings_bg_upload: "Escolla Imaxe",
+    settings_bg_reset: "Restaurar predeterminado",
+    settings_bg_preview: "Vista previa de fondo personalizada",
+    settings_bg_none: "Non se estableceu ningún fondo personalizado",
+    settings_bg_invalid: "Imaxe non compatible. Use PNG, JPEG ou WebP.",
+    settings_bg_too_large: "A imaxe é demasiado grande. Proba cun ficheiro máis pequeno.",
+    settings_bg_saved: "Aplicouse un fondo personalizado",
+    settings_bg_reset_done: "Restourouse o fondo predeterminado",
+    aria_settings_bg_upload: "Escolla unha imaxe de fondo personalizada"
 });

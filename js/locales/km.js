@@ -446,5 +446,17 @@ registerLocale("km", {
     music_discover_short: "វាយយ៉ាងហោចណាស់ 2 តួអក្សរដើម្បីស្វែងរក។",
     music_discover_found: "បានរកឃើញ {n} ផតខាស",
     music_scope_local: "ផតខាសរបស់ខ្ញុំ",
-    music_scope_online: "រកឃើញ"
+    music_scope_online: "រកឃើញ",
+    music_import_toggle: "បន្ថែមផតខាស់",
+    settings_bg_label: "ផ្ទៃខាងក្រោយផ្ទាល់ខ្លួន",
+    settings_bg_desc: "បង្ហោះរូបភាពក្នុងតំបន់ដើម្បីជំនួសផ្ទៃខាងក្រោយគេហទំព័រ។ រូបភាពនៅតែមាននៅលើឧបករណ៍នេះ។",
+    settings_bg_upload: "ជ្រើសរើសរូបភាព",
+    settings_bg_reset: "ស្តារលំនាំដើម",
+    settings_bg_preview: "ការមើលផ្ទៃខាងក្រោយផ្ទាល់ខ្លួន",
+    settings_bg_none: "មិនមានផ្ទៃខាងក្រោយផ្ទាល់ខ្លួនត្រូវបានកំណត់ទេ។",
+    settings_bg_invalid: "រូបភាពដែលមិនគាំទ្រ។ ប្រើ PNG, JPEG ឬ WebP ។",
+    settings_bg_too_large: "រូបភាពធំពេក។ សាកល្បងឯកសារតូចជាងនេះ។",
+    settings_bg_saved: "បានអនុវត្តផ្ទៃខាងក្រោយផ្ទាល់ខ្លួន",
+    settings_bg_reset_done: "បានស្ដារផ្ទៃខាងក្រោយលំនាំដើម",
+    aria_settings_bg_upload: "ជ្រើសរើសរូបភាពផ្ទៃខាងក្រោយផ្ទាល់ខ្លួន"
 });

@@ -446,5 +446,17 @@ registerLocale("ml", {
     music_discover_short: "2 അക്ഷരങ്ങളെങ്കിലും നൽകുക",
     music_discover_found: "{n} എണ്ണം കണ്ടെത്തി",
     music_scope_local: "എൻ്റെ പോഡ്‌കാസ്റ്റുകൾ",
-    music_scope_online: "കണ്ടെത്തുക"
+    music_scope_online: "കണ്ടെത്തുക",
+    music_import_toggle: "പോഡ്കാസ്റ്റുകൾ ചേർക്കുക",
+    settings_bg_label: "ഇഷ്ടാനുസൃത പശ്ചാത്തലം",
+    settings_bg_desc: "സൈറ്റ് പശ്ചാത്തലം മാറ്റിസ്ഥാപിക്കുന്നതിന് ഒരു പ്രാദേശിക ചിത്രം അപ്‌ലോഡ് ചെയ്യുക. ചിത്രം ഈ ഉപകരണത്തിൽ നിലനിൽക്കും.",
+    settings_bg_upload: "ചിത്രം തിരഞ്ഞെടുക്കുക",
+    settings_bg_reset: "സ്ഥിരസ്ഥിതി പുനഃസ്ഥാപിക്കുക",
+    settings_bg_preview: "ഇഷ്‌ടാനുസൃത പശ്ചാത്തല പ്രിവ്യൂ",
+    settings_bg_none: "ഇഷ്‌ടാനുസൃത പശ്ചാത്തലമൊന്നും സജ്ജീകരിച്ചിട്ടില്ല",
+    settings_bg_invalid: "പിന്തുണയ്‌ക്കാത്ത ചിത്രം. PNG, JPEG അല്ലെങ്കിൽ WebP ഉപയോഗിക്കുക.",
+    settings_bg_too_large: "ചിത്രം വളരെ വലുതാണ്. ഒരു ചെറിയ ഫയൽ പരീക്ഷിക്കുക.",
+    settings_bg_saved: "ഇഷ്‌ടാനുസൃത പശ്ചാത്തലം പ്രയോഗിച്ചു",
+    settings_bg_reset_done: "സ്ഥിരസ്ഥിതി പശ്ചാത്തലം പുനഃസ്ഥാപിച്ചു",
+    aria_settings_bg_upload: "ഒരു ഇഷ്‌ടാനുസൃത പശ്ചാത്തല ചിത്രം തിരഞ്ഞെടുക്കുക"
 });

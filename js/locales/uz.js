@@ -446,5 +446,17 @@ registerLocale("uz", {
     music_discover_short: "Qidirish uchun kamida 2 ta belgi kiriting.",
     music_discover_found: "{n} ta podkast topildi",
     music_scope_local: "Mening podkastlarim",
-    music_scope_online: "Kashf qilish"
+    music_scope_online: "Kashf qilish",
+    music_import_toggle: "Podkastlarni qo'shing",
+    settings_bg_label: "Maxsus fon",
+    settings_bg_desc: "Sayt fonini almashtirish uchun mahalliy rasmni yuklang. Rasm ushbu qurilmada qoladi.",
+    settings_bg_upload: "Rasmni tanlang",
+    settings_bg_reset: "Standartni tiklash",
+    settings_bg_preview: "Maxsus fonni oldindan ko'rish",
+    settings_bg_none: "Hech qanday maxsus fon o'rnatilmagan",
+    settings_bg_invalid: "Qo'llab-quvvatlanmaydigan rasm. PNG, JPEG yoki WebP dan foydalaning.",
+    settings_bg_too_large: "Rasm juda katta. Kichikroq faylni sinab ko'ring.",
+    settings_bg_saved: "Maxsus fon qoʻllanildi",
+    settings_bg_reset_done: "Standart fon tiklandi",
+    aria_settings_bg_upload: "Maxsus fon rasmini tanlang"
 });

@@ -446,5 +446,17 @@ registerLocale("ur", {
     music_discover_short: "تلاش کرنے کے لیے کم از کم 2 حروف ٹائپ کریں۔",
     music_discover_found: "{n} پوڈ کاسٹ ملے",
     music_scope_local: "میرے پوڈ کاسٹ",
-    music_scope_online: "دریافت"
+    music_scope_online: "دریافت",
+    music_import_toggle: "پوڈ کاسٹ شامل کریں",
+    settings_bg_label: "حسب ضرورت پس منظر",
+    settings_bg_desc: "سائٹ کے پس منظر کو تبدیل کرنے کے لیے ایک مقامی تصویر اپ لوڈ کریں۔ تصویر اس ڈیوائس پر رہتی ہے۔",
+    settings_bg_upload: "تصویر کا انتخاب کریں۔",
+    settings_bg_reset: "ڈیفالٹ بحال کریں۔",
+    settings_bg_preview: "حسب ضرورت پس منظر کا پیش نظارہ",
+    settings_bg_none: "کوئی حسب ضرورت پس منظر سیٹ نہیں ہے۔",
+    settings_bg_invalid: "غیر تعاون یافتہ تصویر۔ PNG، JPEG یا WebP استعمال کریں۔",
+    settings_bg_too_large: "تصویر بہت بڑی ہے۔ ایک چھوٹی فائل آزمائیں۔",
+    settings_bg_saved: "حسب ضرورت پس منظر لاگو کیا گیا۔",
+    settings_bg_reset_done: "پہلے سے طے شدہ پس منظر بحال ہو گیا۔",
+    aria_settings_bg_upload: "ایک حسب ضرورت پس منظر کی تصویر منتخب کریں۔"
 });

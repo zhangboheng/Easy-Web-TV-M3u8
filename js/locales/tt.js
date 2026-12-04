@@ -446,5 +446,17 @@ registerLocale("tt", {
     music_discover_short: "Эзләү өчен ким дигәндә 2 символ языгыз.",
     music_discover_found: "{n} подкастлары табылды",
     music_scope_local: "Минем подкастлар",
-    music_scope_online: "Ачу"
+    music_scope_online: "Ачу",
+    music_import_toggle: "Подкастлар өстәргә",
+    settings_bg_label: "Махсус фон",
+    settings_bg_desc: "Сайт фонын алыштыру өчен җирле рәсемне йөкләгез. Рәсем бу җайланмада кала.",
+    settings_bg_upload: "Рәсемне сайлагыз",
+    settings_bg_reset: "Килешү торгызу",
+    settings_bg_preview: "Махсус алдан карау",
+    settings_bg_none: "Гадәттәге фон куелмаган",
+    settings_bg_invalid: "Ярдәм ителмәгән рәсем. PNG, JPEG яки WebP кулланыгыз.",
+    settings_bg_too_large: "Рәсем бик зур. Кечкенә файлны карагыз.",
+    settings_bg_saved: "Махсус фон кулланыла",
+    settings_bg_reset_done: "Килешенгән фон торгызылды",
+    aria_settings_bg_upload: "Гадәттәге фон рәсемен сайлагыз"
 });

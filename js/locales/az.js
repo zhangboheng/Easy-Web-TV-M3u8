@@ -446,5 +446,17 @@ registerLocale("az", {
     music_discover_short: "Axtarmaq üçün ən azı 2 simvol yazın.",
     music_discover_found: "{n} podkast tapıldı",
     music_scope_local: "Podkastlarım",
-    music_scope_online: "Kəşf edin"
+    music_scope_online: "Kəşf edin",
+    music_import_toggle: "Podkastlar əlavə edin",
+    settings_bg_label: "Fərdi Fon",
+    settings_bg_desc: "Saytın fonunu əvəz etmək üçün yerli şəkil yükləyin. Şəkil bu cihazda qalır.",
+    settings_bg_upload: "Şəkil seçin",
+    settings_bg_reset: "Defoltu bərpa et",
+    settings_bg_preview: "Fərdi arxa plana baxış",
+    settings_bg_none: "Fərdi fon təyin edilməyib",
+    settings_bg_invalid: "Dəstəklənməyən şəkil. PNG, JPEG və ya WebP istifadə edin.",
+    settings_bg_too_large: "Şəkil çox böyükdür. Daha kiçik bir faylı sınayın.",
+    settings_bg_saved: "Fərdi fon tətbiq edildi",
+    settings_bg_reset_done: "Defolt fon bərpa edildi",
+    aria_settings_bg_upload: "Fərdi fon şəkli seçin"
 });

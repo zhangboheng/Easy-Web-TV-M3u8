@@ -448,5 +448,17 @@ registerLocale("de", {
     music_discover_short: "Geben Sie für die Suche mindestens 2 Zeichen ein.",
     music_discover_found: "{n} Podcasts gefunden",
     music_scope_local: "Meine Podcasts",
-    music_scope_online: "Entdecken"
+    music_scope_online: "Entdecken",
+    music_import_toggle: "Podcasts hinzufügen",
+    settings_bg_label: "Benutzerdefinierter Hintergrund",
+    settings_bg_desc: "Laden Sie ein lokales Bild hoch, um den Site-Hintergrund zu ersetzen. Das Bild bleibt auf diesem Gerät.",
+    settings_bg_upload: "Wählen Sie Bild",
+    settings_bg_reset: "Standard wiederherstellen",
+    settings_bg_preview: "Benutzerdefinierte Hintergrundvorschau",
+    settings_bg_none: "Es ist kein benutzerdefinierter Hintergrund festgelegt",
+    settings_bg_invalid: "Nicht unterstütztes Bild. Verwenden Sie PNG, JPEG oder WebP.",
+    settings_bg_too_large: "Bild ist zu groß. Versuchen Sie es mit einer kleineren Datei.",
+    settings_bg_saved: "Benutzerdefinierter Hintergrund angewendet",
+    settings_bg_reset_done: "Standardhintergrund wiederhergestellt",
+    aria_settings_bg_upload: "Wählen Sie ein benutzerdefiniertes Hintergrundbild"
 });

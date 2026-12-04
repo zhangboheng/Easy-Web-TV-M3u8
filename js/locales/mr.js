@@ -446,5 +446,17 @@ registerLocale("mr", {
     music_discover_short: "शोधण्यासाठी किमान 2 वर्ण टाइप करा.",
     music_discover_found: "{n} पॉडकास्ट सापडले",
     music_scope_local: "माझे पॉडकास्ट",
-    music_scope_online: "शोधा"
+    music_scope_online: "शोधा",
+    music_import_toggle: "पॉडकास्ट जोडा",
+    settings_bg_label: "सानुकूल पार्श्वभूमी",
+    settings_bg_desc: "साइट पार्श्वभूमी बदलण्यासाठी स्थानिक प्रतिमा अपलोड करा. प्रतिमा या डिव्हाइसवर राहते.",
+    settings_bg_upload: "प्रतिमा निवडा",
+    settings_bg_reset: "डीफॉल्ट पुनर्संचयित करा",
+    settings_bg_preview: "सानुकूल पार्श्वभूमी पूर्वावलोकन",
+    settings_bg_none: "कोणतीही सानुकूल पार्श्वभूमी सेट केलेली नाही",
+    settings_bg_invalid: "असमर्थित प्रतिमा. PNG, JPEG किंवा WebP वापरा.",
+    settings_bg_too_large: "प्रतिमा खूप मोठी आहे. एक लहान फाइल वापरून पहा.",
+    settings_bg_saved: "सानुकूल पार्श्वभूमी लागू",
+    settings_bg_reset_done: "डीफॉल्ट पार्श्वभूमी पुनर्संचयित",
+    aria_settings_bg_upload: "सानुकूल पार्श्वभूमी प्रतिमा निवडा"
 });

@@ -1091,6 +1091,29 @@ var games = [
         image: 'https://opengraph.githubassets.com/1/glauberm/a_trivia_game',
         url: '../routes/webgame.html?game=trivia'
     },
+    // 单页三国杀 (SGS): single-page Chinese card game hot-linked from the
+    // author's official GitHub Pages build. Code is MIT per README; card/hero
+    // art comes from GPL-3.0 QSanguosha assets and the 三国杀 trademark is not
+    // owned by the upstream project. Nothing is bundled here.
+    {
+        id: 233,
+        name: '单页三国杀 (SGS)',
+        platform: 'PC',
+        category: 'webgames',
+        image: 'https://opengraph.githubassets.com/1/dreampuf/sgs',
+        url: '../routes/webgame.html?game=sgs'
+    },
+    // PvZ Portable: clean-room PvZ GOTY engine (LGPL-3.0-or-later code, no
+    // PopCap/EA assets bundled). Official WASM build is hot-linked from the
+    // author's GitHub Pages; belongs with the other recomp engines.
+    {
+        id: 234,
+        name: 'PvZ Portable',
+        platform: 'PC',
+        category: 'recomp',
+        image: 'https://raw.githubusercontent.com/wszqkzqk/PvZ-Portable/main/icon-readme.png',
+        url: '../routes/webgame.html?game=pvzportable'
+    },
     // Tiny Virtual Console: MIT fantasy console editor with a sample-game
     // picker and live Lua canvas; uses the generic hot-link player.
     {

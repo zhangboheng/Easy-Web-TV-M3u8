@@ -446,5 +446,17 @@ registerLocale("gd", {
     music_discover_short: "Sgrìobh co-dhiù 2 charactaran airson an rannsachadh.",
     music_discover_found: "Lorg {n} podcasts",
     music_scope_local: "Na podcasts agam",
-    music_scope_online: "Faighinn a-mach"
+    music_scope_online: "Faighinn a-mach",
+    music_import_toggle: "Cuir podcasts ris",
+    settings_bg_label: "Cùl-fhiosrachadh Custom",
+    settings_bg_desc: "Luchdaich suas dealbh ionadail gus cùl-raon na làraich a chuir an àite. Bidh an ìomhaigh a’ fuireach air an inneal seo.",
+    settings_bg_upload: "Tagh Ìomhaigh",
+    settings_bg_reset: "Thoir air ais Default",
+    settings_bg_preview: "Ro-shealladh cùl-fhiosrachaidh gnàthaichte",
+    settings_bg_none: "Chan eil cùl-fhiosrachadh gnàthaichte air a shuidheachadh",
+    settings_bg_invalid: "Ìomhaigh gun taic. Cleachd PNG, JPEG no WebP.",
+    settings_bg_too_large: "Tha an dealbh ro mhòr. Feuch faidhle nas lugha.",
+    settings_bg_saved: "Cùl-fhiosrachadh gnàthaichte air a chuir an sàs",
+    settings_bg_reset_done: "Cùl-fhiosrachadh bunaiteach air ath-nuadhachadh",
+    aria_settings_bg_upload: "Tagh ìomhaigh cùl-fhiosrachaidh gnàthaichte"
 });

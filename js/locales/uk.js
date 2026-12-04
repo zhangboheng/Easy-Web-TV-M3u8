@@ -446,5 +446,17 @@ registerLocale("uk", {
     music_discover_short: "Введіть принаймні 2 символи для пошуку.",
     music_discover_found: "Знайдено {n} подкастів",
     music_scope_local: "Мої подкасти",
-    music_scope_online: "Виявити"
+    music_scope_online: "Виявити",
+    music_import_toggle: "Додати подкасти",
+    settings_bg_label: "Спеціальний фон",
+    settings_bg_desc: "Завантажте локальне зображення, щоб замінити фон сайту. Зображення залишається на цьому пристрої.",
+    settings_bg_upload: "Виберіть Зображення",
+    settings_bg_reset: "Відновити за замовчуванням",
+    settings_bg_preview: "Користувацький попередній перегляд фону",
+    settings_bg_none: "Спеціальний фон не встановлено",
+    settings_bg_invalid: "Непідтримуване зображення. Використовуйте PNG, JPEG або WebP.",
+    settings_bg_too_large: "Зображення завелике. Спробуйте менший файл.",
+    settings_bg_saved: "Застосовано спеціальний фон",
+    settings_bg_reset_done: "Фон за умовчанням відновлено",
+    aria_settings_bg_upload: "Виберіть власне фонове зображення"
 });

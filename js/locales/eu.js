@@ -446,5 +446,17 @@ registerLocale("eu", {
     music_discover_short: "Idatzi gutxienez 2 karaktere bilatzeko.",
     music_discover_found: "{n} podcast aurkitu dira",
     music_scope_local: "Nire podcastak",
-    music_scope_online: "Ezagutu"
+    music_scope_online: "Ezagutu",
+    music_import_toggle: "Gehitu podcastak",
+    settings_bg_label: "Atzeko plano pertsonalizatua",
+    settings_bg_desc: "Kargatu tokiko irudi bat gunearen atzeko planoa ordezteko. Irudia gailu honetan geratzen da.",
+    settings_bg_upload: "Aukeratu Irudia",
+    settings_bg_reset: "Leheneratu lehenetsia",
+    settings_bg_preview: "Atzeko planoko aurrebista pertsonalizatua",
+    settings_bg_none: "Ez dago atzeko plano pertsonalizaturik ezarri",
+    settings_bg_invalid: "Onartu gabeko irudia. Erabili PNG, JPEG edo WebP.",
+    settings_bg_too_large: "Irudia handiegia da. Saiatu fitxategi txikiago batekin.",
+    settings_bg_saved: "Atzeko plano pertsonalizatua aplikatu da",
+    settings_bg_reset_done: "Atzeko plano lehenetsia leheneratu da",
+    aria_settings_bg_upload: "Aukeratu atzeko planoko irudi pertsonalizatu bat"
 });

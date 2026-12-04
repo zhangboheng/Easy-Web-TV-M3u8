@@ -446,5 +446,17 @@ registerLocale("ha", {
     music_discover_short: "Buga aƙalla haruffa 2 don bincika.",
     music_discover_found: "An samo kwasfan fayiloli {n}",
     music_scope_local: "Kwasfan fayiloli na",
-    music_scope_online: "Gano"
+    music_scope_online: "Gano",
+    music_import_toggle: "Ƙara kwasfan fayiloli",
+    settings_bg_label: "Fassara na Musamman",
+    settings_bg_desc: "Loda hoton gida don maye gurbin bayanan rukunin yanar gizon. Hoton yana kan wannan na'urar.",
+    settings_bg_upload: "Zaɓi Hoto",
+    settings_bg_reset: "Mayar da Default",
+    settings_bg_preview: "samfoti na al'ada",
+    settings_bg_none: "Babu bayanan al'ada da aka saita",
+    settings_bg_invalid: "Hoton mara tallafi. Yi amfani da PNG, JPEG ko WebP.",
+    settings_bg_too_large: "Hoton yayi girma da yawa. Gwada ƙaramin fayil.",
+    settings_bg_saved: "An yi amfani da bayanan al'ada",
+    settings_bg_reset_done: "An dawo da tsoffin bayanan",
+    aria_settings_bg_upload: "Zaɓi hoton baya na al'ada"
 });

@@ -446,5 +446,17 @@ registerLocale("da", {
     music_discover_short: "Indtast mindst 2 tegn for at søge.",
     music_discover_found: "Fandt {n} podcasts",
     music_scope_local: "Mine podcasts",
-    music_scope_online: "Opdage"
+    music_scope_online: "Opdage",
+    music_import_toggle: "Tilføje podcasts",
+    settings_bg_label: "Brugerdefineret baggrund",
+    settings_bg_desc: "Upload et lokalt billede for at erstatte webstedets baggrund. Billedet forbliver på denne enhed.",
+    settings_bg_upload: "Vælg Billede",
+    settings_bg_reset: "Gendan standard",
+    settings_bg_preview: "Tilpasset baggrundseksempel",
+    settings_bg_none: "Der er ikke indstillet nogen tilpasset baggrund",
+    settings_bg_invalid: "Ikke-understøttet billede. Brug PNG, JPEG eller WebP.",
+    settings_bg_too_large: "Billedet er for stort. Prøv en mindre fil.",
+    settings_bg_saved: "Brugerdefineret baggrund anvendt",
+    settings_bg_reset_done: "Standardbaggrunden blev gendannet",
+    aria_settings_bg_upload: "Vælg et brugerdefineret baggrundsbillede"
 });

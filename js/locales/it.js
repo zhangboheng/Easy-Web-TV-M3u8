@@ -446,5 +446,17 @@ registerLocale("it", {
     music_discover_short: "Digita almeno 2 caratteri per la ricerca.",
     music_discover_found: "Trovati {n} podcast",
     music_scope_local: "I miei podcast",
-    music_scope_online: "Scoprire"
+    music_scope_online: "Scoprire",
+    music_import_toggle: "Aggiungere podcast",
+    settings_bg_label: "Sfondo personalizzato",
+    settings_bg_desc: "Carica un'immagine locale per sostituire lo sfondo del sito. L'immagine rimane su questo dispositivo.",
+    settings_bg_upload: "Scegli Immagine",
+    settings_bg_reset: "Ripristina predefinito",
+    settings_bg_preview: "Anteprima dello sfondo personalizzato",
+    settings_bg_none: "Non è impostato alcuno sfondo personalizzato",
+    settings_bg_invalid: "Immagine non supportata. Utilizza PNG, JPEG o WebP.",
+    settings_bg_too_large: "L'immagine è troppo grande. Prova un file più piccolo.",
+    settings_bg_saved: "Sfondo personalizzato applicato",
+    settings_bg_reset_done: "Sfondo predefinito ripristinato",
+    aria_settings_bg_upload: "Scegli un'immagine di sfondo personalizzata"
 });

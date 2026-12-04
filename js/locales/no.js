@@ -446,5 +446,17 @@ registerLocale("no", {
     music_discover_short: "Skriv inn minst 2 tegn for å søke.",
     music_discover_found: "Fant {n} podcaster",
     music_scope_local: "Podcastene mine",
-    music_scope_online: "Oppdage"
+    music_scope_online: "Oppdage",
+    music_import_toggle: "Legge til podcaster",
+    settings_bg_label: "Egendefinert bakgrunn",
+    settings_bg_desc: "Last opp et lokalt bilde for å erstatte nettstedets bakgrunn. Bildet blir værende på denne enheten.",
+    settings_bg_upload: "Velg Bilde",
+    settings_bg_reset: "Gjenopprett standard",
+    settings_bg_preview: "Egendefinert forhåndsvisning i bakgrunnen",
+    settings_bg_none: "Ingen egendefinert bakgrunn er angitt",
+    settings_bg_invalid: "Bildet støttes ikke. Bruk PNG, JPEG eller WebP.",
+    settings_bg_too_large: "Bildet er for stort. Prøv en mindre fil.",
+    settings_bg_saved: "Egendefinert bakgrunn brukt",
+    settings_bg_reset_done: "Standard bakgrunn gjenopprettet",
+    aria_settings_bg_upload: "Velg et tilpasset bakgrunnsbilde"
 });

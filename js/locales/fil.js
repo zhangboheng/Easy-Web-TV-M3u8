@@ -446,5 +446,17 @@ registerLocale("fil", {
     music_discover_short: "Mag-type ng hindi bababa sa 2 character na hahanapin.",
     music_discover_found: "Nakahanap ng {n} mga podcast",
     music_scope_local: "Aking mga podcast",
-    music_scope_online: "Tuklasin"
+    music_scope_online: "Tuklasin",
+    music_import_toggle: "Magdagdag ng mga podcast",
+    settings_bg_label: "Custom na Background",
+    settings_bg_desc: "Mag-upload ng lokal na larawan upang palitan ang background ng site. Nananatili ang larawan sa device na ito.",
+    settings_bg_upload: "Piliin ang Imahe",
+    settings_bg_reset: "Ibalik ang Default",
+    settings_bg_preview: "Custom na preview sa background",
+    settings_bg_none: "Walang nakatakdang custom na background",
+    settings_bg_invalid: "Hindi sinusuportahang larawan. Gumamit ng PNG, JPEG o WebP.",
+    settings_bg_too_large: "Masyadong malaki ang larawan. Subukan ang isang mas maliit na file.",
+    settings_bg_saved: "Inilapat ang custom na background",
+    settings_bg_reset_done: "Na-restore ang default na background",
+    aria_settings_bg_upload: "Pumili ng custom na larawan sa background"
 });

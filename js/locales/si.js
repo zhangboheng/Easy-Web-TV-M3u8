@@ -446,5 +446,17 @@ registerLocale("si", {
     music_discover_short: "සෙවීමට අවම වශයෙන් අක්ෂර 2ක් ටයිප් කරන්න.",
     music_discover_found: "පොඩ්කාස්ට් {n}ක් හමු විය",
     music_scope_local: "මගේ පොඩ්කාස්ට්",
-    music_scope_online: "සොයාගන්න"
+    music_scope_online: "සොයාගන්න",
+    music_import_toggle: "පොඩ්කාස්ට් එකතු කරන්න",
+    settings_bg_label: "අභිරුචි පසුබිම",
+    settings_bg_desc: "අඩවි පසුබිම ප්‍රතිස්ථාපනය කිරීමට දේශීය රූපයක් උඩුගත කරන්න. රූපය මෙම උපාංගයේ පවතී.",
+    settings_bg_upload: "රූපය තෝරන්න",
+    settings_bg_reset: "පෙරනිමිය ප්‍රතිසාධනය කරන්න",
+    settings_bg_preview: "අභිරුචි පසුබිම් පෙරදසුන",
+    settings_bg_none: "අභිරුචි පසුබිමක් සකසා නැත",
+    settings_bg_invalid: "සහාය නොදක්වන රූපය. PNG, JPEG හෝ WebP භාවිතා කරන්න.",
+    settings_bg_too_large: "රූපය ඉතා විශාලයි. කුඩා ගොනුවක් උත්සාහ කරන්න.",
+    settings_bg_saved: "අභිරුචි පසුබිම යොදන ලදී",
+    settings_bg_reset_done: "පෙරනිමි පසුබිම ප්‍රතිසාධනය කරන ලදී",
+    aria_settings_bg_upload: "අභිරුචි පසුබිම් රූපයක් තෝරන්න"
 });

@@ -446,5 +446,17 @@ registerLocale("ga", {
     music_discover_short: "Clóscríobh ar a laghad 2 charachtar le cuardach.",
     music_discover_found: "Aimsíodh {n} podchraoltaí",
     music_scope_local: "Mo phodchraoltaí",
-    music_scope_online: "Aimsigh"
+    music_scope_online: "Aimsigh",
+    music_import_toggle: "Podchraoltaí a chur leis",
+    settings_bg_label: "Cúlra Saincheaptha",
+    settings_bg_desc: "Uaslódáil íomhá áitiúil chun cúlra an tsuímh a athsholáthar. Fanann an íomhá ar an ngléas seo.",
+    settings_bg_upload: "Roghnaigh Íomhá",
+    settings_bg_reset: "Athchóirigh Réamhshocrú",
+    settings_bg_preview: "Réamhamharc cúlra saincheaptha",
+    settings_bg_none: "Níl aon chúlra saincheaptha socraithe",
+    settings_bg_invalid: "Íomhá gan tacaíocht. Úsáid PNG, JPEG nó WebP.",
+    settings_bg_too_large: "Tá an íomhá ró-mhór. Bain triail as comhad níos lú.",
+    settings_bg_saved: "Cúlra saincheaptha curtha i bhfeidhm",
+    settings_bg_reset_done: "Cúlra réamhshocraithe athchóirithe",
+    aria_settings_bg_upload: "Roghnaigh íomhá chúlra saincheaptha"
 });

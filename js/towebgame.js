@@ -99,6 +99,16 @@ var WEBGAME_REGISTRY = {
     'civicnightmare':{ name: 'Civic Nightmare', url: 'https://daniele-cangi.github.io/civic-nightmare/',   repo: 'Daniele-Cangi/civic-nightmare',   license: 'MIT' },
     'chessai':       { name: 'Chess AI', url: 'https://zeyu2001.github.io/chess-ai',                      repo: 'zeyu2001/chess-ai',               license: 'MIT' },
     'trivia':        { name: 'Trivia Game', url: 'https://glauberm.github.io/trivia-game/',                repo: 'glauberm/a_trivia_game',          license: 'MIT' },
+    // 单页三国杀 (SGS): single-page Chinese card game. Code is MIT per README;
+    // card/hero art comes from GPL-3.0 QSanguosha assets and the upstream
+    // project does not own the 三国杀 trademark or original illustrations.
+    // Only the official static GitHub Pages build is hot-linked.
+    'sgs':           { name: '单页三国杀 (SGS)', url: 'https://dreampuf.github.io/sgs/',                     repo: 'dreampuf/sgs',                    license: 'MIT (code); GPL-3.0 (art assets)' },
+    // PvZ Portable: clean-room C++20 reimplementation of the PvZ GOTY engine.
+    // The upstream repository contains no PopCap/EA assets; the official WASM
+    // build asks users to import resources from their own legally purchased
+    // copy. Only that hosted build is hot-linked.
+    'pvzportable':   { name: 'PvZ Portable', url: 'https://wszqkzqk.github.io/PvZ-Portable/pvz-portable.html', repo: 'wszqkzqk/PvZ-Portable', category: 'recomp', license: 'LGPL-3.0-or-later (engine); original game assets © PopCap Games / EA, not included' },
     // Tiny Virtual Console: the browser editor includes a sample-project picker
     // and a live Lua canvas, so it belongs beside the other fantasy consoles.
     'tiny':          { name: 'Tiny Virtual Console', url: 'https://minigdx.github.io/tiny/editor.html',    repo: 'minigdx/tiny',                    category: 'fantasy', license: 'MIT' }
@@ -106,7 +116,7 @@ var WEBGAME_REGISTRY = {
 
 // Date of the CI upstream audit for the curated hot-linked games. Shown as a
 // checked-at label, never as a promise that the third-party host is live now.
-var WEBGAME_CHECKED_AT = '2026-12-03';
+var WEBGAME_CHECKED_AT = '2026-12-04';
 
 // ---- helpers -----------------------------------------------------------
 function $(id) { return document.getElementById(id); }
@@ -118,9 +128,12 @@ var currentGameKey = new URLSearchParams(window.location.search).get('game');
 var isCurrentGameValid = Boolean(currentGameKey && WEBGAME_REGISTRY[currentGameKey]);
 var currentGame = isCurrentGameValid ? WEBGAME_REGISTRY[currentGameKey] : { name: t('game_webgame_invalid_game'), url: '' };
 var WEBGAME_BASE = currentGame.url;
-// Registry entries can opt into another shelf (e.g. Fantasy Console entries
-// reuse this generic player but must return to the Fantasy Console tab).
-var WEBGAME_BACK_CATEGORY = isCurrentGameValid && currentGame.category === 'fantasy' ? 'fantasy' : 'webgames';
+// Registry entries can opt into another shelf (fantasy consoles and clean-room
+// recomp engines reuse this generic player but must return to their own tab).
+var WEBGAME_BACK_CATEGORY = isCurrentGameValid &&
+    (currentGame.category === 'fantasy' || currentGame.category === 'recomp')
+    ? currentGame.category
+    : 'webgames';
 
 // Render the provenance panel from the registry so every page copy shares the
 // same source/licence/check metadata. The date is a CI audit timestamp, not a

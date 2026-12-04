@@ -38,6 +38,7 @@ var discoveryStatusCount = null;
 // discovery; this scope decides which one handles the current query.
 var podcastSearchScope = 'local';
 var discoveryDebounce = null;
+var podcastImportOpen = true;
 
 // Helper functions
 function $(selector) {
@@ -74,12 +75,46 @@ function applyLocalI18n() {
     });
 }
 
+function updateContentMargin() {
+    var header = $('.top-header');
+    var wrapper = $('.tab-content-wrapper');
+    if (header && wrapper) wrapper.style.marginTop = header.offsetHeight + 'px';
+}
+
+function syncPodcastImportToggleLabel() {
+    var btn = $('#podcastImportToggle');
+    if (!btn) return;
+    var label = localT('music_import_toggle');
+    btn.setAttribute('title', label);
+    btn.setAttribute('aria-label', label);
+}
+
+function syncPodcastImportToggleVisibility(tabId) {
+    var btn = $('#podcastImportToggle');
+    if (btn) btn.style.display = tabId === 'podcast' ? '' : 'none';
+}
+
+function setPodcastImportOpen(open) {
+    podcastImportOpen = Boolean(open);
+    var area = $('#podcastImportArea');
+    var btn = $('#podcastImportToggle');
+    if (area) area.classList.toggle('is-collapsed', !podcastImportOpen);
+    if (btn) {
+        btn.setAttribute('aria-expanded', podcastImportOpen ? 'true' : 'false');
+        btn.classList.toggle('expanded', podcastImportOpen);
+        syncPodcastImportToggleLabel();
+    }
+    updateContentMargin();
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     // Initialize audio player
     audioPlayer = document.getElementById('audioPlayer');
     applyLocalI18n();
+    syncPodcastImportToggleLabel();
     window.addEventListener('ewtv-languagechange', function () {
         applyLocalI18n();
+        syncPodcastImportToggleLabel();
         syncPodcastSearchScopeUI();
         renderPodcastList();
         var discoveryGrid = $('#podcastDiscoveryResults');
@@ -132,6 +167,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             
             // Update content margin after tab switch
+            syncPodcastImportToggleVisibility(tabId);
             setTimeout(updateContentMargin, 50);
         });
     });
@@ -183,6 +219,20 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // ============ PODCAST EVENT HANDLERS ============
+
+    // Toolbar dropdown for the OPML/RSS import panel. Kept inline (not an
+    // absolutely positioned popup) so narrow screens never clip its controls.
+    var podcastImportToggle = $('#podcastImportToggle');
+    if (podcastImportToggle) {
+        podcastImportToggle.addEventListener('click', function () {
+            setPodcastImportOpen(!podcastImportOpen);
+        });
+        podcastImportToggle.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            setPodcastImportOpen(!podcastImportOpen);
+        });
+    }
     
     // OPML import button (file picker - works on desktop/mobile)
     $('#importOpmlBtn').addEventListener('click', function () {
@@ -437,14 +487,24 @@ document.addEventListener('DOMContentLoaded', function () {
     $('#podcastSearchBox').style.display = '';
     $('#musicSearchBox').style.display = 'none';
     syncPodcastSearchScopeUI();
-    
-    // Dynamic margin-top for tab-content-wrapper based on header height
-    function updateContentMargin() {
-        var headerHeight = $('.top-header').offsetHeight;
-        $('.tab-content-wrapper').style.marginTop = headerHeight + 'px';
+
+    // Desktop keeps the import panel open; mobile starts collapsed so the
+    // subscription grid gets the limited vertical space. Crossing the breakpoint
+    // reapplies that default, while ordinary resize events do not override the
+    // user's manual choice.
+    var podcastImportMq = window.matchMedia('(max-width: 768px)');
+    setPodcastImportOpen(!podcastImportMq.matches);
+    syncPodcastImportToggleVisibility('podcast');
+    function handlePodcastImportBreakpoint(e) {
+        setPodcastImportOpen(!e.matches);
     }
-    
-    // Update on load and resize
+    if (podcastImportMq.addEventListener) {
+        podcastImportMq.addEventListener('change', handlePodcastImportBreakpoint);
+    } else if (podcastImportMq.addListener) {
+        podcastImportMq.addListener(handlePodcastImportBreakpoint);
+    }
+
+    // Dynamic margin-top for tab-content-wrapper based on header height
     updateContentMargin();
     window.addEventListener('resize', updateContentMargin);
 });

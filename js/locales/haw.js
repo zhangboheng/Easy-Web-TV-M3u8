@@ -446,5 +446,17 @@ registerLocale("haw", {
     music_discover_short: "E kikokiko i 2 mau huapalapala no ka huli.",
     music_discover_found: "Loaʻa iā {n} podcasts",
     music_scope_local: "Kaʻu mau podcasts",
-    music_scope_online: "Tūhura"
+    music_scope_online: "Tūhura",
+    music_import_toggle: "Hoʻohui i nā podcasts",
+    settings_bg_label: "Kūlana Kūlana",
+    settings_bg_desc: "Hoʻouka i kahi kiʻi kūloko e pani i ke kāʻei o ka pūnaewele. Noho ke kiʻi ma kēia hāmeʻa.",
+    settings_bg_upload: "E koho i ke Kiʻi",
+    settings_bg_reset: "Hoʻihoʻi Paʻamau",
+    settings_bg_preview: "Nāmua kāʻei kua maʻamau",
+    settings_bg_none: "ʻAʻohe kāʻei kua maʻamau i hoʻonohonoho ʻia",
+    settings_bg_invalid: "Kiʻi kākoʻo ʻole ʻia. E hoʻohana i ka PNG, JPEG a i ʻole WebP.",
+    settings_bg_too_large: "Nui loa ke kiʻi. E hoʻāʻo i kahi faila liʻiliʻi.",
+    settings_bg_saved: "Hoʻohana ʻia ke kāʻei ponoʻī",
+    settings_bg_reset_done: "Hoʻihoʻi ʻia ka ʻaoʻao paʻamau",
+    aria_settings_bg_upload: "E koho i kekahi kiʻi kāʻei kua maʻamau"
 });

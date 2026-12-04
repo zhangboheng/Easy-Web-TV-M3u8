@@ -446,5 +446,17 @@ registerLocale("co", {
     music_discover_short: "Scrivite almenu 2 caratteri per circà.",
     music_discover_found: "Truvate {n} podcasts",
     music_scope_local: "I mo podcasts",
-    music_scope_online: "Scopre"
+    music_scope_online: "Scopre",
+    music_import_toggle: "Aghjunghje podcasts",
+    settings_bg_label: "Fondo persunalizatu",
+    settings_bg_desc: "Caricate una maghjina locale per rimpiazzà u fondu di u situ. L'imaghjini ferma nantu à stu dispusitivu.",
+    settings_bg_upload: "Sceglite Image",
+    settings_bg_reset: "Restore Default",
+    settings_bg_preview: "Anteprima di fondo persunalizata",
+    settings_bg_none: "Nisun fondo persunalizatu hè stabilitu",
+    settings_bg_invalid: "Immagine senza supportu. Aduprate PNG, JPEG o WebP.",
+    settings_bg_too_large: "L'imagine hè troppu grande. Pruvate un schedariu più chjucu.",
+    settings_bg_saved: "Fondo persunalizatu applicatu",
+    settings_bg_reset_done: "U fondu predeterminatu hè restauratu",
+    aria_settings_bg_upload: "Sceglite una immagine di fondo persunalizata"
 });

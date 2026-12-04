@@ -446,5 +446,17 @@ registerLocale("af", {
     music_discover_short: "Tik ten minste 2 karakters om te soek.",
     music_discover_found: "Het {n} poduitsendings gevind",
     music_scope_local: "My podsendings",
-    music_scope_online: "Ontdek"
+    music_scope_online: "Ontdek",
+    music_import_toggle: "Voeg podcasts by",
+    settings_bg_label: "Pasgemaakte agtergrond",
+    settings_bg_desc: "Laai 'n plaaslike prent op om die werfagtergrond te vervang. Die prent bly op hierdie toestel.",
+    settings_bg_upload: "Kies Beeld",
+    settings_bg_reset: "Herstel verstek",
+    settings_bg_preview: "Gepasmaakte agtergrondvoorskou",
+    settings_bg_none: "Geen gepasmaakte agtergrond is gestel nie",
+    settings_bg_invalid: "Onondersteunde prent. Gebruik PNG, JPEG of WebP.",
+    settings_bg_too_large: "Prent is te groot. Probeer 'n kleiner lêer.",
+    settings_bg_saved: "Gepasmaakte agtergrond toegepas",
+    settings_bg_reset_done: "Verstek agtergrond teruggestel",
+    aria_settings_bg_upload: "Kies 'n persoonlike agtergrondprent"
 });

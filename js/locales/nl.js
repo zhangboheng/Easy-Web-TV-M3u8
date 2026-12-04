@@ -446,5 +446,17 @@ registerLocale("nl", {
     music_discover_short: "Typ minimaal 2 tekens om te zoeken.",
     music_discover_found: "{n} podcasts gevonden",
     music_scope_local: "Mijn podcasts",
-    music_scope_online: "Ontdekken"
+    music_scope_online: "Ontdekken",
+    music_import_toggle: "Podcasts toevoegen",
+    settings_bg_label: "Aangepaste achtergrond",
+    settings_bg_desc: "Upload een lokale afbeelding om de siteachtergrond te vervangen. De afbeelding blijft op dit apparaat staan.",
+    settings_bg_upload: "Kies Afbeelding",
+    settings_bg_reset: "Standaard herstellen",
+    settings_bg_preview: "Aangepast achtergrondvoorbeeld",
+    settings_bg_none: "Er is geen aangepaste achtergrond ingesteld",
+    settings_bg_invalid: "Niet-ondersteunde afbeelding. Gebruik PNG, JPEG of WebP.",
+    settings_bg_too_large: "Afbeelding is te groot. Probeer een kleiner bestand.",
+    settings_bg_saved: "Aangepaste achtergrond toegepast",
+    settings_bg_reset_done: "Standaardachtergrond hersteld",
+    aria_settings_bg_upload: "Kies een aangepaste achtergrondafbeelding"
 });

@@ -446,5 +446,17 @@ registerLocale("cs", {
     music_discover_short: "Zadejte alespoň 2 znaky pro vyhledávání.",
     music_discover_found: "Nalezeno {n} podcastů",
     music_scope_local: "Moje podcasty",
-    music_scope_online: "Objevit"
+    music_scope_online: "Objevit",
+    music_import_toggle: "Přidat podcasty",
+    settings_bg_label: "Vlastní pozadí",
+    settings_bg_desc: "Nahrajte místní obrázek, který nahradí pozadí webu. Obraz zůstane na tomto zařízení.",
+    settings_bg_upload: "Vyberte Obrázek",
+    settings_bg_reset: "Obnovit výchozí",
+    settings_bg_preview: "Vlastní náhled na pozadí",
+    settings_bg_none: "Není nastaveno žádné vlastní pozadí",
+    settings_bg_invalid: "Nepodporovaný obrázek. Použijte PNG, JPEG nebo WebP.",
+    settings_bg_too_large: "Obrázek je příliš velký. Zkuste menší soubor.",
+    settings_bg_saved: "Bylo použito vlastní pozadí",
+    settings_bg_reset_done: "Výchozí pozadí obnoveno",
+    aria_settings_bg_upload: "Vyberte si vlastní obrázek na pozadí"
 });

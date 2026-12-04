@@ -448,5 +448,17 @@ registerLocale("ja", {
     music_discover_short: "検索するには少なくとも 2 文字を入力してください。",
     music_discover_found: "{n} 件のポッドキャストが見つかりました",
     music_scope_local: "私のポッドキャスト",
-    music_scope_online: "発見する"
+    music_scope_online: "発見する",
+    music_import_toggle: "ポッドキャストを追加します",
+    settings_bg_label: "カスタム背景",
+    settings_bg_desc: "ローカル画像をアップロードして、サイトの背景を置き換えます。画像はこのデバイスに残ります。",
+    settings_bg_upload: "画像の選択",
+    settings_bg_reset: "デフォルトに戻す",
+    settings_bg_preview: "カスタム背景プレビュー",
+    settings_bg_none: "カスタム背景が設定されていません",
+    settings_bg_invalid: "サポートされていない画像です。 PNG、JPEG、または WebP を使用します。",
+    settings_bg_too_large: "画像が大きすぎます。より小さいファイルを試してください。",
+    settings_bg_saved: "カスタム背景が適用されました",
+    settings_bg_reset_done: "デフォルトの背景が復元されました",
+    aria_settings_bg_upload: "カスタムの背景画像を選択してください"
 });

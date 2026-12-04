@@ -446,5 +446,17 @@ registerLocale("gu", {
     music_discover_short: "શોધવા માટે ઓછામાં ઓછા 2 અક્ષરો લખો.",
     music_discover_found: "{n} પોડકાસ્ટ મળ્યાં",
     music_scope_local: "મારા પોડકાસ્ટ",
-    music_scope_online: "શોધો"
+    music_scope_online: "શોધો",
+    music_import_toggle: "પોડકાસ્ટ ઉમેરો",
+    settings_bg_label: "કસ્ટમ પૃષ્ઠભૂમિ",
+    settings_bg_desc: "સાઇટની પૃષ્ઠભૂમિને બદલવા માટે સ્થાનિક છબી અપલોડ કરો. છબી આ ઉપકરણ પર રહે છે.",
+    settings_bg_upload: "છબી પસંદ કરો",
+    settings_bg_reset: "ડિફૉલ્ટ પુનઃસ્થાપિત કરો",
+    settings_bg_preview: "કસ્ટમ પૃષ્ઠભૂમિ પૂર્વાવલોકન",
+    settings_bg_none: "કોઈ કસ્ટમ પૃષ્ઠભૂમિ સેટ નથી",
+    settings_bg_invalid: "અસમર્થિત છબી. PNG, JPEG અથવા WebP નો ઉપયોગ કરો.",
+    settings_bg_too_large: "છબી ખૂબ મોટી છે. નાની ફાઇલ અજમાવી જુઓ.",
+    settings_bg_saved: "કસ્ટમ પૃષ્ઠભૂમિ લાગુ",
+    settings_bg_reset_done: "ડિફૉલ્ટ પૃષ્ઠભૂમિ પુનઃસ્થાપિત",
+    aria_settings_bg_upload: "કસ્ટમ પૃષ્ઠભૂમિ છબી પસંદ કરો"
 });

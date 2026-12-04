@@ -446,5 +446,17 @@ registerLocale("sr", {
     music_discover_short: "Унесите најмање 2 знака за претрагу.",
     music_discover_found: "Пронађено је {n} подцаста",
     music_scope_local: "Моји подкасти",
-    music_scope_online: "Открити"
+    music_scope_online: "Открити",
+    music_import_toggle: "Додајте подцасте",
+    settings_bg_label: "Цустом Бацкгроунд",
+    settings_bg_desc: "Отпремите локалну слику да бисте заменили позадину сајта. Слика остаје на овом уређају.",
+    settings_bg_upload: "Изаберите Слика",
+    settings_bg_reset: "Врати подразумевано",
+    settings_bg_preview: "Прилагођени преглед позадине",
+    settings_bg_none: "Није подешена прилагођена позадина",
+    settings_bg_invalid: "Неподржана слика. Користите ПНГ, ЈПЕГ или ВебП.",
+    settings_bg_too_large: "Слика је превелика. Покушајте са мањом датотеком.",
+    settings_bg_saved: "Примењена прилагођена позадина",
+    settings_bg_reset_done: "Подразумевана позадина је враћена",
+    aria_settings_bg_upload: "Изаберите прилагођену позадину"
 });

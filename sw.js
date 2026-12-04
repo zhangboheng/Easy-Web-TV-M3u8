@@ -45,6 +45,7 @@ const PRECACHE_ASSETS = [
   '/css/style.css',
   '/css/main.css',
   '/js/index.js',
+  '/js/background-manager.js',
   '/js/version.js',
   '/js/matrix-rain.js',
   '/js/proxy-config.js',

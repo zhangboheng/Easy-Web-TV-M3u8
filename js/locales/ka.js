@@ -446,5 +446,17 @@ registerLocale("ka", {
     music_discover_short: "ჩაწერეთ მინიმუმ 2 სიმბოლო საძიებლად.",
     music_discover_found: "ნაპოვნია {n} პოდკასტი",
     music_scope_local: "Ჩემი პოდკასტი",
-    music_scope_online: "Აღმოჩენა"
+    music_scope_online: "Აღმოჩენა",
+    music_import_toggle: "Დაამატეთ პოდკასტი",
+    settings_bg_label: "მორგებული ფონი",
+    settings_bg_desc: "ატვირთეთ ადგილობრივი სურათი საიტის ფონის შესაცვლელად. სურათი რჩება ამ მოწყობილობაზე.",
+    settings_bg_upload: "აირჩიეთ სურათი",
+    settings_bg_reset: "ნაგულისხმევი აღდგენა",
+    settings_bg_preview: "მორგებული ფონის გადახედვა",
+    settings_bg_none: "მორგებული ფონი არ არის დაყენებული",
+    settings_bg_invalid: "მხარდაუჭერელი სურათი. გამოიყენეთ PNG, JPEG ან WebP.",
+    settings_bg_too_large: "სურათი ძალიან დიდია. სცადეთ უფრო პატარა ფაილი.",
+    settings_bg_saved: "გამოყენებულია მორგებული ფონი",
+    settings_bg_reset_done: "ნაგულისხმევი ფონი აღდგენილია",
+    aria_settings_bg_upload: "აირჩიეთ მორგებული ფონის სურათი"
 });

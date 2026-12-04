@@ -446,5 +446,17 @@ registerLocale("he", {
     music_discover_short: "הקלד לפחות 2 תווים לחיפוש.",
     music_discover_found: "נמצאו {n} פודקאסטים",
     music_scope_local: "הפודקאסטים שלי",
-    music_scope_online: "גלה"
+    music_scope_online: "גלה",
+    music_import_toggle: "להוסיף פודקאסטים",
+    settings_bg_label: "רקע מותאם אישית",
+    settings_bg_desc: "העלה תמונה מקומית כדי להחליף את רקע האתר. התמונה נשארת במכשיר הזה.",
+    settings_bg_upload: "בחר תמונה",
+    settings_bg_reset: "שחזר ברירת מחדל",
+    settings_bg_preview: "תצוגה מקדימה של רקע מותאמת אישית",
+    settings_bg_none: "לא הוגדר רקע מותאם אישית",
+    settings_bg_invalid: "תמונה לא נתמכת. השתמש ב-PNG, JPEG או WebP.",
+    settings_bg_too_large: "התמונה גדולה מדי. נסה קובץ קטן יותר.",
+    settings_bg_saved: "הוחל רקע מותאם אישית",
+    settings_bg_reset_done: "רקע ברירת המחדל שוחזר",
+    aria_settings_bg_upload: "בחר תמונת רקע מותאמת אישית"
 });

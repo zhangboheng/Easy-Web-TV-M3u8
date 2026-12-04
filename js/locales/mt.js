@@ -446,5 +446,17 @@ registerLocale("mt", {
     music_discover_short: "Ittajpja mill-inqas 2 karattri biex tfittex.",
     music_discover_found: "Sabu {n} podcasts",
     music_scope_local: "Il-podcasts tiegħi",
-    music_scope_online: "Skopri"
+    music_scope_online: "Skopri",
+    music_import_toggle: "Żid podcasts",
+    settings_bg_label: "Sfond tad-dwana",
+    settings_bg_desc: "Ittella immaġni lokali biex tissostitwixxi l-isfond tas-sit. L-immaġni tibqa' fuq dan l-apparat.",
+    settings_bg_upload: "Agħżel Image",
+    settings_bg_reset: "Restore Default",
+    settings_bg_preview: "Preview fl-isfond tad-dwana",
+    settings_bg_none: "L-ebda sfond tad-dwana mhu stabbilit",
+    settings_bg_invalid: "Immaġini mhux appoġġjata. Uża PNG, JPEG jew WebP.",
+    settings_bg_too_large: "L-immaġni hija kbira wisq. Ipprova fajl iżgħar.",
+    settings_bg_saved: "Sfond personalizzat applikat",
+    settings_bg_reset_done: "Sfond default restawrat",
+    aria_settings_bg_upload: "Agħżel immaġni ta 'sfond personalizzata"
 });

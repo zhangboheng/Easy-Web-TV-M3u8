@@ -446,5 +446,17 @@ registerLocale("am", {
     music_discover_short: "ለመፈለግ ቢያንስ 2 ቁምፊዎችን ይተይቡ።",
     music_discover_found: "{n} ፖድካስቶች ተገኝተዋል",
     music_scope_local: "የእኔ ፖድካስቶች",
-    music_scope_online: "አግኝ "
+    music_scope_online: "አግኝ ",
+    music_import_toggle: "ፖድካስቶችን ያክሉ",
+    settings_bg_label: "ብጁ ዳራ",
+    settings_bg_desc: "የጣቢያውን ዳራ ለመተካት የአካባቢ ምስል ይስቀሉ። ምስሉ በዚህ መሣሪያ ላይ ይቆያል።",
+    settings_bg_upload: "ምስል ይምረጡ",
+    settings_bg_reset: "ነባሪ እነበረበት መልስ",
+    settings_bg_preview: "ብጁ ዳራ ቅድመ እይታ",
+    settings_bg_none: "ምንም ብጁ ዳራ አልተዘጋጀም።",
+    settings_bg_invalid: "የማይደገፍ ምስል። PNG፣ JPEG ወይም WebP ይጠቀሙ።",
+    settings_bg_too_large: "ምስሉ በጣም ትልቅ ነው። አነስ ያለ ፋይል ይሞክሩ።",
+    settings_bg_saved: "ብጁ ዳራ ተተግብሯል።",
+    settings_bg_reset_done: "ነባሪው ዳራ ወደነበረበት ተመልሷል",
+    aria_settings_bg_upload: "ብጁ የጀርባ ምስል ይምረጡ"
 });

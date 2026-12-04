@@ -446,5 +446,17 @@ registerLocale("ta", {
     music_discover_short: "2 எழுத்துகள்",
     music_discover_found: "{n} கண்டு",
     music_scope_local: "எனது பாட்காஸ்ட்கள்",
-    music_scope_online: "கண்டுபிடிக்க"
+    music_scope_online: "கண்டுபிடிக்க",
+    music_import_toggle: "பாட்காஸ்ட்களைச் சேர்க்கவும்",
+    settings_bg_label: "தனிப்பயன் பின்னணி",
+    settings_bg_desc: "தளத்தின் பின்னணியை மாற்ற, உள்ளூர் படத்தைப் பதிவேற்றவும். படம் இந்தச் சாதனத்தில் இருக்கும்.",
+    settings_bg_upload: "படத்தை தேர்வு செய்யவும்",
+    settings_bg_reset: "இயல்புநிலையை மீட்டமை",
+    settings_bg_preview: "தனிப்பயன் பின்னணி மாதிரிக்காட்சி",
+    settings_bg_none: "தனிப்பயன் பின்னணி எதுவும் அமைக்கப்படவில்லை",
+    settings_bg_invalid: "ஆதரிக்கப்படாத படம். PNG, JPEG அல்லது WebP ஐப் பயன்படுத்தவும்.",
+    settings_bg_too_large: "படம் மிகவும் பெரிதாக உள்ளது. சிறிய கோப்பை முயற்சிக்கவும்.",
+    settings_bg_saved: "தனிப்பயன் பின்னணி பயன்படுத்தப்பட்டது",
+    settings_bg_reset_done: "இயல்புநிலை பின்னணி மீட்டமைக்கப்பட்டது",
+    aria_settings_bg_upload: "தனிப்பயன் பின்னணி படத்தை தேர்வு செய்யவும்"
 });

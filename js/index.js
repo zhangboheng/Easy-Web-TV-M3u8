@@ -1462,7 +1462,15 @@ const SettingsModal = {
         this.bindEvents();
         this.syncLanguageSelect();
         this.syncThemeToggle();
+        this.syncBackground();
         this.updateNavBadges();
+        var self = this;
+        window.addEventListener('storage', function(e) {
+            var backgroundKey = window.EwtvBackground && window.EwtvBackground.STORAGE_KEY;
+            if (self.isOpen && e && (e.key === null || e.key === backgroundKey)) {
+                self.syncBackground(true);
+            }
+        });
     },
     
     bindEvents: function() {
@@ -1551,6 +1559,38 @@ const SettingsModal = {
             ThemeManager.setMode(this.checked ? 'dark' : 'light');
         });
         
+        // Appearance: custom background stays on this device. The hidden file
+        // input is triggered by the visible button so its label can be i18n.
+        DOM.on('#settings-bg-upload-btn', 'click', function() {
+            var input = DOM.$('#settings-bg-file');
+            if (input) input.click();
+        });
+        DOM.on('#settings-bg-file', 'change', function() {
+            var file = this.files && this.files[0];
+            var input = this;
+            if (!file || !window.EwtvBackground) return;
+            Promise.resolve(window.EwtvBackground.saveFile(file)).then(function() {
+                SettingsModal.syncBackground();
+                ErrorToast.show(ProxySettings.t('settings_bg_saved', 'Custom background applied'), 2000);
+            }).catch(function(e) {
+                var message = String(e && e.message || '');
+                var key = (message === 'too large' || message === 'storage blocked')
+                    ? 'settings_bg_too_large'
+                    : 'settings_bg_invalid';
+                var fallback = key === 'settings_bg_too_large'
+                    ? 'Image is too large. Try a smaller file.'
+                    : 'Unsupported image. Use PNG, JPEG or WebP.';
+                ErrorToast.show(ProxySettings.t(key, fallback), 3000);
+            }).then(function() {
+                input.value = '';
+            });
+        });
+        DOM.on('#settings-bg-reset-btn', 'click', function() {
+            if (window.EwtvBackground) window.EwtvBackground.clear();
+            SettingsModal.syncBackground(true);
+            ErrorToast.show(ProxySettings.t('settings_bg_reset_done', 'Default background restored'), 2000);
+        });
+
         // Language change in settings - use direct event binding for reliability
         var settingsLangSelect = DOM.$('#settings-languages');
         if (settingsLangSelect) {
@@ -1672,6 +1712,7 @@ const SettingsModal = {
             this.isOpen = true;
             this.syncPornVisibility();
             this.syncThemeToggle();
+            this.syncBackground();
             // Reopen on the page the user left last (Basic on a first visit).
             // The stats rows are recomputed every open because a wipe or a new
             // favorite changes what they report.
@@ -1712,6 +1753,33 @@ const SettingsModal = {
         // Row visibility can change with this toggle (porn rows live on the Source
         // page), so the badges are recomputed rather than assumed static.
         this.updateNavBadges();
+    },
+
+    // Reflect the locally stored custom background in the Appearance preview.
+    syncBackground: function(resetStatus) {
+        var preview = DOM.$('#settings-bg-preview');
+        var status = DOM.$('#settings-bg-status');
+        var record = window.EwtvBackground && window.EwtvBackground.getStored
+            ? window.EwtvBackground.getStored()
+            : null;
+        if (preview) {
+            if (record && record.dataUrl) {
+                if (preview.getAttribute('src') !== record.dataUrl) preview.src = record.dataUrl;
+                DOM.removeClass(preview, 'hidden');
+            } else {
+                preview.removeAttribute('src');
+                DOM.addClass(preview, 'hidden');
+            }
+        }
+        if (status && record && record.name) {
+            // A filename is user data, not a translatable UI string. Drop the
+            // i18n hook so applyTranslation() cannot replace it on switch.
+            status.removeAttribute('data-i18n');
+            status.textContent = String(record.name);
+        } else if (status && resetStatus) {
+            status.setAttribute('data-i18n', 'settings_bg_none');
+            status.textContent = ProxySettings.t('settings_bg_none', 'No custom background is set');
+        }
     },
 
     hide: function() {

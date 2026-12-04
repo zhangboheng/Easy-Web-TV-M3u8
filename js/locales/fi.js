@@ -446,5 +446,17 @@ registerLocale("fi", {
     music_discover_short: "Kirjoita vähintään 2 merkkiä etsiäksesi.",
     music_discover_found: "Löytyi {n} podcastia",
     music_scope_local: "Minun podcastit",
-    music_scope_online: "Löytää"
+    music_scope_online: "Löytää",
+    music_import_toggle: "Lisää podcasteja",
+    settings_bg_label: "Mukautettu tausta",
+    settings_bg_desc: "Lataa paikallinen kuva korvataksesi sivuston taustan. Kuva jää tälle laitteelle.",
+    settings_bg_upload: "Valitse Kuva",
+    settings_bg_reset: "Palauta oletusarvo",
+    settings_bg_preview: "Mukautettu taustan esikatselu",
+    settings_bg_none: "Mukautettua taustaa ei ole asetettu",
+    settings_bg_invalid: "Kuvaa ei tueta. Käytä PNG, JPEG tai WebP.",
+    settings_bg_too_large: "Kuva on liian suuri. Kokeile pienempää tiedostoa.",
+    settings_bg_saved: "Muokattu tausta käytössä",
+    settings_bg_reset_done: "Oletustausta palautettu",
+    aria_settings_bg_upload: "Valitse mukautettu taustakuva"
 });

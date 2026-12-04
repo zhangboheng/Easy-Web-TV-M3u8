@@ -446,5 +446,17 @@ registerLocale("pt", {
     music_discover_short: "Digite pelo menos 2 caracteres para pesquisar.",
     music_discover_found: "Foram encontrados {n} podcasts",
     music_scope_local: "Meus podcasts",
-    music_scope_online: "Descobrir"
+    music_scope_online: "Descobrir",
+    music_import_toggle: "Adicione podcasts",
+    settings_bg_label: "Plano de fundo personalizado",
+    settings_bg_desc: "Faça upload de uma imagem local para substituir o plano de fundo do site. A imagem permanece neste dispositivo.",
+    settings_bg_upload: "Escolha a imagem",
+    settings_bg_reset: "Restaurar padrão",
+    settings_bg_preview: "Visualização de plano de fundo personalizada",
+    settings_bg_none: "Nenhum plano de fundo personalizado está definido",
+    settings_bg_invalid: "Imagem não suportada. Use PNG, JPEG ou WebP.",
+    settings_bg_too_large: "A imagem é muito grande. Experimente um arquivo menor.",
+    settings_bg_saved: "Plano de fundo personalizado aplicado",
+    settings_bg_reset_done: "Plano de fundo padrão restaurado",
+    aria_settings_bg_upload: "Escolha uma imagem de fundo personalizada"
 });

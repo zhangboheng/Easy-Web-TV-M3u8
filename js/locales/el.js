@@ -446,5 +446,17 @@ registerLocale("el", {
     music_discover_short: "Πληκτρολογήστε τουλάχιστον 2 χαρακτήρες για αναζήτηση.",
     music_discover_found: "Βρέθηκαν {n} podcast",
     music_scope_local: "Τα podcast μου",
-    music_scope_online: "Ανακαλύπτω"
+    music_scope_online: "Ανακαλύπτω",
+    music_import_toggle: "Προσθέστε podcast",
+    settings_bg_label: "Προσαρμοσμένο φόντο",
+    settings_bg_desc: "Ανεβάστε μια τοπική εικόνα για να αντικαταστήσετε το φόντο του ιστότοπου. Η εικόνα παραμένει σε αυτήν τη συσκευή.",
+    settings_bg_upload: "Επιλέξτε Εικόνα",
+    settings_bg_reset: "Επαναφορά προεπιλογής",
+    settings_bg_preview: "Προσαρμοσμένη προεπισκόπηση φόντου",
+    settings_bg_none: "Δεν έχει οριστεί προσαρμοσμένο φόντο",
+    settings_bg_invalid: "Μη υποστηριζόμενη εικόνα. Χρησιμοποιήστε PNG, JPEG ή WebP.",
+    settings_bg_too_large: "Η εικόνα είναι πολύ μεγάλη. Δοκιμάστε ένα μικρότερο αρχείο.",
+    settings_bg_saved: "Εφαρμόστηκε προσαρμοσμένο φόντο",
+    settings_bg_reset_done: "Έγινε επαναφορά του προεπιλεγμένου φόντου",
+    aria_settings_bg_upload: "Επιλέξτε μια προσαρμοσμένη εικόνα φόντου"
 });

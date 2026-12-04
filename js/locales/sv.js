@@ -446,5 +446,17 @@ registerLocale("sv", {
     music_discover_short: "Skriv minst 2 tecken för att söka.",
     music_discover_found: "Hittade {n} poddar",
     music_scope_local: "Mina poddar",
-    music_scope_online: "Upptäcka"
+    music_scope_online: "Upptäcka",
+    music_import_toggle: "Lägga till poddar",
+    settings_bg_label: "Anpassad bakgrund",
+    settings_bg_desc: "Ladda upp en lokal bild för att ersätta webbplatsens bakgrund. Bilden stannar på den här enheten.",
+    settings_bg_upload: "Välj Bild",
+    settings_bg_reset: "Återställ standard",
+    settings_bg_preview: "Anpassad bakgrundsförhandsvisning",
+    settings_bg_none: "Ingen anpassad bakgrund är inställd",
+    settings_bg_invalid: "Bild som inte stöds. Använd PNG, JPEG eller WebP.",
+    settings_bg_too_large: "Bilden är för stor. Prova en mindre fil.",
+    settings_bg_saved: "Anpassad bakgrund tillämpas",
+    settings_bg_reset_done: "Standardbakgrunden återställd",
+    aria_settings_bg_upload: "Välj en anpassad bakgrundsbild"
 });

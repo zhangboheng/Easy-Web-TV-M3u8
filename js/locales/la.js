@@ -446,5 +446,17 @@ registerLocale("la", {
     music_discover_short: "Typus saltem 2 characteres ad investigandum.",
     music_discover_found: "Inventus {n} podcasts",
     music_scope_local: "Meum podcasts",
-    music_scope_online: "Invenire"
+    music_scope_online: "Invenire",
+    music_import_toggle: "Adde podcasts",
+    settings_bg_label: "Substratum proprium",
+    settings_bg_desc: "Imaginem localem impone ut substratum situs mutetur. Imago in hac machina manet.",
+    settings_bg_upload: "Imaginem elige",
+    settings_bg_reset: "Ad usum solitum restitue",
+    settings_bg_preview: "Praemonstratio substrati proprii",
+    settings_bg_none: "Nullum substratum proprium constitutum est",
+    settings_bg_invalid: "Imago non sustinetur. Utere PNG, JPEG vel WebP.",
+    settings_bg_too_large: "Imago nimis magna est. Minorem tabulam experire.",
+    settings_bg_saved: "Substratum proprium adhibitum est",
+    settings_bg_reset_done: "Substratum solitum restitutum est",
+    aria_settings_bg_upload: "Imaginem substrati proprii elige"
 });

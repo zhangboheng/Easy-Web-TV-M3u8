@@ -446,5 +446,17 @@ registerLocale("id", {
     music_discover_short: "Ketikkan minimal 2 karakter untuk dicari.",
     music_discover_found: "Ditemukan {n} podcast",
     music_scope_local: "Podcast saya",
-    music_scope_online: "Menemukan"
+    music_scope_online: "Menemukan",
+    music_import_toggle: "Menambahkan podcast",
+    settings_bg_label: "Latar Belakang Kustom",
+    settings_bg_desc: "Unggah gambar lokal untuk menggantikan latar belakang situs. Gambar tetap ada di perangkat ini.",
+    settings_bg_upload: "Pilih Gambar",
+    settings_bg_reset: "Kembalikan Default",
+    settings_bg_preview: "Pratinjau latar belakang khusus",
+    settings_bg_none: "Tidak ada latar belakang khusus yang disetel",
+    settings_bg_invalid: "Gambar tidak didukung. Gunakan PNG, JPEG, atau WebP.",
+    settings_bg_too_large: "Gambar terlalu besar. Coba file yang lebih kecil.",
+    settings_bg_saved: "Latar belakang khusus diterapkan",
+    settings_bg_reset_done: "Latar belakang default dipulihkan",
+    aria_settings_bg_upload: "Pilih gambar latar belakang khusus"
 });

@@ -446,5 +446,17 @@ registerLocale("fa", {
     music_discover_short: "حداقل 2 کاراکتر برای جستجو تایپ کنید.",
     music_discover_found: "{n} پادکست پیدا شد",
     music_scope_local: "پادکست های من",
-    music_scope_online: "کشف کنید"
+    music_scope_online: "کشف کنید",
+    music_import_toggle: "پادکست اضافه کنید",
+    settings_bg_label: "پس زمینه سفارشی",
+    settings_bg_desc: "برای جایگزینی پس‌زمینه سایت، یک تصویر محلی آپلود کنید. تصویر روی این دستگاه باقی می ماند.",
+    settings_bg_upload: "تصویر را انتخاب کنید",
+    settings_bg_reset: "بازیابی پیش فرض",
+    settings_bg_preview: "پیش نمایش پس زمینه سفارشی",
+    settings_bg_none: "هیچ پس زمینه سفارشی تنظیم نشده است",
+    settings_bg_invalid: "تصویر پشتیبانی نشده از PNG، JPEG یا WebP استفاده کنید.",
+    settings_bg_too_large: "تصویر خیلی بزرگ است. یک فایل کوچکتر را امتحان کنید.",
+    settings_bg_saved: "پس‌زمینه سفارشی اعمال شد",
+    settings_bg_reset_done: "پس‌زمینه پیش‌فرض بازیابی شد",
+    aria_settings_bg_upload: "یک تصویر پس زمینه سفارشی انتخاب کنید"
 });

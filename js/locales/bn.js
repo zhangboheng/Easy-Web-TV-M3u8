@@ -446,5 +446,17 @@ registerLocale("bn", {
     music_discover_short: "অনুসন্ধান করতে কমপক্ষে 2টি অক্ষর টাইপ করুন৷",
     music_discover_found: "{n} পডকাস্ট পাওয়া গেছে",
     music_scope_local: "আমার পডকাস্ট",
-    music_scope_online: "আবিষ্কার"
+    music_scope_online: "আবিষ্কার",
+    music_import_toggle: "পডকাস্ট যোগ করুন",
+    settings_bg_label: "কাস্টম পটভূমি",
+    settings_bg_desc: "সাইটের পটভূমি প্রতিস্থাপন করতে একটি স্থানীয় ছবি আপলোড করুন। ছবিটি এই ডিভাইসে থাকে।",
+    settings_bg_upload: "ছবি নির্বাচন করুন",
+    settings_bg_reset: "ডিফল্ট পুনরুদ্ধার করুন",
+    settings_bg_preview: "কাস্টম ব্যাকগ্রাউন্ড প্রিভিউ",
+    settings_bg_none: "কোনো কাস্টম ব্যাকগ্রাউন্ড সেট করা নেই",
+    settings_bg_invalid: "অসমর্থিত ছবি। PNG, JPEG বা WebP ব্যবহার করুন।",
+    settings_bg_too_large: "ছবি অনেক বড়। একটি ছোট ফাইল চেষ্টা করুন.",
+    settings_bg_saved: "কাস্টম ব্যাকগ্রাউন্ড প্রয়োগ করা হয়েছে",
+    settings_bg_reset_done: "ডিফল্ট ব্যাকগ্রাউন্ড পুনরুদ্ধার করা হয়েছে",
+    aria_settings_bg_upload: "একটি কাস্টম পটভূমি ছবি চয়ন করুন"
 });

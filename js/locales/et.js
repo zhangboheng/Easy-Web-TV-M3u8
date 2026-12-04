@@ -446,5 +446,17 @@ registerLocale("et", {
     music_discover_short: "Sisestage otsimiseks vähemalt 2 tähemärki.",
     music_discover_found: "Leiti {n} taskuhäälingusaadet",
     music_scope_local: "Minu taskuhäälingusaated",
-    music_scope_online: "Avastada"
+    music_scope_online: "Avastada",
+    music_import_toggle: "Lisada taskuhäälingusaateid",
+    settings_bg_label: "Kohandatud taust",
+    settings_bg_desc: "Laadige saidi tausta asendamiseks üles kohalik pilt. Pilt jääb sellesse seadmesse alles.",
+    settings_bg_upload: "Valige Pilt",
+    settings_bg_reset: "Taasta vaikeseaded",
+    settings_bg_preview: "Kohandatud tausta eelvaade",
+    settings_bg_none: "Kohandatud tausta pole määratud",
+    settings_bg_invalid: "Toetamata pilt. Kasutage PNG, JPEG või WebP.",
+    settings_bg_too_large: "Pilt on liiga suur. Proovige väiksemat faili.",
+    settings_bg_saved: "Kohandatud taust on rakendatud",
+    settings_bg_reset_done: "Vaike taust taastati",
+    aria_settings_bg_upload: "Valige kohandatud taustpilt"
 });

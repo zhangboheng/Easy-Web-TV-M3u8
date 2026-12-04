@@ -446,5 +446,17 @@ registerLocale("pl", {
     music_discover_short: "Wpisz co najmniej 2 znaki, aby wyszukać.",
     music_discover_found: "Znaleziono {n} podcastów",
     music_scope_local: "Moje podcasty",
-    music_scope_online: "Odkryć"
+    music_scope_online: "Odkryć",
+    music_import_toggle: "Dodaj podcasty",
+    settings_bg_label: "Niestandardowe tło",
+    settings_bg_desc: "Prześlij lokalny obraz, aby zastąpić tło witryny. Obraz pozostanie na tym urządzeniu.",
+    settings_bg_upload: "Wybierz Obraz",
+    settings_bg_reset: "Przywróć domyślne",
+    settings_bg_preview: "Niestandardowy podgląd tła",
+    settings_bg_none: "Nie ustawiono żadnego niestandardowego tła",
+    settings_bg_invalid: "Nieobsługiwany obraz. Użyj formatu PNG, JPEG lub WebP.",
+    settings_bg_too_large: "Obraz jest za duży. Spróbuj użyć mniejszego pliku.",
+    settings_bg_saved: "Zastosowano niestandardowe tło",
+    settings_bg_reset_done: "Przywrócono domyślne tło",
+    aria_settings_bg_upload: "Wybierz niestandardowy obraz tła"
 });

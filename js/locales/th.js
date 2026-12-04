@@ -446,5 +446,17 @@ registerLocale("th", {
     music_discover_short: "พิมพ์อย่างน้อย 2 ตัวอักษรเพื่อค้นหา",
     music_discover_found: "พบ {n} พอดแคสต์",
     music_scope_local: "พอดแคสต์ของฉัน",
-    music_scope_online: "ค้นพบ"
+    music_scope_online: "ค้นพบ",
+    music_import_toggle: "เพิ่มพอดแคสต์",
+    settings_bg_label: "พื้นหลังที่กำหนดเอง",
+    settings_bg_desc: "อัปโหลดรูปภาพในเครื่องเพื่อแทนที่พื้นหลังของไซต์ รูปภาพจะคงอยู่ในอุปกรณ์นี้",
+    settings_bg_upload: "เลือกรูปภาพ",
+    settings_bg_reset: "คืนค่าเริ่มต้น",
+    settings_bg_preview: "การแสดงตัวอย่างพื้นหลังที่กำหนดเอง",
+    settings_bg_none: "ไม่มีการตั้งค่าพื้นหลังที่กำหนดเอง",
+    settings_bg_invalid: "รูปภาพที่ไม่รองรับ ใช้ PNG, JPEG หรือ WebP",
+    settings_bg_too_large: "รูปภาพมีขนาดใหญ่เกินไป ลองใช้ไฟล์ที่เล็กลง",
+    settings_bg_saved: "ใช้พื้นหลังที่กำหนดเองแล้ว",
+    settings_bg_reset_done: "คืนค่าพื้นหลังเริ่มต้นแล้ว",
+    aria_settings_bg_upload: "เลือกภาพพื้นหลังที่กำหนดเอง"
 });

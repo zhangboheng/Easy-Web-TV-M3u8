@@ -446,5 +446,17 @@ registerLocale("vi", {
     music_discover_short: "Nhập ít nhất 2 ký tự để tìm kiếm.",
     music_discover_found: "Đã tìm thấy {n} podcast",
     music_scope_local: "Podcast của tôi",
-    music_scope_online: "Phát hiện"
+    music_scope_online: "Phát hiện",
+    music_import_toggle: "Thêm podcast",
+    settings_bg_label: "Nền tùy chỉnh",
+    settings_bg_desc: "Tải lên hình ảnh cục bộ để thay thế nền trang web. Hình ảnh vẫn còn trên thiết bị này.",
+    settings_bg_upload: "Chọn hình ảnh",
+    settings_bg_reset: "Khôi phục mặc định",
+    settings_bg_preview: "Xem trước nền tùy chỉnh",
+    settings_bg_none: "Không có nền tùy chỉnh nào được đặt",
+    settings_bg_invalid: "Hình ảnh không được hỗ trợ. Sử dụng PNG, JPEG hoặc WebP.",
+    settings_bg_too_large: "Hình ảnh quá lớn. Hãy thử một tập tin nhỏ hơn.",
+    settings_bg_saved: "Đã áp dụng nền tùy chỉnh",
+    settings_bg_reset_done: "Đã khôi phục nền mặc định",
+    aria_settings_bg_upload: "Chọn hình nền tùy chỉnh"
 });

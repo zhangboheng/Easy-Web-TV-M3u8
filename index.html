@@ -43,6 +43,7 @@
     <script src="js/dom.js"></script>
     <script src="js/changelog.js"></script>
     <script src="js/index.js"></script>
+    <script src="js/background-manager.js"></script>
 </head>
 
 <body>
@@ -285,6 +286,19 @@
                                 <option value="dark" data-i18n="settings_theme_mode_dark">Dark</option>
                                 <option value="system" data-i18n="settings_theme_mode_system">Follow system</option>
                             </select>
+                        </div>
+                    </div>
+                    <div class="settings-item settings-background-item">
+                        <div>
+                            <div class="item-label" data-i18n="settings_bg_label">Custom Background</div>
+                            <div class="item-description" data-i18n="settings_bg_desc">Upload a local image to replace the site background. The image stays on this device.</div>
+                            <img id="settings-bg-preview" class="settings-bg-preview hidden" alt="" data-i18n-aria-label="settings_bg_preview" />
+                            <div id="settings-bg-status" class="settings-bg-status" data-i18n="settings_bg_none">No custom background is set</div>
+                        </div>
+                        <div class="item-control settings-bg-controls">
+                            <input type="file" id="settings-bg-file" class="visually-hidden" accept="image/png,image/jpeg,image/webp" aria-label="Choose a custom background image" data-i18n-aria-label="aria_settings_bg_upload" />
+                            <button type="button" class="settings-btn" id="settings-bg-upload-btn" data-i18n="settings_bg_upload">Choose Image</button>
+                            <button type="button" class="settings-btn" id="settings-bg-reset-btn" data-i18n="settings_bg_reset">Restore Default</button>
                         </div>
                     </div>
                 </div>

@@ -446,5 +446,17 @@ registerLocale("kk", {
     music_discover_short: "Іздеу үшін кемінде 2 таңбаны теріңіз.",
     music_discover_found: "{n} подкаст табылды",
     music_scope_local: "Менің подкасттарым",
-    music_scope_online: "Ашу"
+    music_scope_online: "Ашу",
+    music_import_toggle: "Подкасттарды қосыңыз",
+    settings_bg_label: "Арнаулы фон",
+    settings_bg_desc: "Сайт фонын ауыстыру үшін жергілікті суретті жүктеп салыңыз. Кескін осы құрылғыда қалады.",
+    settings_bg_upload: "Кескінді таңдаңыз",
+    settings_bg_reset: "Қалпына келтіру әдепкі",
+    settings_bg_preview: "Арнаулы фондық алдын ала қарау",
+    settings_bg_none: "Арнаулы фон орнатылмаған",
+    settings_bg_invalid: "Қолдау көрсетілмейтін кескін. PNG, JPEG немесе WebP пайдаланыңыз.",
+    settings_bg_too_large: "Кескін тым үлкен. Кішірек файлды қолданып көріңіз.",
+    settings_bg_saved: "Арнаулы фон қолданылды",
+    settings_bg_reset_done: "Әдепкі фон қалпына келтірілді",
+    aria_settings_bg_upload: "Арнаулы фон суретін таңдаңыз"
 });

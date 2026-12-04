@@ -5,6 +5,10 @@ body {
     margin: 0;
     overflow: hidden;
     background-color: #000009;
+    background-image: var(--ewtv-background-image);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 }
 
 a {

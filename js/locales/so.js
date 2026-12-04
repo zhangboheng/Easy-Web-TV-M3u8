@@ -446,5 +446,17 @@ registerLocale("so", {
     music_discover_short: "Ku qor ugu yaraan 2 xaraf si aad u raadiso.",
     music_discover_found: "La helay {n} podcasts",
     music_scope_local: "Podcastskayga",
-    music_scope_online: "Soo hel"
+    music_scope_online: "Soo hel",
+    music_import_toggle: "Ku dar podcasts",
+    settings_bg_label: "Taariikhda Gaarka ah",
+    settings_bg_desc: "Soo rar sawirka deegaanka si aad u bedesho asalka goobta. Sawirku wuxuu dul saarnaan doonaa qalabkan.",
+    settings_bg_upload: "Dooro Sawirka",
+    settings_bg_reset: "Soo Celinta Defaalka",
+    settings_bg_preview: "Aragtida asalka gaarka ah",
+    settings_bg_none: "Ma jiro asal gaar ah oo la dejiyay",
+    settings_bg_invalid: "Sawir aan la taageerin Isticmaal PNG, JPEG ama WebP.",
+    settings_bg_too_large: "Sawirku aad buu u weyn yahay Isku day fayl ka yar",
+    settings_bg_saved: "asalka gaarka ah ayaa lagu dabaqay",
+    settings_bg_reset_done: "Sooyaalkii asalka ahaa waa la soo celiyay",
+    aria_settings_bg_upload: "Dooro muuqaal asal ah"
 });

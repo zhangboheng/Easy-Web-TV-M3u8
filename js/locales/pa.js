@@ -446,5 +446,17 @@ registerLocale("pa", {
     music_discover_short: "ਖੋਜ ਕਰਨ ਲਈ ਘੱਟੋ-ਘੱਟ 2 ਅੱਖਰ ਟਾਈਪ ਕਰੋ।",
     music_discover_found: "{n} ਪੌਡਕਾਸਟ ਮਿਲੇ",
     music_scope_local: "ਮੇਰੇ ਪੌਡਕਾਸਟ",
-    music_scope_online: "ਖੋਜੋ"
+    music_scope_online: "ਖੋਜੋ",
+    music_import_toggle: "ਪੌਡਕਾਸਟ ਸ਼ਾਮਲ ਕਰੋ",
+    settings_bg_label: "ਕਸਟਮ ਬੈਕਗ੍ਰਾਊਂਡ",
+    settings_bg_desc: "ਸਾਈਟ ਦੀ ਪਿੱਠਭੂਮੀ ਨੂੰ ਬਦਲਣ ਲਈ ਇੱਕ ਸਥਾਨਕ ਚਿੱਤਰ ਅੱਪਲੋਡ ਕਰੋ। ਚਿੱਤਰ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਰਹਿੰਦਾ ਹੈ।",
+    settings_bg_upload: "ਚਿੱਤਰ ਚੁਣੋ",
+    settings_bg_reset: "ਡਿਫੌਲਟ ਰੀਸਟੋਰ ਕਰੋ",
+    settings_bg_preview: "ਕਸਟਮ ਬੈਕਗ੍ਰਾਊਂਡ ਪੂਰਵਦਰਸ਼ਨ",
+    settings_bg_none: "ਕੋਈ ਕਸਟਮ ਬੈਕਗ੍ਰਾਊਂਡ ਸੈੱਟ ਨਹੀਂ ਹੈ",
+    settings_bg_invalid: "ਅਸਮਰਥਿਤ ਚਿੱਤਰ। PNG, JPEG ਜਾਂ WebP ਦੀ ਵਰਤੋਂ ਕਰੋ।",
+    settings_bg_too_large: "ਚਿੱਤਰ ਬਹੁਤ ਵੱਡਾ ਹੈ। ਇੱਕ ਛੋਟੀ ਫਾਈਲ ਅਜ਼ਮਾਓ।",
+    settings_bg_saved: "ਵਿਉਂਤਬੱਧ ਬੈਕਗ੍ਰਾਊਂਡ ਲਾਗੂ ਕੀਤਾ ਗਿਆ",
+    settings_bg_reset_done: "ਪੂਰਵ-ਨਿਰਧਾਰਤ ਬੈਕਗ੍ਰਾਊਂਡ ਰੀਸਟੋਰ ਕੀਤਾ ਗਿਆ",
+    aria_settings_bg_upload: "ਇੱਕ ਕਸਟਮ ਪਿਛੋਕੜ ਚਿੱਤਰ ਚੁਣੋ"
 });

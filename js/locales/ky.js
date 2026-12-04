@@ -446,5 +446,17 @@ registerLocale("ky", {
     music_discover_short: "Издөө үчүн кеминде 2 символду териңиз.",
     music_discover_found: "{n} подкаст табылды",
     music_scope_local: "Менин подкасттарым",
-    music_scope_online: "Ачуу"
+    music_scope_online: "Ачуу",
+    music_import_toggle: "Подкасттарды кошуу",
+    settings_bg_label: "Ыңгайлаштырылган фон",
+    settings_bg_desc: "Сайттын фонун алмаштыруу үчүн жергиликтүү сүрөттү жүктөп бериңиз. Сүрөт бул түзмөктө калат.",
+    settings_bg_upload: "Сүрөттү тандаңыз",
+    settings_bg_reset: "Демейки абалды калыбына келтирүү",
+    settings_bg_preview: "Ыңгайлаштырылган фон алдын ала көрүү",
+    settings_bg_none: "Ыңгайлаштырылган фон коюлган эмес",
+    settings_bg_invalid: "Колдоого алынбаган сүрөт. PNG, JPEG же WebP колдонуңуз.",
+    settings_bg_too_large: "Сүрөт өтө чоң. Кичинекей файлды колдонуп көрүңүз.",
+    settings_bg_saved: "Ыңгайлаштырылган фон колдонулду",
+    settings_bg_reset_done: "Демейки фон калыбына келтирилди",
+    aria_settings_bg_upload: "Ыңгайлаштырылган фон сүрөтүн тандаңыз"
 });

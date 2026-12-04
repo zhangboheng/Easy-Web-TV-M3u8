@@ -446,5 +446,17 @@ registerLocale("zu", {
     music_discover_short: "Thayipha okungenani izinhlamvu ezi-2 ukuze useshe.",
     music_discover_found: "Kutholwe amaphodikasti angu-{n}",
     music_scope_local: "Amaphodikasti ami",
-    music_scope_online: "Thola"
+    music_scope_online: "Thola",
+    music_import_toggle: "Engeza amaphodikasti",
+    settings_bg_label: "Ingemuva Ngokwezifiso",
+    settings_bg_desc: "Layisha isithombe sendawo ukuze umiselele isizinda sesayithi. Isithombe sihlala kule divayisi.",
+    settings_bg_upload: "Khetha Isithombe",
+    settings_bg_reset: "Buyisela Okuzenzakalelayo",
+    settings_bg_preview: "Ukuhlola kuqala kwangemuva ngokwezifiso",
+    settings_bg_none: "Ayikho ingemuva yangokwezifiso esethiwe",
+    settings_bg_invalid: "Isithombe esingasekelwe. Sebenzisa i-PNG, i-JPEG noma i-WebP.",
+    settings_bg_too_large: "Isithombe sikhulu kakhulu. Zama ifayela elincane.",
+    settings_bg_saved: "Kusetshenziswe ingemuva langokwezifiso",
+    settings_bg_reset_done: "Ingemuva elizenzakalelayo libuyiselwe",
+    aria_settings_bg_upload: "Khetha isithombe sangemuva sangokwezifiso"
 });
