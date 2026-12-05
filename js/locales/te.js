@@ -458,5 +458,13 @@ registerLocale("te", {
     settings_bg_too_large: "చిత్రం చాలా పెద్దది. చిన్న ఫైల్‌ని ప్రయత్నించండి.",
     settings_bg_saved: "అనుకూల నేపథ్యం వర్తింపజేయబడింది",
     settings_bg_reset_done: "డిఫాల్ట్ నేపథ్యం పునరుద్ధరించబడింది",
-    aria_settings_bg_upload: "అనుకూల నేపథ్య చిత్రాన్ని ఎంచుకోండి"
+    aria_settings_bg_upload: "అనుకూల నేపథ్య చిత్రాన్ని ఎంచుకోండి",
+    game_cat_text_games: "టెక్స్ట్ గేమ్స్",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 పాడ్‌కాస్ట్",
+    settings_podcast_options_title: "Apple Podcasts శోధన",
+    settings_podcast_country: "శోధన ప్రాంతం",
+    settings_podcast_country_auto: "స్వీయ (యాప్ భాషను అనుసరించండి)",
+    settings_podcast_limit: "ఒక్కో శోధనకు ఫలితాలు",
+    music_discover_disabled: "ఆన్‌లైన్ పాడ్‌క్యాస్ట్ డిస్కవరీ సోర్స్ కంట్రోల్‌లో ఆఫ్ చేయబడింది."
 });

@@ -458,5 +458,13 @@ registerLocale("tr", {
     settings_bg_too_large: "Resim çok büyük. Daha küçük bir dosya deneyin.",
     settings_bg_saved: "Özel arka plan uygulandı",
     settings_bg_reset_done: "Varsayılan arka plan geri yüklendi",
-    aria_settings_bg_upload: "Özel bir arka plan resmi seçin"
+    aria_settings_bg_upload: "Özel bir arka plan resmi seçin",
+    game_cat_text_games: "Metin oyunları",
+    game_cat_board_games: "Masa oyunları",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Apple Podcast araması",
+    settings_podcast_country: "Bölgeyi ara",
+    settings_podcast_country_auto: "Otomatik (uygulama dilini takip et)",
+    settings_podcast_limit: "Arama başına sonuçlar",
+    music_discover_disabled: "Çevrimiçi podcast keşfi Kaynak Denetimi'nde kapalıdır."
 });

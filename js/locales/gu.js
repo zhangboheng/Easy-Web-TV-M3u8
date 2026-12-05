@@ -458,5 +458,13 @@ registerLocale("gu", {
     settings_bg_too_large: "છબી ખૂબ મોટી છે. નાની ફાઇલ અજમાવી જુઓ.",
     settings_bg_saved: "કસ્ટમ પૃષ્ઠભૂમિ લાગુ",
     settings_bg_reset_done: "ડિફૉલ્ટ પૃષ્ઠભૂમિ પુનઃસ્થાપિત",
-    aria_settings_bg_upload: "કસ્ટમ પૃષ્ઠભૂમિ છબી પસંદ કરો"
+    aria_settings_bg_upload: "કસ્ટમ પૃષ્ઠભૂમિ છબી પસંદ કરો",
+    game_cat_text_games: "ટેક્સ્ટ ગેમ્સ",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 પોડકાસ્ટ",
+    settings_podcast_options_title: "એપલ પોડકાસ્ટ શોધ",
+    settings_podcast_country: "પ્રદેશ શોધો",
+    settings_podcast_country_auto: "સ્વતઃ (એપ્લિકેશન ભાષાને અનુસરો)",
+    settings_podcast_limit: "શોધ દીઠ પરિણામો",
+    music_discover_disabled: "ઓનલાઈન પોડકાસ્ટ શોધ સ્ત્રોત નિયંત્રણમાં બંધ છે."
 });

@@ -458,5 +458,13 @@ registerLocale("lt", {
     settings_bg_too_large: "Vaizdas per didelis. Išbandykite mažesnį failą.",
     settings_bg_saved: "Pritaikytas tinkintas fonas",
     settings_bg_reset_done: "Atkurtas numatytasis fonas",
-    aria_settings_bg_upload: "Pasirinkite tinkintą fono vaizdą"
+    aria_settings_bg_upload: "Pasirinkite tinkintą fono vaizdą",
+    game_cat_text_games: "Tekstiniai žaidimai",
+    game_cat_board_games: "Stalo žaidimai",
+    source_type_podcast: "🎧 Podcast'as",
+    settings_podcast_options_title: "„Apple Podcast“ paieška",
+    settings_podcast_country: "Ieškoti regione",
+    settings_podcast_country_auto: "Automatinis (sekite programos kalbą)",
+    settings_podcast_limit: "Rezultatai pagal paiešką",
+    music_discover_disabled: "Internetinių podcast'ų aptikimas išjungtas šaltinio valdyme."
 });

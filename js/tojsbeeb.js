@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
     applyTranslations();
 
     document.getElementById('backBtn').addEventListener('click', function() {
-        window.location.href = 'game.html';
+        window.location.href = '../routes/game.html?category=retropc';
     });
 
     // Instructions toggle

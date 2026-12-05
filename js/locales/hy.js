@@ -458,5 +458,13 @@ registerLocale("hy", {
     settings_bg_too_large: "Պատկերը չափազանց մեծ է: Փորձեք ավելի փոքր ֆայլ:",
     settings_bg_saved: "Կիրառվեց հատուկ ֆոն",
     settings_bg_reset_done: "Նախնական ֆոնը վերականգնվեց",
-    aria_settings_bg_upload: "Ընտրեք հատուկ ֆոնային պատկեր"
+    aria_settings_bg_upload: "Ընտրեք հատուկ ֆոնային պատկեր",
+    game_cat_text_games: "Տեքստային խաղեր",
+    game_cat_board_games: "Սեղանի խաղեր",
+    source_type_podcast: "🎧 Պոդքասթ",
+    settings_podcast_options_title: "Apple Podcasts որոնում",
+    settings_podcast_country: "Որոնել տարածաշրջան",
+    settings_podcast_country_auto: "Ավտոմատ (հետևեք հավելվածի լեզվին)",
+    settings_podcast_limit: "Արդյունքներ յուրաքանչյուր որոնման համար",
+    music_discover_disabled: "Առցանց փոդքաստների հայտնաբերումն անջատված է Source Control-ում:"
 });

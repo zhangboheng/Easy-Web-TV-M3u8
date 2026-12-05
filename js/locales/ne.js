@@ -458,5 +458,13 @@ registerLocale("ne", {
     settings_bg_too_large: "छवि धेरै ठूलो छ। एउटा सानो फाइल प्रयास गर्नुहोस्।",
     settings_bg_saved: "अनुकूलन पृष्ठभूमि लागू गरियो",
     settings_bg_reset_done: "पूर्वनिर्धारित पृष्ठभूमि पुनर्स्थापित",
-    aria_settings_bg_upload: "अनुकूलन पृष्ठभूमि छवि छान्नुहोस्"
+    aria_settings_bg_upload: "अनुकूलन पृष्ठभूमि छवि छान्नुहोस्",
+    game_cat_text_games: "पाठ खेलहरू",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 पोडकास्ट",
+    settings_podcast_options_title: "एप्पल पोडकास्ट खोज",
+    settings_podcast_country: "खोज क्षेत्र",
+    settings_podcast_country_auto: "स्वतः (अनुप्रयोग भाषा पछ्याउनुहोस्)",
+    settings_podcast_limit: "प्रति खोज परिणाम",
+    music_discover_disabled: "स्रोत नियन्त्रणमा अनलाइन पोडकास्ट खोज बन्द गरिएको छ।"
 });

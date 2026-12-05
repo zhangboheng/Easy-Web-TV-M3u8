@@ -458,5 +458,13 @@ registerLocale("uz", {
     settings_bg_too_large: "Rasm juda katta. Kichikroq faylni sinab ko'ring.",
     settings_bg_saved: "Maxsus fon qoʻllanildi",
     settings_bg_reset_done: "Standart fon tiklandi",
-    aria_settings_bg_upload: "Maxsus fon rasmini tanlang"
+    aria_settings_bg_upload: "Maxsus fon rasmini tanlang",
+    game_cat_text_games: "Matnli o'yinlar",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Podkast",
+    settings_podcast_options_title: "Apple podkastlarini qidirish",
+    settings_podcast_country: "Mintaqani qidirish",
+    settings_podcast_country_auto: "Avtomatik (ilova tilini kuzatish)",
+    settings_podcast_limit: "Har bir qidiruv natijalari",
+    music_discover_disabled: "Onlayn podkastni topish Manba boshqaruvida oʻchirilgan."
 });

@@ -11,6 +11,7 @@ const root = path.resolve(__dirname, '..', '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 const html = read('index.html');
 const js = read('js/index.js');
+const css = read('css/style.css');
 const workflow = read('.github/workflows/checks.yml');
 const failures = [];
 const check = (ok, msg) => { if (!ok) failures.push(msg); };
@@ -114,6 +115,37 @@ check(/AppUpdate/.test(js) && /id="check-update-btn"/.test(html),
     'About must offer an update check');
 check(/check-settings-data\.js/.test(workflow),
     'checks.yml must run check-settings-data.js');
+
+// Source Control's nav badge counts visible content categories, not the
+// dynamically rendered Podcast dropdown rows.
+const badgeFn = body('_visibleItemCount');
+check(/getAttribute\('data-page'\) === 'source'/.test(badgeFn) && /\.source-type-btn/.test(badgeFn),
+    'Source Control badge must count visible source category tabs');
+check(/class=\"settings-select podcast-select\"/.test(js),
+    'Podcast search dropdowns must use the themed settings-select/podcast-select classes');
+// An empty saved value means the user turned discovery off. It must not be
+// mistaken for "no saved setting" on the next load.
+const loadSourcesFn = body('loadSavedSources');
+check(/saved !== null/.test(loadSourcesFn),
+    'disabled podcast discovery must survive a reload (empty string is a saved state)');
+
+// The mobile single-column override must come after the desktop grid rule,
+// otherwise equal-specificity desktop CSS wins the cascade at narrow widths.
+const podcastGridIdx = css.indexOf('.podcast-settings {');
+const podcastMobileIdx = css.indexOf('@media screen and (max-width: 768px) {\n    .podcast-settings {');
+check(podcastGridIdx !== -1 && podcastMobileIdx > podcastGridIdx,
+    'mobile podcast grid override must be declared after the base grid');
+
+// Toasts raised from inside a dialog (e.g. Save Sources) used to sit at the
+// same z-index as the settings overlay and below the modal itself.
+function cssZ(selector) {
+    const match = css.match(new RegExp(selector + '\\s*\\{[^}]*z-index:\\s*(\\d+)'));
+    return match ? Number(match[1]) : -1;
+}
+['.settings-modal', '.confirm-modal', '.version-history-modal'].forEach((selector) => {
+    check(cssZ('.error-toast') > cssZ(selector),
+        '.error-toast z-index must be above ' + selector + ' so save/failure toasts are visible');
+});
 
 if (failures.length) {
     failures.forEach((f) => console.log('FAIL: ' + f));

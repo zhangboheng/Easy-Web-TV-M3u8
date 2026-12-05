@@ -458,5 +458,13 @@ registerLocale("haw", {
     settings_bg_too_large: "Nui loa ke kiʻi. E hoʻāʻo i kahi faila liʻiliʻi.",
     settings_bg_saved: "Hoʻohana ʻia ke kāʻei ponoʻī",
     settings_bg_reset_done: "Hoʻihoʻi ʻia ka ʻaoʻao paʻamau",
-    aria_settings_bg_upload: "E koho i kekahi kiʻi kāʻei kua maʻamau"
+    aria_settings_bg_upload: "E koho i kekahi kiʻi kāʻei kua maʻamau",
+    game_cat_text_games: "Pāʻani kikokikona",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Huli ʻo Apple Podcasts",
+    settings_podcast_country: "Huli ʻāina",
+    settings_podcast_country_auto: "Auto (e hahai i ka ʻōlelo app)",
+    settings_podcast_limit: "Nā hualoaʻa no ka huli ʻana",
+    music_discover_disabled: "Ua pio ka ʻike podcast pūnaewele ma Source Control."
 });

@@ -458,5 +458,13 @@ registerLocale("mn", {
     settings_bg_too_large: "Зураг хэт том байна. Жижиг файлыг оролдож үзнэ үү.",
     settings_bg_saved: "Тусгай дэвсгэр ашигласан",
     settings_bg_reset_done: "Өгөгдмөл дэвсгэрийг сэргээсэн",
-    aria_settings_bg_upload: "Захиалгат дэвсгэр зургийг сонгоно уу"
+    aria_settings_bg_upload: "Захиалгат дэвсгэр зургийг сонгоно уу",
+    game_cat_text_games: "Текст тоглоомууд",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Подкаст",
+    settings_podcast_options_title: "Apple Подкаст хайлт",
+    settings_podcast_country: "Хайлтын бүс",
+    settings_podcast_country_auto: "Автомат (програмын хэлийг дагах)",
+    settings_podcast_limit: "Хайлтын үр дүн",
+    music_discover_disabled: "Онлайн подкаст илрүүлэлтийг Эх сурвалжийн хяналт дээр унтраасан."
 });

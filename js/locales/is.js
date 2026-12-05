@@ -458,5 +458,13 @@ registerLocale("is", {
     settings_bg_too_large: "Myndin er of stór. Prófaðu minni skrá.",
     settings_bg_saved: "Sérsniðinn bakgrunnur notaður",
     settings_bg_reset_done: "Sjálfgefinn bakgrunnur endurheimtur",
-    aria_settings_bg_upload: "Veldu sérsniðna bakgrunnsmynd"
+    aria_settings_bg_upload: "Veldu sérsniðna bakgrunnsmynd",
+    game_cat_text_games: "Textaleikir",
+    game_cat_board_games: "Borðspil",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Apple Podcast leit",
+    settings_podcast_country: "Leita svæði",
+    settings_podcast_country_auto: "Sjálfvirkt (fylgstu með tungumáli forritsins)",
+    settings_podcast_limit: "Niðurstöður fyrir hverja leit",
+    music_discover_disabled: "Slökkt er á netvarpsuppgötvun í Source Control."
 });

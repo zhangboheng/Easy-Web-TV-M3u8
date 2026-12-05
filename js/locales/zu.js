@@ -458,5 +458,13 @@ registerLocale("zu", {
     settings_bg_too_large: "Isithombe sikhulu kakhulu. Zama ifayela elincane.",
     settings_bg_saved: "Kusetshenziswe ingemuva langokwezifiso",
     settings_bg_reset_done: "Ingemuva elizenzakalelayo libuyiselwe",
-    aria_settings_bg_upload: "Khetha isithombe sangemuva sangokwezifiso"
+    aria_settings_bg_upload: "Khetha isithombe sangemuva sangokwezifiso",
+    game_cat_text_games: "Imidlalo yombhalo",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 I-Podcast",
+    settings_podcast_options_title: "Usesho lwe-Apple Podcasts",
+    settings_podcast_country: "Sesha isifunda",
+    settings_podcast_country_auto: "Okuzenzakalelayo (landela ulimi lohlelo lokusebenza)",
+    settings_podcast_limit: "Imiphumela yosesho ngalunye",
+    music_discover_disabled: "Ukutholwa kwe-podcast ku-inthanethi kuvaliwe ku-Source Control."
 });

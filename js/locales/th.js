@@ -458,5 +458,13 @@ registerLocale("th", {
     settings_bg_too_large: "รูปภาพมีขนาดใหญ่เกินไป ลองใช้ไฟล์ที่เล็กลง",
     settings_bg_saved: "ใช้พื้นหลังที่กำหนดเองแล้ว",
     settings_bg_reset_done: "คืนค่าพื้นหลังเริ่มต้นแล้ว",
-    aria_settings_bg_upload: "เลือกภาพพื้นหลังที่กำหนดเอง"
+    aria_settings_bg_upload: "เลือกภาพพื้นหลังที่กำหนดเอง",
+    game_cat_text_games: "เกมข้อความ",
+    game_cat_board_games: "เกมกระดาน",
+    source_type_podcast: "📷 พอดแคสต์",
+    settings_podcast_options_title: "ค้นหา Apple Podcasts",
+    settings_podcast_country: "ค้นหาภูมิภาค",
+    settings_podcast_country_auto: "อัตโนมัติ (ตามภาษาของแอป)",
+    settings_podcast_limit: "ผลลัพธ์ต่อการค้นหา",
+    music_discover_disabled: "การค้นพบพอดแคสต์ออนไลน์ถูกปิดในการควบคุมแหล่งที่มา"
 });

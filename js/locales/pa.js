@@ -458,5 +458,13 @@ registerLocale("pa", {
     settings_bg_too_large: "ਚਿੱਤਰ ਬਹੁਤ ਵੱਡਾ ਹੈ। ਇੱਕ ਛੋਟੀ ਫਾਈਲ ਅਜ਼ਮਾਓ।",
     settings_bg_saved: "ਵਿਉਂਤਬੱਧ ਬੈਕਗ੍ਰਾਊਂਡ ਲਾਗੂ ਕੀਤਾ ਗਿਆ",
     settings_bg_reset_done: "ਪੂਰਵ-ਨਿਰਧਾਰਤ ਬੈਕਗ੍ਰਾਊਂਡ ਰੀਸਟੋਰ ਕੀਤਾ ਗਿਆ",
-    aria_settings_bg_upload: "ਇੱਕ ਕਸਟਮ ਪਿਛੋਕੜ ਚਿੱਤਰ ਚੁਣੋ"
+    aria_settings_bg_upload: "ਇੱਕ ਕਸਟਮ ਪਿਛੋਕੜ ਚਿੱਤਰ ਚੁਣੋ",
+    game_cat_text_games: "ਟੈਕਸਟ ਗੇਮਾਂ",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 ਪੋਡਕਾਸਟ",
+    settings_podcast_options_title: "ਐਪਲ ਪੋਡਕਾਸਟ ਖੋਜ",
+    settings_podcast_country: "ਖੋਜ ਖੇਤਰ",
+    settings_podcast_country_auto: "ਆਟੋ (ਐਪ ਭਾਸ਼ਾ ਦੀ ਪਾਲਣਾ ਕਰੋ)",
+    settings_podcast_limit: "ਖੋਜ ਪ੍ਰਤੀ ਨਤੀਜੇ",
+    music_discover_disabled: "ਔਨਲਾਈਨ ਪੋਡਕਾਸਟ ਖੋਜ ਸਰੋਤ ਨਿਯੰਤਰਣ ਵਿੱਚ ਬੰਦ ਹੈ।"
 });

@@ -458,5 +458,13 @@ registerLocale("vi", {
     settings_bg_too_large: "Hình ảnh quá lớn. Hãy thử một tập tin nhỏ hơn.",
     settings_bg_saved: "Đã áp dụng nền tùy chỉnh",
     settings_bg_reset_done: "Đã khôi phục nền mặc định",
-    aria_settings_bg_upload: "Chọn hình nền tùy chỉnh"
+    aria_settings_bg_upload: "Chọn hình nền tùy chỉnh",
+    game_cat_text_games: "Trò chơi văn bản",
+    game_cat_board_games: "Trò chơi bàn",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Tìm kiếm Apple Podcast",
+    settings_podcast_country: "Tìm kiếm khu vực",
+    settings_podcast_country_auto: "Tự động (theo ngôn ngữ ứng dụng)",
+    settings_podcast_limit: "Kết quả trên mỗi tìm kiếm",
+    music_discover_disabled: "Tính năng phát hiện podcast trực tuyến bị tắt trong Kiểm soát nguồn."
 });

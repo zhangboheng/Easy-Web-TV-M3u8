@@ -458,5 +458,13 @@ registerLocale("tk", {
     settings_bg_too_large: "Surat gaty uly. Has kiçi faýl synap görüň.",
     settings_bg_saved: "Fonörite fon ulanylýar",
     settings_bg_reset_done: "Bellenen fon dikeldildi",
-    aria_settings_bg_upload: "Adaty fon suratyny saýlaň"
+    aria_settings_bg_upload: "Adaty fon suratyny saýlaň",
+    game_cat_text_games: "Tekst oýunlary",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "Od Podcast",
+    settings_podcast_options_title: "Apple Podcasts gözlegi",
+    settings_podcast_country: "Gözleg sebiti",
+    settings_podcast_country_auto: "Awto (programma diline eýeriň)",
+    settings_podcast_limit: "Gözlegiň netijeleri",
+    music_discover_disabled: "Onlaýn podkast açyşy Çeşme dolandyryşynda öçürildi."
 });

@@ -44,7 +44,7 @@ check(dupes.length === 0, 'DUPLICATE IDS: ' + dupes.map((k) => k + ' x' + counts
 // 3. Category lower bounds. These are floors, not exact counts, so adding a
 //    game stays fine while deleting or miscategorising one fails loudly.
 const CATEGORY_FLOORS = {
-    emulator: 44, recomp: 46, webgames: 25, retropc: 4, mobile: 4, computer: 3, fantasy: 2
+    emulator: 44, recomp: 46, webgames: 25, textgames: 10, boardgames: 14, retropc: 4, mobile: 4, computer: 3, fantasy: 2
 };
 const byCategory = {};
 games.forEach((g) => { byCategory[g.category] = (byCategory[g.category] || 0) + 1; });
@@ -62,7 +62,7 @@ const tabs = new Set((gameHtml.match(/data-category="([a-z]+)"/g) || [])
     .map((m) => m.replace(/^data-category="/, '').replace(/"$/, '')));
 const orphaned = Object.keys(byCategory).filter((c) => !tabs.has(c));
 check(orphaned.length === 0, 'categories with no tab in routes/game.html: ' + orphaned.join(', '));
-check(tabs.has('webgames') && tabs.has('mobile'), 'routes/game.html lost a required category tab');
+check(tabs.has('webgames') && tabs.has('textgames') && tabs.has('boardgames') && tabs.has('mobile'), 'routes/game.html lost a required category tab');
 
 // 5. Route targets must exist - a typo in url yields a card that 404s on click.
 //    Guarded so a malformed card is reported by check 1 instead of crashing here.
@@ -108,6 +108,8 @@ if (registryBlock) {
 
 console.log('total games: ' + games.length + ' | mobile: ' + mobile.length +
     ' | webgames: ' + (byCategory.webgames || 0) +
+    ' | textgames: ' + (byCategory.textgames || 0) +
+    ' | boardgames: ' + (byCategory.boardgames || 0) +
     ' | categories: ' + Object.keys(byCategory).length +
     ' | remote images: ' + remoteImages + '/' + games.length);
 

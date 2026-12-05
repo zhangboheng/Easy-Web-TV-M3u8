@@ -458,5 +458,13 @@ registerLocale("ta", {
     settings_bg_too_large: "படம் மிகவும் பெரிதாக உள்ளது. சிறிய கோப்பை முயற்சிக்கவும்.",
     settings_bg_saved: "தனிப்பயன் பின்னணி பயன்படுத்தப்பட்டது",
     settings_bg_reset_done: "இயல்புநிலை பின்னணி மீட்டமைக்கப்பட்டது",
-    aria_settings_bg_upload: "தனிப்பயன் பின்னணி படத்தை தேர்வு செய்யவும்"
+    aria_settings_bg_upload: "தனிப்பயன் பின்னணி படத்தை தேர்வு செய்யவும்",
+    game_cat_text_games: "உரை விளையாட்டுகள்",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 பாட்காஸ்ட்",
+    settings_podcast_options_title: "Apple Podcasts தேடல்",
+    settings_podcast_country: "தேடல் பகுதி",
+    settings_podcast_country_auto: "தானியங்கு (பயன்பாட்டு மொழியைப் பின்பற்றவும்)",
+    settings_podcast_limit: "ஒரு தேடலுக்கு முடிவுகள்",
+    music_discover_disabled: "ஆன்லைன் பாட்காஸ்ட் கண்டுபிடிப்பு மூலக் கட்டுப்பாட்டில் முடக்கப்பட்டுள்ளது."
 });

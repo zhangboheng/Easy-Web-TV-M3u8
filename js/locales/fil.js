@@ -458,5 +458,13 @@ registerLocale("fil", {
     settings_bg_too_large: "Masyadong malaki ang larawan. Subukan ang isang mas maliit na file.",
     settings_bg_saved: "Inilapat ang custom na background",
     settings_bg_reset_done: "Na-restore ang default na background",
-    aria_settings_bg_upload: "Pumili ng custom na larawan sa background"
+    aria_settings_bg_upload: "Pumili ng custom na larawan sa background",
+    game_cat_text_games: "Mga laro sa text",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Paghahanap sa Apple Podcasts",
+    settings_podcast_country: "Maghanap ng rehiyon",
+    settings_podcast_country_auto: "Auto (sundin ang wika ng app)",
+    settings_podcast_limit: "Mga resulta sa bawat paghahanap",
+    music_discover_disabled: "Naka-off ang online na pagtuklas ng podcast sa Source Control."
 });

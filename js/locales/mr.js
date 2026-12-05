@@ -458,5 +458,13 @@ registerLocale("mr", {
     settings_bg_too_large: "प्रतिमा खूप मोठी आहे. एक लहान फाइल वापरून पहा.",
     settings_bg_saved: "सानुकूल पार्श्वभूमी लागू",
     settings_bg_reset_done: "डीफॉल्ट पार्श्वभूमी पुनर्संचयित",
-    aria_settings_bg_upload: "सानुकूल पार्श्वभूमी प्रतिमा निवडा"
+    aria_settings_bg_upload: "सानुकूल पार्श्वभूमी प्रतिमा निवडा",
+    game_cat_text_games: "मजकूर खेळ",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 पॉडकास्ट",
+    settings_podcast_options_title: "ऍपल पॉडकास्ट शोध",
+    settings_podcast_country: "प्रदेश शोधा",
+    settings_podcast_country_auto: "स्वयं (ॲप भाषेचे अनुसरण करा)",
+    settings_podcast_limit: "प्रति शोध परिणाम",
+    music_discover_disabled: "ऑनलाइन पॉडकास्ट शोध स्रोत नियंत्रण मध्ये बंद आहे."
 });

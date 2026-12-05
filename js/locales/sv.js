@@ -458,5 +458,13 @@ registerLocale("sv", {
     settings_bg_too_large: "Bilden är för stor. Prova en mindre fil.",
     settings_bg_saved: "Anpassad bakgrund tillämpas",
     settings_bg_reset_done: "Standardbakgrunden återställd",
-    aria_settings_bg_upload: "Välj en anpassad bakgrundsbild"
+    aria_settings_bg_upload: "Välj en anpassad bakgrundsbild",
+    game_cat_text_games: "Textspel",
+    game_cat_board_games: "Brädspel",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Sök efter Apple Podcasts",
+    settings_podcast_country: "Sök region",
+    settings_podcast_country_auto: "Auto (följ appens språk)",
+    settings_podcast_limit: "Resultat per sökning",
+    music_discover_disabled: "Onlinepoddupptäckt är avstängt i källkontroll."
 });

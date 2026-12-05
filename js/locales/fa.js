@@ -458,5 +458,13 @@ registerLocale("fa", {
     settings_bg_too_large: "تصویر خیلی بزرگ است. یک فایل کوچکتر را امتحان کنید.",
     settings_bg_saved: "پس‌زمینه سفارشی اعمال شد",
     settings_bg_reset_done: "پس‌زمینه پیش‌فرض بازیابی شد",
-    aria_settings_bg_upload: "یک تصویر پس زمینه سفارشی انتخاب کنید"
+    aria_settings_bg_upload: "یک تصویر پس زمینه سفارشی انتخاب کنید",
+    game_cat_text_games: "بازی های متنی",
+    game_cat_board_games: "بازی‌های رومیزی",
+    source_type_podcast: "🎧 پادکست",
+    settings_podcast_options_title: "جستجوی پادکست های اپل",
+    settings_podcast_country: "جستجوی منطقه",
+    settings_podcast_country_auto: "خودکار (دنبال کردن زبان برنامه)",
+    settings_podcast_limit: "نتایج در هر جستجو",
+    music_discover_disabled: "کشف پادکست آنلاین در کنترل منبع خاموش است."
 });

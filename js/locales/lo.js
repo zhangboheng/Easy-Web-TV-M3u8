@@ -458,5 +458,13 @@ registerLocale("lo", {
     settings_bg_too_large: "ຮູບພາບໃຫຍ່ເກີນໄປ. ລອງໄຟລ໌ນ້ອຍກວ່າ.",
     settings_bg_saved: "ນຳໃຊ້ພື້ນຫຼັງແບບກຳນົດເອງ",
     settings_bg_reset_done: "ຟື້ນຟູພື້ນຫຼັງເລີ່ມຕົ້ນແລ້ວ",
-    aria_settings_bg_upload: "ເລືອກຮູບພື້ນຫຼັງແບບກຳນົດເອງ"
+    aria_settings_bg_upload: "ເລືອກຮູບພື້ນຫຼັງແບບກຳນົດເອງ",
+    game_cat_text_games: "ເກມຂໍ້ຄວາມ",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "ຄົ້ນຫາ Apple Podcasts",
+    settings_podcast_country: "ພາກພື້ນຄົ້ນຫາ",
+    settings_podcast_country_auto: "ອັດຕະໂນມັດ (ປະຕິບັດຕາມພາສາ app)",
+    settings_podcast_limit: "ຜົນໄດ້ຮັບຕໍ່ການຄົ້ນຫາ",
+    music_discover_disabled: "ການຄົ້ນພົບພອດແຄສອອນລາຍຖືກປິດໄວ້ຢູ່ໃນການຄວບຄຸມແຫຼ່ງທີ່ມາ."
 });

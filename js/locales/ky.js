@@ -458,5 +458,13 @@ registerLocale("ky", {
     settings_bg_too_large: "Сүрөт өтө чоң. Кичинекей файлды колдонуп көрүңүз.",
     settings_bg_saved: "Ыңгайлаштырылган фон колдонулду",
     settings_bg_reset_done: "Демейки фон калыбына келтирилди",
-    aria_settings_bg_upload: "Ыңгайлаштырылган фон сүрөтүн тандаңыз"
+    aria_settings_bg_upload: "Ыңгайлаштырылган фон сүрөтүн тандаңыз",
+    game_cat_text_games: "Текст оюндары",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Подкаст",
+    settings_podcast_options_title: "Apple Podcasts издөө",
+    settings_podcast_country: "Регионду издөө",
+    settings_podcast_country_auto: "Авто (колдонмонун тилин ээрчүү)",
+    settings_podcast_limit: "Издөө боюнча жыйынтыктар",
+    music_discover_disabled: "Подкастты онлайн табуу Булакты башкарууда өчүрүлгөн."
 });

@@ -16,58 +16,33 @@ var WEBGAME_REGISTRY = {
     'underrun':      { name: 'Underrun',       url: 'https://phoboslab.org/underrun/',                    repo: 'phoboslab/underrun',            license: 'MIT' },
     'papertrails':   { name: 'Papertrails',    url: 'https://xikhar.github.io/papertrails/',              repo: 'xikhar/papertrails',            license: 'MIT' },
     'wusuomon':      { name: '雾锁山门',        url: 'https://op7418.github.io/guizang-game-skill/',       repo: 'op7418/guizang-game-skill',   license: 'AGPL-3.0 (demo content © 2026 歸藏)' },
-    // Text games (v8.6.1 batch): incremental / narrative browser games, all
-    // hot-linked from their official hosted builds.
-    'adarkroom':     { name: 'A Dark Room',           url: 'https://adarkroom.doublespeakgames.com/',      repo: 'doublespeakgames/adarkroom',                license: 'MPL-2.0' },
-    'liferestart':   { name: '人生重开模拟器',          url: 'https://liferestart.syaro.io/',                repo: 'VickScarlet/remake',                        license: 'MIT' },
-    'candybox2':     { name: 'Candy Box 2',           url: 'https://candybox2.github.io/',                 repo: 'candybox2/candybox2.github.io',             license: 'GPL-3.0' },
-    'antimatter':    { name: 'Antimatter Dimensions', url: 'https://ivark.github.io/AntimatterDimensions/', repo: 'IvarK/AntimatterDimensionsSourceCode',     license: 'MIT' },
-    'xiuxian':       { name: '文字修仙',               url: 'https://xiuxian.wenzi.games/',                 repo: 'setube/vue-xiuxiangame',                    license: 'CC BY-NC 4.0' },
-    // Open-source puzzle batch (v8.6.2): all MIT-licensed with hosted demos.
+    'adarkroom':     { name: 'A Dark Room',           url: 'https://adarkroom.doublespeakgames.com/',      repo: 'doublespeakgames/adarkroom',                license: 'MPL-2.0',                          category: 'textgames' },
+    'liferestart':   { name: '人生重开模拟器',          url: 'https://liferestart.syaro.io/',                repo: 'VickScarlet/remake',                        license: 'MIT',                               category: 'textgames' },
+    'candybox2':     { name: 'Candy Box 2',           url: 'https://candybox2.github.io/',                 repo: 'candybox2/candybox2.github.io',             license: 'GPL-3.0',                           category: 'textgames' },
+    'antimatter':    { name: 'Antimatter Dimensions', url: 'https://ivark.github.io/AntimatterDimensions/', repo: 'IvarK/AntimatterDimensionsSourceCode',     license: 'MIT',                               category: 'textgames' },
+    'xiuxian':       { name: '文字修仙',               url: 'https://xiuxian.wenzi.games/',                 repo: 'setube/vue-xiuxiangame',                    license: 'CC BY-NC 4.0',                     category: 'textgames' },
     'cubecomposer':  { name: 'Cube Composer',   url: 'https://david-peter.de/cube-composer/',       repo: 'sharkdp/cube-composer',   license: 'MIT' },
     'hexapipes':     { name: 'Hexapipes',       url: 'https://hexapipes.vercel.app/hexagonal/5',   repo: 'gereleth/hexapipes',      license: 'MIT' },
     'mimstris':      { name: 'Mimstris',        url: 'https://mimstris.onrender.com/',              repo: 'mimshwright/mimstris',    license: 'MIT' },
     'esviji':        { name: 'Esviji',          url: 'https://esviji.com/',                        repo: 'esviji/esviji',           license: 'MIT' },
-    // Curated web-games batch (v8.6.4): official demos, open-source licences,
-    // upstream URLs checked by scripts/checks/check-webgame-urls.js.
-    'connectfour':   { name: 'Connect Four',    url: 'https://kenrick95.github.io/c4/',            repo: 'kenrick95/c4',                     license: 'MIT' },
+    'connectfour':   { name: 'Connect Four',    url: 'https://kenrick95.github.io/c4/',            repo: 'kenrick95/c4',                     license: 'MIT', category: 'boardgames' },
     'minesweeper':   { name: 'Minesweeper',     url: 'https://michaelbutler.github.io/minesweeper/', repo: 'michaelbutler/minesweeper',      license: 'GPL-3.0' },
     'fifteenpuzzle': { name: 'Fifteen Puzzle',  url: 'https://kirilllive.github.io/Fifteen_puzzle_maker/', repo: 'Kirilllive/Fifteen_puzzle_maker', license: 'MIT' },
     'snake':         { name: 'Snake',           url: 'https://ramazancetinkaya.github.io/snake-game/', repo: 'ramazancetinkaya/snake-game',  license: 'MIT' },
     'civis':         { name: 'Civis',           url: 'https://venerons.github.io/civis/',          repo: 'Venerons/civis',                   license: 'GPL-3.0' },
-    // Classic web-games batch (v8.6.4 continuation): official demos, open-source
-    // licences, and local card art; provenance remains player-page only.
     'tetris':        { name: 'Tetris',          url: 'https://binaryify.github.io/vue-tetris/?lan=en',          repo: 'Binaryify/vue-tetris',  license: 'MIT' },
-    'solitaire':     { name: 'Solitaire',       url: 'https://gcedo.github.io/react-solitaire/dist/index.html', repo: 'gcedo/react-solitaire',  license: 'MIT' },
+    'solitaire':     { name: 'Solitaire',       url: 'https://gcedo.github.io/react-solitaire/dist/index.html', repo: 'gcedo/react-solitaire',  license: 'MIT', category: 'boardgames' },
     'reacteroids':   { name: 'Reacteroids',     url: 'https://chriz001.github.io/Reacteroids/',                repo: 'chriz001/Reacteroids',  license: 'CC0-1.0' },
-    'chinesechess':  { name: 'Chinese Chess',   url: 'https://itlwei.github.io/Chess/',                        repo: 'itlwei/Chess',          license: 'MIT' },
+    'chinesechess':  { name: 'Chinese Chess',   url: 'https://itlwei.github.io/Chess/',                        repo: 'itlwei/Chess',          license: 'MIT', category: 'boardgames' },
     'sudoku':        { name: 'Sudoku',          url: 'https://sudoku.js.org/',                               repo: 'andreynering/sudoku',   license: 'MIT' },
-    // Online P2P batch: Arcomage HD connects players over WebRTC (PeerJS
-    // signalling + STUN) with no game server of our own. The game code is MIT,
-    // but the original 2001 game assets/text are copyrighted by 3DO and used
-    // by the upstream author under fair use; do not bundle or redistribute
-    // them - we only hot-link the official static build.
-    'arcomage':      { name: 'Arcomage HD',     url: 'https://arcomage.github.io/',                           repo: 'arcomage/arcomage-hd',  license: 'MIT (code); assets © 2001 The 3DO Company' },
-    // Fantasy Console batch: a tiny browser OS / mini game engine with built-in
-    // games; only the official static demo of the author is hot-linked (GPL-3.0).
-    // category drives the back link so it returns to the right shelf.
-    'os13k':         { name: 'OS13k Tiny OS',   url: 'https://killedbyapixel.github.io/OS13k/',               repo: 'KilledByAPixel/OS13k',    category: 'fantasy', license: 'GPL-3.0' },
-    // Board games: Backgammonics runs fully in the browser with a nine-level
-    // GNU Backgammon AI; the GPL-3.0 weights and ported evaluation code are
-    // credited in the upstream THIRD_PARTY_NOTICES.txt (hot-link only).
-    'backgammonics': { name: 'Backgammonics',   url: 'https://killedbyapixel.github.io/Backgammonics/',       repo: 'KilledByAPixel/Backgammonics', license: 'GPL-3.0' },
-    // KilledByAPixel arcade batch: five browser games hot-linked from the
-    // author static demos; no code, weights or assets are bundled here.
-    // LittleJS Arcade is MIT, the other four are GPL-3.0; GoYomi and
-    // Reversiology credit their third-party networks in the app README.
+    'arcomage':      { name: 'Arcomage HD',     url: 'https://arcomage.github.io/', repo: 'arcomage/arcomage-hd',  license: 'MIT (code); assets © 2001 The 3DO Company', category: 'boardgames' },
+    'os13k':         { name: 'OS13k Tiny OS',   url: 'https://killedbyapixel.github.io/OS13k/', repo: 'KilledByAPixel/OS13k',    category: 'fantasy', license: 'GPL-3.0' },
+    'backgammonics': { name: 'Backgammonics',   url: 'https://killedbyapixel.github.io/Backgammonics/', repo: 'KilledByAPixel/Backgammonics', license: 'GPL-3.0', category: 'boardgames' },
     'spacehuggers':   { name: 'Space Huggers',   url: 'https://killedbyapixel.github.io/SpaceHuggers/',  repo: 'KilledByAPixel/SpaceHuggers',    license: 'GPL-3.0' },
     'littlejsarcade': { name: 'LittleJS Arcade', url: 'https://killedbyapixel.github.io/LittleJSArcade/', repo: 'KilledByAPixel/LittleJSArcade', license: 'MIT' },
-    'goyomi':         { name: 'GoYomi',          url: 'https://killedbyapixel.github.io/GoYomi/',        repo: 'KilledByAPixel/GoYomi',         license: 'GPL-3.0' },
-    'reversiology':   { name: 'Reversiology',    url: 'https://killedbyapixel.github.io/Reversiology/',  repo: 'KilledByAPixel/Reversiology',   license: 'GPL-3.0' },
+    'goyomi':         { name: 'GoYomi',          url: 'https://killedbyapixel.github.io/GoYomi/',        repo: 'KilledByAPixel/GoYomi',         license: 'GPL-3.0', category: 'boardgames' },
+    'reversiology':   { name: 'Reversiology',    url: 'https://killedbyapixel.github.io/Reversiology/',  repo: 'KilledByAPixel/Reversiology',   license: 'GPL-3.0', category: 'boardgames' },
     'huejumper2k':    { name: 'Hue Jumper 2k',   url: 'https://killedbyapixel.github.io/HueJumper2k/',   repo: 'KilledByAPixel/HueJumper2k',    license: 'GPL-3.0' },
-    // KilledByAPixel JS13K competition builds: all-rights-reserved sources,
-    // published by the author so the games can be viewed and played. We only
-    // hot-link the official demos and copy no code or assets into this repo.
     'bounceback':     { name: 'Bounce Back',      url: 'https://killedbyapixel.github.io/BounceBack/',       repo: 'KilledByAPixel/BounceBack',        license: 'All rights reserved (JS13K competition demo; hot-linked only)' },
     'drive13k':       { name: 'Dr1v3n Wild',      url: 'https://killedbyapixel.github.io/Drive13K/',        repo: 'KilledByAPixel/Drive13K',          license: 'All rights reserved (JS13K competition demo; hot-linked only)' },
     'l1ttpaws':       { name: 'L1TTLE PAWS',      url: 'https://killedbyapixel.github.io/JS13K2025/',      repo: 'KilledByAPixel/JS13K2025',         license: 'All rights reserved (JS13K competition demo; hot-linked only)' },
@@ -77,46 +52,46 @@ var WEBGAME_REGISTRY = {
     'sp13ktra':       { name: 'SP13KTRA',         url: 'https://killedbyapixel.github.io/SP13KTRA/',       repo: 'KilledByAPixel/SP13KTRA',          license: 'All rights reserved (JS13K competition demo; hot-linked only)' },
     'arcobaleno':     { name: 'Arcobaleno',       url: 'https://killedbyapixel.github.io/Arcobaleno/',     repo: 'KilledByAPixel/Arcobaleno',        license: 'All rights reserved (JS13K competition demo; hot-linked only)' },
     'emojihighschool':{ name: 'Emoji High School',url: 'https://killedbyapixel.github.io/EmojiHighSchool/', repo: 'KilledByAPixel/EmojiHighSchool',  license: 'All rights reserved (JS13K competition demo; hot-linked only)' },
-    // Chinese open-source web games: MIT-licensed, static, official hosted
-    // demos only; no code or assets are copied into this repository.
     'thebinding':     { name: 'THE BINDING 地下室的束缚', url: 'https://yisa.codefather.cn/',              repo: 'liyupi/binding-of-isaac-webgame', license: 'MIT' },
-    'gobang':         { name: '五子棋 Gobang',           url: 'https://passer-by.com/gobang/',            repo: 'mumuy/gobang',                    license: 'MIT' },
+    'gobang':         { name: '五子棋 Gobang',           url: 'https://passer-by.com/gobang/',            repo: 'mumuy/gobang',                    license: 'MIT', category: 'boardgames' },
     'hanzistudy':     { name: '汉字学习闯关',             url: 'https://dhjz.github.io/hanzi-study/',      repo: 'dhjz/hanzi-study',                license: 'MIT' },
-    'chesscn3d':      { name: '3D 中国象棋',             url: 'https://tsonglew.github.io/chess-cn/',     repo: 'tsonglew/chess-cn',               license: 'MIT' },
-    // quadplay Fantasy Console: the official launcher cartridge is loaded
-    // directly (quad://console/launcher), which opens the console game picker
-    // (Games / Online / System tabs) in a single iframe. TIC-80 is excluded:
-    // tic80.com sets X-Frame-Options: SAMEORIGIN and cannot be embedded here.
+    'chesscn3d':      { name: '3D 中国象棋',             url: 'https://tsonglew.github.io/chess-cn/',     repo: 'tsonglew/chess-cn',               license: 'MIT', category: 'boardgames' },
     'quadplay':      { name: 'quadplay Fantasy Console', url: 'https://factory797.github.io/quadplay/console/quadplay.html?game=quad://console/launcher', repo: 'factory797/quadplay', category: 'fantasy', license: 'LGPL-3.0 (runtime/IDE); bundled games CC' },
     'script8':       { name: 'SCRIPT-8 Los Hermanos Bros.', url: 'https://script-8.github.io/?id=cd8d6811adb3afb472aaf7505729cf01', repo: 'script-8/script-8.github.io', category: 'fantasy', license: 'MIT (console; cassette © Javier Guerrero)' },
     'raccoon':       { name: 'Raccoon Fantasy Console', url: 'https://raccoon.computer/',                  repo: 'lut0pia/raccoon',                 category: 'fantasy', license: 'Unlicense' },
-    // GitHub open-source web games (2026-12-03 batch): official static demos
-    // only; source/licence metadata is shown in the player, nothing is bundled.
     'nonogram':      { name: 'Nonogram', url: 'https://monkeyarms.github.io/nonogram/',                     repo: 'monkeyArms/nonogram',             license: 'MIT' },
     'norman':        { name: 'Norman the Necromancer', url: 'https://norman-the-necromancer.netlify.app/', repo: 'danprince/norman-the-necromancer', license: 'Unlicense' },
     'blackholesquare': { name: 'Black Hole Square', url: 'https://quinten.github.io/black-hole-square/',   repo: 'Quinten/black-hole-square',       license: 'MIT' },
     'skylinerunner': { name: 'Skyline Runner', url: 'https://wjd0011.github.io/skyline-runner/',             repo: 'Wjd0011/skyline-runner',          license: 'MIT' },
     'civicnightmare':{ name: 'Civic Nightmare', url: 'https://daniele-cangi.github.io/civic-nightmare/',   repo: 'Daniele-Cangi/civic-nightmare',   license: 'MIT' },
-    'chessai':       { name: 'Chess AI', url: 'https://zeyu2001.github.io/chess-ai',                      repo: 'zeyu2001/chess-ai',               license: 'MIT' },
+    'chessai':       { name: 'Chess AI', url: 'https://zeyu2001.github.io/chess-ai',                      repo: 'zeyu2001/chess-ai',               license: 'MIT', category: 'boardgames' },
     'trivia':        { name: 'Trivia Game', url: 'https://glauberm.github.io/trivia-game/',                repo: 'glauberm/a_trivia_game',          license: 'MIT' },
-    // 单页三国杀 (SGS): single-page Chinese card game. Code is MIT per README;
-    // card/hero art comes from GPL-3.0 QSanguosha assets and the upstream
-    // project does not own the 三国杀 trademark or original illustrations.
-    // Only the official static GitHub Pages build is hot-linked.
-    'sgs':           { name: '单页三国杀 (SGS)', url: 'https://dreampuf.github.io/sgs/',                     repo: 'dreampuf/sgs',                    license: 'MIT (code); GPL-3.0 (art assets)' },
-    // PvZ Portable: clean-room C++20 reimplementation of the PvZ GOTY engine.
-    // The upstream repository contains no PopCap/EA assets; the official WASM
-    // build asks users to import resources from their own legally purchased
-    // copy. Only that hosted build is hot-linked.
+    'sgs':           { name: '单页三国杀 (SGS)', url: 'https://dreampuf.github.io/sgs/',                     repo: 'dreampuf/sgs',                    license: 'MIT (code); GPL-3.0 (art assets)', category: 'boardgames' },
+    'gwent-web':     { name: '昆特牌 · GWENT Web', url: 'https://weixshaw.github.io/gwent-web/', repo: 'weixshaw/gwent-web', license: 'MIT (code); procedural art/audio by author; Witcher/Gwent names © CD PROJEKT RED', category: 'boardgames' },
+    'gwent-legacy':  { name: 'Gwent Legacy', url: 'https://usersina.github.io/gwent-legacy/', repo: 'usersina/gwent-legacy', license: 'MIT (code); card art/names © CD PROJEKT RED, not covered by MIT', category: 'boardgames' },
     'pvzportable':   { name: 'PvZ Portable', url: 'https://wszqkzqk.github.io/PvZ-Portable/pvz-portable.html', repo: 'wszqkzqk/PvZ-Portable', category: 'recomp', license: 'LGPL-3.0-or-later (engine); original game assets © PopCap Games / EA, not included' },
-    // Tiny Virtual Console: the browser editor includes a sample-project picker
-    // and a live Lua canvas, so it belongs beside the other fantasy consoles.
+    'openlara':      { name: 'OpenLara', url: 'https://xproger.github.io/OpenLara/', repo: 'XProger/OpenLara', category: 'recomp', license: 'BSD-2-Clause (engine); original Tomb Raider data not included; upstream demo level is served by the author' },
+    'deusexweb':     { name: 'Deus Ex Web', url: 'https://rydgel.github.io/deus_ex_web/', repo: 'Rydgel/deus_ex_web', category: 'recomp', license: 'AGPL-3.0 (code); original Deus Ex game files are read locally and not bundled' },
+    'openmx':        { name: 'openMX', url: 'https://openmx.dev/', repo: 'FIZL0/openmx', category: 'recomp', license: 'GPL-3.0-or-later (code); original MX Unleashed game data not included; BYO disc image' },
+    'minebombers':   { name: 'Mine Bombers: Reloaded', url: 'https://jeiel85.github.io/minebombers-reloaded/', repo: 'jeiel85/minebombers-reloaded', category: 'recomp', license: 'MIT OR Apache-2.0 (code); original Mine Bombers 3.11 game files not included; BYO files' },
+    'gtavc':         { name: 'GTA: Vice City', url: 'https://joncodeofficial.github.io/gta-vice-city-wasm/', repo: 'joncodeofficial/gta-vice-city-wasm', category: 'recomp', license: 'MIT (browser client; upstream reVCDOS MIT); original GTA: Vice City PC game data not included; BYO files' },
+    'webxash':       { name: 'Half-Life / Counter-Strike 1.6 (WebXash)', url: 'https://x8bitrain.github.io/webXash/', repo: 'x8BitRain/webXash', category: 'recomp', license: 'No explicit licence (web frontend); Xash3D FWGS engine GPL-3.0-or-later; BYO Half-Life / CS 1.6 files; upstream-hosted HL demos hot-linked' },
+    'qwasm2':        { name: 'Quake II (qwasm2-rs)', url: 'https://athola.github.io/qwasm2-rs/play/', repo: 'athola/qwasm2-rs', category: 'recomp', license: 'GPL-2.0-or-later (engine); Quake II demo data © id Software, served by upstream under its demo license' },
+    'openairstrike': { name: 'AirStrike 3D / 2 / Gulf Thunder', url: 'https://propaint.github.io/openairstrike/', repo: 'ProPaint/openairstrike', category: 'recomp', license: 'MIT (engine); original AirStrike game data not included; BYO files' },
+    'th08web':       { name: 'Imperishable Night (TH08 Web)', url: '../webgame-proxy/th08web/', newTabUrl: 'https://th08-web.pages.dev/', repo: 'N0zoM1z0/th08-web', category: 'recomp', license: 'MIT (web port); original Touhou 8 game data not included; BYO th08.dat / thbgm.dat' },
+    'eawbrowser':    { name: 'Star Wars: Empire at War', url: '../webgame-proxy/eawbrowser/', newTabUrl: 'https://playeaw.com/', repo: 'Glenn332/Empire-At-War-Browser-Edition', category: 'recomp', license: 'GPL-3.0-or-later (engine); original Star Wars: Empire at War data not included; BYO Gold Pack' },
+    'idlexiuxian':   { name: '我的放置仙途', url: 'https://idle-xiuxian.wenzi.games/', repo: 'setube/vue-idle-xiuxian', category: 'textgames', license: 'MIT' },
+    'taoyuan':       { name: '桃源乡', url: 'https://taoyuan.wenzi.games/', repo: 'setube/taoyuan', category: 'textgames', license: 'CC BY-NC 4.0' },
+    'yunyin':        { name: '云隐修仙录', url: 'https://yunyin.wenzi.games/', repo: 'setube/yunyin-xiuxian', category: 'textgames', license: 'CC BY-NC 4.0' },
+    'negentropy':    { name: '对抗宇宙熵增', url: 'https://idle-negentropy-war.wenzi.games/', repo: 'setube/idle-negentropy-war', category: 'textgames', license: 'MIT' },
+    'wildsurvival':  { name: '我的荒野放置求生记', url: 'https://idle-wild-my-survival-saga.wenzi.games/', repo: 'setube/idle-wild-my-survival-saga', category: 'textgames', license: 'CC BY-NC 4.0' },
+    'monopoly':      { name: 'Monopoly', url: 'https://www.intrepidcoder.com/projects/monopoly/', repo: 'intrepidcoder/monopoly', category: 'boardgames', license: 'MIT' },
     'tiny':          { name: 'Tiny Virtual Console', url: 'https://minigdx.github.io/tiny/editor.html',    repo: 'minigdx/tiny',                    category: 'fantasy', license: 'MIT' }
 };
 
 // Date of the CI upstream audit for the curated hot-linked games. Shown as a
 // checked-at label, never as a promise that the third-party host is live now.
-var WEBGAME_CHECKED_AT = '2026-12-04';
+var WEBGAME_CHECKED_AT = '2026-12-05';
 
 // ---- helpers -----------------------------------------------------------
 function $(id) { return document.getElementById(id); }
@@ -127,11 +102,21 @@ function $(id) { return document.getElementById(id); }
 var currentGameKey = new URLSearchParams(window.location.search).get('game');
 var isCurrentGameValid = Boolean(currentGameKey && WEBGAME_REGISTRY[currentGameKey]);
 var currentGame = isCurrentGameValid ? WEBGAME_REGISTRY[currentGameKey] : { name: t('game_webgame_invalid_game'), url: '' };
+
+// Only threaded ports need SharedArrayBuffer. Their frames are served through
+// the SW's same-origin proxy so COEP allow-lists them; every other hot-linked
+// game stays on the ordinary (non-isolated) page.
+var ISOLATED_WEBGAMES = { th08web: true, eawbrowser: true };
+if (isCurrentGameValid && ISOLATED_WEBGAMES[currentGameKey]) {
+    HotlinkPlayer.ensureIsolated('webgameIsoReload', '[webgame]', '../sw.js');
+}
+
 var WEBGAME_BASE = currentGame.url;
 // Registry entries can opt into another shelf (fantasy consoles and clean-room
 // recomp engines reuse this generic player but must return to their own tab).
 var WEBGAME_BACK_CATEGORY = isCurrentGameValid &&
-    (currentGame.category === 'fantasy' || currentGame.category === 'recomp')
+    (currentGame.category === 'fantasy' || currentGame.category === 'recomp' ||
+     currentGame.category === 'textgames' || currentGame.category === 'boardgames')
     ? currentGame.category
     : 'webgames';
 
@@ -172,7 +157,7 @@ document.querySelectorAll('.upload-tab').forEach(function (el) {
 var player = HotlinkPlayer.createPlayer({
     frameId: 'webgameFrame',
     url: function () { return currentGame.url; },
-    newTabUrl: function () { return currentGame.url; }
+    newTabUrl: function () { return currentGame.newTabUrl || currentGame.url; }
 });
 
 function showPlayer(title) {

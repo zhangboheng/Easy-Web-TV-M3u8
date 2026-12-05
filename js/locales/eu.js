@@ -458,5 +458,13 @@ registerLocale("eu", {
     settings_bg_too_large: "Irudia handiegia da. Saiatu fitxategi txikiago batekin.",
     settings_bg_saved: "Atzeko plano pertsonalizatua aplikatu da",
     settings_bg_reset_done: "Atzeko plano lehenetsia leheneratu da",
-    aria_settings_bg_upload: "Aukeratu atzeko planoko irudi pertsonalizatu bat"
+    aria_settings_bg_upload: "Aukeratu atzeko planoko irudi pertsonalizatu bat",
+    game_cat_text_games: "Testu-jokoak",
+    game_cat_board_games: "Mahai-jokoak",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Apple Podcasten bilaketa",
+    settings_podcast_country: "Bilatu eskualdea",
+    settings_podcast_country_auto: "Auto (jarrai ezazu aplikazioaren hizkuntza)",
+    settings_podcast_limit: "Bilaketa bakoitzeko emaitzak",
+    music_discover_disabled: "Sareko podcasten aurkikuntza desaktibatuta dago Iturburu-kontrolean."
 });

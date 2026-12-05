@@ -458,5 +458,13 @@ registerLocale("az", {
     settings_bg_too_large: "Şəkil çox böyükdür. Daha kiçik bir faylı sınayın.",
     settings_bg_saved: "Fərdi fon tətbiq edildi",
     settings_bg_reset_done: "Defolt fon bərpa edildi",
-    aria_settings_bg_upload: "Fərdi fon şəkli seçin"
+    aria_settings_bg_upload: "Fərdi fon şəkli seçin",
+    game_cat_text_games: "Mətn oyunları",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Podkast",
+    settings_podcast_options_title: "Apple Podcasts axtarışı",
+    settings_podcast_country: "Axtarış bölgəsi",
+    settings_podcast_country_auto: "Avtomatik (tətbiq dilini izləyin)",
+    settings_podcast_limit: "Axtarış üzrə nəticələr",
+    music_discover_disabled: "Onlayn podkast kəşfi Mənbəyə Nəzarətdə deaktiv edilib."
 });

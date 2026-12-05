@@ -50,7 +50,7 @@ const force = process.argv.includes('--force');
 const LABEL_KEYS = new Set([
     'aria_back', 'tv_subtitle', 'radio_subtitle', 'filter_countries',
     'filter_languages', 'filter_category', 'tv_search_placeholder',
-    'radio_search_placeholder'
+    'radio_search_placeholder', 'game_cat_text_games', 'game_cat_board_games'
 ]);
 const TRAILING_MARK = /[.!?。！？؟۔।॥។៕።]$/;
 
@@ -140,7 +140,7 @@ const MODULE_KEYS = [
     'game_page_title', 'game_back',
     'game_menu', 'game_search_placeholder', 'game_cat_all', 'game_cat_recent',
     'game_cat_favorites', 'game_cat_emulator', 'game_cat_retro_pc', 'game_cat_recomp',
-    'game_cat_fantasy', 'game_cat_computers', 'game_cat_mobile', 'game_cat_web_games',
+    'game_cat_fantasy', 'game_cat_computers', 'game_cat_mobile', 'game_cat_web_games', 'game_cat_text_games', 'game_cat_board_games',
     'game_loading_more', 'game_loading', 'game_no_recent', 'game_no_favs',
     'game_no_games', 'game_fav_add', 'game_fav_remove', 'game_fav_added',
     'game_fav_removed', 'game_copy_link', 'game_open_new_tab', 'game_link_copied',
@@ -167,7 +167,10 @@ const MODULE_KEYS = [
     'play_remove', 'play_error', 'play_replay_15', 'play_forward_15',
     'play_play_pause', 'play_speed', 'play_random_episode', 'play_game_player',
     'play_youtube_player', 'play_home', 'play_detail', 'play_select_chapter_hint',
-    'play_failed_stations', 'play_failed_songs', 'play_failed_video', 'play_failed_video_data', 'play_no_episodes_feed', 'play_no_episodes_available'];
+    'play_failed_stations', 'play_failed_songs', 'play_failed_video', 'play_failed_video_data', 'play_no_episodes_feed', 'play_no_episodes_available',
+    'source_type_podcast', 'settings_podcast_options_title', 'settings_podcast_country',
+    'settings_podcast_country_auto', 'settings_podcast_limit', 'music_discover_disabled'
+];
 
 const KEYS = [
     'loading_text',
@@ -232,7 +235,9 @@ const HAND_OVERRIDES = {
         music_export: 'Eksport bike',
         music_opml_title: 'OPML împort bike',
         music_discover_search: 'Lêgerîn',
-        music_scope_online: 'Kifş bikin'
+        music_scope_online: 'Kifş bikin',
+        game_cat_text_games: 'Lîstikên nivîsê',
+        game_cat_board_games: 'Lîstikên maseyê',
     },
     fy: {
         age_title: 'Leeftydsferifikaasje',
@@ -242,7 +247,9 @@ const HAND_OVERRIDES = {
         tip_title: 'Flugge tips',
         music_add: 'Tafoegje',
         music_discover_add: 'Tafoegje',
-        music_discover_added: 'Tafoege'
+        music_discover_added: 'Tafoege',
+        game_cat_text_games: 'Tekstspultsjes',
+        game_cat_board_games: 'Boerdspultsjes',
     },
     // Route-header labels. The machine reads the probe "search channels." as a
     // noun phrase ("channel search") in these languages, flips the word order,
@@ -320,7 +327,9 @@ const HAND_OVERRIDES = {
         music_opml_tab_paste: 'Contentum conglutinandum',
         music_discover_title: 'Detegere podcasts',
         music_discover_add: 'Adde',
-        music_scope_online: 'Invenire'
+        music_scope_online: 'Invenire',
+        game_cat_text_games: 'Ludi textuarii',
+        game_cat_board_games: 'Ludi mensae',
     },
     od: {
         music_search_no_podcasts: '「{n}」 ସହିତ ମେଳ ଖାଉଥିବା କୌଣସି ପୋଡକାଷ୍ଟ ନାହିଁ',
@@ -338,7 +347,9 @@ const HAND_OVERRIDES = {
         music_opml_tab_paste: 'Namira zviri mukati',
         music_discover_search: 'Tsvaga',
         music_discover_added: 'Yakawedzerwa',
-        music_scope_online: 'Tsvaga'
+        music_scope_online: 'Tsvaga',
+        game_cat_text_games: 'Mitambo yezvinyorwa',
+        game_cat_board_games: 'Mitambo yemapuranga',
     },
     st: {
         music_export: 'Romela kantle',

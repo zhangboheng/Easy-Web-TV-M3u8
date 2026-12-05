@@ -90,7 +90,8 @@ function collectResolver(page, role, resolver) {
         const value = eval('(' + literal + ')');
         const items = Array.isArray(value) ? value : Object.keys(value).map((k) => value[k]);
         items.forEach((item, i) => {
-            count += addTarget(label + ' ' + name + '[' + i + ']', item && item[resolver.field]);
+            const targetUrl = item && (item.newTabUrl || item[resolver.field]);
+            count += addTarget(label + ' ' + name + '[' + i + ']', targetUrl);
         });
     }
     if (count) collectedResolvers.add(name);

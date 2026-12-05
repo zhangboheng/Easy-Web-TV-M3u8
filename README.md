@@ -56,6 +56,7 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - Search and listen to music
 - Browse and play podcasts with cover art and titles
 - Podcast episode list with search and playback controls
+- Apple Podcasts discovery is configurable under Settings → Source Control → 🎧 Podcast: turn online discovery off, override the search region, or choose 10/25/50/100/200 results per search; local RSS and OPML subscriptions keep working when discovery is off
 - Access 28000+ radio stations worldwide
 - Radio station search by name, country, language
 - Favorites system for music and podcast episodes
@@ -70,6 +71,7 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - Built-in mini games and a real-time virtual pet
 - **Emulator support** for retro consoles, handhelds, arcade, DOS, Flash, and classic computers via EmulatorJS and hot-linked engines
 - **Hot-linked browser games** including open-source classics, AI-generated web games, recompiled native-class ports, and standalone emulator apps
+- A dedicated **Text Games** shelf for narrative and incremental works
 - **20000+ preset games** across 40 platforms, with search and favorites on the game launcher
 - Flexible ROM loading from preset lists, local uploads, or URLs, with BIOS upload where required
 - Fast fetching, caching, and manual download fallback for unreliable sources
@@ -190,6 +192,16 @@ All 43 EmulatorJS-based emulators + 10 standalone/hot-linked engines and their c
 | Retro PC | Red Alert 2 / Yuri's Revenge (RA2 VM) | ra2vm (hot-linked embed, Alpha) | – | – |
 | Recomp | Legend of Sword and Fairy (DOS, hot-linked embed, GPL-3.0 engine / Softstar game data) | rustpal (WASM) | – | – |
 | Recomp | PvZ Portable (hot-linked WASM engine, LGPL-3.0-or-later code / PopCap assets not included) | C++20 / WebAssembly (hot-linked build) | – | – |
+| Recomp | OpenLara (hot-linked Tomb Raider demo, BSD-2-Clause engine / original data not included) | C++ / WebGL (hot-linked build) | – | – |
+| Recomp | Deus Ex Web (hot-linked engine, AGPL-3.0 code / BYO original game files) | Rust / WebAssembly (hot-linked build) | – | – |
+| Recomp | openMX (hot-linked MX Unleashed rewrite, GPL-3.0-or-later code / BYO disc image) | Rust / WebAssembly (hot-linked build) | – | – |
+| Recomp | Mine Bombers: Reloaded (hot-linked DOS port, MIT OR Apache-2.0 code / BYO game files) | Rust / WebAssembly (hot-linked build) | – | – |
+| Recomp | GTA: Vice City (hot-linked WASM client, MIT code / BYO PC game files) | C++ / WebAssembly (hot-linked build) | – | – |
+| Recomp | Half-Life / Counter-Strike 1.6 (WebXash, frontend no explicit licence / BYO game files) | C / WebAssembly (hot-linked build) | – | – |
+| Recomp | Quake II (qwasm2-rs, GPL-2.0-or-later engine / upstream-hosted id Software demo data) | Rust / WebAssembly (hot-linked build) | – | – |
+| Recomp | AirStrike 3D / 2 / Gulf Thunder (openairstrike, MIT engine / BYO game files) | C++17 / WebAssembly (hot-linked build) | – | – |
+| Recomp | Imperishable Night (TH08 Web, MIT web port / BYO Touhou 8 DAT files) | C++ / WebAssembly (hot-linked build) | – | – |
+| Recomp | Star Wars: Empire at War (GPL-3.0-or-later engine / BYO Gold Pack) | JavaScript / WebAssembly (hot-linked build) | – | – |
 | Emulator | CHIP-8 (Chip8.js, MIT, hot-linked demo) | chip8.js (built-in ROM picker, no files bundled) | – | – |
 | Emulator | Vectrex (Phosphor, MIT, hot-linked demo) | Phosphor (built-in BIOS-free demo; BYO BIOS/cart) | – | – |
 | Fantasy | WASM-4 | wasm4 (vendored runtime) | – ³ | – |
@@ -203,11 +215,11 @@ All 43 EmulatorJS-based emulators + 10 standalone/hot-linked engines and their c
 | Mobile | Palm OS (CloudpilotEmu embed) | cloudpilot-emu (hot-linked embed) | – | – |
 | Mobile | WIPI (WIE embed) | wie (hot-linked embed) | – | – |
 | Web Games | Felt World (hot-linked embed, MIT) | three.js (hot-linked CDN) | – | – |
-| Web Games | Backgammonics (hot-linked demo, GPL-3.0) | browser JS (GNU Backgammon AI + coach) | – | – |
+| Board Games | Backgammonics (hot-linked demo, GPL-3.0) | browser JS (GNU Backgammon AI + coach) | – | – |
 | Web Games | Space Huggers (hot-linked demo, GPL-3.0) | Canvas / WebGL (JS13K) | – | – |
 | Web Games | LittleJS Arcade (hot-linked demo, MIT) | LittleJS engine | – | – |
-| Web Games | GoYomi (hot-linked demo, GPL-3.0) | browser JS (KataGo network, TensorFlow.js) | – | – |
-| Web Games | Reversiology (hot-linked demo, GPL-3.0) | browser JS (Edax weights) | – | – |
+| Board Games | GoYomi (hot-linked demo, GPL-3.0) | browser JS (KataGo network, TensorFlow.js) | – | – |
+| Board Games | Reversiology (hot-linked demo, GPL-3.0) | browser JS (Edax weights) | – | – |
 | Web Games | Hue Jumper 2k (hot-linked demo, GPL-3.0) | Canvas / WebGL (2KB build) | – | – |
 | Web Games | Bounce Back (hot-linked demo, All rights reserved) | browser JS (JS13K competition) | – | – |
 | Web Games | Dr1v3n Wild (hot-linked demo, All rights reserved) | browser JS (JS13K competition) | – | – |
@@ -219,9 +231,9 @@ All 43 EmulatorJS-based emulators + 10 standalone/hot-linked engines and their c
 | Web Games | Arcobaleno (hot-linked demo, All rights reserved) | browser JS (JS13K competition) | – | – |
 | Web Games | Emoji High School (hot-linked demo, All rights reserved) | browser JS (JS13K competition) | – | – |
 | Web Games | THE BINDING 地下室的束缚 (hot-linked demo, MIT) | Canvas 2D (fan roguelike) | – | – |
-| Web Games | 五子棋 Gobang (hot-linked demo, MIT) | HTML5 / Canvas | – | – |
+| Board Games | 五子棋 Gobang (hot-linked demo, MIT) | HTML5 / Canvas | – | – |
 | Web Games | 汉字学习闯关 (hot-linked demo, MIT) | static HTML5 | – | – |
-| Web Games | 3D 中国象棋 (hot-linked demo, MIT) | Godot WebGL export | – | – |
+| Board Games | 3D 中国象棋 (hot-linked demo, MIT) | Godot WebGL export | – | – |
 | Web Games | NOVA LANCER (hot-linked embed, MIT) | three.js (hot-linked single-file build) | – | – |
 | Web Games | Casa de Gemas (hot-linked embed, MIT) | Canvas / Web Audio (hot-linked build) | – | – |
 | Web Games | Papertrails (hot-linked embed, MIT) | Canvas (hot-linked build) | – | – |
@@ -240,11 +252,14 @@ All 43 EmulatorJS-based emulators + 10 standalone/hot-linked engines and their c
 | Web Games | Black Hole Square (hot-linked embed, MIT) | Canvas / JS13K (hot-linked build) | – | – |
 | Web Games | Skyline Runner (hot-linked embed, MIT) | Canvas neon runner (hot-linked build) | – | – |
 | Web Games | Civic Nightmare (hot-linked embed, MIT) | Godot HTML5 narrative game (hot-linked build) | – | – |
-| Web Games | Chess AI (hot-linked embed, MIT) | JavaScript chess AI (hot-linked build) | – | – |
+| Board Games | Chess AI (hot-linked embed, MIT) | JavaScript chess AI (hot-linked build) | – | – |
 | Web Games | Trivia Game (hot-linked embed, MIT) | JavaScript quiz game (hot-linked build) | – | – |
-| Web Games | 单页三国杀 (SGS) (hot-linked embed, MIT (code); GPL-3.0 (art assets)) | TypeScript / Vite (hot-linked build) | – | – |
+| Board Games | 单页三国杀 (SGS) (hot-linked embed, MIT (code); GPL-3.0 (art assets)) | TypeScript / Vite (hot-linked build) | – | – |
+| Board Games | 昆特牌 · GWENT Web (hot-linked embed, MIT) | vanilla ES Modules (hot-linked build) | – | – |
+| Board Games | Gwent Legacy (hot-linked embed, MIT code; CDPR art) | Unity WebGL (hot-linked build) | – | – |
+| Board Games | Monopoly (hot-linked embed, MIT) | JavaScript / HTML / CSS (hot-linked build) | – | – |
 | Fantasy | Tiny Virtual Console (hot-linked editor, MIT) | Lua / WebGL browser console (hot-linked build) | – | – |
-| **Total** | **70 platforms** | – | **20694** | **34 files** |
+| **Total** | **77 platforms** | – | **20694** | **34 files** |
 
 ¹ Master System and Game Gear share `sms.json` (1283 games combined).
 ² No bundled games: load your own disc image via upload/URL, plus a BIOS file dumped from your own console (Sega CD: `bios_CD_U/J/E.bin`; PC-FX: `pcfx.rom`) using the BIOS upload box on the emulator page.
@@ -346,14 +361,16 @@ This project uses the following open source projects:
 - [N64Recomp](https://github.com/N64Recomp/N64Recomp) and [n64hub](https://n64hub.com/) - Nintendo 64 static recompilations (all 41 games currently listed by n64hub; both n64hub's own recomps and third-party web ports, each credited to its upstream author/repository; browser builds via RT64/Emscripten/WASM/WebGPU, hot-linked embeds; bring your own lawfully obtained ROM; independent projects not endorsed by Nintendo)
 - [isle.pizza](https://isle.pizza/) ([isledecomp](https://github.com/isledecomp/isle)) - LEGO Island rebuilt from decompiled source, runs in the browser with no game files needed (hot-linked embed)
 - [guizang-game-skill](https://github.com/op7418/guizang-game-skill) - AI-generated 3D action game demo 《雾锁山门》 (AGPL-3.0, demo content © 2026 歸藏, hot-linked embed)
-- Text games (hot-linked embeds): [A Dark Room](https://github.com/doublespeakgames/adarkroom) (MPL-2.0), [Life Restart 人生重开模拟器](https://github.com/VickScarlet/remake) (MIT), [Candy Box 2](https://github.com/candybox2/candybox2.github.io) (GPL-3.0), [Antimatter Dimensions](https://github.com/IvarK/AntimatterDimensionsSourceCode) (MIT), [文字修仙 Xiuxian Cultivation](https://github.com/setube/vue-xiuxiangame) (CC BY-NC 4.0)
+- Text games (hot-linked embeds): [A Dark Room](https://github.com/doublespeakgames/adarkroom) (MPL-2.0), [Life Restart 人生重开模拟器](https://github.com/VickScarlet/remake) (MIT), [Candy Box 2](https://github.com/candybox2/candybox2.github.io) (GPL-3.0), [Antimatter Dimensions](https://github.com/IvarK/AntimatterDimensionsSourceCode) (MIT), [文字修仙 Xiuxian Cultivation](https://github.com/setube/vue-xiuxiangame) (CC BY-NC 4.0), [我的放置仙途](https://github.com/setube/vue-idle-xiuxian) (MIT), [桃源乡](https://github.com/setube/taoyuan) (CC BY-NC 4.0), [云隐修仙录](https://github.com/setube/yunyin-xiuxian) (CC BY-NC 4.0), [对抗宇宙熵增](https://github.com/setube/idle-negentropy-war) (MIT), [我的荒野放置求生记](https://github.com/setube/idle-wild-my-survival-saga) (CC BY-NC 4.0)
 - Puzzle games (hot-linked embeds): [Cube Composer](https://github.com/sharkdp/cube-composer) (MIT), [Hexapipes](https://github.com/gereleth/hexapipes) (MIT), [Mimstris](https://github.com/mimshwright/mimstris) (MIT), [Esviji](https://github.com/esviji/esviji) (MIT)
 - [Font Awesome](https://fontawesome.com/) - Icons
-- Curated web-games batch (hot-linked embeds, last CI upstream check 2026-12-04): [Connect Four](https://github.com/kenrick95/c4) (MIT), [Minesweeper](https://github.com/michaelbutler/minesweeper) (GPL-3.0), [Fifteen Puzzle](https://github.com/Kirilllive/Fifteen_puzzle_maker) (MIT), [Snake](https://github.com/ramazancetinkaya/snake-game) (MIT), [Civis](https://github.com/Venerons/civis) (GPL-3.0), [Tetris](https://github.com/Binaryify/vue-tetris) (MIT), [Solitaire](https://github.com/gcedo/react-solitaire) (MIT), [Reacteroids](https://github.com/chriz001/Reacteroids) (CC0-1.0), [Chinese Chess](https://github.com/itlwei/Chess) (MIT), [Sudoku](https://github.com/andreynering/sudoku) (MIT)
+- Curated web-games batch (hot-linked embeds, last CI upstream check 2026-12-05): [Connect Four](https://github.com/kenrick95/c4) (MIT), [Minesweeper](https://github.com/michaelbutler/minesweeper) (GPL-3.0), [Fifteen Puzzle](https://github.com/Kirilllive/Fifteen_puzzle_maker) (MIT), [Snake](https://github.com/ramazancetinkaya/snake-game) (MIT), [Civis](https://github.com/Venerons/civis) (GPL-3.0), [Tetris](https://github.com/Binaryify/vue-tetris) (MIT), [Solitaire](https://github.com/gcedo/react-solitaire) (MIT), [Reacteroids](https://github.com/chriz001/Reacteroids) (CC0-1.0), [Chinese Chess](https://github.com/itlwei/Chess) (MIT), [Sudoku](https://github.com/andreynering/sudoku) (MIT)
+- Gwent fan remakes (hot-linked embeds): [昆特牌 · GWENT Web](https://github.com/weixshaw/gwent-web) (MIT (code); procedural art/audio by author; Witcher/Gwent names © CD PROJEKT RED), [Gwent Legacy](https://github.com/usersina/gwent-legacy) (MIT (code); card art/names © CD PROJEKT RED, not covered by MIT)
+- Recomp engine demos (hot-linked embeds): [OpenLara](https://github.com/XProger/OpenLara) (BSD-2-Clause (engine); original Tomb Raider data not included; upstream demo level is served by the author), [Deus Ex Web](https://github.com/Rydgel/deus_ex_web) (AGPL-3.0 (code); original Deus Ex game files are read locally and not bundled), [openMX](https://github.com/FIZL0/openmx) (GPL-3.0-or-later (code); original MX Unleashed game data not included; BYO disc image), [Mine Bombers: Reloaded](https://github.com/jeiel85/minebombers-reloaded) (MIT OR Apache-2.0 (code); original Mine Bombers 3.11 game files not included; BYO files), [GTA: Vice City](https://github.com/joncodeofficial/gta-vice-city-wasm) (MIT (browser client; upstream reVCDOS MIT); original GTA: Vice City PC game data not included; BYO files), [Half-Life / Counter-Strike 1.6 (WebXash)](https://github.com/x8BitRain/webXash) (No explicit licence (web frontend); Xash3D FWGS engine GPL-3.0-or-later; BYO Half-Life / CS 1.6 files; upstream-hosted HL demos hot-linked), [Quake II (qwasm2-rs)](https://github.com/athola/qwasm2-rs) (GPL-2.0-or-later (engine); Quake II demo data © id Software, served by upstream under its demo license), [AirStrike 3D / 2 / Gulf Thunder](https://github.com/ProPaint/openairstrike) (MIT (engine); original AirStrike game data not included; BYO files), [Imperishable Night (TH08 Web)](https://github.com/N0zoM1z0/th08-web) (MIT (web port); original Touhou 8 game data not included; BYO th08.dat / thbgm.dat), [Star Wars: Empire at War](https://github.com/Glenn332/Empire-At-War-Browser-Edition) (GPL-3.0-or-later (engine); original Star Wars: Empire at War data not included; BYO Gold Pack). Only the authors' official static builds are hot-linked; no engine code, game data or save files are bundled here. TH08 Web and Empire at War are served through the app's same-origin service-worker proxy solely to supply COOP/COEP for WebAssembly threads; no upstream code is copied into this repository. GLSMAC / Alpha Centauri is deliberately not embedded: its browser build requires cross-origin isolation that a third-party iframe cannot provide.
 - Online P2P games (hot-linked embed): [Arcomage HD](https://github.com/arcomage/arcomage-hd) (MIT (code); assets © 2001 The 3DO Company, used by the upstream author under fair use - we only load the official static build and bundle no game assets; WebRTC peer-to-peer via PeerJS, no game server of our own)
 - Fantasy Console hot-linked engine: [OS13k Tiny OS](https://github.com/KilledByAPixel/OS13k) (GPL-3.0; a tiny browser OS / mini game engine with built-in games; only the author's official static demo is hot-linked, no source or assets bundled)
 - Fantasy Console hot-linked shells: [quadplay Fantasy Console](https://github.com/factory797/quadplay) (LGPL-3.0 (runtime/IDE); bundled games CC; the official launcher cartridge (`quad://console/launcher`) opens the console's Games / Online / System game picker), [SCRIPT-8 Los Hermanos Bros.](https://github.com/script-8/script-8.github.io) (MIT (console; cassette © Javier Guerrero)), [Raccoon Fantasy Console](https://github.com/lut0pia/raccoon) (Unlicense). Only official static demos are hot-linked; TIC-80 is deliberately not embedded because tic80.com sets `X-Frame-Options: SAMEORIGIN`.
-- Board games (hot-linked embed): [Backgammonics](https://github.com/KilledByAPixel/Backgammonics) (GPL-3.0; the AI and coach use GNU Backgammon 1.01 neural-net weights and ported evaluation code, GPL-3.0, see upstream THIRD_PARTY_NOTICES.txt; only the official static demo is hot-linked, nothing bundled)
+- Board games (hot-linked embeds, now on their own Games tab): [Backgammonics](https://github.com/KilledByAPixel/Backgammonics) (GPL-3.0; the AI and coach use GNU Backgammon 1.01 neural-net weights and ported evaluation code, GPL-3.0, see upstream THIRD_PARTY_NOTICES.txt), [Connect Four](https://github.com/kenrick95/c4) (MIT), [Solitaire](https://github.com/gcedo/react-solitaire) (MIT), [Chinese Chess](https://github.com/itlwei/Chess) (MIT), [五子棋 Gobang](https://github.com/mumuy/gobang) (MIT), [3D 中国象棋](https://github.com/tsonglew/chess-cn) (MIT), [Chess AI](https://github.com/zeyu2001/chess-ai) (MIT), [单页三国杀 (SGS)](https://github.com/dreampuf/sgs) (MIT (code); GPL-3.0 (art assets)), [昆特牌 · GWENT Web](https://github.com/weixshaw/gwent-web) (MIT (code); procedural art/audio by author; Witcher/Gwent names © CD PROJEKT RED), [Gwent Legacy](https://github.com/usersina/gwent-legacy) (MIT (code); card art/names © CD PROJEKT RED, not covered by MIT), [Monopoly](https://github.com/intrepidcoder/monopoly) (MIT; JavaScript/HTML/CSS implementation, official static demo hot-linked, no assets or code bundled). Only official static demos are hot-linked, nothing is bundled here.
 - KilledByAPixel games (hot-linked embeds): [Space Huggers](https://github.com/KilledByAPixel/SpaceHuggers) (GPL-3.0), [LittleJS Arcade](https://github.com/KilledByAPixel/LittleJSArcade) (MIT, Twemoji font CC BY 4.0), [Hue Jumper 2k](https://github.com/KilledByAPixel/HueJumper2k) (GPL-3.0)
 - Board game coaches (hot-linked embeds): [GoYomi](https://github.com/KilledByAPixel/GoYomi) (GPL-3.0; KataGo network, TensorFlow.js and Web KaTrain notices in upstream THIRD_PARTY_NOTICES.txt), [Reversiology](https://github.com/KilledByAPixel/Reversiology) (GPL-3.0; Edax and Egaroucid notices in upstream THIRD_PARTY_NOTICES.txt). Only official demos are hot-linked; no code, weights or assets are bundled.
 - JS13K competition demos (hot-linked embeds): [Bounce Back](https://github.com/KilledByAPixel/BounceBack), [Dr1v3n Wild](https://github.com/KilledByAPixel/Drive13K), [L1TTLE PAWS](https://github.com/KilledByAPixel/JS13K2025), [NoteCraft](https://github.com/KilledByAPixel/NoteCraft), [Sunshine Golf](https://github.com/KilledByAPixel/Golf13K), [Egg Time Rewind](https://github.com/KilledByAPixel/EggTimeRewind13k), [SP13KTRA](https://github.com/KilledByAPixel/SP13KTRA), [Arcobaleno](https://github.com/KilledByAPixel/Arcobaleno), [Emoji High School](https://github.com/KilledByAPixel/EmojiHighSchool). All rights reserved (JS13K competition demo; hot-linked only): the sources are published by the author for viewing and playing only; we hot-link the official demos and bundle no code, images, audio or other assets from these games.

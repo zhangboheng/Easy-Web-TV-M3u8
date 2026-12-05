@@ -460,5 +460,13 @@ registerLocale("ru", {
     settings_bg_too_large: "Изображение слишком велико. Попробуйте файл меньшего размера.",
     settings_bg_saved: "Применен собственный фон",
     settings_bg_reset_done: "Фон по умолчанию восстановлен.",
-    aria_settings_bg_upload: "Выберите собственное фоновое изображение"
+    aria_settings_bg_upload: "Выберите собственное фоновое изображение",
+    game_cat_text_games: "Текстовые игры",
+    game_cat_board_games: "Настольные игры",
+    source_type_podcast: "🎧 Подкаст",
+    settings_podcast_options_title: "Поиск Apple-подкастов",
+    settings_podcast_country: "Регион поиска",
+    settings_podcast_country_auto: "Авто (следуйте языку приложения)",
+    settings_podcast_limit: "Результаты по поиску",
+    music_discover_disabled: "Обнаружение онлайн-подкастов отключено в системе контроля версий."
 });

@@ -458,5 +458,13 @@ registerLocale("he", {
     settings_bg_too_large: "התמונה גדולה מדי. נסה קובץ קטן יותר.",
     settings_bg_saved: "הוחל רקע מותאם אישית",
     settings_bg_reset_done: "רקע ברירת המחדל שוחזר",
-    aria_settings_bg_upload: "בחר תמונת רקע מותאמת אישית"
+    aria_settings_bg_upload: "בחר תמונת רקע מותאמת אישית",
+    game_cat_text_games: "משחקי טקסט",
+    game_cat_board_games: "משחקי לוח",
+    source_type_podcast: "🎧 פודקאסט",
+    settings_podcast_options_title: "חיפוש פודקאסטים של אפל",
+    settings_podcast_country: "חיפוש אזור",
+    settings_podcast_country_auto: "אוטומטי (עקוב אחר שפת האפליקציה)",
+    settings_podcast_limit: "תוצאות לכל חיפוש",
+    music_discover_disabled: "גילוי פודקאסט מקוון כבוי בבקרת מקור."
 });

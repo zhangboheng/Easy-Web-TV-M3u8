@@ -326,7 +326,7 @@ function updatePauseLabel() {
 function bindEvents() {
     // Back / reset
     document.getElementById('backBtn').addEventListener('click', function() {
-        window.location.href = 'game.html';
+        window.location.href = '../routes/game.html?category=retropc';
     });
     document.getElementById('resetBtn').addEventListener('click', function() {
         backToUpload();

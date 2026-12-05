@@ -458,5 +458,13 @@ registerLocale("co", {
     settings_bg_too_large: "L'imagine hè troppu grande. Pruvate un schedariu più chjucu.",
     settings_bg_saved: "Fondo persunalizatu applicatu",
     settings_bg_reset_done: "U fondu predeterminatu hè restauratu",
-    aria_settings_bg_upload: "Sceglite una immagine di fondo persunalizata"
+    aria_settings_bg_upload: "Sceglite una immagine di fondo persunalizata",
+    game_cat_text_games: "Ghjochi di testu",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Ricerca Apple Podcasts",
+    settings_podcast_country: "Ricerca regione",
+    settings_podcast_country_auto: "Auto (segui a lingua di l'app)",
+    settings_podcast_limit: "Risultati per ricerca",
+    music_discover_disabled: "A scuperta di podcast in linea hè disattivata in u Controlu di Source."
 });

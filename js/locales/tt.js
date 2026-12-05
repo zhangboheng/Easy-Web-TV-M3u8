@@ -458,5 +458,13 @@ registerLocale("tt", {
     settings_bg_too_large: "Рәсем бик зур. Кечкенә файлны карагыз.",
     settings_bg_saved: "Махсус фон кулланыла",
     settings_bg_reset_done: "Килешенгән фон торгызылды",
-    aria_settings_bg_upload: "Гадәттәге фон рәсемен сайлагыз"
+    aria_settings_bg_upload: "Гадәттәге фон рәсемен сайлагыз",
+    game_cat_text_games: "Текст уеннары",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "Od Подкаст",
+    settings_podcast_options_title: "Apple Podcasts эзләү",
+    settings_podcast_country: "Эзләү өлкәсе",
+    settings_podcast_country_auto: "Авто (кушымта теленә иярегез)",
+    settings_podcast_limit: "Эзләү нәтиҗәләре",
+    music_discover_disabled: "Онлайн подкаст ачу чыганак контролендә сүндерелгән."
 });

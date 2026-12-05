@@ -458,5 +458,13 @@ registerLocale("ga", {
     settings_bg_too_large: "Tá an íomhá ró-mhór. Bain triail as comhad níos lú.",
     settings_bg_saved: "Cúlra saincheaptha curtha i bhfeidhm",
     settings_bg_reset_done: "Cúlra réamhshocraithe athchóirithe",
-    aria_settings_bg_upload: "Roghnaigh íomhá chúlra saincheaptha"
+    aria_settings_bg_upload: "Roghnaigh íomhá chúlra saincheaptha",
+    game_cat_text_games: "Cluichí téacs",
+    game_cat_board_games: "Cluichí boird",
+    source_type_podcast: "🎧 Podchraoladh",
+    settings_podcast_options_title: "Cuardach Podchraoltaí Apple",
+    settings_podcast_country: "Cuardaigh réigiún",
+    settings_podcast_country_auto: "Uathoibríoch (lean teanga na haipe)",
+    settings_podcast_limit: "Torthaí in aghaidh an chuardaigh",
+    music_discover_disabled: "Tá fionnachtain podchraoltaí ar líne múchta sa Rialú Foinse."
 });

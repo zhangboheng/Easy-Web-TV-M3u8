@@ -1224,6 +1224,8 @@ const ProxySettings = {
 // custom collection-API sources for the movie and porn tabs, mirroring the
 // ProxySettings pattern.
 const SourceSettings = {
+    PODCAST_COUNTRIES: ['', 'us', 'cn', 'tw', 'hk', 'jp', 'kr', 'gb', 'de', 'fr', 'es', 'it', 'pt', 'ru', 'ca', 'au', 'in', 'id', 'th', 'vn', 'sg', 'my', 'ph'],
+    PODCAST_LIMITS: [10, 25, 50, 100, 200],
     // In-memory probe results per type -> id. Not persisted; re-checked on visit.
     _testResults: {},
 
@@ -1238,7 +1240,7 @@ const SourceSettings = {
         var ytUrlPh = 'https://www.youtube.com/feeds/videos.xml?channel_id=UC...';
 
         var self = SourceSettings;
-        ['movie', 'novel', 'manga', 'music', 'porn', 'youtube'].forEach(function(type) {
+        ['movie', 'novel', 'manga', 'music', 'podcast', 'youtube', 'porn'].forEach(function(type) {
             var container = DOM.$('.source-options[data-source-type="' + type + '"]');
             if (!container) return;
 
@@ -1259,6 +1261,35 @@ const SourceSettings = {
                 '</label>';
             });
             html += '</div>';
+
+            if (type === 'podcast') {
+                var countryOpts = self.PODCAST_COUNTRIES.map(function(code) {
+                    var label = code
+                        ? code.toUpperCase()
+                        : self.escape(ProxySettings.t('settings_podcast_country_auto', 'Auto (follow app language)'));
+                    return '<option value="' + code + '">' + label + '</option>';
+                }).join('');
+                var limitOpts = self.PODCAST_LIMITS.map(function(n) {
+                    return '<option value="' + n + '">' + n + '</option>';
+                }).join('');
+
+                html += '<div class="proxy-section-title proxy-subtitle">' +
+                    self.escape(ProxySettings.t('settings_podcast_options_title', 'Apple Podcasts search')) + '</div>';
+                html += '<div class="podcast-settings">';
+                html += '<div class="settings-item podcast-setting podcast-setting-country">' +
+                    '<label class="item-label" for="podcast-country-select">' +
+                        self.escape(ProxySettings.t('settings_podcast_country', 'Search region')) +
+                    '</label>' +
+                    '<div class="item-control"><select id="podcast-country-select" class="settings-select podcast-select">' + countryOpts + '</select></div>' +
+                '</div>';
+                html += '<div class="settings-item podcast-setting podcast-setting-limit">' +
+                    '<label class="item-label" for="podcast-limit-select">' +
+                        self.escape(ProxySettings.t('settings_podcast_limit', 'Results per search')) +
+                    '</label>' +
+                    '<div class="item-control"><select id="podcast-limit-select" class="settings-select podcast-select">' + limitOpts + '</select></div>' +
+                '</div>';
+                html += '</div>';
+            }
 
             if (SourceConfig.TYPES.indexOf(type) !== -1) {
                 var custom = SourceConfig.get(type);
@@ -1327,10 +1358,10 @@ const SourceSettings = {
         // Delegate on the static .source-options containers: render() replaces
         // their innerHTML (and every button inside), so per-element listeners
         // would die on the first re-render.
-        // Render() builds built-in rows (now draggable) for ALL six tabs; bind
-        // on each static container so novel/manga/music built-ins are sortable
-        // too. Custom-source form/button logic only exists for SourceConfig.TYPES.
-        ['movie', 'novel', 'manga', 'music', 'porn', 'youtube'].forEach(function(type) {
+        // Render() builds built-in rows (now draggable) for ALL seven tabs; bind
+        // on each static container so novel/manga/music/podcast built-ins are
+        // sortable too. Custom-source form/button logic only exists for SourceConfig.TYPES.
+        ['movie', 'novel', 'manga', 'music', 'podcast', 'youtube', 'porn'].forEach(function(type) {
             var container = DOM.$('.source-options[data-source-type="' + type + '"]');
             if (!container) return;
             container.addEventListener('click', function(e) {
@@ -1874,6 +1905,15 @@ const SettingsModal = {
     _visibleItemCount: function(page) {
         var count = 0;
         if (!page) return 0;
+        // Source Control's nav badge counts content categories, not the
+        // per-category rows (e.g. the two Podcast search dropdowns). A hidden
+        // Porn tab does not count while Sensitive Content is off.
+        if (page.getAttribute && page.getAttribute('data-page') === 'source') {
+            page.querySelectorAll('.source-type-btn').forEach(function(btn) {
+                if (btn.style.display !== 'none') count++;
+            });
+            return count;
+        }
         page.querySelectorAll('.settings-item').forEach(function(item) {
             if (item.style.display !== 'none') count++;
         });
@@ -2026,40 +2066,53 @@ const SettingsModal = {
     },
     
     loadSavedSources: function() {
-        var sourceTypes = ['movie', 'novel', 'manga', 'music', 'porn', 'youtube'];
+        var sourceTypes = ['movie', 'novel', 'manga', 'music', 'podcast', 'youtube', 'porn'];
         sourceTypes.forEach(function(type) {
             var saved = window.localStorage.getItem(type);
-            if (saved) {
-                var savedArr = saved.split(',');
+            if (saved || type === 'podcast') {
+                var savedArr = saved !== null
+                    ? saved.split(',')
+                    : (type === 'podcast' ? ['apple'] : []);
                 var checkboxes = document.querySelectorAll('input[name="settings-' + type + '"]');
                 checkboxes.forEach(function(cb) {
                     cb.checked = savedArr.includes(cb.value);
                 });
+                if (type === 'podcast') {
+                    var countryEl = DOM.$('#podcast-country-select');
+                    var limitEl = DOM.$('#podcast-limit-select');
+                    if (countryEl) countryEl.value = window.localStorage.getItem('podcast-country') || '';
+                    if (limitEl) limitEl.value = window.localStorage.getItem('podcast-limit') || '50';
+                }
             }
         });
     },
     
     saveSources: function() {
-        var sourceTypes = ['movie', 'novel', 'manga', 'music', 'porn', 'youtube'];
+        var sourceTypes = ['movie', 'novel', 'manga', 'music', 'podcast', 'youtube', 'porn'];
         var hasError = false;
         
         sourceTypes.forEach(function(type) {
-            // The YouTube tab's built-in rows are informational (Theater
-            // always exposes built-in RSS channels regardless of checkbox
-            // state), so an unchecked YouTube row is fine; only the real
-            // content-source tabs require a selection.
+            // YouTube built-ins are informational (Theater always exposes
+            // them); podcast discovery may be deliberately turned off because
+            // local RSS/OPML subscriptions still work. Other tabs need a source.
+            var allowEmpty = (type === 'youtube' || type === 'podcast');
             var checked = [];
             document.querySelectorAll('input[name="settings-' + type + '"]:checked').forEach(function(cb) {
                 checked.push(cb.value);
             });
             
-            if (checked.length === 0 && type !== 'youtube') {
+            if (checked.length === 0 && !allowEmpty) {
                 hasError = true;
-            } else if (checked.length > 0) {
+            } else if (checked.length > 0 || type === 'podcast') {
                 window.localStorage.setItem(type, checked.join(','));
             }
         });
         
+        var podcastCountry = DOM.$('#podcast-country-select');
+        var podcastLimit = DOM.$('#podcast-limit-select');
+        if (podcastCountry) window.localStorage.setItem('podcast-country', podcastCountry.value || '');
+        if (podcastLimit) window.localStorage.setItem('podcast-limit', podcastLimit.value || '50');
+
         if (hasError) {
             ErrorToast.show(ProxySettings.t('source_save_need_one', 'Please select at least one source for each category'), 3000);
         } else {

@@ -458,5 +458,13 @@ registerLocale("xh", {
     settings_bg_too_large: "Umfanekiso mkhulu kakhulu. Zama ifayile encinci.",
     settings_bg_saved: "Imvelaphi emiselweyo isetyenzisiwe",
     settings_bg_reset_done: "Ukungasemva okumiselweyo kubuyiselwe",
-    aria_settings_bg_upload: "Khetha umfanekiso ongasemva owenziweyo"
+    aria_settings_bg_upload: "Khetha umfanekiso ongasemva owenziweyo",
+    game_cat_text_games: "Imidlalo yombhalo",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 IPodcast",
+    settings_podcast_options_title: "Apple Podcasts khangela",
+    settings_podcast_country: "Khangela indawo",
+    settings_podcast_country_auto: "Okuzenzekelayo (landela ulwimi lwe-app)",
+    settings_podcast_limit: "Iziphumo ngophendlo ngalunye",
+    music_discover_disabled: "Ukufunyanwa kwepodcast kwi-Intanethi kucinyiwe kuLawulo loMthombo."
 });

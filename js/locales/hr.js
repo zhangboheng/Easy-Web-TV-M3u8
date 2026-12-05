@@ -458,5 +458,13 @@ registerLocale("hr", {
     settings_bg_too_large: "Slika je prevelika. Pokušajte s manjom datotekom.",
     settings_bg_saved: "Primijenjena prilagođena pozadina",
     settings_bg_reset_done: "Vraćena je zadana pozadina",
-    aria_settings_bg_upload: "Odaberite prilagođenu pozadinsku sliku"
+    aria_settings_bg_upload: "Odaberite prilagođenu pozadinsku sliku",
+    game_cat_text_games: "Tekstualne igre",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Pretraživanje Apple Podcasta",
+    settings_podcast_country: "Regija pretraživanja",
+    settings_podcast_country_auto: "Automatski (prati jezik aplikacije)",
+    settings_podcast_limit: "Rezultati po pretrazi",
+    music_discover_disabled: "Mrežno otkrivanje podcasta isključeno je u Kontroli izvora."
 });

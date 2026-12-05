@@ -856,7 +856,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Back button
     document.getElementById('backBtn').addEventListener('click', function() {
-        window.location.href = 'game.html';
+        window.location.href = '../routes/game.html?category=emulator';
     });
 
     // Reset button - back to the game selection screen with a fresh player

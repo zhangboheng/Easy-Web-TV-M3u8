@@ -458,5 +458,13 @@ registerLocale("af", {
     settings_bg_too_large: "Prent is te groot. Probeer 'n kleiner lêer.",
     settings_bg_saved: "Gepasmaakte agtergrond toegepas",
     settings_bg_reset_done: "Verstek agtergrond teruggestel",
-    aria_settings_bg_upload: "Kies 'n persoonlike agtergrondprent"
+    aria_settings_bg_upload: "Kies 'n persoonlike agtergrondprent",
+    game_cat_text_games: "Teksspeletjies",
+    game_cat_board_games: "Bordspeletjies",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Apple Podcasts soek",
+    settings_podcast_country: "Soek streek",
+    settings_podcast_country_auto: "Outo (volg programtaal)",
+    settings_podcast_limit: "Resultate per soektog",
+    music_discover_disabled: "Aanlyn podcast-ontdekking is afgeskakel in Bronbeheer."
 });

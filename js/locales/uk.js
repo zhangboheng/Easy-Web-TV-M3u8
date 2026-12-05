@@ -458,5 +458,13 @@ registerLocale("uk", {
     settings_bg_too_large: "Зображення завелике. Спробуйте менший файл.",
     settings_bg_saved: "Застосовано спеціальний фон",
     settings_bg_reset_done: "Фон за умовчанням відновлено",
-    aria_settings_bg_upload: "Виберіть власне фонове зображення"
+    aria_settings_bg_upload: "Виберіть власне фонове зображення",
+    game_cat_text_games: "Текстові ігри",
+    game_cat_board_games: "Настільні ігри",
+    source_type_podcast: "🎧 Подкаст",
+    settings_podcast_options_title: "Пошук Apple Podcasts",
+    settings_podcast_country: "Область пошуку",
+    settings_podcast_country_auto: "Автоматично (дотримуйтеся мови програми)",
+    settings_podcast_limit: "Результати за пошук",
+    music_discover_disabled: "Виявлення онлайн-подкастів вимкнено в Source Control."
 });

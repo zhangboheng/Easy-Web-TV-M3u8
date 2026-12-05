@@ -460,5 +460,13 @@ registerLocale("ko", {
     settings_bg_too_large: "이미지가 너무 큽니다. 더 작은 파일을 사용해 보세요.",
     settings_bg_saved: "맞춤 배경이 적용되었습니다.",
     settings_bg_reset_done: "기본 배경이 복원되었습니다.",
-    aria_settings_bg_upload: "맞춤 배경 이미지를 선택하세요."
+    aria_settings_bg_upload: "맞춤 배경 이미지를 선택하세요.",
+    game_cat_text_games: "텍스트 게임",
+    game_cat_board_games: "보드 게임",
+    source_type_podcast: "🎧 팟캐스트",
+    settings_podcast_options_title: "Apple 팟캐스트 검색",
+    settings_podcast_country: "검색 지역",
+    settings_podcast_country_auto: "자동(앱 언어 따르기)",
+    settings_podcast_limit: "검색당 결과",
+    music_discover_disabled: "소스 제어에서 온라인 팟캐스트 검색이 꺼져 있습니다."
 });

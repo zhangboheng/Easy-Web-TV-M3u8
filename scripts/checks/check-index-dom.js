@@ -179,6 +179,17 @@ check(/yt-rss:/.test(fs.readFileSync(path.join(root, 'js', 'tocomprehensive.js')
 check((allTranslations.match(/source_type_youtube/g) || []).length >= 90,
     'source_type_youtube is missing from the translated languages');
 
+// Podcast Source Control tab: Apple online discovery can be turned off and
+// configured without changing the local OPML/RSS subscription flow.
+check((html.match(/<button class="source-type-btn" data-source-type="podcast"/g) || []).length === 1,
+    'Source Control must have exactly one podcast tab button');
+check((html.match(/<div class="source-options hidden" data-source-type="podcast"><\/div>/g) || []).length === 1,
+    'index.html must declare exactly one podcast source-options container');
+check(/podcast: \[/.test(srcConf) && /id: 'apple'/.test(srcConf),
+    'source-config.js must declare the built-in Apple podcast search source');
+check((allTranslations.match(/source_type_podcast/g) || []).length >= 90,
+    'source_type_podcast is missing from the translated languages');
+
 // --- Runtime: built-in source reorder persists and feeds getBuiltins() -------
 (function () {
     const store = {};

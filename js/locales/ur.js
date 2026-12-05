@@ -458,5 +458,13 @@ registerLocale("ur", {
     settings_bg_too_large: "تصویر بہت بڑی ہے۔ ایک چھوٹی فائل آزمائیں۔",
     settings_bg_saved: "حسب ضرورت پس منظر لاگو کیا گیا۔",
     settings_bg_reset_done: "پہلے سے طے شدہ پس منظر بحال ہو گیا۔",
-    aria_settings_bg_upload: "ایک حسب ضرورت پس منظر کی تصویر منتخب کریں۔"
+    aria_settings_bg_upload: "ایک حسب ضرورت پس منظر کی تصویر منتخب کریں۔",
+    game_cat_text_games: "ٹیکسٹ گیمز",
+    game_cat_board_games: "بورڈ گیمز",
+    source_type_podcast: "🎧 پوڈ کاسٹ",
+    settings_podcast_options_title: "ایپل پوڈکاسٹ تلاش کریں۔",
+    settings_podcast_country: "علاقہ تلاش کریں۔",
+    settings_podcast_country_auto: "آٹو (ایپ کی زبان کی پیروی کریں)",
+    settings_podcast_limit: "فی تلاش کے نتائج",
+    music_discover_disabled: "آن لائن پوڈ کاسٹ دریافت سورس کنٹرول میں بند ہے۔"
 });

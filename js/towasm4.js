@@ -351,7 +351,7 @@ function downloadCart(url) {
 // ---------------------------------------------------------------------------
 function bindEvents() {
     document.getElementById('backBtn').addEventListener('click', function() {
-        window.location.href = 'game.html';
+        window.location.href = '../routes/game.html?category=fantasy';
     });
 
     // Reset: reboot the current cart from the beginning (WASM-4 has no reset

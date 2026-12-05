@@ -458,5 +458,13 @@ registerLocale("ml", {
     settings_bg_too_large: "ചിത്രം വളരെ വലുതാണ്. ഒരു ചെറിയ ഫയൽ പരീക്ഷിക്കുക.",
     settings_bg_saved: "ഇഷ്‌ടാനുസൃത പശ്ചാത്തലം പ്രയോഗിച്ചു",
     settings_bg_reset_done: "സ്ഥിരസ്ഥിതി പശ്ചാത്തലം പുനഃസ്ഥാപിച്ചു",
-    aria_settings_bg_upload: "ഒരു ഇഷ്‌ടാനുസൃത പശ്ചാത്തല ചിത്രം തിരഞ്ഞെടുക്കുക"
+    aria_settings_bg_upload: "ഒരു ഇഷ്‌ടാനുസൃത പശ്ചാത്തല ചിത്രം തിരഞ്ഞെടുക്കുക",
+    game_cat_text_games: "ടെക്സ്റ്റ് ഗെയിമുകൾ",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 പോഡ്‌കാസ്റ്റ്",
+    settings_podcast_options_title: "Apple Podcasts തിരയൽ",
+    settings_podcast_country: "തിരയൽ മേഖല",
+    settings_podcast_country_auto: "സ്വയമേവ (ആപ്പ് ഭാഷ പിന്തുടരുക)",
+    settings_podcast_limit: "ഓരോ തിരയലിനും ഫലങ്ങൾ",
+    music_discover_disabled: "ഉറവിട നിയന്ത്രണത്തിൽ ഓൺലൈൻ പോഡ്‌കാസ്റ്റ് കണ്ടെത്തൽ ഓഫാക്കിയിരിക്കുന്നു."
 });

@@ -458,5 +458,13 @@ registerLocale("ka", {
     settings_bg_too_large: "სურათი ძალიან დიდია. სცადეთ უფრო პატარა ფაილი.",
     settings_bg_saved: "გამოყენებულია მორგებული ფონი",
     settings_bg_reset_done: "ნაგულისხმევი ფონი აღდგენილია",
-    aria_settings_bg_upload: "აირჩიეთ მორგებული ფონის სურათი"
+    aria_settings_bg_upload: "აირჩიეთ მორგებული ფონის სურათი",
+    game_cat_text_games: "Ტექსტური თამაშები",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 პოდკასტი",
+    settings_podcast_options_title: "Apple Podcasts ძიება",
+    settings_podcast_country: "მოძებნეთ რეგიონი",
+    settings_podcast_country_auto: "ავტომატური (მიჰყევით აპის ენას)",
+    settings_podcast_limit: "შედეგები თითო ძიებაზე",
+    music_discover_disabled: "ონლაინ პოდკასტის აღმოჩენა გამორთულია Source Control-ში."
 });

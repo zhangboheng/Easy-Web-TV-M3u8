@@ -458,5 +458,13 @@ registerLocale("ro", {
     settings_bg_too_large: "Imaginea este prea mare. Încercați un fișier mai mic.",
     settings_bg_saved: "Fundal personalizat aplicat",
     settings_bg_reset_done: "Fundalul implicit a fost restaurat",
-    aria_settings_bg_upload: "Alegeți o imagine de fundal personalizată"
+    aria_settings_bg_upload: "Alegeți o imagine de fundal personalizată",
+    game_cat_text_games: "Jocuri de text",
+    game_cat_board_games: "Jocuri de masă",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Căutare podcasturi Apple",
+    settings_podcast_country: "Caută regiunea",
+    settings_podcast_country_auto: "Auto (urmăriți limba aplicației)",
+    settings_podcast_limit: "Rezultate per căutare",
+    music_discover_disabled: "Descoperirea podcastului online este dezactivată în Controlul sursei."
 });

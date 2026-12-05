@@ -458,5 +458,13 @@ registerLocale("am", {
     settings_bg_too_large: "ምስሉ በጣም ትልቅ ነው። አነስ ያለ ፋይል ይሞክሩ።",
     settings_bg_saved: "ብጁ ዳራ ተተግብሯል።",
     settings_bg_reset_done: "ነባሪው ዳራ ወደነበረበት ተመልሷል",
-    aria_settings_bg_upload: "ብጁ የጀርባ ምስል ይምረጡ"
+    aria_settings_bg_upload: "ብጁ የጀርባ ምስል ይምረጡ",
+    game_cat_text_games: "የጽሑፍ ጨዋታዎች",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 ፖድካስት",
+    settings_podcast_options_title: "የአፕል ፖድካስቶች ፍለጋ",
+    settings_podcast_country: "ክልል ይፈልጉ",
+    settings_podcast_country_auto: "ራስ-ሰር (የመተግበሪያ ቋንቋን ተከተል)",
+    settings_podcast_limit: "ውጤቶች በአንድ ፍለጋ",
+    music_discover_disabled: "በመስመር ላይ ፖድካስት ማግኘት በምንጭ መቆጣጠሪያ ውስጥ ጠፍቷል።"
 });

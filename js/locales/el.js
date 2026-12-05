@@ -458,5 +458,13 @@ registerLocale("el", {
     settings_bg_too_large: "Η εικόνα είναι πολύ μεγάλη. Δοκιμάστε ένα μικρότερο αρχείο.",
     settings_bg_saved: "Εφαρμόστηκε προσαρμοσμένο φόντο",
     settings_bg_reset_done: "Έγινε επαναφορά του προεπιλεγμένου φόντου",
-    aria_settings_bg_upload: "Επιλέξτε μια προσαρμοσμένη εικόνα φόντου"
+    aria_settings_bg_upload: "Επιλέξτε μια προσαρμοσμένη εικόνα φόντου",
+    game_cat_text_games: "Παιχνίδια κειμένου",
+    game_cat_board_games: "Επιτραπέζια παιχνίδια",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Αναζήτηση Apple Podcast",
+    settings_podcast_country: "Αναζήτηση περιοχής",
+    settings_podcast_country_auto: "Αυτόματο (ακολουθήστε τη γλώσσα της εφαρμογής)",
+    settings_podcast_limit: "Αποτελέσματα ανά αναζήτηση",
+    music_discover_disabled: "Η διαδικτυακή ανακάλυψη podcast είναι απενεργοποιημένη στο Source Control."
 });

@@ -458,5 +458,13 @@ registerLocale("et", {
     settings_bg_too_large: "Pilt on liiga suur. Proovige väiksemat faili.",
     settings_bg_saved: "Kohandatud taust on rakendatud",
     settings_bg_reset_done: "Vaike taust taastati",
-    aria_settings_bg_upload: "Valige kohandatud taustpilt"
+    aria_settings_bg_upload: "Valige kohandatud taustpilt",
+    game_cat_text_games: "Tekstimängud",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Apple Podcastide otsing",
+    settings_podcast_country: "Otsi piirkonda",
+    settings_podcast_country_auto: "Automaatne (järgige rakenduse keelt)",
+    settings_podcast_limit: "Tulemused otsingu kohta",
+    music_discover_disabled: "Võrgupõhine taskuhäälingusaadete leidmine on allika juhtimises välja lülitatud."
 });

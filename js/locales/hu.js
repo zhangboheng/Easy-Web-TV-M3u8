@@ -458,5 +458,13 @@ registerLocale("hu", {
     settings_bg_too_large: "A kép túl nagy. Próbáljon meg egy kisebb fájlt.",
     settings_bg_saved: "Egyéni háttér alkalmazva",
     settings_bg_reset_done: "Az alapértelmezett háttér visszaállítva",
-    aria_settings_bg_upload: "Válasszon egyéni háttérképet"
+    aria_settings_bg_upload: "Válasszon egyéni háttérképet",
+    game_cat_text_games: "Szöveges játékok",
+    game_cat_board_games: "Társasjátékok",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Apple Podcast keresés",
+    settings_podcast_country: "Keresés régióban",
+    settings_podcast_country_auto: "Automatikus (az alkalmazás nyelvének követése)",
+    settings_podcast_limit: "Eredmények keresésenként",
+    music_discover_disabled: "Az online podcast-felderítés ki van kapcsolva a Forrásvezérlésben."
 });

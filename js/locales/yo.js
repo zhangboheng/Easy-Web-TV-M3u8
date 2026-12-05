@@ -458,5 +458,13 @@ registerLocale("yo", {
     settings_bg_too_large: "Aworan ti tobi ju. Gbiyanju faili kekere kan.",
     settings_bg_saved: "Aṣa abẹlẹ loo",
     settings_bg_reset_done: "Ipilẹṣẹ aiyipada pada",
-    aria_settings_bg_upload: "Yan aworan isale aṣa"
+    aria_settings_bg_upload: "Yan aworan isale aṣa",
+    game_cat_text_games: "Awọn ere ọrọ",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Adarọ-ese",
+    settings_podcast_options_title: "Apple Adarọ-ese wiwa",
+    settings_podcast_country: "Wa agbegbe",
+    settings_podcast_country_auto: "Aifọwọyi (tẹle ede app)",
+    settings_podcast_limit: "Awọn abajade fun wiwa",
+    music_discover_disabled: "Awari adarọ ese ori ayelujara wa ni pipa ni Iṣakoso Orisun."
 });

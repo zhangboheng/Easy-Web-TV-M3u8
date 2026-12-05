@@ -458,5 +458,13 @@ registerLocale("mk", {
     settings_bg_too_large: "Сликата е преголема. Обидете се со помала датотека.",
     settings_bg_saved: "Применета приспособена позадина",
     settings_bg_reset_done: "Стандардна позадина е вратена",
-    aria_settings_bg_upload: "Изберете прилагодена слика за позадина"
+    aria_settings_bg_upload: "Изберете прилагодена слика за позадина",
+    game_cat_text_games: "Текстуални игри",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Поткаст",
+    settings_podcast_options_title: "Пребарување на објави на Apple",
+    settings_podcast_country: "Пребарај регион",
+    settings_podcast_country_auto: "Автоматски (следете го јазикот на апликацијата)",
+    settings_podcast_limit: "Резултати по пребарување",
+    music_discover_disabled: "Откривањето на онлајн подкаст е исклучено во Контрола на изворот."
 });

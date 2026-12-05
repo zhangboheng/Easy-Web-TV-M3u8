@@ -458,5 +458,13 @@ registerLocale("mt", {
     settings_bg_too_large: "L-immaġni hija kbira wisq. Ipprova fajl iżgħar.",
     settings_bg_saved: "Sfond personalizzat applikat",
     settings_bg_reset_done: "Sfond default restawrat",
-    aria_settings_bg_upload: "Agħżel immaġni ta 'sfond personalizzata"
+    aria_settings_bg_upload: "Agħżel immaġni ta 'sfond personalizzata",
+    game_cat_text_games: "Logħob tat-test",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Tfittxija Apple Podcasts",
+    settings_podcast_country: "Fittex ir-reġjun",
+    settings_podcast_country_auto: "Awtomatiku (segwi l-lingwa tal-app)",
+    settings_podcast_limit: "Riżultati għal kull tfittxija",
+    music_discover_disabled: "L-iskoperta tal-podcasts onlajn hija mitfija fil-Kontroll tas-Sors."
 });

@@ -458,5 +458,13 @@ registerLocale("bg", {
     settings_bg_too_large: "Изображението е твърде голямо. Опитайте с по-малък файл.",
     settings_bg_saved: "Приложен персонализиран фон",
     settings_bg_reset_done: "Фонът по подразбиране е възстановен",
-    aria_settings_bg_upload: "Изберете персонализирано фоново изображение"
+    aria_settings_bg_upload: "Изберете персонализирано фоново изображение",
+    game_cat_text_games: "Текстови игри",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Подкаст",
+    settings_podcast_options_title: "Търсене в Apple Podcasts",
+    settings_podcast_country: "Регион за търсене",
+    settings_podcast_country_auto: "Автоматично (следвайте езика на приложението)",
+    settings_podcast_limit: "Резултати за търсене",
+    music_discover_disabled: "Откриването на онлайн подкасти е изключено в Source Control."
 });

@@ -458,5 +458,13 @@ registerLocale("st", {
     settings_bg_too_large: "Setšoantšo se seholo haholo. Leka faele e nyane.",
     settings_bg_saved: "Mokhoa o ikhethileng o sebelisitsoe",
     settings_bg_reset_done: "Mokhoa oa kamehla o khutliselitsoe",
-    aria_settings_bg_upload: "Khetha setšoantšo sa bokamorao ba tloaelo"
+    aria_settings_bg_upload: "Khetha setšoantšo sa bokamorao ba tloaelo",
+    game_cat_text_games: "Lipapali tsa mongolo",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Apple Podcasts batla",
+    settings_podcast_country: "Batla sebaka",
+    settings_podcast_country_auto: "Auto (latela puo ea sesebelisoa)",
+    settings_podcast_limit: "Liphetho ho ea ka patlisiso",
+    music_discover_disabled: "Ho sibolloa ha podcast ho timiloe ho Source Control."
 });

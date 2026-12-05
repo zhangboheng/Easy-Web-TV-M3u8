@@ -458,5 +458,13 @@ registerLocale("su", {
     settings_bg_too_large: "Gambar ageung teuing. Cobian file anu langkung alit.",
     settings_bg_saved: "Latar latar khusus diterapkeun",
     settings_bg_reset_done: "Latar standar disimpen deui",
-    aria_settings_bg_upload: "Pilih gambar latar tukang khusus"
+    aria_settings_bg_upload: "Pilih gambar latar tukang khusus",
+    game_cat_text_games: "Kaulinan téks",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Pilarian Apple Podcast",
+    settings_podcast_country: "Teangan wewengkon",
+    settings_podcast_country_auto: "Otomatis (tuturkeun basa aplikasi)",
+    settings_podcast_limit: "Hasil per pilarian",
+    music_discover_disabled: "Penemuan podcast online dipareuman dina Source Control."
 });

@@ -5,6 +5,14 @@
 // Cache name is kept in sync with js/version.js by check-version.js.
 const CACHE_NAME = 'easy-web-tv-v8.6.5';
 
+// Cross-origin-isolated generic Web Game pages are served through this same-origin
+// proxy so COEP require-corp does not block their documents. Both upstreams opt
+// in with Access-Control-Allow-Origin; no code or game data is bundled here.
+const WEBGAME_PROXY_UPSTREAMS = {
+  th08web: 'https://th08-web.pages.dev/',
+  eawbrowser: 'https://playeaw.com/'
+};
+
 // GitHub Pages serves this app from /Easy-Web-TV-M3u8/ while local dev
 // serves it from /. Derive the app root from the SW scope so precache
 // URLs and the isolated-route checks work in both layouts.
@@ -173,10 +181,56 @@ self.addEventListener('fetch', (event) => {
     }
   })();
 
+  const proxyUrl = requestUrl;
+  // Same-origin proxy for the two threaded Web Game demos. COEP require-corp
+  // on the parent page would otherwise block their cross-origin documents;
+  // serving them from this origin keeps the iframe isolated and playable.
+  const webgameProxyPrefix = APP_BASE + '/webgame-proxy/';
+  if (proxyUrl.origin === self.location.origin && proxyUrl.pathname.startsWith(webgameProxyPrefix)) {
+    const rest = proxyUrl.pathname.slice(webgameProxyPrefix.length);
+    const slash = rest.indexOf('/');
+    const key = slash === -1 ? rest : rest.slice(0, slash);
+    const tail = slash === -1 ? '' : rest.slice(slash + 1);
+    const upstreamBase = WEBGAME_PROXY_UPSTREAMS[key];
+    if (!upstreamBase) {
+      event.respondWith(new Response('Unknown web game proxy', { status: 404 }));
+      return;
+    }
+    const upstreamUrl = upstreamBase + tail + proxyUrl.search;
+    event.respondWith(
+      fetch(upstreamUrl, { mode: 'cors', credentials: 'omit' }).then((response) => {
+        const headers = new Headers(response.headers);
+        // Fetch has already decoded the body; stale encoding/length headers
+        // would make the browser try to decode it a second time.
+        headers.delete('content-encoding');
+        headers.delete('content-length');
+        headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+        headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
+        headers.set('Cross-Origin-Resource-Policy', 'cross-origin');
+        headers.set('Cache-Control', 'no-store');
+        const responseOptions = {
+          status: response.status,
+          statusText: response.statusText,
+          headers: headers
+        };
+        // playeaw.com registers its own /sw.js, which a nested service-worker
+        // script fetch cannot reach through this proxy. Neutralise only that
+        // nonessential registration; the game itself is unaffected.
+        if (key === 'eawbrowser' && (headers.get('content-type') || '').indexOf('text/html') !== -1) {
+          return response.text().then((html) => new Response(
+            html.replace(/<head>/i, '<head><script>if (navigator.serviceWorker) { Object.defineProperty(navigator.serviceWorker, "register", { value: function () { return Promise.resolve(null); }, configurable: true }); }</script>'),
+            responseOptions
+          ));
+        }
+        return new Response(response.body, responseOptions);
+      }).catch(() => new Response('Upstream unavailable', { status: 502 }))
+    );
+    return;
+  }
+
   // Hot-linked proxy for Legend of Sword and Fairy (DOS): serve the upstream
   // GitHub Pages files under this origin so the iframe inherits COOP/COEP and
   // can use SharedArrayBuffer. No game files are bundled in this repository.
-  const proxyUrl = requestUrl;
   if (proxyUrl.origin === self.location.origin && proxyUrl.pathname.startsWith(APP_BASE + '/xianjian/')) {
     const upstreamPath = proxyUrl.pathname.slice((APP_BASE + '/xianjian/').length) + proxyUrl.search;
     const upstreamUrl = 'https://madeye.github.io/Legend-of-Sword-and-Fairy/' + upstreamPath;
@@ -197,17 +251,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cross-origin isolation for the PS Vita / PS2 / Classic Mac / rustpal player pages ONLY (v8.5.3+).
-  // Injecting COOP/COEP on these top-level navigations lets the embedded
-  // vitaslop / TabStationToo / Infinite Mac / rustpal apps use SharedArrayBuffer
-  // inside their iframes - without touching any other page's hot-linked frames.
+  // Cross-origin isolation for the PS Vita / PS2 / Classic Mac / rustpal pages
+  // and the two threaded Web Game keys only. Injecting COOP/COEP on these
+  // top-level navigations lets their same-origin proxied frames use
+  // SharedArrayBuffer - without touching any other page's hot-linked frames.
   const isoUrl = requestUrl;
   const ISO_PATHS = ['/routes/vita.html', '/routes/ps2.html', '/routes/mac.html', '/routes/n64recomp.html', '/routes/rustpal.html'];
-  if (
-    event.request.mode === 'navigate' &&
-    isoUrl.origin === self.location.origin &&
-    ISO_PATHS.some((path) => isoUrl.pathname === APP_BASE + path)
-  ) {
+  const ISO_WEBGAME_KEYS = ['th08web', 'eawbrowser'];
+  const needsIso = ISO_PATHS.some((path) => isoUrl.pathname === APP_BASE + path) ||
+    (isoUrl.pathname === APP_BASE + '/routes/webgame.html' &&
+      ISO_WEBGAME_KEYS.indexOf(isoUrl.searchParams.get('game')) !== -1);
+  if (event.request.mode === 'navigate' && isoUrl.origin === self.location.origin && needsIso) {
     event.respondWith(
       fetch(networkRequest)
         .then((response) => {

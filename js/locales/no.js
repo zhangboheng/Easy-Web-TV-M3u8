@@ -458,5 +458,13 @@ registerLocale("no", {
     settings_bg_too_large: "Bildet er for stort. Prøv en mindre fil.",
     settings_bg_saved: "Egendefinert bakgrunn brukt",
     settings_bg_reset_done: "Standard bakgrunn gjenopprettet",
-    aria_settings_bg_upload: "Velg et tilpasset bakgrunnsbilde"
+    aria_settings_bg_upload: "Velg et tilpasset bakgrunnsbilde",
+    game_cat_text_games: "Tekstspill",
+    game_cat_board_games: "Brettspill",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Apple Podcasts-søk",
+    settings_podcast_country: "Søk i region",
+    settings_podcast_country_auto: "Auto (følg appspråk)",
+    settings_podcast_limit: "Resultater per søk",
+    music_discover_disabled: "Online podcastoppdagelse er slått av i Kildekontroll."
 });

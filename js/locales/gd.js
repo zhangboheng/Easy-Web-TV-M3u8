@@ -458,5 +458,13 @@ registerLocale("gd", {
     settings_bg_too_large: "Tha an dealbh ro mhòr. Feuch faidhle nas lugha.",
     settings_bg_saved: "Cùl-fhiosrachadh gnàthaichte air a chuir an sàs",
     settings_bg_reset_done: "Cùl-fhiosrachadh bunaiteach air ath-nuadhachadh",
-    aria_settings_bg_upload: "Tagh ìomhaigh cùl-fhiosrachaidh gnàthaichte"
+    aria_settings_bg_upload: "Tagh ìomhaigh cùl-fhiosrachaidh gnàthaichte",
+    game_cat_text_games: "Geamannan teacsa",
+    game_cat_board_games: "Geamannan bùird",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Rannsachadh Podcasts Apple",
+    settings_podcast_country: "Lorg sgìre",
+    settings_podcast_country_auto: "Auto (lean cànan an aplacaid)",
+    settings_podcast_limit: "Toraidhean gach rannsachaidh",
+    music_discover_disabled: "Tha lorg podcast air-loidhne air a chuir dheth ann an Source Control."
 });

@@ -673,7 +673,7 @@ var games = [
         id: 178,
         name: 'A Dark Room',
         platform: 'PC',
-        category: 'webgames',
+        category: 'textgames',
         image: 'https://raw.githubusercontent.com/doublespeakgames/adarkroom/master/img/adr.png',
         url: '../routes/webgame.html?game=adarkroom'
     },
@@ -681,7 +681,7 @@ var games = [
         id: 179,
         name: '人生重开模拟器',
         platform: 'PC',
-        category: 'webgames',
+        category: 'textgames',
         image: 'https://raw.githubusercontent.com/AliyunWorkbench/lifeRestart/master/view/images/icons/icon-512x512.png',
         url: '../routes/webgame.html?game=liferestart'
     },
@@ -689,7 +689,7 @@ var games = [
         id: 180,
         name: 'Candy Box 2',
         platform: 'PC',
-        category: 'webgames',
+        category: 'textgames',
         image: 'https://raw.githubusercontent.com/candybox2/candybox2.github.io/master/favicon.png',
         url: '../routes/webgame.html?game=candybox2'
     },
@@ -697,7 +697,7 @@ var games = [
         id: 181,
         name: 'Antimatter Dimensions',
         platform: 'PC',
-        category: 'webgames',
+        category: 'textgames',
         image: 'https://raw.githubusercontent.com/IvarK/AntimatterDimensionsSourceCode/master/public/icon.png',
         url: '../routes/webgame.html?game=antimatter'
     },
@@ -705,7 +705,7 @@ var games = [
         id: 182,
         name: '文字修仙',
         platform: 'PC',
-        category: 'webgames',
+        category: 'textgames',
         image: 'https://raw.githubusercontent.com/setube/vue-xiuxiangame/master/public/icons/icon-512x512.png',
         url: '../routes/webgame.html?game=xiuxian'
     },
@@ -745,7 +745,7 @@ var games = [
         id: 187,
         name: 'Connect Four',
         platform: 'PC',
-        category: 'webgames',
+        category: 'boardgames',
         image: 'https://raw.githubusercontent.com/kenrick95/c4/master/browser/public/logo.svg',
         url: '../routes/webgame.html?game=connectfour'
     },
@@ -793,7 +793,7 @@ var games = [
         id: 193,
         name: 'Solitaire',
         platform: 'PC',
-        category: 'webgames',
+        category: 'boardgames',
         image: '../images/solitaire.svg',
         url: '../routes/webgame.html?game=solitaire'
     },
@@ -809,7 +809,7 @@ var games = [
         id: 195,
         name: 'Chinese Chess',
         platform: 'PC',
-        category: 'webgames',
+        category: 'boardgames',
         image: '../images/chinesechess.svg',
         url: '../routes/webgame.html?game=chinesechess'
     },
@@ -827,7 +827,7 @@ var games = [
         id: 197,
         name: 'Arcomage HD',
         platform: 'PC',
-        category: 'webgames',
+        category: 'boardgames',
         image: 'https://raw.githubusercontent.com/arcomage/arcomage-hd/main/assets/logo/logo.svg',
         url: '../routes/webgame.html?game=arcomage'
     },
@@ -849,7 +849,7 @@ var games = [
         id: 199,
         name: 'Backgammonics',
         platform: 'PC',
-        category: 'webgames',
+        category: 'boardgames',
         image: 'https://raw.githubusercontent.com/KilledByAPixel/Backgammonics/master/icon-192.png',
         url: '../routes/webgame.html?game=backgammonics'
     },
@@ -876,7 +876,7 @@ var games = [
         id: 202,
         name: 'GoYomi',
         platform: 'PC',
-        category: 'webgames',
+        category: 'boardgames',
         image: 'https://raw.githubusercontent.com/KilledByAPixel/GoYomi/master/icon-180.png',
         url: '../routes/webgame.html?game=goyomi'
     },
@@ -884,7 +884,7 @@ var games = [
         id: 203,
         name: 'Reversiology',
         platform: 'PC',
-        category: 'webgames',
+        category: 'boardgames',
         image: 'https://raw.githubusercontent.com/KilledByAPixel/Reversiology/main/icon-192.png',
         url: '../routes/webgame.html?game=reversiology'
     },
@@ -984,7 +984,7 @@ var games = [
         id: 215,
         name: '五子棋 Gobang',
         platform: 'PC',
-        category: 'webgames',
+        category: 'boardgames',
         image: 'https://raw.githubusercontent.com/mumuy/gobang/main/favicon.png',
         url: '../routes/webgame.html?game=gobang'
     },
@@ -1000,7 +1000,7 @@ var games = [
         id: 217,
         name: '3D 中国象棋',
         platform: 'PC',
-        category: 'webgames',
+        category: 'boardgames',
         image: 'https://raw.githubusercontent.com/tsonglew/chess-cn/master/docs/godot-preview/board.png',
         url: '../routes/webgame.html?game=chesscn3d'
     },
@@ -1079,7 +1079,7 @@ var games = [
         id: 228,
         name: 'Chess AI',
         platform: 'PC',
-        category: 'webgames',
+        category: 'boardgames',
         image: 'https://opengraph.githubassets.com/1/zeyu2001/chess-ai',
         url: '../routes/webgame.html?game=chessai'
     },
@@ -1099,9 +1099,27 @@ var games = [
         id: 233,
         name: '单页三国杀 (SGS)',
         platform: 'PC',
-        category: 'webgames',
+        category: 'boardgames',
         image: 'https://opengraph.githubassets.com/1/dreampuf/sgs',
         url: '../routes/webgame.html?game=sgs'
+    },
+    // Gwent fan remakes (2026-12-05 batch): official static demos only. The
+    // MIT licences cover code; CDPR names/art are credited, not bundled here.
+    {
+        id: 235,
+        name: '昆特牌 · GWENT Web',
+        platform: 'PC',
+        category: 'boardgames',
+        image: 'https://raw.githubusercontent.com/weixshaw/gwent-web/main/screenshots/intro.png',
+        url: '../routes/webgame.html?game=gwent-web'
+    },
+    {
+        id: 236,
+        name: 'Gwent Legacy',
+        platform: 'PC',
+        category: 'boardgames',
+        image: 'https://raw.githubusercontent.com/usersina/gwent-legacy/main/Screenshots/battle.jpg',
+        url: '../routes/webgame.html?game=gwent-legacy'
     },
     // PvZ Portable: clean-room PvZ GOTY engine (LGPL-3.0-or-later code, no
     // PopCap/EA assets bundled). Official WASM build is hot-linked from the
@@ -1113,6 +1131,114 @@ var games = [
         category: 'recomp',
         image: 'https://raw.githubusercontent.com/wszqkzqk/PvZ-Portable/main/icon-readme.png',
         url: '../routes/webgame.html?game=pvzportable'
+    },
+    // More clean-room / recompiled desktop engines using the generic player.
+    // OpenLara ships an official demo level upstream; the other engines read
+    // legally owned game data locally in the browser. Nothing is bundled here.
+    {
+        id: 237,
+        name: 'OpenLara',
+        platform: 'PC',
+        category: 'recomp',
+        image: 'https://opengraph.githubassets.com/1/XProger/OpenLara',
+        url: '../routes/webgame.html?game=openlara'
+    },
+    {
+        id: 238,
+        name: 'Deus Ex Web',
+        platform: 'PC',
+        category: 'recomp',
+        image: 'https://raw.githubusercontent.com/Rydgel/deus_ex_web/master/docs/readme/card.jpg',
+        url: '../routes/webgame.html?game=deusexweb'
+    },
+    {
+        id: 239,
+        name: 'openMX',
+        platform: 'PC',
+        category: 'recomp',
+        image: 'https://raw.githubusercontent.com/FIZL0/openmx/main/docs/screenshots/ride-free06.jpg',
+        url: '../routes/webgame.html?game=openmx'
+    },
+    {
+        id: 240,
+        name: 'Mine Bombers: Reloaded',
+        platform: 'PC',
+        category: 'recomp',
+        image: 'https://opengraph.githubassets.com/1/jeiel85/minebombers-reloaded',
+        url: '../routes/webgame.html?game=minebombers'
+    },
+    // GTA: Vice City WASM client (MIT; upstream reVCDOS MIT). The author hosts
+    // the static build on GitHub Pages; original game files are never bundled.
+    {
+        id: 241,
+        name: 'GTA: Vice City',
+        platform: 'PC',
+        category: 'recomp',
+        image: 'https://opengraph.githubassets.com/1/joncodeofficial/gta-vice-city-wasm',
+        url: '../routes/webgame.html?game=gtavc'
+    },
+    // WebXash fronts the Xash3D FWGS WASM engine for Half-Life / CS 1.6. The
+    // frontend has no explicit licence; only the official static build and
+    // upstream-hosted demo zips are hot-linked, and full games are BYO.
+    {
+        id: 242,
+        name: 'Half-Life / Counter-Strike 1.6 (WebXash)',
+        platform: 'PC',
+        category: 'recomp',
+        image: 'https://opengraph.githubassets.com/1/x8bitrain/webXash',
+        url: '../routes/webgame.html?game=webxash'
+    },
+
+    // Second text-games batch (v8.6.5): Chinese narrative / incremental games
+    // hot-linked from their authors' static demo sites.
+    {
+        id: 243,
+        name: '我的放置仙途',
+        platform: 'PC',
+        category: 'textgames',
+        image: 'https://opengraph.githubassets.com/1/setube/vue-idle-xiuxian',
+        url: '../routes/webgame.html?game=idlexiuxian'
+    },
+    {
+        id: 244,
+        name: '桃源乡',
+        platform: 'PC',
+        category: 'textgames',
+        image: 'https://raw.githubusercontent.com/setube/taoyuan/main/images/1.png',
+        url: '../routes/webgame.html?game=taoyuan'
+    },
+    {
+        id: 245,
+        name: '云隐修仙录',
+        platform: 'PC',
+        category: 'textgames',
+        image: 'https://raw.githubusercontent.com/setube/yunyin-xiuxian/main/images/1.png',
+        url: '../routes/webgame.html?game=yunyin'
+    },
+    {
+        id: 246,
+        name: '对抗宇宙熵增',
+        platform: 'PC',
+        category: 'textgames',
+        image: 'https://raw.githubusercontent.com/setube/idle-negentropy-war/main/repository-images.png',
+        url: '../routes/webgame.html?game=negentropy'
+    },
+    {
+        id: 247,
+        name: '我的荒野放置求生记',
+        platform: 'PC',
+        category: 'textgames',
+        image: 'https://opengraph.githubassets.com/1/setube/idle-wild-my-survival-saga',
+        url: '../routes/webgame.html?game=wildsurvival'
+    },
+    // Monopoly (v8.6.5): MIT browser implementation, official static demo only.
+    {
+        id: 248,
+        name: 'Monopoly',
+        platform: 'PC',
+        category: 'boardgames',
+        image: 'https://opengraph.githubassets.com/0/intrepidcoder/monopoly',
+        url: '../routes/webgame.html?game=monopoly'
     },
     // Tiny Virtual Console: MIT fantasy console editor with a sample-game
     // picker and live Lua canvas; uses the generic hot-link player.
@@ -1490,6 +1616,40 @@ var games = [
         category: 'recomp',
         image: 'https://raw.githubusercontent.com/madeye/Legend-of-Sword-and-Fairy/master/screenshots/splash.png',
         url: '../routes/rustpal.html'
+    },
+    // Classic game engines rebuilt for the web and hot-linked from their
+    // authors' official static builds. BYO data stays on the player's machine.
+    {
+        id: 249,
+        name: 'Quake II (qwasm2-rs)',
+        platform: 'PC',
+        category: 'recomp',
+        image: 'https://raw.githubusercontent.com/GMH-Code/Qwasm2/main/stuff/icon/Quake2.png',
+        url: '../routes/webgame.html?game=qwasm2'
+    },
+    {
+        id: 250,
+        name: 'AirStrike 3D / 2 / Gulf Thunder',
+        platform: 'PC',
+        category: 'recomp',
+        image: 'https://raw.githubusercontent.com/ProPaint/openairstrike/main/apps/web/site/icons/icon-192.png',
+        url: '../routes/webgame.html?game=openairstrike'
+    },
+    {
+        id: 251,
+        name: 'Imperishable Night (TH08 Web)',
+        platform: 'PC',
+        category: 'recomp',
+        image: 'https://raw.githubusercontent.com/N0zoM1z0/th08-web/main/resources/th08-web-social-preview.jpg',
+        url: '../routes/webgame.html?game=th08web'
+    },
+    {
+        id: 252,
+        name: 'Star Wars: Empire at War',
+        platform: 'PC',
+        category: 'recomp',
+        image: 'https://raw.githubusercontent.com/Glenn332/Empire-At-War-Browser-Edition/main/public/icons/share.jpg',
+        url: '../routes/webgame.html?game=eawbrowser'
     }
 ];
 

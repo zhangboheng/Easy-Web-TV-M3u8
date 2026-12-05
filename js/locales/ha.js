@@ -458,5 +458,13 @@ registerLocale("ha", {
     settings_bg_too_large: "Hoton yayi girma da yawa. Gwada ƙaramin fayil.",
     settings_bg_saved: "An yi amfani da bayanan al'ada",
     settings_bg_reset_done: "An dawo da tsoffin bayanan",
-    aria_settings_bg_upload: "Zaɓi hoton baya na al'ada"
+    aria_settings_bg_upload: "Zaɓi hoton baya na al'ada",
+    game_cat_text_games: "Wasannin rubutu",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Binciken Podcast na Apple",
+    settings_podcast_country: "Nemo yanki",
+    settings_podcast_country_auto: "Auto (bi harshen app)",
+    settings_podcast_limit: "Sakamako a kowane bincike",
+    music_discover_disabled: "Ana kashe gano kwasfan fayiloli akan layi a cikin Ikon Tushen."
 });

@@ -458,5 +458,13 @@ registerLocale("fy", {
     settings_bg_too_large: "Ofbylding is te grut. Besykje in lytser bestân.",
     settings_bg_saved: "Oanpaste eftergrûn tapast",
     settings_bg_reset_done: "Standert eftergrûn weromset",
-    aria_settings_bg_upload: "Kies in oanpaste eftergrûnôfbylding"
+    aria_settings_bg_upload: "Kies in oanpaste eftergrûnôfbylding",
+    game_cat_text_games: "Tekstspultsjes",
+    game_cat_board_games: "Boerdspultsjes",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Apple Podcasts sykje",
+    settings_podcast_country: "Sykje regio",
+    settings_podcast_country_auto: "Auto (folje app-taal)",
+    settings_podcast_limit: "Resultaten per sykopdracht",
+    music_discover_disabled: "Online podcast-ûntdekking is útskeakele yn Boarnekontrôle."
 });

@@ -458,5 +458,13 @@ registerLocale("nl", {
     settings_bg_too_large: "Afbeelding is te groot. Probeer een kleiner bestand.",
     settings_bg_saved: "Aangepaste achtergrond toegepast",
     settings_bg_reset_done: "Standaardachtergrond hersteld",
-    aria_settings_bg_upload: "Kies een aangepaste achtergrondafbeelding"
+    aria_settings_bg_upload: "Kies een aangepaste achtergrondafbeelding",
+    game_cat_text_games: "Tekst spelletjes",
+    game_cat_board_games: "Bordspellen",
+    source_type_podcast: "🎧Podcast",
+    settings_podcast_options_title: "Zoeken naar Apple Podcasts",
+    settings_podcast_country: "Zoek regio",
+    settings_podcast_country_auto: "Automatisch (app-taal volgen)",
+    settings_podcast_limit: "Resultaten per zoekopdracht",
+    music_discover_disabled: "Online podcastdetectie is uitgeschakeld in Bronbeheer."
 });

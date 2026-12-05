@@ -458,5 +458,13 @@ registerLocale("sq", {
     settings_bg_too_large: "Imazhi është shumë i madh. Provoni një skedar më të vogël.",
     settings_bg_saved: "Sfondi i personalizuar u aplikua",
     settings_bg_reset_done: "Sfondi i parazgjedhur u rivendos",
-    aria_settings_bg_upload: "Zgjidhni një imazh të personalizuar të sfondit"
+    aria_settings_bg_upload: "Zgjidhni një imazh të personalizuar të sfondit",
+    game_cat_text_games: "Lojëra me tekst",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Kërkimi i Apple Podcast",
+    settings_podcast_country: "Kërko rajonin",
+    settings_podcast_country_auto: "Auto (ndiq gjuhën e aplikacionit)",
+    settings_podcast_limit: "Rezultatet për kërkim",
+    music_discover_disabled: "Zbulimi i podkastit në internet është çaktivizuar në Kontrollin e burimit."
 });

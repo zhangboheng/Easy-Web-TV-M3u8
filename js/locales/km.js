@@ -458,5 +458,13 @@ registerLocale("km", {
     settings_bg_too_large: "រូបភាពធំពេក។ សាកល្បងឯកសារតូចជាងនេះ។",
     settings_bg_saved: "បានអនុវត្តផ្ទៃខាងក្រោយផ្ទាល់ខ្លួន",
     settings_bg_reset_done: "បានស្ដារផ្ទៃខាងក្រោយលំនាំដើម",
-    aria_settings_bg_upload: "ជ្រើសរើសរូបភាពផ្ទៃខាងក្រោយផ្ទាល់ខ្លួន"
+    aria_settings_bg_upload: "ជ្រើសរើសរូបភាពផ្ទៃខាងក្រោយផ្ទាល់ខ្លួន",
+    game_cat_text_games: "ហ្គេមអត្ថបទ",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 ផតខាស់",
+    settings_podcast_options_title: "ការស្វែងរក Apple Podcasts",
+    settings_podcast_country: "តំបន់ស្វែងរក",
+    settings_podcast_country_auto: "ស្វ័យប្រវត្តិ (ធ្វើតាមភាសាកម្មវិធី)",
+    settings_podcast_limit: "លទ្ធផលក្នុងមួយការស្វែងរក",
+    music_discover_disabled: "ការរកឃើញផតខាសតាមអ៊ីនធឺណិតត្រូវបានបិទនៅក្នុងការគ្រប់គ្រងប្រភព។"
 });

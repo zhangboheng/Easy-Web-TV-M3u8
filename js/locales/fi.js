@@ -458,5 +458,13 @@ registerLocale("fi", {
     settings_bg_too_large: "Kuva on liian suuri. Kokeile pienempää tiedostoa.",
     settings_bg_saved: "Muokattu tausta käytössä",
     settings_bg_reset_done: "Oletustausta palautettu",
-    aria_settings_bg_upload: "Valitse mukautettu taustakuva"
+    aria_settings_bg_upload: "Valitse mukautettu taustakuva",
+    game_cat_text_games: "Tekstipelejä",
+    game_cat_board_games: "Lautapelit",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Apple Podcast -haku",
+    settings_podcast_country: "Etsi alue",
+    settings_podcast_country_auto: "Automaattinen (seuraa sovelluksen kieltä)",
+    settings_podcast_limit: "Tulokset hakua kohden",
+    music_discover_disabled: "Online-podcast-etsintä on poistettu käytöstä lähteenhallinnassa."
 });

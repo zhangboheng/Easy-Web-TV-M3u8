@@ -458,5 +458,13 @@ registerLocale("la", {
     settings_bg_too_large: "Imago nimis magna est. Minorem tabulam experire.",
     settings_bg_saved: "Substratum proprium adhibitum est",
     settings_bg_reset_done: "Substratum solitum restitutum est",
-    aria_settings_bg_upload: "Imaginem substrati proprii elige"
+    aria_settings_bg_upload: "Imaginem substrati proprii elige",
+    game_cat_text_games: "Ludi textuarii",
+    game_cat_board_games: "Ludi mensae",
+    source_type_podcast: "Podcast",
+    settings_podcast_options_title: "Lacus Podcasts quaerere",
+    settings_podcast_country: "Quaerere regionem",
+    settings_podcast_country_auto: "Auto (sequare linguam app)",
+    settings_podcast_limit: "Proventus per search",
+    music_discover_disabled: "Online podcast inventa est in Source Control."
 });

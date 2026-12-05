@@ -458,5 +458,13 @@ registerLocale("bn", {
     settings_bg_too_large: "ছবি অনেক বড়। একটি ছোট ফাইল চেষ্টা করুন.",
     settings_bg_saved: "কাস্টম ব্যাকগ্রাউন্ড প্রয়োগ করা হয়েছে",
     settings_bg_reset_done: "ডিফল্ট ব্যাকগ্রাউন্ড পুনরুদ্ধার করা হয়েছে",
-    aria_settings_bg_upload: "একটি কাস্টম পটভূমি ছবি চয়ন করুন"
+    aria_settings_bg_upload: "একটি কাস্টম পটভূমি ছবি চয়ন করুন",
+    game_cat_text_games: "পাঠ্য গেম",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 পডকাস্ট",
+    settings_podcast_options_title: "অ্যাপল পডকাস্ট অনুসন্ধান",
+    settings_podcast_country: "অঞ্চল অনুসন্ধান করুন",
+    settings_podcast_country_auto: "স্বয়ংক্রিয় (অ্যাপের ভাষা অনুসরণ করুন)",
+    settings_podcast_limit: "সার্চ প্রতি ফলাফল",
+    music_discover_disabled: "সোর্স কন্ট্রোলে অনলাইন পডকাস্ট আবিষ্কার বন্ধ করা হয়েছে।"
 });

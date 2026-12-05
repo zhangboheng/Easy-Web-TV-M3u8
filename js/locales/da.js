@@ -458,5 +458,13 @@ registerLocale("da", {
     settings_bg_too_large: "Billedet er for stort. Prøv en mindre fil.",
     settings_bg_saved: "Brugerdefineret baggrund anvendt",
     settings_bg_reset_done: "Standardbaggrunden blev gendannet",
-    aria_settings_bg_upload: "Vælg et brugerdefineret baggrundsbillede"
+    aria_settings_bg_upload: "Vælg et brugerdefineret baggrundsbillede",
+    game_cat_text_games: "Tekst spil",
+    game_cat_board_games: "Brætspil",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Apple Podcasts-søgning",
+    settings_podcast_country: "Søg region",
+    settings_podcast_country_auto: "Auto (følg app-sprog)",
+    settings_podcast_limit: "Resultater pr. søgning",
+    music_discover_disabled: "Online podcastopdagelse er slået fra i Kildekontrol."
 });

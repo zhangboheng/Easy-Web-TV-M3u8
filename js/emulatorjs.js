@@ -1307,7 +1307,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Back button
     document.getElementById('backBtn').addEventListener('click', function() {
-        window.location.href = 'game.html';
+        window.location.href = '../routes/game.html?category=emulator';
     });
     
     // Tab switching

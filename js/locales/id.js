@@ -458,5 +458,13 @@ registerLocale("id", {
     settings_bg_too_large: "Gambar terlalu besar. Coba file yang lebih kecil.",
     settings_bg_saved: "Latar belakang khusus diterapkan",
     settings_bg_reset_done: "Latar belakang default dipulihkan",
-    aria_settings_bg_upload: "Pilih gambar latar belakang khusus"
+    aria_settings_bg_upload: "Pilih gambar latar belakang khusus",
+    game_cat_text_games: "Permainan teks",
+    game_cat_board_games: "Game papan",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Pencarian Apple Podcast",
+    settings_podcast_country: "Wilayah pencarian",
+    settings_podcast_country_auto: "Otomatis (ikuti bahasa aplikasi)",
+    settings_podcast_limit: "Hasil per pencarian",
+    music_discover_disabled: "Penemuan podcast online dinonaktifkan di Kontrol Sumber."
 });

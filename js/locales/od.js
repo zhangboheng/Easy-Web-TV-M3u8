@@ -458,5 +458,13 @@ registerLocale("od", {
     settings_bg_too_large: "ପ୍ରତିଛବି ବହୁତ ବଡ | ଏକ ଛୋଟ ଫାଇଲ୍ ଚେଷ୍ଟା କରନ୍ତୁ",
     settings_bg_saved: "କଷ୍ଟମ୍ ପୃଷ୍ଠଭୂମି ପ୍ରୟୋଗ ହୋଇଛି",
     settings_bg_reset_done: "ଡିଫଲ୍ଟ ପୃଷ୍ଠଭୂମି ପୁନଃସ୍ଥାପିତ ହୋଇଛି",
-    aria_settings_bg_upload: "ଏକ କଷ୍ଟମ୍ ପୃଷ୍ଠଭୂମି ପ୍ରତିଛବି ବାଛନ୍ତୁ"
+    aria_settings_bg_upload: "ଏକ କଷ୍ଟମ୍ ପୃଷ୍ଠଭୂମି ପ୍ରତିଛବି ବାଛନ୍ତୁ",
+    game_cat_text_games: "ପାଠ୍ୟ ଖେଳଗୁଡିକ |",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "Od ପୋଡକାଷ୍ଟ |",
+    settings_podcast_options_title: "ଆପଲ୍ ପୋଡକଷ୍ଟ୍ ସନ୍ଧାନ |",
+    settings_podcast_country: "ସନ୍ଧାନ ଅଞ୍ଚଳ |",
+    settings_podcast_country_auto: "ଅଟୋ (ଆପ୍ ଭାଷା ଅନୁସରଣ କରନ୍ତୁ)",
+    settings_podcast_limit: "ସନ୍ଧାନ ପ୍ରତି ଫଳାଫଳ |",
+    music_discover_disabled: "ଉତ୍ସ ନିୟନ୍ତ୍ରଣରେ ଅନଲାଇନ୍ ପୋଡକାଷ୍ଟ ଆବିଷ୍କାର ବନ୍ଦ |"
 });

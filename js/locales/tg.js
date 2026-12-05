@@ -458,5 +458,13 @@ registerLocale("tg", {
     settings_bg_too_large: "Тасвир хеле калон аст. Файли хурдтарро санҷед.",
     settings_bg_saved: "Заминаи фармоишӣ татбиқ карда мешавад",
     settings_bg_reset_done: "Заминаи пешфарз барқарор карда шуд",
-    aria_settings_bg_upload: "Тасвири пасзаминаи фармоиширо интихоб кунед"
+    aria_settings_bg_upload: "Тасвири пасзаминаи фармоиширо интихоб кунед",
+    game_cat_text_games: "Бозиҳои матнӣ",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Подкаст",
+    settings_podcast_options_title: "Ҷустуҷӯи подкастҳои Apple",
+    settings_podcast_country: "Ҷустуҷӯи минтақа",
+    settings_podcast_country_auto: "Авто (пайравӣ забони барнома)",
+    settings_podcast_limit: "Натиҷаҳо барои ҷустуҷӯ",
+    music_discover_disabled: "Кашфи подкаст онлайн дар Идоракунии манбаъ хомӯш карда шудааст."
 });

@@ -460,5 +460,13 @@ registerLocale("ja", {
     settings_bg_too_large: "画像が大きすぎます。より小さいファイルを試してください。",
     settings_bg_saved: "カスタム背景が適用されました",
     settings_bg_reset_done: "デフォルトの背景が復元されました",
-    aria_settings_bg_upload: "カスタムの背景画像を選択してください"
+    aria_settings_bg_upload: "カスタムの背景画像を選択してください",
+    game_cat_text_games: "テキストゲーム",
+    game_cat_board_games: "ボードゲーム",
+    source_type_podcast: "🎧 ポッドキャスト",
+    settings_podcast_options_title: "Apple ポッドキャストの検索",
+    settings_podcast_country: "検索地域",
+    settings_podcast_country_auto: "自動 (アプリの言語に従う)",
+    settings_podcast_limit: "検索ごとの結果",
+    music_discover_disabled: "オンライン ポッドキャスト検出はソース管理でオフになっています。"
 });

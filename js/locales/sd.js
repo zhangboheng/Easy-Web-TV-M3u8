@@ -458,5 +458,13 @@ registerLocale("sd", {
     settings_bg_too_large: "تصوير تمام وڏي آهي. ڪوشش ڪريو ننڍڙي فائل.",
     settings_bg_saved: "ڪسٽم پس منظر لاڳو ڪيو ويو",
     settings_bg_reset_done: "ڊفالٽ پس منظر بحال ٿيو",
-    aria_settings_bg_upload: "ھڪڙو پس منظر واري تصوير چونڊيو"
+    aria_settings_bg_upload: "ھڪڙو پس منظر واري تصوير چونڊيو",
+    game_cat_text_games: "ٽيڪسٽ رانديون",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 پوڊ ڪاسٽ",
+    settings_podcast_options_title: "ايپل پوڊ ڪاسٽ ڳولها",
+    settings_podcast_country: "علائقي جي ڳولا ڪريو",
+    settings_podcast_country_auto: "خودڪار (ايپ ٻولي جي پيروي ڪريو)",
+    settings_podcast_limit: "نتيجا في ڳولا",
+    music_discover_disabled: "آن لائين پوڊ ڪاسٽ دريافت بند ڪيو ويو آهي ماخذ ڪنٽرول ۾."
 });

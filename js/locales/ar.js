@@ -458,5 +458,13 @@ registerLocale("ar", {
     settings_bg_too_large: "الصورة كبيرة جدًا. جرب ملفًا أصغر.",
     settings_bg_saved: "تم تطبيق الخلفية المخصصة",
     settings_bg_reset_done: "تمت استعادة الخلفية الافتراضية",
-    aria_settings_bg_upload: "اختر صورة خلفية مخصصة"
+    aria_settings_bg_upload: "اختر صورة خلفية مخصصة",
+    game_cat_text_games: "العاب نصية",
+    game_cat_board_games: "ألعاب لوحية",
+    source_type_podcast: "🎧 بودكاست",
+    settings_podcast_options_title: "بحث أبل بودكاست",
+    settings_podcast_country: "منطقة البحث",
+    settings_podcast_country_auto: "تلقائي (اتبع لغة التطبيق)",
+    settings_podcast_limit: "النتائج لكل بحث",
+    music_discover_disabled: "تم إيقاف اكتشاف البودكاست عبر الإنترنت في التحكم بالمصادر."
 });

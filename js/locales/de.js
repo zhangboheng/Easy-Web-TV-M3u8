@@ -460,5 +460,13 @@ registerLocale("de", {
     settings_bg_too_large: "Bild ist zu groß. Versuchen Sie es mit einer kleineren Datei.",
     settings_bg_saved: "Benutzerdefinierter Hintergrund angewendet",
     settings_bg_reset_done: "Standardhintergrund wiederhergestellt",
-    aria_settings_bg_upload: "Wählen Sie ein benutzerdefiniertes Hintergrundbild"
+    aria_settings_bg_upload: "Wählen Sie ein benutzerdefiniertes Hintergrundbild",
+    game_cat_text_games: "Textspiele",
+    game_cat_board_games: "Brettspiele",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Suche nach Apple Podcasts",
+    settings_podcast_country: "Suchregion",
+    settings_podcast_country_auto: "Automatisch (App-Sprache folgen)",
+    settings_podcast_limit: "Ergebnisse pro Suche",
+    music_discover_disabled: "Die Online-Podcast-Erkennung ist in der Quellcodeverwaltung deaktiviert."
 });

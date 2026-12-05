@@ -458,5 +458,13 @@ registerLocale("ku", {
     settings_bg_too_large: "Wêne pir mezin e. Pelek piçûktir biceribînin.",
     settings_bg_saved: "Paşgira xwerû hatî sepandin",
     settings_bg_reset_done: "Paşgira xwerû hate vegerandin",
-    aria_settings_bg_upload: "Wêneyek paşîn a xwerû hilbijêrin"
+    aria_settings_bg_upload: "Wêneyek paşîn a xwerû hilbijêrin",
+    game_cat_text_games: "Lîstikên nivîsê",
+    game_cat_board_games: "Lîstikên maseyê",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Lêgerîna Podcastên Apple",
+    settings_podcast_country: "Li herêmê lêgerîn",
+    settings_podcast_country_auto: "Oto (zimanê sepanê bişopînin)",
+    settings_podcast_limit: "Encamên her lêgerînê",
+    music_discover_disabled: "Vedîtina podcasta serhêl di Kontrola Çavkaniyê de tê girtin."
 });

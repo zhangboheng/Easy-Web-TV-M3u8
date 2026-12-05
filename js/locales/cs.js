@@ -458,5 +458,13 @@ registerLocale("cs", {
     settings_bg_too_large: "Obrázek je příliš velký. Zkuste menší soubor.",
     settings_bg_saved: "Bylo použito vlastní pozadí",
     settings_bg_reset_done: "Výchozí pozadí obnoveno",
-    aria_settings_bg_upload: "Vyberte si vlastní obrázek na pozadí"
+    aria_settings_bg_upload: "Vyberte si vlastní obrázek na pozadí",
+    game_cat_text_games: "Textové hry",
+    game_cat_board_games: "Stolní hry",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Vyhledávání Apple Podcasts",
+    settings_podcast_country: "Hledat region",
+    settings_podcast_country_auto: "Automaticky (podle jazyka aplikace)",
+    settings_podcast_limit: "Výsledky na vyhledávání",
+    music_discover_disabled: "Zjišťování online podcastů je vypnuto v ovládání zdroje."
 });

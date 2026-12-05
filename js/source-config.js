@@ -47,6 +47,9 @@ const BUILTIN_SOURCES = {
     music: [
         { id: 'netease', name: 'NetEase Cloud Music', url: 'http://iwenwiki.com:3000' }
     ],
+    podcast: [
+        { id: 'apple', name: 'Apple Podcasts Search', lang: 'en', url: 'https://itunes.apple.com/search' }
+    ],
     // Built-in YouTube channels: official RSS feeds listed in the YouTube tab
     // of Source Control, shown alongside user-added channel RSS feeds in
     // Theater's YouTube source line-up.

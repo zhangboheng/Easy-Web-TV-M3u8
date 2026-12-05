@@ -111,11 +111,13 @@ document.addEventListener('DOMContentLoaded', function () {
     // Initialize audio player
     audioPlayer = document.getElementById('audioPlayer');
     applyLocalI18n();
+    syncPodcastDiscoveryAvailability();
     syncPodcastImportToggleLabel();
     window.addEventListener('ewtv-languagechange', function () {
         applyLocalI18n();
         syncPodcastImportToggleLabel();
         syncPodcastSearchScopeUI();
+        syncPodcastDiscoveryAvailability();
         renderPodcastList();
         var discoveryGrid = $('#podcastDiscoveryResults');
         if (discoveryGrid && discoveryGrid.style.display !== 'none') {
@@ -447,7 +449,12 @@ document.addEventListener('DOMContentLoaded', function () {
     // Unified podcast search: local subscriptions or online discovery.
     $$('.podcast-mode-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
-            setPodcastSearchScope(this.getAttribute('data-podcast-scope'));
+            var scope = this.getAttribute('data-podcast-scope');
+            if (scope === 'online' && !podcastDiscoveryEnabled()) {
+                setDiscoveryStatus('music_discover_disabled');
+                return;
+            }
+            setPodcastSearchScope(scope);
         });
     });
 
@@ -848,6 +855,22 @@ function updatePodcastSearchPlaceholder() {
     input.setAttribute('placeholder', localT(key));
 }
 
+function podcastDiscoveryEnabled() {
+    return !window.PodcastDiscovery ||
+        !window.PodcastDiscovery.getSettings ||
+        window.PodcastDiscovery.getSettings().enabled;
+}
+
+function syncPodcastDiscoveryAvailability() {
+    var onlineBtn = document.querySelector('.podcast-mode-btn[data-podcast-scope="online"]');
+    var enabled = podcastDiscoveryEnabled();
+    if (onlineBtn) onlineBtn.disabled = !enabled;
+    if (!enabled && podcastSearchScope === 'online') {
+        setPodcastSearchScope('local');
+        setDiscoveryStatus('music_discover_disabled');
+    }
+}
+
 function syncPodcastSearchScopeUI() {
     var tab = $('#podcast');
     if (tab) {
@@ -931,6 +954,15 @@ function runPodcastDiscovery() {
     var grid = $('#podcastDiscoveryResults');
     if (!input || !grid) return;
 
+    if (!podcastDiscoveryEnabled()) {
+        discoverySeq++;
+        discoveryResults = [];
+        grid.style.display = 'none';
+        setDiscoveryOpen(false);
+        setDiscoveryStatus('music_discover_disabled');
+        return;
+    }
+
     var query = input.value.trim();
     if (query.length < 2) {
         discoverySeq++;
@@ -943,7 +975,10 @@ function runPodcastDiscovery() {
 
     var seq = ++discoverySeq;
     var lang = (typeof window.getCurrentLanguage === 'function') ? window.getCurrentLanguage() : 'en';
-    var cacheKey = lang + '|' + query.toLowerCase();
+    var pdSettings = (window.PodcastDiscovery && window.PodcastDiscovery.getSettings)
+        ? window.PodcastDiscovery.getSettings()
+        : { country: '', limit: 50 };
+    var cacheKey = 'apple|' + (pdSettings.country || 'auto') + '|' + pdSettings.limit + '|' + lang + '|' + query.toLowerCase();
     if (discoveryCache[cacheKey]) {
         renderDiscoveryResults(discoveryCache[cacheKey]);
         setDiscoveryStatus('music_discover_found', discoveryResults.length);

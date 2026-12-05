@@ -458,5 +458,13 @@ registerLocale("yi", {
     settings_bg_too_large: "בילד איז צו גרויס. פּרוּווט אַ קלענערער טעקע.",
     settings_bg_saved: "מנהג הינטערגרונט איז געווענדט",
     settings_bg_reset_done: "פעליקייַט הינטערגרונט געזונט",
-    aria_settings_bg_upload: "קלייַבן אַ מנהג הינטערגרונט בילד"
+    aria_settings_bg_upload: "קלייַבן אַ מנהג הינטערגרונט בילד",
+    game_cat_text_games: "טעקסט שפּילערייַ",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 פּאָדקאַסט",
+    settings_podcast_options_title: "זוכן פֿאַר עפּל פּאָדקאַסץ",
+    settings_podcast_country: "זוכן געגנט",
+    settings_podcast_country_auto: "אַוטאָ (נאָכפאָלגן אַפּ שפּראַך)",
+    settings_podcast_limit: "רעזולטאַטן פּער זוכן",
+    music_discover_disabled: "אָנליין פּאָדקאַסט ופדעקונג איז אויסגעדרייט אַוועק אין מקור קאָנטראָל."
 });

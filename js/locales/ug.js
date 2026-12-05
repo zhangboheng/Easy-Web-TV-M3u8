@@ -458,5 +458,13 @@ registerLocale("ug", {
     settings_bg_too_large: "رەسىم بەك چوڭ. كىچىكرەك ھۆججەتنى سىناپ بېقىڭ.",
     settings_bg_saved: "ئىختىيارى تەگلىك قوللىنىلدى",
     settings_bg_reset_done: "كۆڭۈلدىكى تەگلىك ئەسلىگە كەلتۈرۈلدى",
-    aria_settings_bg_upload: "ئىختىيارى تەگلىك رەسىمىنى تاللاڭ"
+    aria_settings_bg_upload: "ئىختىيارى تەگلىك رەسىمىنى تاللاڭ",
+    game_cat_text_games: "تېكىست ئويۇنلىرى",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "Od Podcast",
+    settings_podcast_options_title: "ئالما Podcasts ئىزدەش",
+    settings_podcast_country: "ئىزدەش رايونى",
+    settings_podcast_country_auto: "ئاپتوماتىك (ئەپ تىلىغا ئەگىشىڭ)",
+    settings_podcast_limit: "ھەر بىر ئىزدەش نەتىجىسى",
+    music_discover_disabled: "مەنبە كونتروللۇقىدا توردىكى podcast بايقاش ئېتىۋېتىلدى."
 });

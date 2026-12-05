@@ -458,5 +458,13 @@ registerLocale("lv", {
     settings_bg_too_large: "Attēls ir pārāk liels. Izmēģiniet mazāku failu.",
     settings_bg_saved: "Lietots pielāgots fons",
     settings_bg_reset_done: "Atjaunots noklusējuma fons",
-    aria_settings_bg_upload: "Izvēlieties pielāgotu fona attēlu"
+    aria_settings_bg_upload: "Izvēlieties pielāgotu fona attēlu",
+    game_cat_text_games: "Teksta spēles",
+    game_cat_board_games: "Galda spēles",
+    source_type_podcast: "🎧 Podkāsts",
+    settings_podcast_options_title: "Apple Podcasts meklēšana",
+    settings_podcast_country: "Meklēt reģionā",
+    settings_podcast_country_auto: "Automātiski (sekojiet lietotnes valodai)",
+    settings_podcast_limit: "Rezultāti vienā meklēšanā",
+    music_discover_disabled: "Tiešsaistes aplādes atklāšana ir izslēgta avota kontrolē."
 });

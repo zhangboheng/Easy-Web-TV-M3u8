@@ -458,5 +458,13 @@ registerLocale("sr", {
     settings_bg_too_large: "Слика је превелика. Покушајте са мањом датотеком.",
     settings_bg_saved: "Примењена прилагођена позадина",
     settings_bg_reset_done: "Подразумевана позадина је враћена",
-    aria_settings_bg_upload: "Изаберите прилагођену позадину"
+    aria_settings_bg_upload: "Изаберите прилагођену позадину",
+    game_cat_text_games: "Текстуалне игре",
+    game_cat_board_games: "Друштвене игре",
+    source_type_podcast: "🎧 Подцаст",
+    settings_podcast_options_title: "Претрага Аппле подцаста",
+    settings_podcast_country: "Претрага региона",
+    settings_podcast_country_auto: "Аутоматски (прати језик апликације)",
+    settings_podcast_limit: "Резултати по претрази",
+    music_discover_disabled: "Откривање подцаста на мрежи је искључено у Контроли извора."
 });

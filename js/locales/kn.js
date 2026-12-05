@@ -458,5 +458,13 @@ registerLocale("kn", {
     settings_bg_too_large: "ಚಿತ್ರ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ. ಚಿಕ್ಕ ಫೈಲ್ ಅನ್ನು ಪ್ರಯತ್ನಿಸಿ.",
     settings_bg_saved: "ಕಸ್ಟಮ್ ಹಿನ್ನೆಲೆ ಅನ್ವಯಿಸಲಾಗಿದೆ",
     settings_bg_reset_done: "ಡೀಫಾಲ್ಟ್ ಹಿನ್ನೆಲೆ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ",
-    aria_settings_bg_upload: "ಕಸ್ಟಮ್ ಹಿನ್ನೆಲೆ ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+    aria_settings_bg_upload: "ಕಸ್ಟಮ್ ಹಿನ್ನೆಲೆ ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    game_cat_text_games: "ಪಠ್ಯ ಆಟಗಳು",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 ಪಾಡ್‌ಕ್ಯಾಸ್ಟ್",
+    settings_podcast_options_title: "Apple Podcasts ಹುಡುಕಾಟ",
+    settings_podcast_country: "ಹುಡುಕಾಟ ಪ್ರದೇಶ",
+    settings_podcast_country_auto: "ಸ್ವಯಂ (ಅಪ್ಲಿಕೇಶನ್ ಭಾಷೆಯನ್ನು ಅನುಸರಿಸಿ)",
+    settings_podcast_limit: "ಪ್ರತಿ ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳು",
+    music_discover_disabled: "ಆನ್‌ಲೈನ್ ಪಾಡ್‌ಕ್ಯಾಸ್ಟ್ ಅನ್ವೇಷಣೆಯನ್ನು ಮೂಲ ನಿಯಂತ್ರಣದಲ್ಲಿ ಆಫ್ ಮಾಡಲಾಗಿದೆ."
 });

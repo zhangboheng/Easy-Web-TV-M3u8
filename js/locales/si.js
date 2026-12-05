@@ -458,5 +458,13 @@ registerLocale("si", {
     settings_bg_too_large: "රූපය ඉතා විශාලයි. කුඩා ගොනුවක් උත්සාහ කරන්න.",
     settings_bg_saved: "අභිරුචි පසුබිම යොදන ලදී",
     settings_bg_reset_done: "පෙරනිමි පසුබිම ප්‍රතිසාධනය කරන ලදී",
-    aria_settings_bg_upload: "අභිරුචි පසුබිම් රූපයක් තෝරන්න"
+    aria_settings_bg_upload: "අභිරුචි පසුබිම් රූපයක් තෝරන්න",
+    game_cat_text_games: "පෙළ ක්රීඩා",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 පොඩ්කාස්ට්",
+    settings_podcast_options_title: "Apple Podcasts සෙවීම",
+    settings_podcast_country: "සෙවුම් කලාපය",
+    settings_podcast_country_auto: "ස්වයංක්‍රීය (යෙදුම් භාෂාව අනුගමනය කරන්න)",
+    settings_podcast_limit: "සෙවුමකට ප්‍රතිඵල",
+    music_discover_disabled: "සබැඳි පොඩ්කාස්ට් සොයාගැනීම මූලාශ්‍ර පාලනය තුළ අක්‍රිය කර ඇත."
 });

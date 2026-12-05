@@ -458,5 +458,13 @@ registerLocale("so", {
     settings_bg_too_large: "Sawirku aad buu u weyn yahay Isku day fayl ka yar",
     settings_bg_saved: "asalka gaarka ah ayaa lagu dabaqay",
     settings_bg_reset_done: "Sooyaalkii asalka ahaa waa la soo celiyay",
-    aria_settings_bg_upload: "Dooro muuqaal asal ah"
+    aria_settings_bg_upload: "Dooro muuqaal asal ah",
+    game_cat_text_games: "Ciyaaraha qoraalka",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Podcast",
+    settings_podcast_options_title: "Raadinta Podcasts Apple",
+    settings_podcast_country: "Ka raadi gobolka",
+    settings_podcast_country_auto: "Toos ah (raac luqadda abka)",
+    settings_podcast_limit: "Natiijooyinka goob kasta",
+    music_discover_disabled: "Helitaanka podcast onlaynka ah waa la damiyay Xakamaynta Isha."
 });

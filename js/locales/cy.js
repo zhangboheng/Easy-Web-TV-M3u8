@@ -458,5 +458,13 @@ registerLocale("cy", {
     settings_bg_too_large: "Mae'r llun yn rhy fawr. Rhowch gynnig ar ffeil lai.",
     settings_bg_saved: "Cefndir personol wedi'i gymhwyso",
     settings_bg_reset_done: "Mae'r cefndir rhagosodedig wedi'i adfer",
-    aria_settings_bg_upload: "Dewiswch ddelwedd gefndir wedi'i haddasu"
+    aria_settings_bg_upload: "Dewiswch ddelwedd gefndir wedi'i haddasu",
+    game_cat_text_games: "Gemau testun",
+    game_cat_board_games: "Board Games",
+    source_type_podcast: "🎧 Podlediad",
+    settings_podcast_options_title: "Chwiliad Podlediadau Apple",
+    settings_podcast_country: "Chwilio rhanbarth",
+    settings_podcast_country_auto: "Auto (dilyn iaith ap)",
+    settings_podcast_limit: "Canlyniadau fesul chwiliad",
+    music_discover_disabled: "Mae darganfod podlediadau ar-lein wedi'i ddiffodd yn Source Control."
 });

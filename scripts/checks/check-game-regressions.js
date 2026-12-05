@@ -115,7 +115,11 @@ const gameHtml = read('routes/game.html');
 check(/data-category="recent"/.test(gameHtml), 'game sidebar has no recently-played entry');
 check(/fa-clock-rotate-left/.test(gameHtml), 'recently-played sidebar entry lacks a clock icon');
 check(!/recent-section/.test(togame), 'togame.js still renders the recent shelf');
-check(/data-category=\"favorites\"/.test(gameHtml), 'game sidebar has no favorites entry');
+check(/data-category="textgames"/.test(gameHtml), 'game sidebar has no text games entry');
+check(/fa-book-open/.test(gameHtml), 'text games sidebar entry lacks a book icon');
+check(/data-category="boardgames"/.test(gameHtml), 'game sidebar has no board games entry');
+check(/fa-chess-board/.test(gameHtml), 'board games sidebar entry lacks a chessboard icon');
+check(/data-category="favorites"/.test(gameHtml), 'game sidebar has no favorites entry');
 check(/fa-star/.test(gameHtml), 'favorites sidebar entry lacks a star icon');
 check(/currentCategory === 'favorites'/.test(togame), 'togame.js has no dedicated favorites view');
 check(/favoriteGamesHtml/.test(togame), 'togame.js has no favorites renderer');
@@ -417,15 +421,15 @@ check(/data-tc="dlgDesc"/.test(read('routes/comprehensive.html')),
 
 // Recomp cards must label a real platform, not repeat the game title.
 const recompCards = games.filter((g) => g.category === 'recomp');
-check(recompCards.length === 47, 'expected 47 recomp cards, found ' + recompCards.length);
+check(recompCards.length === 57, 'expected 57 recomp cards, found ' + recompCards.length);
 check(recompCards.every((g) => g.name !== g.platform),
     'recomp cards must not use the game name as the platform label');
 check(recompCards.every((g) => g.url.indexOf('n64recomp.html') === -1 || g.platform === 'Nintendo 64'),
     'N64 recomp cards must use Nintendo 64 as the platform label');
 check(recompCards.every((g) => g.name !== 'Zelda II' || g.platform === 'NES'),
     'Zelda II recomp card must use NES as the platform label');
-check(recompCards.every((g) => !['Red Alert 2', 'Diablo'].includes(g.name) || g.platform === 'PC'),
-    'Red Alert 2 and Diablo recomp cards must use PC as the platform label');
+check(recompCards.every((g) => !['Red Alert 2', 'Diablo', 'PvZ Portable', 'OpenLara', 'Deus Ex Web', 'openMX', 'Mine Bombers: Reloaded', 'GTA: Vice City', 'Half-Life / Counter-Strike 1.6 (WebXash)'].includes(g.name) || g.platform === 'PC'),
+    'desktop recomp cards must use PC as the platform label');
 const supplementalRemoteCovers = [
     { name: 'Red Alert 2', image: 'https://raw.githubusercontent.com/ra2-games/ra2/main/docs/assets/ra2vm-poster.jpg' },
     { name: 'Diablo', image: 'https://raw.githubusercontent.com/d07RiV/diabloweb/master/public/icon-192.png' },
@@ -566,7 +570,7 @@ check(Boolean(gameKey('js/towebgame.js', 'invalidGame')),
 
 for (const [key, name, url, repo, license] of TEXT_GAMES) {
     const card = games.filter((g) => g.url === '../routes/webgame.html?game=' + key);
-    check(card.length === 1 && card[0].category === 'webgames', name + ' is not a single card in the webgames category');
+    check(card.length === 1 && card[0].category === 'textgames', name + ' is not a single card in the textgames category');
     check(card.length === 1 && /^https:\/\/raw\.githubusercontent\.com\//.test(card[0].image),
         name + ' card image must be a hot-linked raw.githubusercontent.com URL');
     const entry = wgRegistry[key];
@@ -575,12 +579,34 @@ for (const [key, name, url, repo, license] of TEXT_GAMES) {
     check(entry.url === url, name + ' registry URL is wrong: ' + entry.url);
     check(entry.repo === repo, name + ' registry repo is wrong: ' + entry.repo);
     check(entry.license === license, name + ' registry license is wrong: ' + entry.license);
+    check(entry.category === 'textgames', name + ' registry category must be textgames');
+}
+
+const TEXT_GAMES_BATCH_866 = [
+    ['idlexiuxian', 243, '我的放置仙途',            'https://idle-xiuxian.wenzi.games/',             'setube/vue-idle-xiuxian',       'MIT',           'https://opengraph.githubassets.com/1/setube/vue-idle-xiuxian'],
+    ['taoyuan', 244, '桃源乡',                      'https://taoyuan.wenzi.games/',                   'setube/taoyuan',                 'CC BY-NC 4.0',  'https://raw.githubusercontent.com/setube/taoyuan/main/images/1.png'],
+    ['yunyin', 245, '云隐修仙录',                   'https://yunyin.wenzi.games/',                    'setube/yunyin-xiuxian',          'CC BY-NC 4.0',  'https://raw.githubusercontent.com/setube/yunyin-xiuxian/main/images/1.png'],
+    ['negentropy', 246, '对抗宇宙熵增',             'https://idle-negentropy-war.wenzi.games/',      'setube/idle-negentropy-war',     'MIT',           'https://raw.githubusercontent.com/setube/idle-negentropy-war/main/repository-images.png'],
+    ['wildsurvival', 247, '我的荒野放置求生记',     'https://idle-wild-my-survival-saga.wenzi.games/', 'setube/idle-wild-my-survival-saga', 'CC BY-NC 4.0', 'https://opengraph.githubassets.com/1/setube/idle-wild-my-survival-saga']
+];
+for (const [key, id, name, url, repo, license, image] of TEXT_GAMES_BATCH_866) {
+    const card = games.filter((g) => g.url === '../routes/webgame.html?game=' + key);
+    check(card.length === 1 && card[0].id === id && card[0].name === name && card[0].image === image,
+        name + ' card should use id ' + id + ' and its official hot-linked image');
+    check(card.length === 1 && card[0].category === 'textgames', name + ' is not in the textgames category');
+    const entry = wgRegistry[key];
+    check(Boolean(entry), 'towebgame.js has no ' + name + ' registry entry for key ' + key);
+    if (!entry) continue;
+    check(entry.name === name && entry.url === url && entry.repo === repo && entry.license === license,
+        name + ' registry entry has wrong name/url/repo/licence');
+    check(entry.category === 'textgames', name + ' registry entry must mark category=textgames for the back link');
 }
 
 // Every language must list the new text games in aboutHint and must not claim
 // that all works are open source (Xiuxian Cultivation is CC BY-NC 4.0).
-const TEXT_GAME_MENTIONS = ['A Dark Room', 'Candy Box 2', 'Antimatter Dimensions'];
-const NEW_WEB_GAME_MENTIONS = ['Tetris', 'Solitaire', 'Reacteroids', 'Chinese Chess', 'Sudoku', 'Arcomage HD', 'OS13k', 'Backgammonics', 'Space Huggers', 'LittleJS Arcade', 'GoYomi', 'Reversiology', 'Hue Jumper 2k', 'Bounce Back', 'Dr1v3n Wild', 'L1TTLE PAWS', 'NoteCraft', 'Sunshine Golf', 'Egg Time Rewind', 'SP13KTRA', 'Arcobaleno', 'Emoji High School', 'THE BINDING 地下室的束缚', '五子棋 Gobang', '汉字学习闯关', '3D 中国象棋', '单页三国杀 (SGS)'];
+const TEXT_GAME_MENTIONS = ['A Dark Room', 'Candy Box 2', 'Antimatter Dimensions',
+    '我的放置仙途', '桃源乡', '云隐修仙录', '对抗宇宙熵增', '我的荒野放置求生记'];
+const NEW_WEB_GAME_MENTIONS = ['Tetris', 'Solitaire', 'Reacteroids', 'Chinese Chess', 'Sudoku', 'Arcomage HD', 'OS13k', 'Backgammonics', 'Space Huggers', 'LittleJS Arcade', 'GoYomi', 'Reversiology', 'Hue Jumper 2k', 'Bounce Back', 'Dr1v3n Wild', 'L1TTLE PAWS', 'NoteCraft', 'Sunshine Golf', 'Egg Time Rewind', 'SP13KTRA', 'Arcobaleno', 'Emoji High School', 'THE BINDING 地下室的束缚', '五子棋 Gobang', '汉字学习闯关', '3D 中国象棋', '单页三国杀 (SGS)', 'Monopoly'];
 // Keyed by language so adding or reordering a language cannot silently skip a check.
 const FREE_LICENSE_HINT = {
     zh: /自由许可/, en: /free-licensed/, ja: /フリーライセンス/, ko: /자유 라이선스/,
@@ -595,6 +621,8 @@ check(/free-licensed/i.test(wgHint),
     'webgame demoHint does not say the works are open source or free-licensed');
 
 check(/A Dark Room/.test(webgameHtml), 'webgame.html fallback aboutHint does not mention the text games');
+TEXT_GAME_MENTIONS.forEach((n) => check(webgameHtml.indexOf(n) !== -1,
+    'webgame.html fallback aboutHint is missing new text game ' + n));
 NEW_WEB_GAME_MENTIONS.forEach((n) => check(webgameHtml.indexOf(n) !== -1,
     'webgame.html fallback aboutHint is missing new web game ' + n));
 
@@ -647,17 +675,40 @@ const NEW_GITHUB_WEB_GAMES = [
     ['civicnightmare', 227, 'Civic Nightmare', 'https://daniele-cangi.github.io/civic-nightmare/', 'Daniele-Cangi/civic-nightmare', 'MIT', 'https://raw.githubusercontent.com/Daniele-Cangi/civic-nightmare/main/asset_sources/marketing/civic_nightmare_itch_cover_v1.png'],
     ['chessai', 228, 'Chess AI', 'https://zeyu2001.github.io/chess-ai', 'zeyu2001/chess-ai', 'MIT', 'https://opengraph.githubassets.com/1/zeyu2001/chess-ai'],
     ['trivia', 229, 'Trivia Game', 'https://glauberm.github.io/trivia-game/', 'glauberm/a_trivia_game', 'MIT', 'https://opengraph.githubassets.com/1/glauberm/a_trivia_game'],
-    ['sgs', 233, '单页三国杀 (SGS)', 'https://dreampuf.github.io/sgs/', 'dreampuf/sgs', 'MIT (code); GPL-3.0 (art assets)', 'https://opengraph.githubassets.com/1/dreampuf/sgs']
+    ['sgs', 233, '单页三国杀 (SGS)', 'https://dreampuf.github.io/sgs/', 'dreampuf/sgs', 'MIT (code); GPL-3.0 (art assets)', 'https://opengraph.githubassets.com/1/dreampuf/sgs'],
+    ['gwent-web', 235, '昆特牌 · GWENT Web', 'https://weixshaw.github.io/gwent-web/', 'weixshaw/gwent-web', 'MIT (code); procedural art/audio by author; Witcher/Gwent names © CD PROJEKT RED', 'https://raw.githubusercontent.com/weixshaw/gwent-web/main/screenshots/intro.png'],
+    ['gwent-legacy', 236, 'Gwent Legacy', 'https://usersina.github.io/gwent-legacy/', 'usersina/gwent-legacy', 'MIT (code); card art/names © CD PROJEKT RED, not covered by MIT', 'https://raw.githubusercontent.com/usersina/gwent-legacy/main/Screenshots/battle.jpg']
 ];
 NEW_GITHUB_WEB_GAMES.forEach(([, , name, , , , image]) => {
     check(/^https:\/\//.test(image), name + ' cover image must be hot-linked, not a local SVG');
 });
+// v8.6.5: board / card games moved off the catch-all Web Games shelf into
+// their own tab. Their registry entries carry the category so the generic
+// player sends players back to the right shelf.
+const BOARD_GAMES_866 = [
+    ['connectfour', 187, 'Connect Four',   'https://kenrick95.github.io/c4/',                        'kenrick95/c4',                    'MIT',       'https://raw.githubusercontent.com/kenrick95/c4/master/browser/public/logo.svg'],
+    ['solitaire', 193, 'Solitaire',        'https://gcedo.github.io/react-solitaire/dist/index.html', 'gcedo/react-solitaire',           'MIT',       '../images/solitaire.svg'],
+    ['chinesechess', 195, 'Chinese Chess', 'https://itlwei.github.io/Chess/',                         'itlwei/Chess',                    'MIT',       '../images/chinesechess.svg'],
+    ['arcomage', 197, 'Arcomage HD',       'https://arcomage.github.io/',                             'arcomage/arcomage-hd',            'MIT (code); assets © 2001 The 3DO Company', 'https://raw.githubusercontent.com/arcomage/arcomage-hd/main/assets/logo/logo.svg'],
+    ['backgammonics', 199, 'Backgammonics','https://killedbyapixel.github.io/Backgammonics/',         'KilledByAPixel/Backgammonics',    'GPL-3.0',   'https://raw.githubusercontent.com/KilledByAPixel/Backgammonics/master/icon-192.png'],
+    ['goyomi', 202, 'GoYomi',              'https://killedbyapixel.github.io/GoYomi/',                'KilledByAPixel/GoYomi',           'GPL-3.0',   'https://raw.githubusercontent.com/KilledByAPixel/GoYomi/master/icon-180.png'],
+    ['reversiology', 203, 'Reversiology',  'https://killedbyapixel.github.io/Reversiology/',          'KilledByAPixel/Reversiology',     'GPL-3.0',   'https://raw.githubusercontent.com/KilledByAPixel/Reversiology/main/icon-192.png'],
+    ['gobang', 215, '五子棋 Gobang',        'https://passer-by.com/gobang/',                           'mumuy/gobang',                    'MIT',       'https://raw.githubusercontent.com/mumuy/gobang/main/favicon.png'],
+    ['chesscn3d', 217, '3D 中国象棋',       'https://tsonglew.github.io/chess-cn/',                    'tsonglew/chess-cn',               'MIT',       'https://raw.githubusercontent.com/tsonglew/chess-cn/master/docs/godot-preview/board.png'],
+    ['chessai', 228, 'Chess AI',           'https://zeyu2001.github.io/chess-ai',                     'zeyu2001/chess-ai',               'MIT',       'https://opengraph.githubassets.com/1/zeyu2001/chess-ai'],
+    ['sgs', 233, '单页三国杀 (SGS)',        'https://dreampuf.github.io/sgs/',                         'dreampuf/sgs',                    'MIT (code); GPL-3.0 (art assets)', 'https://opengraph.githubassets.com/1/dreampuf/sgs'],
+    ['gwent-web', 235, '昆特牌 · GWENT Web','https://weixshaw.github.io/gwent-web/',                   'weixshaw/gwent-web',              'MIT (code); procedural art/audio by author; Witcher/Gwent names © CD PROJEKT RED', 'https://raw.githubusercontent.com/weixshaw/gwent-web/main/screenshots/intro.png'],
+    ['gwent-legacy', 236, 'Gwent Legacy',  'https://usersina.github.io/gwent-legacy/',                'usersina/gwent-legacy',           'MIT (code); card art/names © CD PROJEKT RED, not covered by MIT', 'https://raw.githubusercontent.com/usersina/gwent-legacy/main/Screenshots/battle.jpg'],
+    ['monopoly', 248, 'Monopoly',          'https://www.intrepidcoder.com/projects/monopoly/',        'intrepidcoder/monopoly',          'MIT',       'https://opengraph.githubassets.com/0/intrepidcoder/monopoly']
+];
+const BOARD_GAME_KEYS = new Set(BOARD_GAMES_866.map(([key]) => key));
 const ALL_NEW_WEB_GAMES_865 = NEW_WEB_GAMES_865.concat(NEW_WEB_GAMES_865B, ONLINE_WEB_GAMES, NEW_GITHUB_WEB_GAMES);
 for (const [key, id, name, url, repo, license, image] of ALL_NEW_WEB_GAMES_865) {
     const card = games.filter((g) => g.url === '../routes/webgame.html?game=' + key);
     check(card.length === 1 && card[0].id === id, name + ' card should use id ' + id);
     check(card.length === 1 && card[0].name === name, name + ' card name is wrong');
-    check(card.length === 1 && card[0].category === 'webgames', name + ' is not in webgames');
+    const expectedCategory = BOARD_GAME_KEYS.has(key) ? 'boardgames' : 'webgames';
+    check(card.length === 1 && card[0].category === expectedCategory, name + ' is not in ' + expectedCategory);
     check(card.length === 1 && card[0].image === image, name + ' card image is wrong');
     check(card.length === 1 && Object.keys(card[0]).sort().join(',') === STANDARD_CARD_FIELDS.join(','),
         name + ' card has fields that ordinary game cards do not have');
@@ -702,7 +753,13 @@ FANTASY_WEB_GAMES.forEach(([key, , name]) => {
 // Clean-room recomp engines also reuse the generic hot-link player, but their
 // cards live on the Recomp shelf, so they need their own category assertion.
 const RECOMP_WEB_GAMES = [
-    ['pvzportable', 234, 'PvZ Portable', 'https://wszqkzqk.github.io/PvZ-Portable/pvz-portable.html', 'wszqkzqk/PvZ-Portable', 'LGPL-3.0-or-later (engine); original game assets © PopCap Games / EA, not included', 'https://raw.githubusercontent.com/wszqkzqk/PvZ-Portable/main/icon-readme.png']
+    ['pvzportable', 234, 'PvZ Portable', 'https://wszqkzqk.github.io/PvZ-Portable/pvz-portable.html', 'wszqkzqk/PvZ-Portable', 'LGPL-3.0-or-later (engine); original game assets © PopCap Games / EA, not included', 'https://raw.githubusercontent.com/wszqkzqk/PvZ-Portable/main/icon-readme.png'],
+    ['openlara', 237, 'OpenLara', 'https://xproger.github.io/OpenLara/', 'XProger/OpenLara', 'BSD-2-Clause (engine); original Tomb Raider data not included; upstream demo level is served by the author', 'https://opengraph.githubassets.com/1/XProger/OpenLara'],
+    ['deusexweb', 238, 'Deus Ex Web', 'https://rydgel.github.io/deus_ex_web/', 'Rydgel/deus_ex_web', 'AGPL-3.0 (code); original Deus Ex game files are read locally and not bundled', 'https://raw.githubusercontent.com/Rydgel/deus_ex_web/master/docs/readme/card.jpg'],
+    ['openmx', 239, 'openMX', 'https://openmx.dev/', 'FIZL0/openmx', 'GPL-3.0-or-later (code); original MX Unleashed game data not included; BYO disc image', 'https://raw.githubusercontent.com/FIZL0/openmx/main/docs/screenshots/ride-free06.jpg'],
+    ['minebombers', 240, 'Mine Bombers: Reloaded', 'https://jeiel85.github.io/minebombers-reloaded/', 'jeiel85/minebombers-reloaded', 'MIT OR Apache-2.0 (code); original Mine Bombers 3.11 game files not included; BYO files', 'https://opengraph.githubassets.com/1/jeiel85/minebombers-reloaded'],
+    ['gtavc', 241, 'GTA: Vice City', 'https://joncodeofficial.github.io/gta-vice-city-wasm/', 'joncodeofficial/gta-vice-city-wasm', 'MIT (browser client; upstream reVCDOS MIT); original GTA: Vice City PC game data not included; BYO files', 'https://opengraph.githubassets.com/1/joncodeofficial/gta-vice-city-wasm'],
+    ['webxash', 242, 'Half-Life / Counter-Strike 1.6 (WebXash)', 'https://x8bitrain.github.io/webXash/', 'x8BitRain/webXash', 'No explicit licence (web frontend); Xash3D FWGS engine GPL-3.0-or-later; BYO Half-Life / CS 1.6 files; upstream-hosted HL demos hot-linked', 'https://opengraph.githubassets.com/1/x8bitrain/webXash']
 ];
 for (const [key, id, name, url, repo, license, image] of RECOMP_WEB_GAMES) {
     const card = games.filter((g) => g.url === '../routes/webgame.html?game=' + key);
@@ -720,12 +777,77 @@ for (const [key, id, name, url, repo, license, image] of RECOMP_WEB_GAMES) {
         name + ' registry entry has wrong name/url/repo/licence');
     check(entry.category === 'recomp', name + ' registry entry must mark category=recomp for the back link');
 }
+// v8.6.6: a second recomp batch - full classic-game engines rebuilt for the
+// web. They reuse the generic hot-link player but live on the Recomp shelf.
+const RECOMP_ENGINE_GAMES = [
+    ['qwasm2', 249, 'Quake II (qwasm2-rs)', 'https://athola.github.io/qwasm2-rs/play/', 'athola/qwasm2-rs', 'GPL-2.0-or-later (engine); Quake II demo data © id Software, served by upstream under its demo license', 'https://raw.githubusercontent.com/GMH-Code/Qwasm2/main/stuff/icon/Quake2.png'],
+    ['openairstrike', 250, 'AirStrike 3D / 2 / Gulf Thunder', 'https://propaint.github.io/openairstrike/', 'ProPaint/openairstrike', 'MIT (engine); original AirStrike game data not included; BYO files', 'https://raw.githubusercontent.com/ProPaint/openairstrike/main/apps/web/site/icons/icon-192.png'],
+    ['th08web', 251, 'Imperishable Night (TH08 Web)', '../webgame-proxy/th08web/', 'N0zoM1z0/th08-web', 'MIT (web port); original Touhou 8 game data not included; BYO th08.dat / thbgm.dat', 'https://raw.githubusercontent.com/N0zoM1z0/th08-web/main/resources/th08-web-social-preview.jpg'],
+    ['eawbrowser', 252, 'Star Wars: Empire at War', '../webgame-proxy/eawbrowser/', 'Glenn332/Empire-At-War-Browser-Edition', 'GPL-3.0-or-later (engine); original Star Wars: Empire at War data not included; BYO Gold Pack', 'https://raw.githubusercontent.com/Glenn332/Empire-At-War-Browser-Edition/main/public/icons/share.jpg']
+];
+for (const [key, id, name, url, repo, license, image] of RECOMP_ENGINE_GAMES) {
+    const card = games.filter((g) => g.url === '../routes/webgame.html?game=' + key);
+    check(card.length === 1 && card[0].id === id && card[0].name === name && card[0].image === image,
+        name + ' card should use id ' + id + ' and its official hot-linked image');
+    check(card.length === 1 && card[0].category === 'recomp', name + ' is not in recomp');
+    check(card.length === 1 && Object.keys(card[0]).sort().join(',') === STANDARD_CARD_FIELDS.join(','),
+        name + ' card has fields that ordinary game cards do not have');
+    const entry = wgRegistry[key];
+    check(Boolean(entry), 'towebgame.js has no ' + name + ' registry entry for key ' + key);
+    if (!entry) continue;
+    check(entry.name === name && entry.url === url && entry.repo === repo && entry.license === license,
+        name + ' registry entry has wrong name/url/repo/licence');
+    check(entry.category === 'recomp', name + ' registry entry must mark category=recomp for the back link');
+    if (key === 'th08web' || key === 'eawbrowser') {
+        check(/^https:\/\//.test(entry.newTabUrl || ''),
+            name + ' proxied registry entry must keep its upstream https new-tab URL');
+    }
+    check(readme.includes('[' + name + '](https://github.com/' + repo + ')') && readme.includes(license),
+        'README is missing the source/licence credit for ' + name);
+}
 check(/'fantasy' \|\| currentGame\.category === 'recomp'/.test(webgame),
     'generic web game player must send recomp cards back to the recomp shelf');
+check(/currentGame\.category === 'boardgames'/.test(webgame),
+    'generic web game player must send board-game cards back to the boardgames shelf');
+check(/id="webgameFrame"[^>]*allow="[^"]*pointer-lock[^"]*cross-origin-isolated/.test(webgameHtml),
+    'webgame iframe must allow pointer lock and cross-origin isolation for threaded WASM games');
+check(/ISOLATED_WEBGAMES\s*=\s*\{\s*th08web:\s*true,\s*eawbrowser:\s*true\s*\}/.test(webgame) &&
+      /if \(isCurrentGameValid && ISOLATED_WEBGAMES\[currentGameKey\]\)[\s\S]{0,160}ensureIsolated\('webgameIsoReload'/.test(webgame),
+    'only threaded web games may bootstrap cross-origin isolation');
+check(/ISO_WEBGAME_KEYS\s*=\s*\['th08web', 'eawbrowser'\]/.test(sw) &&
+      /ISO_WEBGAME_KEYS\.indexOf\(isoUrl\.searchParams\.get\('game'\)\)/.test(sw),
+    'sw.js must inject COOP/COEP only for the threaded web game keys');
+check(/WEBGAME_PROXY_UPSTREAMS[\s\S]{0,260}th08web[\s\S]{0,160}eawbrowser/.test(sw),
+    'sw.js must map both threaded web games to their upstream origin');
+check(/key === 'eawbrowser'[\s\S]{0,300}Object\.defineProperty\(navigator\.serviceWorker, "register"/.test(sw),
+    'Empire at War proxy must neutralise its nonessential upstream service-worker registration');
+
+// The registry, SW proxy map and isolation list must stay a closed set: a new
+// proxied demo missing from any one of them breaks either loading or SAB.
+const proxiedKeys = Object.keys(wgRegistry)
+    .filter((key) => /^\.\.\/webgame-proxy\/([^/]+)\/$/.test(wgRegistry[key].url || ''))
+    .map((key) => wgRegistry[key].url.match(/webgame-proxy\/([^/]+)\//)[1]);
+const swProxyBlock = (sw.match(/WEBGAME_PROXY_UPSTREAMS = \{([\s\S]*?)\};/) || ['', ''])[1];
+const isoBlock = (webgame.match(/ISOLATED_WEBGAMES = \{([\s\S]*?)\}/) || ['', ''])[1];
+check(proxiedKeys.length > 0, 'webgame registry must contain same-origin proxy entries');
+proxiedKeys.forEach((key) => {
+    const upstream = (swProxyBlock.match(new RegExp(key + ":\\s*'([^']+)'")) || [])[1];
+    check(Boolean(upstream), 'sw.js has no proxy upstream for registry key ' + key);
+    check(upstream === wgRegistry[key].newTabUrl,
+        key + ' newTabUrl must equal its sw.js proxy upstream');
+    check(isoBlock.indexOf(key + ': true') !== -1,
+        key + ' proxy entry must be in ISOLATED_WEBGAMES');
+});
+check(/currentGame\.category === 'textgames'/.test(webgame),
+    'generic web game player must send text-game cards back to the textgames shelf');
 check(/PvZ Portable/.test(readme) && /wszqkzqk\/PvZ-Portable/.test(readme),
     'README has no PvZ Portable source/licence credit');
-check(/\*\*70 platforms\*\*/.test(readme),
-    'README platform total must count both the new SGS and PvZ rows (68 + 2)');
+RECOMP_WEB_GAMES.slice(1).forEach(([, , name, , repo, license]) => {
+    check(readme.includes('[' + name + '](https://github.com/' + repo + ')') && readme.includes(license),
+        'README is missing the source/licence credit for ' + name);
+});
+check(/\*\*77 platforms\*\*/.test(readme),
+    'README platform total must count the four new recomp rows (73 + 4)');
 check(/^https:\/\//.test(FANTASY_WEB_GAMES.find((entry) => entry[0] === 'tiny')[6]),
     'Tiny Virtual Console cover image must be hot-linked, not a local SVG');
 ALL_NEW_WEB_GAMES_865.forEach(([key, , name]) => {
@@ -736,7 +858,44 @@ ALL_NEW_WEB_GAMES_865.forEach(([key, , name]) => {
 check(/var WEBGAME_BACK_CATEGORY\s*=/.test(webgame) &&
       /game\.html\?category=' \+ WEBGAME_BACK_CATEGORY/.test(webgame),
     'webgame back link must use the resolved WEBGAME_BACK_CATEGORY');
-check(/var WEBGAME_CHECKED_AT\s*=\s*'2026-12-04'/.test(webgame),
+
+// Every dedicated game player must return to the shelf its cards live on.
+// The old bare `game.html` links dropped players on the All view, which made
+// emulator / retropc / fantasy cards look like they had lost their category.
+const DEDICATED_PLAYER_BACK_CATEGORIES = {
+    'js/emulatorjs.js': 'emulator',
+    'js/toflash.js': 'emulator',
+    'js/todos.js': 'emulator',
+    'js/tov86.js': 'retropc',
+    'js/tojsbeeb.js': 'retropc',
+    'js/toapple2js.js': 'retropc',
+    'js/towasm4.js': 'fantasy'
+};
+Object.keys(DEDICATED_PLAYER_BACK_CATEGORIES).forEach((rel) => {
+    const expected = DEDICATED_PLAYER_BACK_CATEGORIES[rel];
+    const src = read(rel);
+    check(!/window\.location\.href\s*=\s*['"](?:\.\.\/routes\/)?game\.html['"]/.test(src),
+        rel + ' still has an uncategorised game.html back link');
+    check(src.indexOf("game.html?category=" + expected) !== -1,
+        rel + ' back link must use category=' + expected);
+});
+// The script URLs carry a cache-buster so browsers that cached the old bare
+// back link actually fetch the corrected handler after a release.
+const DEDICATED_PLAYER_SCRIPT_TAGS = {
+    'routes/emulatorjs.html': '../js/emulatorjs.js?v=20261205a',
+    'routes/flash.html': '../js/toflash.js?v=20261205a',
+    'routes/dos.html': '../js/todos.js?v=20261205a',
+    'routes/v86.html': '../js/tov86.js?v=20261205a',
+    'routes/jsbeeb.html': '../js/tojsbeeb.js?v=20261205a',
+    'routes/apple2.html': '../js/toapple2js.js?v=20261205a',
+    'routes/wasm4.html': '../js/towasm4.js?v=20261205a',
+    'routes/webgame.html': '../js/towebgame.js?v=20261205d'
+};
+Object.keys(DEDICATED_PLAYER_SCRIPT_TAGS).forEach((rel) => {
+    const tag = DEDICATED_PLAYER_SCRIPT_TAGS[rel];
+    check(read(rel).includes('src="' + tag + '"'), rel + ' must load ' + tag + ' to bust the cached player script');
+});
+check(/var WEBGAME_CHECKED_AT\s*=\s*'2026-12-05'/.test(webgame),
     'towebgame.js has no explicit upstream check date');
 check(/function renderSourceStatus\s*\(/.test(webgame) && /renderSourceStatus\(\);/.test(webgame),
     'web game player does not render the source/licence/upstream status panel');
@@ -755,6 +914,22 @@ ALL_NEW_WEB_GAMES_865.forEach(([, , name, , repo, license]) => {
         'README is missing the source/licence credit for ' + name);
 });
 
+for (const [key, id, name, url, repo, license, image] of BOARD_GAMES_866) {
+    const card = games.filter((g) => g.url === '../routes/webgame.html?game=' + key);
+    check(card.length === 1 && card[0].id === id && card[0].name === name && card[0].image === image,
+        name + ' board card should use id ' + id + ' and its hot-linked image');
+    check(card.length === 1 && card[0].category === 'boardgames', name + ' is not in the boardgames category');
+    const entry = wgRegistry[key];
+    check(Boolean(entry), 'towebgame.js has no ' + name + ' registry entry for key ' + key);
+    if (!entry) continue;
+    check(entry.name === name && entry.url === url && entry.repo === repo && entry.license === license,
+        name + ' registry entry has wrong name/url/repo/licence');
+    check(entry.category === 'boardgames', name + ' registry entry must mark category=boardgames for the back link');
+    check(readme.includes('[' + name + '](https://github.com/' + repo + ')') && readme.includes(license),
+        'README is missing the source/licence credit for ' + name);
+}
+
+
 FANTASY_WEB_GAMES.forEach(([, , name, , repo, license]) => {
     check(readme.includes('[' + name + '](https://github.com/' + repo + ')') && readme.includes(license),
         'README is missing the source/licence credit for ' + name);
@@ -762,11 +937,15 @@ FANTASY_WEB_GAMES.forEach(([, , name, , repo, license]) => {
 
 check(/free-licensed/.test(webgameHtml), 'webgame.html fallback demoHint still claims every game is open source');
 check(/Text games \(hot-linked embeds\)/.test(readme), 'README has no text-games credit entry');
+TEXT_GAMES_BATCH_866.forEach(([, , name, , repo, license]) => {
+    check(readme.includes('[' + name + '](https://github.com/' + repo + ')') && readme.includes(license),
+        'README is missing the source/licence credit for ' + name);
+});
 check(i18nPairsRaw.indexOf('js/towebgame.js') !== -1, 'i18n-pairs.json misses js/towebgame.js');
 
 // v8.6.1: the hot-linked game URLs themselves must be verified in CI, not only
 // the card images - a dead upstream would otherwise show a blank iframe.
-const webgameUrls = Object.keys(wgRegistry).map((k) => wgRegistry[k].url);
+const webgameUrls = Object.keys(wgRegistry).map((k) => wgRegistry[k].newTabUrl || wgRegistry[k].url);
 check(webgameUrls.length >= 17 && webgameUrls.every((u) => /^https:\/\//.test(u)),
     'every webgame registry entry must use an https URL');
 check(/check-webgame-urls\.js/.test(checksYml), 'checks.yml must verify the hot-linked game URLs');
