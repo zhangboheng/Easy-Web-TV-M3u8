@@ -466,5 +466,11 @@ registerLocale("ps", {
     settings_podcast_country: "د سیمې لټون",
     settings_podcast_country_auto: "اتومات (د اپلیکیشن ژبه تعقیب کړئ)",
     settings_podcast_limit: "د لټون پایلې",
-    music_discover_disabled: "د آنلاین پوډکاسټ کشف د سرچینې کنټرول کې بند دی."
+    music_discover_disabled: "د آنلاین پوډکاسټ کشف د سرچینې کنټرول کې بند دی.",
+    settings_music_options_title: "آنلاین میوزیک سرچینې",
+    settings_jamendo_client_id: "د Jamendo پیرودونکي ID",
+    settings_jamendo_client_id_hint: "د جیمینډو غیر فعالولو لپاره خالي پریږدئ. د پیرودونکي ID ستاسو دی او یوازې په دې براوزر کې زیرمه شوی.",
+    music_source_unavailable: "هیڅ فعال شوی آنلاین میوزیک سرچینه شتون نلري.",
+    music_source_jamendo_missing_key: "جیمینډو فعال شوی مګر د سرچینې کنټرول کې د پیرودونکي ID نه دی ټاکل شوی.",
+    music_license: "جواز: {n}"
 });

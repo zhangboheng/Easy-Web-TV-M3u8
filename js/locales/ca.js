@@ -466,5 +466,11 @@ registerLocale("ca", {
     settings_podcast_country: "Cerca regió",
     settings_podcast_country_auto: "Automàtic (seguiu l'idioma de l'aplicació)",
     settings_podcast_limit: "Resultats per cerca",
-    music_discover_disabled: "La descoberta de podcasts en línia està desactivada al control de font."
+    music_discover_disabled: "La descoberta de podcasts en línia està desactivada al control de font.",
+    settings_music_options_title: "Fonts de música en línia",
+    settings_jamendo_client_id: "Identificador de client de Jamendo",
+    settings_jamendo_client_id_hint: "Deixa en blanc per desactivar Jamendo. L'identificador de client és vostre i només s'emmagatzema en aquest navegador.",
+    music_source_unavailable: "No hi ha cap font de música en línia activada disponible.",
+    music_source_jamendo_missing_key: "Jamendo està habilitat, però no hi ha cap identificador de client establert al control de font.",
+    music_license: "Llicència: {n}"
 });

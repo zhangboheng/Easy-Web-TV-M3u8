@@ -466,5 +466,11 @@ registerLocale("no", {
     settings_podcast_country: "Søk i region",
     settings_podcast_country_auto: "Auto (følg appspråk)",
     settings_podcast_limit: "Resultater per søk",
-    music_discover_disabled: "Online podcastoppdagelse er slått av i Kildekontroll."
+    music_discover_disabled: "Online podcastoppdagelse er slått av i Kildekontroll.",
+    settings_music_options_title: "Musikkkilder på nett",
+    settings_jamendo_client_id: "Jamendo klient-ID",
+    settings_jamendo_client_id_hint: "La stå tomt for å deaktivere Jamendo. Klient-ID-en er din og lagres kun i denne nettleseren.",
+    music_source_unavailable: "Ingen aktivert nettbasert musikkkilde er tilgjengelig.",
+    music_source_jamendo_missing_key: "Jamendo er aktivert, men ingen klient-ID er angitt i kildekontroll.",
+    music_license: "Lisens: {n}"
 });

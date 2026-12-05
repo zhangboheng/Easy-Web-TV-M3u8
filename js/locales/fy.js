@@ -466,5 +466,11 @@ registerLocale("fy", {
     settings_podcast_country: "Sykje regio",
     settings_podcast_country_auto: "Auto (folje app-taal)",
     settings_podcast_limit: "Resultaten per sykopdracht",
-    music_discover_disabled: "Online podcast-ûntdekking is útskeakele yn Boarnekontrôle."
+    music_discover_disabled: "Online podcast-ûntdekking is útskeakele yn Boarnekontrôle.",
+    settings_music_options_title: "Online muzyk boarnen",
+    settings_jamendo_client_id: "Jamendo client ID",
+    settings_jamendo_client_id_hint: "Lit leech om Jamendo út te skeakeljen. De klant-ID is fan jo en wurdt allinich opslein yn dizze browser.",
+    music_source_unavailable: "Gjin ynskeakele online muzykboarne is beskikber.",
+    music_source_jamendo_missing_key: "Jamendo is ynskeakele, mar gjin client-ID is ynsteld yn Boarnekontrôle.",
+    music_license: "Lisinsje: {n}"
 });

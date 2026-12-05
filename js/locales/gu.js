@@ -466,5 +466,11 @@ registerLocale("gu", {
     settings_podcast_country: "પ્રદેશ શોધો",
     settings_podcast_country_auto: "સ્વતઃ (એપ્લિકેશન ભાષાને અનુસરો)",
     settings_podcast_limit: "શોધ દીઠ પરિણામો",
-    music_discover_disabled: "ઓનલાઈન પોડકાસ્ટ શોધ સ્ત્રોત નિયંત્રણમાં બંધ છે."
+    music_discover_disabled: "ઓનલાઈન પોડકાસ્ટ શોધ સ્ત્રોત નિયંત્રણમાં બંધ છે.",
+    settings_music_options_title: "ઑનલાઇન સંગીત સ્ત્રોતો",
+    settings_jamendo_client_id: "Jamendo ક્લાયંટ ID",
+    settings_jamendo_client_id_hint: "Jamendo અક્ષમ કરવા માટે ખાલી છોડી દો. ક્લાયંટ ID તમારું છે અને ફક્ત આ બ્રાઉઝરમાં સંગ્રહિત છે.",
+    music_source_unavailable: "કોઈ સક્ષમ ઓનલાઈન સંગીત સ્ત્રોત ઉપલબ્ધ નથી.",
+    music_source_jamendo_missing_key: "Jamendo સક્ષમ છે પરંતુ સ્ત્રોત નિયંત્રણમાં કોઈ ક્લાયન્ટ ID સેટ નથી.",
+    music_license: "લાઇસન્સ: {n}"
 });

@@ -152,8 +152,9 @@ check(/getEnabled\('movie'\)/.test(fs.readFileSync(path.join(root, 'js', 'tocomp
     check(/getBuiltins\(/.test(fs.readFileSync(path.join(root, rel), 'utf8')),
           rel + ' does not order its built-in sources from SourceConfig.getBuiltins()');
 });
-check(/getMusicApiBase/.test(fs.readFileSync(path.join(root, 'js', 'apiproxy.js'), 'utf8')),
-    'js/apiproxy.js must source the music API base via getMusicApiBase()');
+const apiproxySrc = fs.readFileSync(path.join(root, 'js', 'apiproxy.js'), 'utf8');
+check(/getMusicApiBase/.test(apiproxySrc) && /builtins\[i\]\.id === 'netease'/.test(apiproxySrc),
+    'js/apiproxy.js must resolve the NetEase API base even after provider reordering');
 check(/SourceSettings\.render\(\)/.test(js) && /SourceSettings\.bindEvents\(\)/.test(js),
     'js/index.js must render and bind SourceSettings in initSourceControl');
 
@@ -189,6 +190,67 @@ check(/podcast: \[/.test(srcConf) && /id: 'apple'/.test(srcConf),
     'source-config.js must declare the built-in Apple podcast search source');
 check((allTranslations.match(/source_type_podcast/g) || []).length >= 90,
     'source_type_podcast is missing from the translated languages');
+
+// The documented M shortcut must open the real menu (Settings); it used to
+// toggle the removed #mySidenav element and did nothing on the home page.
+check(!/id=\"mySidenav\"/.test(html), 'index.html reintroduced the removed #mySidenav');
+const toggleMenuBody = (js.match(/toggleMenu:\s*function\(\)\s*\{([\s\S]*?)\n    \}/) || ['', ''])[1]
+    .replace(/\/\/.*$/gm, ''); // ignore the comment explaining the removed element
+check(/SettingsModal\.(isOpen|show|hide)/.test(toggleMenuBody) && !/mySidenav/.test(toggleMenuBody),
+    'KeyboardManager.toggleMenu() must toggle SettingsModal, not the removed sidenav');
+check(/e\.key === 'm' \|\| e\.key === 'M'/.test(js),
+    'home page no longer handles the M keyboard shortcut');
+
+// Online music providers must be loaded on the Music page and consumed through
+// the normalized adapter instead of NetEase response shapes.
+const musicPage = fs.readFileSync(path.join(root, 'routes', 'music.html'), 'utf8');
+check(/<script src="\.\.\/js\/music-providers\.js\?music-fix=3"><\/script>/.test(musicPage),
+    'routes/music.html must load js/music-providers.js');
+const toMusicSrc = fs.readFileSync(path.join(root, 'js', 'tomusic.js'), 'utf8');
+check(/MusicProviders\.listArtists/.test(toMusicSrc) && /MusicProviders\.searchTracks/.test(toMusicSrc) &&
+      /MusicProviders\.resolvePlayableUrl/.test(toMusicSrc),
+    'tomusic.js must use the normalized MusicProviders API');
+check(/id="musicSourceSelect"/.test(musicPage) &&
+      /initMusicSourceSelect/.test(toMusicSrc) &&
+      /MusicProviders\.activeIds\(\)/.test(toMusicSrc) &&
+      /renderCategoryList/.test(toMusicSrc),
+    'music page must expose a Theater-style source dropdown and provider-aware sidebar categories');
+check(/#musicSourceSelect\s*\{[^}]*display:\s*none/.test(musicPage) &&
+      /syncMusicSourceVisibility\(activeMusicTabId\(\)\)/.test(toMusicSrc) &&
+      /syncMusicSourceVisibility\(tabId\)/.test(toMusicSrc),
+    'music source dropdown must be hidden outside the Music tab');
+check(!/ids\.length < 2/.test(toMusicSrc),
+    'music source dropdown must stay visible when only one provider is enabled');
+check(!/function buildApiUrl\(/.test(toMusicSrc),
+    'tomusic.js must not rebuild NetEase API URLs locally');
+
+const musicplayHtml = fs.readFileSync(path.join(root, 'catalogues', 'musicplay.html'), 'utf8');
+check(/js\/apiproxy\.js\?music-promise=1/.test(musicPage) &&
+      /js\/apiproxy\.js\?music-promise=1/.test(musicplayHtml),
+    'music pages must cache-bust apiproxy.js after the fetchMusicJSON promise fix');
+check(/<script src="\.\.\/js\/source-config\.js"><\/script>/.test(musicplayHtml) &&
+      /<script src="\.\.\/js\/music-providers\.js\?music-fix=3"><\/script>/.test(musicplayHtml) &&
+      /<script src="\.\.\/js\/music\.js\?music-fix=3"><\/script>/.test(musicplayHtml),
+    'musicplay.html must load source-config.js and cache-busted music scripts');
+const musicSrc = fs.readFileSync(path.join(root, 'js', 'music.js'), 'utf8');
+check(/MusicProviders\.listTracks/.test(musicSrc) && /MusicProviders\.resolvePlayableUrl/.test(musicSrc),
+    'music.js must load and play tracks through MusicProviders');
+check(/get\('provider'\) \|\| '';/.test(musicSrc) &&
+      /provider: providerId \|\| undefined/.test(musicSrc),
+    'musicplay must let MusicProviders fail over when a link has no provider');
+check(/favoriteKey\(/.test(musicSrc) && /favoriteFromKey\(/.test(musicSrc),
+    'music.js must namespace favorites by provider');
+check(/playableUrl: track\.playableUrl/.test(musicSrc) &&
+      /fallback && fallback\.playableUrl/.test(musicSrc),
+    'music.js must persist and reuse provider playback URLs for favorites');
+check(/MusicProviders\.unavailableReason\(\)/.test(musicSrc) &&
+      /music_source_jamendo_missing_key/.test(musicSrc),
+    'musicplay error must distinguish a Jamendo client ID that was never set');
+check(!/ProxySettings\.t/.test(toMusicSrc) && !/ProxySettings\.t/.test(musicSrc),
+    'music pages must use ewtvT() (ProxySettings only exists on index.html)');
+check(/MusicProviders\.unavailableReason\(\)/.test(toMusicSrc) &&
+      /music_source_jamendo_missing_key/.test(toMusicSrc),
+    'music listing error must distinguish a Jamendo client ID that was never set');
 
 // --- Runtime: built-in source reorder persists and feeds getBuiltins() -------
 (function () {

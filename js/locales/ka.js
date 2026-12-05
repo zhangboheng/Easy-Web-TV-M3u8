@@ -466,5 +466,11 @@ registerLocale("ka", {
     settings_podcast_country: "მოძებნეთ რეგიონი",
     settings_podcast_country_auto: "ავტომატური (მიჰყევით აპის ენას)",
     settings_podcast_limit: "შედეგები თითო ძიებაზე",
-    music_discover_disabled: "ონლაინ პოდკასტის აღმოჩენა გამორთულია Source Control-ში."
+    music_discover_disabled: "ონლაინ პოდკასტის აღმოჩენა გამორთულია Source Control-ში.",
+    settings_music_options_title: "ონლაინ მუსიკის წყაროები",
+    settings_jamendo_client_id: "Jamendo კლიენტის ID",
+    settings_jamendo_client_id_hint: "დატოვეთ ცარიელი ჯამენდოს გასათიშად. კლიენტის ID თქვენია და ინახება მხოლოდ ამ ბრაუზერში.",
+    music_source_unavailable: "ჩართული ონლაინ მუსიკის წყარო არ არის ხელმისაწვდომი.",
+    music_source_jamendo_missing_key: "Jamendo ჩართულია, მაგრამ წყაროს კონტროლში კლიენტის ID არ არის დაყენებული.",
+    music_license: "ლიცენზია: {n}"
 });

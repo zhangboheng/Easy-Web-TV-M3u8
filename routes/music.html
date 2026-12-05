@@ -197,6 +197,33 @@
             cursor: pointer;
         }
 
+        /* Source Select (Theater-style; displayed only while the Music tab is active) */
+        .source-select {
+            padding: 10px 15px;
+            border: 2px solid rgba(163,0,27,0.3);
+            border-radius: 10px;
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .source-select:focus {
+            border-color: #a3001b;
+        }
+
+        .source-select option {
+            background: rgba(0,0,0,0.9);
+            color: #fff;
+        }
+
+        /* This select lives in the shared header; only the Music tab uses it. */
+        #musicSourceSelect {
+            display: none;
+        }
+
         .podcast-search-control {
             display: flex;
             align-items: center;
@@ -2088,6 +2115,9 @@
                     <input type="text" id="searchInput" placeholder="Search artists or songs...">
                     <i class="fas fa-search search-icon" id="searchBtn"></i>
                 </div>
+                <select class="source-select" id="musicSourceSelect" title="Music source" aria-label="Music source">
+                    <!-- Populated from Source Control's enabled music providers -->
+                </select>
             </div>
         </header>
         
@@ -2357,11 +2387,12 @@
     <script src="../js/proxy-config.js"></script>
     <script src="../js/source-config.js"></script>
     <script src="../js/header-height.js"></script>
-    <script src="../js/apiproxy.js"></script>
+    <script src="../js/apiproxy.js?music-promise=1"></script>
+    <script src="../js/music-providers.js?music-fix=3"></script>
     <script src="../js/local-media-core.js"></script>
     <script src="../js/local-music.js"></script>
     <script src="../js/podcast-discovery.js"></script>
-    <script src="../js/tomusic.js"></script>
+    <script src="../js/tomusic.js?music-fix=3"></script>
 </body>
 
 </html>

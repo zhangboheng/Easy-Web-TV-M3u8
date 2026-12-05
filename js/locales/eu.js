@@ -466,5 +466,11 @@ registerLocale("eu", {
     settings_podcast_country: "Bilatu eskualdea",
     settings_podcast_country_auto: "Auto (jarrai ezazu aplikazioaren hizkuntza)",
     settings_podcast_limit: "Bilaketa bakoitzeko emaitzak",
-    music_discover_disabled: "Sareko podcasten aurkikuntza desaktibatuta dago Iturburu-kontrolean."
+    music_discover_disabled: "Sareko podcasten aurkikuntza desaktibatuta dago Iturburu-kontrolean.",
+    settings_music_options_title: "Lineako musika iturriak",
+    settings_jamendo_client_id: "Jamendo bezeroaren IDa",
+    settings_jamendo_client_id_hint: "Utzi hutsik Jamendo desgaitzeko. Bezeroaren IDa zurea da eta arakatzaile honetan bakarrik gordetzen da.",
+    music_source_unavailable: "Ez dago gaituta dagoen lineako musika iturririk erabilgarri.",
+    music_source_jamendo_missing_key: "Jamendo gaituta dago baina ez dago bezero IDrik ezarri Iturburu-kontrolean.",
+    music_license: "Lizentzia: {n}"
 });

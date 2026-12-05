@@ -466,5 +466,11 @@ registerLocale("bg", {
     settings_podcast_country: "Регион за търсене",
     settings_podcast_country_auto: "Автоматично (следвайте езика на приложението)",
     settings_podcast_limit: "Резултати за търсене",
-    music_discover_disabled: "Откриването на онлайн подкасти е изключено в Source Control."
+    music_discover_disabled: "Откриването на онлайн подкасти е изключено в Source Control.",
+    settings_music_options_title: "Онлайн източници на музика",
+    settings_jamendo_client_id: "Клиентски идентификатор на Jamendo",
+    settings_jamendo_client_id_hint: "Оставете празно, за да деактивирате Jamendo. Клиентският идентификатор е ваш и се съхранява само в този браузър.",
+    music_source_unavailable: "Няма активиран онлайн музикален източник.",
+    music_source_jamendo_missing_key: "Jamendo е активиран, но не е зададен клиентски идентификатор в Source Control.",
+    music_license: "Лиценз: {n}"
 });

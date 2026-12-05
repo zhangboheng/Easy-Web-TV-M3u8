@@ -35,7 +35,11 @@ var directHosts = [
     'api.github.com',
     'archive.org',
     // Apple Podcasts search/lookup: CORS=* verified, used by podcast discovery.
-    'itunes.apple.com'
+    'itunes.apple.com',
+    // Jamendo and Audius both send Access-Control-Allow-Origin: *; direct
+    // fetch avoids the generic proxy timeout on every music request.
+    'api.jamendo.com',
+    'discoveryprovider.audius.co'
 ];
 
 // Hosts that also accept credentialed requests (Access-Control-Allow-Credentials
@@ -66,7 +70,12 @@ function getMusicApiBase() {
     try {
         if (typeof SourceConfig !== 'undefined') {
             var builtins = SourceConfig.getBuiltins('music');
-            if (builtins.length && builtins[0].url) return builtins[0].url;
+            // The built-in list is drag-sortable now; always use the NetEase
+            // endpoint for the legacy fetchMusicJSON helper, not whichever
+            // provider the user moved to the top.
+            for (var i = 0; i < builtins.length; i++) {
+                if (builtins[i].id === 'netease' && builtins[i].url) return builtins[i].url;
+            }
         }
     } catch (e) { /* fall through */ }
     return 'http://iwenwiki.com:3000';
@@ -155,10 +164,27 @@ function escapeHtml(text) {
 
 // Music convenience: fetch a NetEase API path and hand back parsed JSON.
 //   fetchMusicJSON('/song/url?id=123', function(json){...}, function(){...});
+// Returns the promise as well, because js/music-providers.js consumes it with
+// .then(); the optional callbacks are kept for older callers.
 function fetchMusicJSON(path, onDone, onFail) {
-    tryProxies(getMusicApiBase() + path, function (response) { return response.json(); })
-        .then(function (data) { if (onDone) onDone(data); })
-        .catch(function () { if (onFail) onFail(); });
+    var promise = tryProxies(getMusicApiBase() + path, function (response) {
+        return response.json().then(function (data) {
+            // A 200 with {} means the proxy did not reach NetEase. Reject here
+            // so tryProxies moves on to the next proxy instead of handing an
+            // empty object to the adapter and showing no cards.
+            if (!data || typeof data !== 'object' || !Object.keys(data).length) {
+                throw new Error('empty music API payload');
+            }
+            return data;
+        });
+    });
+    if (typeof onDone === 'function' || typeof onFail === 'function') {
+        promise.then(function (data) { if (typeof onDone === 'function') onDone(data); },
+                     function (err) { if (typeof onFail === 'function') onFail(err); });
+        // Legacy callers ignore the return value, so keep rejection handled here.
+        return promise.catch(function () { return null; });
+    }
+    return promise;
 }
 
 // RadioBrowser API mirrors — all send Access-Control-Allow-Origin: *, tried in order.

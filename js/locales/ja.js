@@ -468,5 +468,11 @@ registerLocale("ja", {
     settings_podcast_country: "検索地域",
     settings_podcast_country_auto: "自動 (アプリの言語に従う)",
     settings_podcast_limit: "検索ごとの結果",
-    music_discover_disabled: "オンライン ポッドキャスト検出はソース管理でオフになっています。"
+    music_discover_disabled: "オンライン ポッドキャスト検出はソース管理でオフになっています。",
+    settings_music_options_title: "オンライン音楽ソース",
+    settings_jamendo_client_id: "Jamendo クライアント ID",
+    settings_jamendo_client_id_hint: "Jamendo を無効にするには、空のままにします。クライアント ID はあなたのものであり、このブラウザにのみ保存されます。",
+    music_source_unavailable: "利用可能なオンライン音楽ソースがありません。",
+    music_source_jamendo_missing_key: "Jamendo は有効になっていますが、ソース管理にクライアント ID が設定されていません。",
+    music_license: "ライセンス: {n}"
 });

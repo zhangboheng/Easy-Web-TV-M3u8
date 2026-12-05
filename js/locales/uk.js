@@ -466,5 +466,11 @@ registerLocale("uk", {
     settings_podcast_country: "Область пошуку",
     settings_podcast_country_auto: "Автоматично (дотримуйтеся мови програми)",
     settings_podcast_limit: "Результати за пошук",
-    music_discover_disabled: "Виявлення онлайн-подкастів вимкнено в Source Control."
+    music_discover_disabled: "Виявлення онлайн-подкастів вимкнено в Source Control.",
+    settings_music_options_title: "Джерела музики онлайн",
+    settings_jamendo_client_id: "Ідентифікатор клієнта Jamendo",
+    settings_jamendo_client_id_hint: "Залиште пустим, щоб вимкнути Jamendo. Ідентифікатор клієнта є вашим і зберігається лише в цьому браузері.",
+    music_source_unavailable: "Немає жодного включеного онлайн-джерела музики.",
+    music_source_jamendo_missing_key: "Jamendo ввімкнено, але ідентифікатор клієнта не встановлено в Source Control.",
+    music_license: "Ліцензія: {n}"
 });

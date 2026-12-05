@@ -466,5 +466,11 @@ registerLocale("fil", {
     settings_podcast_country: "Maghanap ng rehiyon",
     settings_podcast_country_auto: "Auto (sundin ang wika ng app)",
     settings_podcast_limit: "Mga resulta sa bawat paghahanap",
-    music_discover_disabled: "Naka-off ang online na pagtuklas ng podcast sa Source Control."
+    music_discover_disabled: "Naka-off ang online na pagtuklas ng podcast sa Source Control.",
+    settings_music_options_title: "Mga mapagkukunan ng online na musika",
+    settings_jamendo_client_id: "Jamendo client ID",
+    settings_jamendo_client_id_hint: "Iwanang walang laman upang hindi paganahin ang Jamendo. Ang client ID ay sa iyo at naka-imbak lamang sa browser na ito.",
+    music_source_unavailable: "Walang available na pinagmumulan ng online na musika.",
+    music_source_jamendo_missing_key: "Naka-enable ang Jamendo ngunit walang client ID na nakatakda sa Source Control.",
+    music_license: "Lisensya: {n}"
 });

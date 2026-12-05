@@ -466,5 +466,11 @@ registerLocale("co", {
     settings_podcast_country: "Ricerca regione",
     settings_podcast_country_auto: "Auto (segui a lingua di l'app)",
     settings_podcast_limit: "Risultati per ricerca",
-    music_discover_disabled: "A scuperta di podcast in linea hè disattivata in u Controlu di Source."
+    music_discover_disabled: "A scuperta di podcast in linea hè disattivata in u Controlu di Source.",
+    settings_music_options_title: "Fonti di musica in linea",
+    settings_jamendo_client_id: "ID di u cliente Jamendo",
+    settings_jamendo_client_id_hint: "Lasciate viotu per disattivà Jamendo. L'ID di u cliente hè u vostru è hè guardatu solu in stu navigatore.",
+    music_source_unavailable: "Nisuna fonte di musica in linea attivata hè dispunibule.",
+    music_source_jamendo_missing_key: "Jamendo hè attivatu ma nisun ID di cliente hè stabilitu in u Controlu di Source.",
+    music_license: "Licenza: {n}"
 });

@@ -468,5 +468,11 @@ registerLocale("de", {
     settings_podcast_country: "Suchregion",
     settings_podcast_country_auto: "Automatisch (App-Sprache folgen)",
     settings_podcast_limit: "Ergebnisse pro Suche",
-    music_discover_disabled: "Die Online-Podcast-Erkennung ist in der Quellcodeverwaltung deaktiviert."
+    music_discover_disabled: "Die Online-Podcast-Erkennung ist in der Quellcodeverwaltung deaktiviert.",
+    settings_music_options_title: "Online-Musikquellen",
+    settings_jamendo_client_id: "Jamendo-Kunden-ID",
+    settings_jamendo_client_id_hint: "Lassen Sie das Feld leer, um Jamendo zu deaktivieren. Die Client-ID gehört Ihnen und wird nur in diesem Browser gespeichert.",
+    music_source_unavailable: "Es ist keine aktivierte Online-Musikquelle verfügbar.",
+    music_source_jamendo_missing_key: "Jamendo ist aktiviert, aber in der Quellcodeverwaltung ist keine Client-ID festgelegt.",
+    music_license: "Lizenz: {n}"
 });

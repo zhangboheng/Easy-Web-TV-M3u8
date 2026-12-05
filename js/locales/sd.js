@@ -466,5 +466,11 @@ registerLocale("sd", {
     settings_podcast_country: "علائقي جي ڳولا ڪريو",
     settings_podcast_country_auto: "خودڪار (ايپ ٻولي جي پيروي ڪريو)",
     settings_podcast_limit: "نتيجا في ڳولا",
-    music_discover_disabled: "آن لائين پوڊ ڪاسٽ دريافت بند ڪيو ويو آهي ماخذ ڪنٽرول ۾."
+    music_discover_disabled: "آن لائين پوڊ ڪاسٽ دريافت بند ڪيو ويو آهي ماخذ ڪنٽرول ۾.",
+    settings_music_options_title: "آن لائين ميوزڪ ذريعن",
+    settings_jamendo_client_id: "Jamendo ڪلائنٽ ID",
+    settings_jamendo_client_id_hint: "Jamendo کي غير فعال ڪرڻ لاءِ خالي ڇڏي ڏيو. ڪلائنٽ ID توهان جي آهي ۽ صرف هن برائوزر ۾ ذخيرو ٿيل آهي.",
+    music_source_unavailable: "ڪو به فعال آن لائن موسيقي جو ذريعو دستياب ناهي.",
+    music_source_jamendo_missing_key: "Jamendo فعال آهي پر ڪو به ڪلائنٽ ID مقرر نه آهي ماخذ ڪنٽرول ۾.",
+    music_license: "لائسنس: {n}"
 });

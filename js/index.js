@@ -1,10 +1,10 @@
 /**
  * Easy Web TV - Main Application
  * Native JavaScript (No jQuery)
- * @version 8.6.5
+ * @version 8.6.6
  */
 
-// Keep the visible version badge in sync with js/version.js (v8.6.5).
+// Keep the visible version badge in sync with js/version.js (v8.6.6).
 document.addEventListener('DOMContentLoaded', function () {
     var el = document.getElementById('app-version');
     if (el && window.EWTV_VERSION) el.textContent = window.EWTV_VERSION;
@@ -243,6 +243,17 @@ const KeyboardManager = {
                 return;
             }
 
+            // "Toggle Menu" is allowed to close the Settings panel even though
+            // it is a dialog; other dialogs must keep their own shortcuts.
+            if ((e.key === 'm' || e.key === 'M') &&
+                DOM.hasClass('#settings-modal', 'show') &&
+                !document.querySelector('#confirm-modal.show, #keyboard-modal.show, ' +
+                    '#version-history-modal.show, #age-confirm-modal.show')) {
+                SettingsModal.hide();
+                e.preventDefault();
+                return;
+            }
+
             // While a dialog owns the screen, the navigation/theme/share
             // shortcuts must not act behind it: "t" would flip the theme under
             // an open Settings panel, "3" would navigate away from it. Escape
@@ -369,22 +380,16 @@ const KeyboardManager = {
     },
     
     toggleMenu: function() {
-        var sidenav = DOM.$('#mySidenav');
-        var main = DOM.$('#main');
-        var btn = DOM.$('#menu-toggle-btn');
-        
-        if (DOM.isVisible(sidenav)) {
-            main.style.marginRight = '0';
-            DOM.hide(sidenav);
-            btn.setAttribute('aria-expanded', 'false');
-        } else {
-            if (window.innerWidth > 640) {
-                main.style.marginRight = '400px';
+        // The header menu button opens Settings; the old #mySidenav is gone.
+        // Keep the documented M shortcut on the same open/close path so it
+        // cannot silently toggle a hidden legacy element.
+        if (typeof SettingsModal !== 'undefined') {
+            if (SettingsModal.isOpen) {
+                SettingsModal.hide();
             } else {
-                main.style.marginRight = '250px';
+                SettingsModal.show();
             }
-            DOM.show(sidenav);
-            btn.setAttribute('aria-expanded', 'true');
+            return;
         }
     },
     
@@ -1291,6 +1296,26 @@ const SourceSettings = {
                 html += '</div>';
             }
 
+            if (type === 'music') {
+                html += '<div class="proxy-section-title proxy-subtitle">' +
+                    self.escape(ProxySettings.t('settings_music_options_title', 'Online music sources')) + '</div>';
+                html += '<div class="music-settings">';
+                html += '<div class="settings-item music-setting">' +
+                    '<label class="item-label" for="jamendo-client-id-input">' +
+                        self.escape(ProxySettings.t('settings_jamendo_client_id', 'Jamendo client ID')) +
+                    '</label>' +
+                    '<div class="item-control">' +
+                        '<input type="text" id="jamendo-client-id-input" class="settings-input" spellcheck="false" ' +
+                        'placeholder="devportal.jamendo.com client_id" maxlength="120">' +
+                    '</div>' +
+                    '<div class="setting-description">' +
+                        self.escape(ProxySettings.t('settings_jamendo_client_id_hint',
+                            'Leave empty to disable Jamendo. The client ID is yours and is stored only in this browser.')) +
+                    '</div>' +
+                '</div>';
+                html += '</div>';
+            }
+
             if (SourceConfig.TYPES.indexOf(type) !== -1) {
                 var custom = SourceConfig.get(type);
                 html += '<div class="proxy-section-title proxy-subtitle">' + self.escape(customTitle) + '</div>';
@@ -2083,6 +2108,10 @@ const SettingsModal = {
                     if (countryEl) countryEl.value = window.localStorage.getItem('podcast-country') || '';
                     if (limitEl) limitEl.value = window.localStorage.getItem('podcast-limit') || '50';
                 }
+                if (type === 'music') {
+                    var jamendoEl = DOM.$('#jamendo-client-id-input');
+                    if (jamendoEl) jamendoEl.value = window.localStorage.getItem('jamendo-client-id') || '';
+                }
             }
         });
     },
@@ -2112,6 +2141,9 @@ const SettingsModal = {
         var podcastLimit = DOM.$('#podcast-limit-select');
         if (podcastCountry) window.localStorage.setItem('podcast-country', podcastCountry.value || '');
         if (podcastLimit) window.localStorage.setItem('podcast-limit', podcastLimit.value || '50');
+
+        var jamendoInput = DOM.$('#jamendo-client-id-input');
+        if (jamendoInput) window.localStorage.setItem('jamendo-client-id', (jamendoInput.value || '').trim());
 
         if (hasError) {
             ErrorToast.show(ProxySettings.t('source_save_need_one', 'Please select at least one source for each category'), 3000);
@@ -2353,7 +2385,7 @@ const SettingsModal = {
             try {
                 var payload = {
                     app: 'easy-web-tv',
-                    version: (window.EWTV_VERSION || '8.6.5'),
+                    version: (window.EWTV_VERSION || '8.6.6'),
                     exportedAt: new Date().toISOString(),
                     data: data,
                     localMedia: localMedia

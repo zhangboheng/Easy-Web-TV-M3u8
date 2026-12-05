@@ -466,5 +466,11 @@ registerLocale("hy", {
     settings_podcast_country: "Որոնել տարածաշրջան",
     settings_podcast_country_auto: "Ավտոմատ (հետևեք հավելվածի լեզվին)",
     settings_podcast_limit: "Արդյունքներ յուրաքանչյուր որոնման համար",
-    music_discover_disabled: "Առցանց փոդքաստների հայտնաբերումն անջատված է Source Control-ում:"
+    music_discover_disabled: "Առցանց փոդքաստների հայտնաբերումն անջատված է Source Control-ում:",
+    settings_music_options_title: "Առցանց երաժշտության աղբյուրներ",
+    settings_jamendo_client_id: "Jamendo հաճախորդի ID",
+    settings_jamendo_client_id_hint: "Դատարկ թողեք Jamendo-ն անջատելու համար: Հաճախորդի ID-ն ձերն է և պահվում է միայն այս դիտարկիչում:",
+    music_source_unavailable: "Միացված առցանց երաժշտության աղբյուր չկա:",
+    music_source_jamendo_missing_key: "Jamendo-ն միացված է, բայց Source Control-ում հաճախորդի ID-ն սահմանված չէ:",
+    music_license: "Լիցենզիա՝ {n}"
 });

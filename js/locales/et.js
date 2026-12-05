@@ -466,5 +466,11 @@ registerLocale("et", {
     settings_podcast_country: "Otsi piirkonda",
     settings_podcast_country_auto: "Automaatne (järgige rakenduse keelt)",
     settings_podcast_limit: "Tulemused otsingu kohta",
-    music_discover_disabled: "Võrgupõhine taskuhäälingusaadete leidmine on allika juhtimises välja lülitatud."
+    music_discover_disabled: "Võrgupõhine taskuhäälingusaadete leidmine on allika juhtimises välja lülitatud.",
+    settings_music_options_title: "Interneti-muusikaallikad",
+    settings_jamendo_client_id: "Jamendo kliendi ID",
+    settings_jamendo_client_id_hint: "Jamendo keelamiseks jätke tühjaks. Kliendi ID on teie oma ja seda salvestatakse ainult selles brauseris.",
+    music_source_unavailable: "Ükski lubatud võrgumuusikaallikas pole saadaval.",
+    music_source_jamendo_missing_key: "Jamendo on lubatud, kuid allika juhtimises pole kliendi ID-d määratud.",
+    music_license: "Litsents: {n}"
 });

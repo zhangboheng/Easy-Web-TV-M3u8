@@ -466,5 +466,11 @@ registerLocale("bn", {
     settings_podcast_country: "অঞ্চল অনুসন্ধান করুন",
     settings_podcast_country_auto: "স্বয়ংক্রিয় (অ্যাপের ভাষা অনুসরণ করুন)",
     settings_podcast_limit: "সার্চ প্রতি ফলাফল",
-    music_discover_disabled: "সোর্স কন্ট্রোলে অনলাইন পডকাস্ট আবিষ্কার বন্ধ করা হয়েছে।"
+    music_discover_disabled: "সোর্স কন্ট্রোলে অনলাইন পডকাস্ট আবিষ্কার বন্ধ করা হয়েছে।",
+    settings_music_options_title: "অনলাইন সঙ্গীত সূত্র",
+    settings_jamendo_client_id: "Jamendo ক্লায়েন্ট আইডি",
+    settings_jamendo_client_id_hint: "Jamendo নিষ্ক্রিয় করতে খালি ছেড়ে দিন. ক্লায়েন্ট আইডি আপনার এবং শুধুমাত্র এই ব্রাউজারে সংরক্ষিত।",
+    music_source_unavailable: "কোন সক্রিয় অনলাইন সঙ্গীত উৎস উপলব্ধ নেই.",
+    music_source_jamendo_missing_key: "Jamendo সক্রিয় আছে কিন্তু উৎস নিয়ন্ত্রণে কোনো ক্লায়েন্ট আইডি সেট করা নেই।",
+    music_license: "লাইসেন্স: {n}"
 });

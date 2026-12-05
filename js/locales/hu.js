@@ -466,5 +466,11 @@ registerLocale("hu", {
     settings_podcast_country: "Keresés régióban",
     settings_podcast_country_auto: "Automatikus (az alkalmazás nyelvének követése)",
     settings_podcast_limit: "Eredmények keresésenként",
-    music_discover_disabled: "Az online podcast-felderítés ki van kapcsolva a Forrásvezérlésben."
+    music_discover_disabled: "Az online podcast-felderítés ki van kapcsolva a Forrásvezérlésben.",
+    settings_music_options_title: "Online zenei források",
+    settings_jamendo_client_id: "Jamendo ügyfélazonosító",
+    settings_jamendo_client_id_hint: "Hagyja üresen a Jamendo letiltásához. Az ügyfél-azonosító az Öné, és csak ez a böngésző tárolja.",
+    music_source_unavailable: "Nem érhető el engedélyezett online zenei forrás.",
+    music_source_jamendo_missing_key: "A Jamendo engedélyezve van, de nincs ügyfél-azonosító beállítva a Forrásvezérlésben.",
+    music_license: "Licenc: {n}"
 });

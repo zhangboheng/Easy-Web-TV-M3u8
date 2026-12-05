@@ -466,5 +466,11 @@ registerLocale("ne", {
     settings_podcast_country: "खोज क्षेत्र",
     settings_podcast_country_auto: "स्वतः (अनुप्रयोग भाषा पछ्याउनुहोस्)",
     settings_podcast_limit: "प्रति खोज परिणाम",
-    music_discover_disabled: "स्रोत नियन्त्रणमा अनलाइन पोडकास्ट खोज बन्द गरिएको छ।"
+    music_discover_disabled: "स्रोत नियन्त्रणमा अनलाइन पोडकास्ट खोज बन्द गरिएको छ।",
+    settings_music_options_title: "अनलाइन संगीत स्रोतहरू",
+    settings_jamendo_client_id: "Jamendo ग्राहक आईडी",
+    settings_jamendo_client_id_hint: "Jamendo असक्षम गर्न खाली छोड्नुहोस्। ग्राहक ID तपाईंको हो र यो ब्राउजरमा मात्र भण्डारण गरिएको छ।",
+    music_source_unavailable: "कुनै सक्षम गरिएको अनलाइन संगीत स्रोत उपलब्ध छैन।",
+    music_source_jamendo_missing_key: "Jamendo सक्षम गरिएको छ तर स्रोत नियन्त्रणमा कुनै ग्राहक ID सेट गरिएको छैन।",
+    music_license: "इजाजतपत्र: {n}"
 });

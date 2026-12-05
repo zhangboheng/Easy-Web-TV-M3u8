@@ -466,5 +466,11 @@ registerLocale("ur", {
     settings_podcast_country: "علاقہ تلاش کریں۔",
     settings_podcast_country_auto: "آٹو (ایپ کی زبان کی پیروی کریں)",
     settings_podcast_limit: "فی تلاش کے نتائج",
-    music_discover_disabled: "آن لائن پوڈ کاسٹ دریافت سورس کنٹرول میں بند ہے۔"
+    music_discover_disabled: "آن لائن پوڈ کاسٹ دریافت سورس کنٹرول میں بند ہے۔",
+    settings_music_options_title: "آن لائن موسیقی کے ذرائع",
+    settings_jamendo_client_id: "Jamendo کلائنٹ ID",
+    settings_jamendo_client_id_hint: "Jamendo کو غیر فعال کرنے کے لیے خالی چھوڑ دیں۔ کلائنٹ ID آپ کی ہے اور صرف اس براؤزر میں محفوظ ہے۔",
+    music_source_unavailable: "کوئی فعال آن لائن موسیقی کا ذریعہ دستیاب نہیں ہے۔",
+    music_source_jamendo_missing_key: "جیمینڈو فعال ہے لیکن سورس کنٹرول میں کوئی کلائنٹ ID سیٹ نہیں ہے۔",
+    music_license: "لائسنس: {n}"
 });

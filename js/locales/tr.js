@@ -466,5 +466,11 @@ registerLocale("tr", {
     settings_podcast_country: "Bölgeyi ara",
     settings_podcast_country_auto: "Otomatik (uygulama dilini takip et)",
     settings_podcast_limit: "Arama başına sonuçlar",
-    music_discover_disabled: "Çevrimiçi podcast keşfi Kaynak Denetimi'nde kapalıdır."
+    music_discover_disabled: "Çevrimiçi podcast keşfi Kaynak Denetimi'nde kapalıdır.",
+    settings_music_options_title: "Çevrimiçi müzik kaynakları",
+    settings_jamendo_client_id: "Jamendo istemci kimliği",
+    settings_jamendo_client_id_hint: "Jamendo'yu devre dışı bırakmak için boş bırakın. İstemci kimliği size aittir ve yalnızca bu tarayıcıda saklanır.",
+    music_source_unavailable: "Etkinleştirilmiş çevrimiçi müzik kaynağı yok.",
+    music_source_jamendo_missing_key: "Jamendo etkinleştirildi ancak Kaynak Kontrolünde istemci kimliği ayarlanmadı.",
+    music_license: "Lisans: {n}"
 });

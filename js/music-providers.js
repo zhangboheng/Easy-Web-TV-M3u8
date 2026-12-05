@@ -1,0 +1,341 @@
+/**
+ * Normalized online music providers for Music and Musicplay.
+ * Load after js/proxy-config.js, js/source-config.js and js/apiproxy.js.
+ */
+window.MusicProviders = (function () {
+    'use strict';
+
+    var IDS = ['netease', 'jamendo', 'audius'];
+    var AUDIUS_BASE = 'https://discoveryprovider.audius.co/v1';
+    var JAMENDO_BASE = 'https://api.jamendo.com/v3.0';
+    var PAGE_SIZE = 50;
+
+    function qs(params) {
+        return Object.keys(params || {}).map(function (key) {
+            return encodeURIComponent(key) + '=' + encodeURIComponent(params[key]);
+        }).join('&');
+    }
+
+    function activeIds() {
+        var builtins = (typeof SourceConfig === 'undefined')
+            ? [{ id: 'netease' }]
+            : SourceConfig.getBuiltins('music');
+        var all = builtins.map(function (item) { return item.id; })
+            .filter(function (id) { return IDS.indexOf(id) !== -1; });
+        var saved = window.localStorage.getItem('music');
+        if (saved === null) return all;
+        var enabled = saved.split(',');
+        var selected = all.filter(function (id) { return enabled.indexOf(id) !== -1; });
+        // Old profiles may still store removed ids such as wymusic. Treat an
+        // entirely unknown selection as "no saved preference" instead of
+        // silently disabling every online provider.
+        return selected.length ? selected : all;
+    }
+
+    function jamendoClientId() {
+        try {
+            return String(window.localStorage.getItem('jamendo-client-id') || '').trim();
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function jamendoConfigured() {
+        return jamendoClientId().length > 0;
+    }
+
+    function unavailableReason() {
+        var ids = activeIds();
+        if (ids.length === 1 && ids[0] === 'jamendo' && !jamendoConfigured()) {
+            return 'jamendo-missing-key';
+        }
+        return 'no-provider';
+    }
+
+    function audiusApi(path, params) {
+        var query = Object.assign({}, params || {}, { app_name: 'easy-web-tv' });
+        return fetchJSONWithProxy(AUDIUS_BASE + path + '?' + qs(query));
+    }
+
+    function jamendoApi(method, params) {
+        var clientId = jamendoClientId();
+        if (!clientId) return Promise.reject(new Error('Jamendo client ID is not configured'));
+        var query = Object.assign({}, params || {}, { client_id: clientId, format: 'json' });
+        return fetchJSONWithProxy(JAMENDO_BASE + '/' + method + '/?' + qs(query)).then(function (data) {
+            var headers = (data && data.headers) || {};
+            if (headers.status !== 'success') {
+                throw new Error(headers.error_message || 'Jamendo API error');
+            }
+            return (data && data.results) || [];
+        });
+    }
+
+    function normalizeNeteaseArtist(item) {
+        return {
+            id: String(item.id),
+            name: item.name || '',
+            image: item.picUrl || item.img1v1Url || '../images/noimage.jpeg',
+            provider: 'netease'
+        };
+    }
+
+    function normalizeNeteaseTrack(item) {
+        var artists = (item.artists || item.ar || []).map(function (a) { return a.name; }).join(', ');
+        var cover = (item.al && item.al.picUrl) || (item.album && item.album.picUrl) || '../images/noimage.jpeg';
+        return {
+            id: String(item.id),
+            name: item.name || '',
+            artistName: artists,
+            cover: cover,
+            provider: 'netease',
+            playableUrl: ''
+        };
+    }
+
+    function normalizeAudiusArtist(user) {
+        var image = '../images/noimage.jpeg';
+        if (user.profile_picture && user.profile_picture['150x150']) image = user.profile_picture['150x150'];
+        else if (user.cover_photo && user.cover_photo['640x']) image = user.cover_photo['640x'];
+        return {
+            id: String(user.id),
+            name: user.name || user.handle || 'Unknown artist',
+            image: image,
+            provider: 'audius'
+        };
+    }
+
+    function audiusStreamUrls(item) {
+        var urls = [];
+        var stream = (item && item.stream) || {};
+        if (stream.url) urls.push(stream.url);
+        (stream.mirrors || []).forEach(function (mirror) {
+            var url = typeof mirror === 'string' ? mirror : (mirror && mirror.url);
+            if (url && urls.indexOf(url) === -1) urls.push(url);
+        });
+        return urls;
+    }
+
+    function normalizeAudiusTrack(item) {
+        var artwork = item.artwork || {};
+        var streamUrl = (item.stream && item.stream.url) || '';
+        if (!streamUrl && item.id) {
+            streamUrl = AUDIUS_BASE + '/tracks/' + encodeURIComponent(item.id) +
+                '/stream?app_name=easy-web-tv';
+        }
+        return {
+            id: String(item.id),
+            name: item.title || '',
+            artistName: (item.user && (item.user.name || item.user.handle)) || '',
+            cover: artwork['480x480'] || artwork['150x150'] || '../images/noimage.jpeg',
+            provider: 'audius',
+            playableUrl: streamUrl,
+            streamUrls: audiusStreamUrls(item)
+        };
+    }
+
+    function normalizeJamendoArtist(item) {
+        return {
+            id: String(item.id),
+            name: item.name || '',
+            image: item.image || '../images/noimage.jpeg',
+            provider: 'jamendo'
+        };
+    }
+
+    function jamendoLicense(item) {
+        var licenses = ((item && item.licenses) || []);
+        if (Array.isArray(licenses)) {
+            return licenses.map(function (license) {
+                return license.license_name || license.name || license.license || '';
+            }).filter(Boolean).join(', ');
+        }
+        // Real Jamendo /tracks responses use an object of boolean flags here
+        // (ccnc, ccnd, ccsa, ...). Treating it as an array threw and killed
+        // the whole Jamendo track list.
+        var labels = {
+            ccnc: 'CC BY-NC', ccnd: 'CC BY-ND', ccsa: 'CC BY-SA',
+            prolicensing: 'Jamendo Pro', probackground: 'Pro background'
+        };
+        return Object.keys(licenses).filter(function (key) {
+            return licenses[key] === true || licenses[key] === 'true' || licenses[key] === 1;
+        }).map(function (key) { return labels[key] || key; }).join(', ');
+    }
+
+    function normalizeJamendoTrack(item) {
+        return {
+            id: String(item.id),
+            name: item.name || '',
+            artistName: item.artist_name || '',
+            cover: item.image || '../images/noimage.jpeg',
+            provider: 'jamendo',
+            playableUrl: item.audio || '',
+            license: jamendoLicense(item)
+        };
+    }
+
+    function firstWorkingUrl(urls) {
+        var list = (urls || []).filter(Boolean);
+        if (!list.length) return Promise.resolve('');
+        if (typeof fetch === 'undefined') return Promise.resolve(list[0]);
+        var index = 0;
+        function next() {
+            if (index >= list.length) return Promise.resolve(list[0]);
+            var url = list[index++];
+            return fetch(url, { method: 'GET', headers: { Range: 'bytes=0-0' } }).then(function (response) {
+                return (response.ok || response.status === 206) ? url : next();
+            }).catch(next);
+        }
+        return next();
+    }
+
+    var providers = {
+        netease: {
+            listArtists: function (opts) {
+                var filter = opts.filter || {};
+                var params = [];
+                if (filter.type === 'area') {
+                    params.push('area=' + encodeURIComponent(filter.value));
+                    params.push('type=-1');
+                } else if (filter.type === 'type') {
+                    params.push('type=' + encodeURIComponent(filter.value));
+                    params.push('area=-1');
+                } else {
+                    params.push('type=-1');
+                    params.push('area=-1');
+                }
+                params.push('limit=' + PAGE_SIZE);
+                params.push('offset=' + (PAGE_SIZE * ((opts.page || 1) - 1)));
+                return fetchMusicJSON('/artist/list?' + params.join('&')).then(function (data) {
+                    return ((data && data.artists) || []).map(normalizeNeteaseArtist);
+                });
+            },
+            searchTracks: function (opts) {
+                return fetchMusicJSON('/search?keywords=' + encodeURIComponent(opts.query || '') +
+                    '&limit=' + PAGE_SIZE).then(function (data) {
+                    var songs = (data && data.result && data.result.songs) ||
+                        (data && data.data && data.data.songs) || (data && data.songs) || [];
+                    return songs.map(normalizeNeteaseTrack);
+                });
+            },
+            listTracks: function (opts) {
+                return fetchMusicJSON('/artist/songs?id=' + encodeURIComponent(opts.artistId) +
+                    '&limit=' + PAGE_SIZE +
+                    '&offset=' + (PAGE_SIZE * ((opts.page || 1) - 1))).then(function (data) {
+                    return (((data && data.songs) || [])).map(normalizeNeteaseTrack);
+                });
+            },
+            resolvePlayableUrl: function (track) {
+                return fetchMusicJSON('/song/url?id=' + encodeURIComponent(track.id)).then(function (data) {
+                    return (data && data.data && data.data[0] && data.data[0].url) || '';
+                });
+            }
+        },
+
+        jamendo: {
+            listArtists: function (opts) {
+                return jamendoApi('artists', {
+                    hasimage: 'true',
+                    order: 'popularity_month_desc',
+                    limit: PAGE_SIZE,
+                    offset: PAGE_SIZE * ((opts.page || 1) - 1)
+                }).then(function (list) { return list.map(normalizeJamendoArtist); });
+            },
+            searchTracks: function (opts) {
+                return jamendoApi('tracks', {
+                    search: opts.query || '',
+                    include: 'licenses',
+                    order: 'relevance',
+                    limit: PAGE_SIZE
+                }).then(function (list) { return list.map(normalizeJamendoTrack); });
+            },
+            listTracks: function (opts) {
+                return jamendoApi('tracks', {
+                    artist_id: opts.artistId,
+                    include: 'licenses',
+                    order: 'popularity_month_desc',
+                    limit: PAGE_SIZE,
+                    offset: PAGE_SIZE * ((opts.page || 1) - 1)
+                }).then(function (list) { return list.map(normalizeJamendoTrack); });
+            },
+            resolvePlayableUrl: function (track) {
+                return Promise.resolve(track.playableUrl || '');
+            }
+        },
+
+
+        audius: {
+            listArtists: function (opts) {
+                return audiusApi('/tracks/trending', {
+                    time: 'week',
+                    limit: PAGE_SIZE,
+                    offset: PAGE_SIZE * ((opts.page || 1) - 1)
+                }).then(function (data) {
+                    var byId = {};
+                    ((data && data.data) || []).forEach(function (track) {
+                        var user = track && track.user;
+                        if (!user || !user.id || byId[user.id]) return;
+                        byId[user.id] = normalizeAudiusArtist(user);
+                    });
+                    return Object.keys(byId).map(function (id) { return byId[id]; });
+                });
+            },
+            searchTracks: function (opts) {
+                return audiusApi('/tracks/search', {
+                    query: opts.query || '',
+                    limit: PAGE_SIZE
+                }).then(function (data) {
+                    return ((data && data.data) || []).map(normalizeAudiusTrack);
+                });
+            },
+            listTracks: function (opts) {
+                return audiusApi('/users/' + encodeURIComponent(opts.artistId) + '/tracks', {
+                    limit: PAGE_SIZE,
+                    offset: PAGE_SIZE * ((opts.page || 1) - 1)
+                }).then(function (data) {
+                    return ((data && data.data) || []).map(normalizeAudiusTrack);
+                });
+            },
+            resolvePlayableUrl: function (track) {
+                var urls = track.streamUrls && track.streamUrls.length
+                    ? track.streamUrls
+                    : [track.playableUrl];
+                if (urls.filter(Boolean).length) return firstWorkingUrl(urls);
+                return Promise.resolve(AUDIUS_BASE + '/tracks/' + encodeURIComponent(track.id) +
+                    '/stream?app_name=easy-web-tv');
+            }
+        }
+    };
+
+    function first(ids, fn) {
+        var list = ids && ids.length ? ids : activeIds();
+        var index = 0;
+        function next() {
+            if (index >= list.length) return Promise.reject(new Error('No enabled music provider'));
+            var provider = providers[list[index++]];
+            if (!provider) return next();
+            return Promise.resolve().then(function () { return fn(provider); }).catch(next);
+        }
+        return next();
+    }
+
+    return {
+        IDS: IDS,
+        activeIds: activeIds,
+        jamendoConfigured: jamendoConfigured,
+        unavailableReason: unavailableReason,
+        listArtists: function (opts) {
+            return first(opts.provider ? [opts.provider] : null, function (p) { return p.listArtists(opts); });
+        },
+        searchTracks: function (opts) {
+            return first(opts.provider ? [opts.provider] : null, function (p) { return p.searchTracks(opts); });
+        },
+        listTracks: function (opts) {
+            return first(opts.provider ? [opts.provider] : null, function (p) { return p.listTracks(opts); });
+        },
+        resolvePlayableUrl: function (track) {
+            var provider = providers[track && track.provider];
+            if (!provider) return Promise.reject(new Error('Unknown music provider'));
+            return provider.resolvePlayableUrl(track);
+        }
+    };
+})();

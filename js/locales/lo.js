@@ -466,5 +466,11 @@ registerLocale("lo", {
     settings_podcast_country: "ພາກພື້ນຄົ້ນຫາ",
     settings_podcast_country_auto: "ອັດຕະໂນມັດ (ປະຕິບັດຕາມພາສາ app)",
     settings_podcast_limit: "ຜົນໄດ້ຮັບຕໍ່ການຄົ້ນຫາ",
-    music_discover_disabled: "ການຄົ້ນພົບພອດແຄສອອນລາຍຖືກປິດໄວ້ຢູ່ໃນການຄວບຄຸມແຫຼ່ງທີ່ມາ."
+    music_discover_disabled: "ການຄົ້ນພົບພອດແຄສອອນລາຍຖືກປິດໄວ້ຢູ່ໃນການຄວບຄຸມແຫຼ່ງທີ່ມາ.",
+    settings_music_options_title: "ແຫຼ່ງເພງອອນໄລນ໌",
+    settings_jamendo_client_id: "ID ລູກຄ້າ Jamendo",
+    settings_jamendo_client_id_hint: "ປ່ອຍໃຫ້ຫວ່າງເພື່ອປິດການໃຊ້ງານ Jamendo. ID ລູກຄ້າເປັນຂອງທ່ານ ແລະຖືກເກັບໄວ້ໃນບຼາວເຊີນີ້ເທົ່ານັ້ນ.",
+    music_source_unavailable: "ບໍ່ມີແຫຼ່ງເພງອອນໄລນ໌ທີ່ເປີດໃຫ້ໃຊ້ໄດ້.",
+    music_source_jamendo_missing_key: "Jamendo ຖືກເປີດໃຊ້ແຕ່ບໍ່ມີ ID ລູກຄ້າຖືກກໍານົດຢູ່ໃນການຄວບຄຸມແຫຼ່ງ.",
+    music_license: "ໃບອະນຸຍາດ: {n}"
 });

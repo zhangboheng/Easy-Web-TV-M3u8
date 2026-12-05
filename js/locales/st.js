@@ -466,5 +466,11 @@ registerLocale("st", {
     settings_podcast_country: "Batla sebaka",
     settings_podcast_country_auto: "Auto (latela puo ea sesebelisoa)",
     settings_podcast_limit: "Liphetho ho ea ka patlisiso",
-    music_discover_disabled: "Ho sibolloa ha podcast ho timiloe ho Source Control."
+    music_discover_disabled: "Ho sibolloa ha podcast ho timiloe ho Source Control.",
+    settings_music_options_title: "Mehloli ea 'mino ea inthaneteng",
+    settings_jamendo_client_id: "ID ea moreki oa Jamendo",
+    settings_jamendo_client_id_hint: "Tloha ho se na letho ho thibela Jamendo. ID ea moreki ke ea hau 'me e bolokoa feela ho sebatli sena.",
+    music_source_unavailable: "Ha ho mohloli oa 'mino o lumelletsoeng inthaneteng o fumanehang.",
+    music_source_jamendo_missing_key: "Jamendo e lumelletsoe empa ha ho ID ea moreki e behiloeng ho Taolo ea Mohloli.",
+    music_license: "Laesense: {n}"
 });

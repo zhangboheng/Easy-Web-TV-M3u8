@@ -466,5 +466,11 @@ registerLocale("cy", {
     settings_podcast_country: "Chwilio rhanbarth",
     settings_podcast_country_auto: "Auto (dilyn iaith ap)",
     settings_podcast_limit: "Canlyniadau fesul chwiliad",
-    music_discover_disabled: "Mae darganfod podlediadau ar-lein wedi'i ddiffodd yn Source Control."
+    music_discover_disabled: "Mae darganfod podlediadau ar-lein wedi'i ddiffodd yn Source Control.",
+    settings_music_options_title: "Ffynonellau cerddoriaeth ar-lein",
+    settings_jamendo_client_id: "ID cleient Jamendo",
+    settings_jamendo_client_id_hint: "Gadewch yn wag i analluogi Jamendo. Chi biau'r ID cleient ac fe'i cedwir yn y porwr hwn yn unig.",
+    music_source_unavailable: "Nid oes ffynhonnell gerddoriaeth ar-lein wedi'i galluogi ar gael.",
+    music_source_jamendo_missing_key: "Mae Jamendo wedi'i alluogi ond nid oes unrhyw ID cleient wedi'i osod yn Source Control.",
+    music_license: "Trwydded: {n}"
 });

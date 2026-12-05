@@ -466,5 +466,11 @@ registerLocale("is", {
     settings_podcast_country: "Leita svæði",
     settings_podcast_country_auto: "Sjálfvirkt (fylgstu með tungumáli forritsins)",
     settings_podcast_limit: "Niðurstöður fyrir hverja leit",
-    music_discover_disabled: "Slökkt er á netvarpsuppgötvun í Source Control."
+    music_discover_disabled: "Slökkt er á netvarpsuppgötvun í Source Control.",
+    settings_music_options_title: "Tónlistarheimildir á netinu",
+    settings_jamendo_client_id: "ID viðskiptavinar Jamendo",
+    settings_jamendo_client_id_hint: "Skildu eftir tómt til að slökkva á Jamendo. Auðkenni viðskiptavinarins er þitt og er aðeins geymt í þessum vafra.",
+    music_source_unavailable: "Enginn virkur tónlistargjafi er til staðar.",
+    music_source_jamendo_missing_key: "Jamendo er virkt en ekkert auðkenni viðskiptavinar er stillt í Source Control.",
+    music_license: "Leyfi: {n}"
 });

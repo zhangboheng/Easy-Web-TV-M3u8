@@ -468,5 +468,11 @@ registerLocale("ru", {
     settings_podcast_country: "Регион поиска",
     settings_podcast_country_auto: "Авто (следуйте языку приложения)",
     settings_podcast_limit: "Результаты по поиску",
-    music_discover_disabled: "Обнаружение онлайн-подкастов отключено в системе контроля версий."
+    music_discover_disabled: "Обнаружение онлайн-подкастов отключено в системе контроля версий.",
+    settings_music_options_title: "Источники музыки в Интернете",
+    settings_jamendo_client_id: "Идентификатор клиента Jamendo",
+    settings_jamendo_client_id_hint: "Оставьте пустым, чтобы отключить Jamendo. Идентификатор клиента принадлежит вам и хранится только в этом браузере.",
+    music_source_unavailable: "Нет доступных онлайн-источников музыки.",
+    music_source_jamendo_missing_key: "Jamendo включен, но в системе управления версиями не установлен идентификатор клиента.",
+    music_license: "Лицензия: {n}"
 });

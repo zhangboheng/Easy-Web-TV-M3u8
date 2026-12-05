@@ -147,6 +147,17 @@ function cssZ(selector) {
         '.error-toast z-index must be above ' + selector + ' so save/failure toasts are visible');
 });
 
+// Music providers are configured from the same Source Control tab list.
+const sourceConfigSrc = read('js/source-config.js');
+const musicBuiltinBlock = (sourceConfigSrc.match(/music:\s*\[([\s\S]*?)\]/) || ['', ''])[1];
+check(/id: 'netease'/.test(musicBuiltinBlock) && /id: 'jamendo'/.test(musicBuiltinBlock) &&
+      /id: 'audius'/.test(musicBuiltinBlock),
+    'Source Control music tab must list NetEase, Jamendo and Audius');
+check(/id="jamendo-client-id-input"/.test(js),
+    'Source Control must render the Jamendo client ID input');
+check(/getItem\('jamendo-client-id'/.test(js) && /setItem\('jamendo-client-id'/.test(js),
+    'Jamendo client ID must be saved and restored');
+
 if (failures.length) {
     failures.forEach((f) => console.log('FAIL: ' + f));
     process.exit(1);

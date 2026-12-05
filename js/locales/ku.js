@@ -466,5 +466,11 @@ registerLocale("ku", {
     settings_podcast_country: "Li herêmê lêgerîn",
     settings_podcast_country_auto: "Oto (zimanê sepanê bişopînin)",
     settings_podcast_limit: "Encamên her lêgerînê",
-    music_discover_disabled: "Vedîtina podcasta serhêl di Kontrola Çavkaniyê de tê girtin."
+    music_discover_disabled: "Vedîtina podcasta serhêl di Kontrola Çavkaniyê de tê girtin.",
+    settings_music_options_title: "Çavkaniyên muzîkê yên serhêl",
+    settings_jamendo_client_id: "Nasnameya muwekîlê Jamendo",
+    settings_jamendo_client_id_hint: "Ji bo neçalakkirina Jamendo vala bihêlin. Nasnameya xerîdar ya we ye û tenê di vê gerokê de tê hilanîn.",
+    music_source_unavailable: "Çavkaniyek muzîka serhêl a çalakkirî tune.",
+    music_source_jamendo_missing_key: "Jamendo çalak e lê di Kontrola Çavkaniyê de nasnameya xerîdar nayê danîn.",
+    music_license: "Lîsans: {n}"
 });

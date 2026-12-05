@@ -466,5 +466,11 @@ registerLocale("hi", {
     settings_podcast_country: "क्षेत्र खोजें",
     settings_podcast_country_auto: "ऑटो (ऐप भाषा का पालन करें)",
     settings_podcast_limit: "प्रति खोज परिणाम",
-    music_discover_disabled: "सोर्स कंट्रोल में ऑनलाइन पॉडकास्ट खोज बंद है।"
+    music_discover_disabled: "सोर्स कंट्रोल में ऑनलाइन पॉडकास्ट खोज बंद है।",
+    settings_music_options_title: "ऑनलाइन संगीत स्रोत",
+    settings_jamendo_client_id: "जेमेंडो क्लाइंट आईडी",
+    settings_jamendo_client_id_hint: "Jamendo को अक्षम करने के लिए खाली छोड़ें। क्लाइंट आईडी आपकी है और केवल इस ब्राउज़र में संग्रहीत है।",
+    music_source_unavailable: "कोई सक्षम ऑनलाइन संगीत स्रोत उपलब्ध नहीं है.",
+    music_source_jamendo_missing_key: "जेमेंडो सक्षम है लेकिन सोर्स कंट्रोल में कोई क्लाइंट आईडी सेट नहीं है।",
+    music_license: "लाइसेंस: {n}"
 });

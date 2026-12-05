@@ -466,5 +466,11 @@ registerLocale("ga", {
     settings_podcast_country: "Cuardaigh réigiún",
     settings_podcast_country_auto: "Uathoibríoch (lean teanga na haipe)",
     settings_podcast_limit: "Torthaí in aghaidh an chuardaigh",
-    music_discover_disabled: "Tá fionnachtain podchraoltaí ar líne múchta sa Rialú Foinse."
+    music_discover_disabled: "Tá fionnachtain podchraoltaí ar líne múchta sa Rialú Foinse.",
+    settings_music_options_title: "Foinsí ceoil ar líne",
+    settings_jamendo_client_id: "ID cliant Jamendo",
+    settings_jamendo_client_id_hint: "Fág folamh chun Jamendo a dhíchumasú. Is leatsa an t-aitheantas cliaint agus ní stóráiltear é ach sa bhrabhsálaí seo.",
+    music_source_unavailable: "Níl aon fhoinse ceoil cumasaithe ar líne ar fáil.",
+    music_source_jamendo_missing_key: "Tá Jamendo cumasaithe ach níl aon aitheantas cliaint socraithe sa Rialú Foinse.",
+    music_license: "Ceadúnas: {n}"
 });

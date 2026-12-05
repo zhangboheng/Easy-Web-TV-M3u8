@@ -466,5 +466,11 @@ registerLocale("su", {
     settings_podcast_country: "Teangan wewengkon",
     settings_podcast_country_auto: "Otomatis (tuturkeun basa aplikasi)",
     settings_podcast_limit: "Hasil per pilarian",
-    music_discover_disabled: "Penemuan podcast online dipareuman dina Source Control."
+    music_discover_disabled: "Penemuan podcast online dipareuman dina Source Control.",
+    settings_music_options_title: "Sumber musik online",
+    settings_jamendo_client_id: "ID klien Jamendo",
+    settings_jamendo_client_id_hint: "Ninggalkeun kosong pikeun nganonaktipkeun Jamendo. ID klien milik anjeun sarta disimpen ngan dina browser ieu.",
+    music_source_unavailable: "Taya sumber musik online diaktipkeun sadia.",
+    music_source_jamendo_missing_key: "Jamendo diaktipkeun tapi euweuh ID klien disetel dina Source Control.",
+    music_license: "Lisensi: {n}"
 });

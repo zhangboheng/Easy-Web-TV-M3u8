@@ -6,10 +6,20 @@
 var artists = [];
 var pageNum = 1;
 var currentFilter = { type: 'all', value: '-1' };
+// Empty means "follow Source Control order"; the dropdown pins one provider.
+var currentProvider = '';
 var searchQuery = '';
 var isLoading = false;
 var hasMore = true;
 var isSearchMode = false;
+
+function musicUnavailableText() {
+    if (typeof MusicProviders !== 'undefined' &&
+        MusicProviders.unavailableReason() === 'jamendo-missing-key') {
+        return ewtvT('music_source_jamendo_missing_key');
+    }
+    return ewtvT('music_source_unavailable');
+}
 
 // Player state
 var currentPlaylist = [];
@@ -52,6 +62,90 @@ function $$(selector) {
 
 // UI strings live in the shared dictionary; no module-local translations.
 function localT(key) { return ewtvT(key); }
+
+function musicProviderLabel(id) {
+    if (typeof SourceConfig !== 'undefined' && SourceConfig.getBuiltins) {
+        var builtins = SourceConfig.getBuiltins('music');
+        for (var i = 0; i < builtins.length; i++) {
+            if (builtins[i].id === id) return builtins[i].name || id;
+        }
+    }
+    return id;
+}
+
+// Theater-style source dropdown, always visible. It reflects the enabled
+// music providers in Source Control order; the sidebar follows the selection.
+function initMusicSourceSelect() {
+    var select = $('#musicSourceSelect');
+    if (!select || typeof MusicProviders === 'undefined') return;
+
+    var ids = MusicProviders.activeIds();
+    if (ids.indexOf(currentProvider) === -1) currentProvider = ids[0] || '';
+
+    select.innerHTML = '';
+    ids.forEach(function (id) {
+        var option = document.createElement('option');
+        option.value = id;
+        option.textContent = musicProviderLabel(id);
+        select.appendChild(option);
+    });
+    select.value = currentProvider;
+}
+
+function activeMusicTabId() {
+    var active = $('.tab-btn.active');
+    return active && active.dataset.tab ? active.dataset.tab : 'podcast';
+}
+
+// The dropdown lives in the shared header, so it must follow the active tab.
+function syncMusicSourceVisibility(tabId) {
+    var select = $('#musicSourceSelect');
+    if (select) select.style.display = tabId === 'music' ? 'block' : 'none';
+}
+
+function categoryItemHtml(type, value, label, icon, active) {
+    return '<div class="category-item' + (active ? ' active' : '') + '" data-type="' +
+        escapeHtml(type) + '" data-value="' + escapeHtml(value) + '">' +
+        '<i class="fas ' + escapeHtml(icon) + '"></i><span>' + escapeHtml(label) + '</span></div>';
+}
+
+// NetEase area/type filters are provider-specific. Jamendo and Audius only
+// support an "All Artists" view, so their sidebar is intentionally shorter.
+function renderCategoryList() {
+    var list = $('#categoryList');
+    if (!list) return;
+
+    var ids = typeof MusicProviders !== 'undefined' ? MusicProviders.activeIds() : [];
+    if (ids.indexOf(currentProvider) === -1) currentProvider = ids[0] || '';
+
+    var html = categoryItemHtml('all', '-1', 'All Artists', 'fa-globe',
+        currentFilter.type === 'all');
+
+    if (currentProvider === 'netease') {
+        html += categoryItemHtml('area', '7', 'Chinese', 'fa-flag',
+            currentFilter.type === 'area' && currentFilter.value === '7');
+        html += categoryItemHtml('area', '96', 'Western', 'fa-globe-americas',
+            currentFilter.type === 'area' && currentFilter.value === '96');
+        html += categoryItemHtml('area', '8', 'Japanese', 'fa-flag',
+            currentFilter.type === 'area' && currentFilter.value === '8');
+        html += categoryItemHtml('area', '16', 'Korean', 'fa-flag',
+            currentFilter.type === 'area' && currentFilter.value === '16');
+        html += categoryItemHtml('type', '1', 'Male Artists', 'fa-male',
+            currentFilter.type === 'type' && currentFilter.value === '1');
+        html += categoryItemHtml('type', '2', 'Female Artists', 'fa-female',
+            currentFilter.type === 'type' && currentFilter.value === '2');
+        html += categoryItemHtml('type', '3', 'Bands', 'fa-users',
+            currentFilter.type === 'type' && currentFilter.value === '3');
+    }
+
+    list.innerHTML = html;
+}
+
+function refreshMusicSources() {
+    initMusicSourceSelect();
+    renderCategoryList();
+    syncMusicSourceVisibility(activeMusicTabId());
+}
 
 // Placeholder subscriptions use a stable internal name. The visible label is
 // translated at render time, so switching language never leaves an old-language
@@ -113,9 +207,11 @@ document.addEventListener('DOMContentLoaded', function () {
     applyLocalI18n();
     syncPodcastDiscoveryAvailability();
     syncPodcastImportToggleLabel();
+    refreshMusicSources();
     window.addEventListener('ewtv-languagechange', function () {
         applyLocalI18n();
         syncPodcastImportToggleLabel();
+        refreshMusicSources();
         syncPodcastSearchScopeUI();
         syncPodcastDiscoveryAvailability();
         renderPodcastList();
@@ -162,6 +258,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 clearTimeout(discoveryDebounce);
                 discoverySeq++;
             }
+
+            // Refresh from Source Control in case settings changed on the home page.
+            syncMusicSourceVisibility(tabId);
+            if (tabId === 'music') refreshMusicSources();
 
             // Load music data on first switch if needed
             if (tabId === 'music' && artists.length === 0 && !isLoading) {
@@ -386,7 +486,21 @@ document.addEventListener('DOMContentLoaded', function () {
     $('#toggleSidebar').addEventListener('click', function () {
         toggleSidebar();
     });
-    
+
+    // Source dropdown (Theater-style): always visible, even for one source
+    var sourceSelect = $('#musicSourceSelect');
+    if (sourceSelect) {
+        sourceSelect.addEventListener('change', function () {
+            currentProvider = this.value;
+            currentFilter = { type: 'all', value: '-1' };
+            pageNum = 1;
+            hasMore = true;
+            artists = [];
+            renderCategoryList();
+            loadArtists();
+        });
+    }
+
     function toggleSidebar() {
         if (window.innerWidth <= 768) {
             $('#sidebar').classList.toggle('show-mobile');
@@ -408,7 +522,6 @@ document.addEventListener('DOMContentLoaded', function () {
             type: item.dataset.type,
             value: item.dataset.value
         };
-        
         // Reset pagination
         pageNum = 1;
         hasMore = true;
@@ -1396,7 +1509,7 @@ function playSong(index) {
     }
 
     // Get song URL and play
-    getSongUrl(song.id, function (url) {
+    getSongUrl(song, function (url) {
         if (url) {
             audioPlayer.src = url;
             audioPlayer.play();
@@ -1406,14 +1519,10 @@ function playSong(index) {
     });
 }
 
-function getSongUrl(songId, callback) {
-    var apiUrl = '/song/url?id=' + songId;
-    
-    fetchMusicJSON(apiUrl, function (data) {
-        console.log('Song URL response:', data);
-        var url = (data.data && data.data[0] && data.data[0].url) ? data.data[0].url : null;
-        callback(url);
-    }, function () {
+function getSongUrl(song, callback) {
+    MusicProviders.resolvePlayableUrl(song).then(function (url) {
+        callback(url || null);
+    }).catch(function () {
         callback(null);
     });
 }
@@ -1421,127 +1530,92 @@ function getSongUrl(songId, callback) {
 function loadArtists() {
     if (isLoading) return;
     isLoading = true;
-    
+
     showLoading();
-    
-    var apiUrl = buildApiUrl();
-    console.log('Loading artists, API URL:', apiUrl);
-    
-    fetchMusicJSON(apiUrl, function (data) {
-        console.log('Load artists response:', data);
+
+    MusicProviders.listArtists({
+        provider: currentProvider || undefined,
+        filter: currentFilter,
+        page: pageNum
+    }).then(function (list) {
         hideLoading();
         isLoading = false;
-        
-        if (data.artists && data.artists.length > 0) {
-            artists = data.artists;
+        if (list.length > 0) {
+            artists = list;
             renderArtists(artists);
         } else {
             showNoResults();
         }
-    }, function () {
+    }).catch(function () {
         hideLoading();
         isLoading = false;
-        showError('Failed to load artists');
+        showError(musicUnavailableText());
     });
 }
 
 function loadMoreArtists() {
     if (isLoading || !hasMore) return;
     isLoading = true;
-    
+
     $('#loadMore').style.display = '';
     pageNum++;
-    
-    var apiUrl = buildApiUrl();
-    console.log('Loading more artists, page:', pageNum, 'API URL:', apiUrl);
-    
-    fetchMusicJSON(apiUrl, function (data) {
-        console.log('Load more response:', data);
+
+    MusicProviders.listArtists({
+        provider: currentProvider || undefined,
+        filter: currentFilter,
+        page: pageNum
+    }).then(function (list) {
         $('#loadMore').style.display = 'none';
         isLoading = false;
-        
-        if (data.artists && data.artists.length > 0) {
-            // Filter out duplicates
-            var existingIds = artists.map(function(a) { return a.id; });
-            var newArtists = data.artists.filter(function(a) {
-                return existingIds.indexOf(a.id) === -1;
-            });
-            
-            if (newArtists.length > 0) {
-                artists = artists.concat(newArtists);
-                appendArtists(newArtists);
-            }
-            
-            // If we got less than expected, might be end of data
-            if (data.artists.length < 50) {
-                hasMore = false;
-            }
-        } else {
-            hasMore = false;
+        var existingIds = artists.map(function (a) { return a.provider + ':' + a.id; });
+        var fresh = list.filter(function (a) {
+            return existingIds.indexOf(a.provider + ':' + a.id) === -1;
+        });
+        if (fresh.length) {
+            artists = artists.concat(fresh);
+            appendArtists(fresh);
         }
-    }, function () {
+        if (list.length < 50) hasMore = false;
+    }).catch(function () {
         $('#loadMore').style.display = 'none';
         isLoading = false;
         pageNum--;
     });
 }
 
-function buildApiUrl() {
-    var baseUrl = '/artist/list';
-    var params = [];
-    
-    if (currentFilter.type === 'area') {
-        params.push('area=' + currentFilter.value);
-        params.push('type=-1');
-    } else if (currentFilter.type === 'type') {
-        params.push('type=' + currentFilter.value);
-        params.push('area=-1');
-    } else {
-        params.push('type=-1');
-        params.push('area=-1');
-    }
-    
-    params.push('limit=50');
-    params.push('offset=' + (50 * (pageNum - 1)));
-    
-    return baseUrl + '?' + params.join('&');
-}
-
 function renderArtists(artistList) {
     var html = '';
-    
+
     artistList.forEach(function (artist) {
-        var alias = artist.alias && artist.alias.length > 0 ? artist.alias[0] : '';
-        html += '<a href="../catalogues/musicplay.html?web=' + encodeURIComponent(artist.id) + '" class="artist-card">';
-        html += '  <img class="artist-image" src="' + (artist.picUrl || '../images/noimage.jpeg') + '" alt="' + artist.name + '" onerror="this.src=\'../images/noimage.jpeg\'">';
+        var href = '../catalogues/musicplay.html?web=' + encodeURIComponent(artist.id) +
+            '&provider=' + encodeURIComponent(artist.provider || '');
+        html += '<a href="' + href + '" class="artist-card">';
+        html += '  <img class="artist-image" src="' + escapeHtml(artist.image || '../images/noimage.jpeg') + '" alt="' + escapeHtml(artist.name) + '" onerror="this.src=\'../images/noimage.jpeg\'">';
         html += '  <div class="artist-info">';
-        html += '    <div class="artist-name">' + artist.name + '</div>';
-        if (alias) {
-            html += '    <div class="artist-alias">' + alias + '</div>';
-        }
+        html += '    <div class="artist-name">' + escapeHtml(artist.name || '') + '</div>';
+        html += '    <div class="artist-alias">' + escapeHtml(artist.provider || '') + '</div>';
         html += '  </div>';
         html += '</a>';
     });
-    
+
     $('#artistGrid').innerHTML = html;
 }
 
 function appendArtists(artistList) {
     var html = '';
-    
+
     artistList.forEach(function (artist) {
-        var alias = artist.alias && artist.alias.length > 0 ? artist.alias[0] : '';
-        html += '<a href="../catalogues/musicplay.html?web=' + encodeURIComponent(artist.id) + '" class="artist-card">';
-        html += '  <img class="artist-image" src="' + (artist.picUrl || '../images/noimage.jpeg') + '" alt="' + artist.name + '" onerror="this.src=\'../images/noimage.jpeg\'">';
+        var href = '../catalogues/musicplay.html?web=' + encodeURIComponent(artist.id) +
+            '&provider=' + encodeURIComponent(artist.provider || '');
+        html += '<a href="' + href + '" class="artist-card">';
+        html += '  <img class="artist-image" src="' + escapeHtml(artist.image || '../images/noimage.jpeg') + '" alt="' + escapeHtml(artist.name) + '" onerror="this.src=\'../images/noimage.jpeg\'">';
         html += '  <div class="artist-info">';
-        html += '    <div class="artist-name">' + artist.name + '</div>';
-        if (alias) {
-            html += '    <div class="artist-alias">' + alias + '</div>';
-        }
+        html += '    <div class="artist-name">' + escapeHtml(artist.name || '') + '</div>';
+        html += '    <div class="artist-alias">' + escapeHtml(artist.provider || '') + '</div>';
         html += '  </div>';
         html += '</a>';
     });
-    
+
     $('#artistGrid').insertAdjacentHTML('beforeend', html);
 }
 
@@ -1566,96 +1640,48 @@ function performSearch() {
 function searchSongs(query) {
     showLoading();
     isLoading = true;
-    
-    // Disable load more in search mode
+
     hasMore = false;
-    
-    var apiUrl = '/search?keywords=' + encodeURIComponent(query) + '&limit=50';
-    
-    console.log('Search API URL:', apiUrl);
-    
-    fetchMusicJSON(apiUrl, function (data) {
-        console.log('Search response:', data);
+
+    MusicProviders.searchTracks({ query: query, provider: currentProvider || undefined }).then(function (list) {
         hideLoading();
         isLoading = false;
-        
-        // Check multiple possible response structures
-        var songs = null;
-        if (data.result && data.result.songs) {
-            songs = data.result.songs;
-        } else if (data.data && data.data.songs) {
-            songs = data.data.songs;
-        } else if (data.songs) {
-            songs = data.songs;
-        }
-        
-        if (songs && songs.length > 0) {
-            // Store songs as playlist
-            currentPlaylist = songs.map(function (song) {
-                // Get artist names from artists array
-                var artistNames = '';
-                if (song.artists && song.artists.length > 0) {
-                    artistNames = song.artists.map(function(a) { return a.name; }).join(', ');
-                } else if (song.ar && song.ar.length > 0) {
-                    artistNames = song.ar.map(function(a) { return a.name; }).join(', ');
-                }
-                
-                return {
-                    id: song.id,
-                    name: song.name,
-                    artistName: artistNames,
-                    cover: song.al && song.al.picUrl ? song.al.picUrl : '../images/noimage.jpeg'
-                };
-            });
-            renderSearchResults(songs);
-            
-            // Show message that search results are limited
-            if (songs.length === 50) {
-                $('#artistGrid').insertAdjacentHTML('beforeend', '<div class="search-info" style="grid-column: 1 / -1; text-align: center; padding: 20px; color: rgba(255,255,255,0.5); font-size: 12px;"><i class="fas fa-info-circle"></i> Showing top 50 results. Use more specific keywords for better results.</div>');
-            }
-        } else {
+        if (!list.length) {
             showNoResults();
+            return;
         }
-    }, function () {
+        currentPlaylist = list;
+        renderSearchResults(list);
+        if (list.length === 50) {
+            $('#artistGrid').insertAdjacentHTML('beforeend',
+                '<div class="search-info" style="grid-column: 1 / -1; text-align: center; padding: 20px; color: rgba(255,255,255,0.5); font-size: 12px;"><i class="fas fa-info-circle"></i> Showing top 50 results.</div>');
+        }
+    }).catch(function () {
         hideLoading();
         isLoading = false;
-        showError('Search failed');
+        showError(musicUnavailableText());
     });
 }
 
 function renderSearchResults(songs) {
     var html = '';
-    
+
     songs.forEach(function (song, index) {
-        var songName = song.name || '';
-        // Get artist names from artists array
-        var artistNames = '';
-        if (song.artists && song.artists.length > 0) {
-            artistNames = song.artists.map(function(a) { return a.name; }).join(', ');
-        } else if (song.ar && song.ar.length > 0) {
-            artistNames = song.ar.map(function(a) { return a.name; }).join(', ');
-        }
-        var albumPic = song.al && song.al.picUrl ? song.al.picUrl : '../images/noimage.jpeg';
-        
         html += '<div class="artist-card song-card" data-index="' + index + '">';
-        html += '  <img class="artist-image" src="' + albumPic + '" alt="' + songName + '" onerror="this.src=\'../images/noimage.jpeg\'">';
+        html += '  <img class="artist-image" src="' + escapeHtml(song.cover || '../images/noimage.jpeg') + '" alt="' + escapeHtml(song.name) + '" onerror="this.src=\'../images/noimage.jpeg\'">';
         html += '  <div class="play-overlay"><i class="fas fa-play-circle"></i></div>';
         html += '  <div class="artist-info">';
-        html += '    <div class="artist-name">' + songName + '</div>';
-        if (artistNames) {
-            html += '    <div class="artist-alias">' + artistNames + '</div>';
-        }
+        html += '    <div class="artist-name">' + escapeHtml(song.name || '') + '</div>';
+        html += '    <div class="artist-alias">' + escapeHtml(song.artistName || song.provider || '') + '</div>';
         html += '  </div>';
         html += '</div>';
     });
-    
+
     $('#artistGrid').innerHTML = html;
-    
-    // Add click handler for song cards
-    $$('.song-card').forEach(function(card) {
+
+    $$('.song-card').forEach(function (card) {
         card.addEventListener('click', function () {
-            var index = parseInt(this.dataset.index);
-            playSong(index);
+            playSong(parseInt(this.dataset.index, 10));
         });
     });
 }

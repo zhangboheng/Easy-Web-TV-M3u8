@@ -466,5 +466,11 @@ registerLocale("lv", {
     settings_podcast_country: "Meklēt reģionā",
     settings_podcast_country_auto: "Automātiski (sekojiet lietotnes valodai)",
     settings_podcast_limit: "Rezultāti vienā meklēšanā",
-    music_discover_disabled: "Tiešsaistes aplādes atklāšana ir izslēgta avota kontrolē."
+    music_discover_disabled: "Tiešsaistes aplādes atklāšana ir izslēgta avota kontrolē.",
+    settings_music_options_title: "Tiešsaistes mūzikas avoti",
+    settings_jamendo_client_id: "Jamendo klienta ID",
+    settings_jamendo_client_id_hint: "Atstājiet tukšu, lai atspējotu Jamendo. Klienta ID pieder jums un tiek saglabāts tikai šajā pārlūkprogrammā.",
+    music_source_unavailable: "Nav pieejams neviens iespējots tiešsaistes mūzikas avots.",
+    music_source_jamendo_missing_key: "Jamendo ir iespējots, bet avota kontrolē nav iestatīts klienta ID.",
+    music_license: "Licence: {n}"
 });

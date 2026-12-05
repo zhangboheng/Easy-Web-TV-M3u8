@@ -466,5 +466,11 @@ registerLocale("th", {
     settings_podcast_country: "ค้นหาภูมิภาค",
     settings_podcast_country_auto: "อัตโนมัติ (ตามภาษาของแอป)",
     settings_podcast_limit: "ผลลัพธ์ต่อการค้นหา",
-    music_discover_disabled: "การค้นพบพอดแคสต์ออนไลน์ถูกปิดในการควบคุมแหล่งที่มา"
+    music_discover_disabled: "การค้นพบพอดแคสต์ออนไลน์ถูกปิดในการควบคุมแหล่งที่มา",
+    settings_music_options_title: "แหล่งเพลงออนไลน์",
+    settings_jamendo_client_id: "รหัสไคลเอ็นต์ Jamendo",
+    settings_jamendo_client_id_hint: "เว้นว่างไว้เพื่อปิดใช้ Jamendo รหัสไคลเอ็นต์เป็นของคุณและถูกจัดเก็บไว้ในเบราว์เซอร์นี้เท่านั้น",
+    music_source_unavailable: "ไม่มีแหล่งเพลงออนไลน์ที่เปิดใช้งาน",
+    music_source_jamendo_missing_key: "เปิดใช้ Jamendo อยู่ แต่ไม่มีการตั้งค่ารหัสไคลเอ็นต์ใน Source Control",
+    music_license: "ใบอนุญาต: {n}"
 });

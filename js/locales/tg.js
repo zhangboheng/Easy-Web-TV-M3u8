@@ -466,5 +466,11 @@ registerLocale("tg", {
     settings_podcast_country: "Ҷустуҷӯи минтақа",
     settings_podcast_country_auto: "Авто (пайравӣ забони барнома)",
     settings_podcast_limit: "Натиҷаҳо барои ҷустуҷӯ",
-    music_discover_disabled: "Кашфи подкаст онлайн дар Идоракунии манбаъ хомӯш карда шудааст."
+    music_discover_disabled: "Кашфи подкаст онлайн дар Идоракунии манбаъ хомӯш карда шудааст.",
+    settings_music_options_title: "Сарчашмаҳои мусиқии онлайн",
+    settings_jamendo_client_id: "ID муштарии Jamendo",
+    settings_jamendo_client_id_hint: "Барои хомӯш кардани Jamendo холӣ гузоред. ID-и муштарӣ аз они шумост ва танҳо дар ин браузер нигоҳ дошта мешавад.",
+    music_source_unavailable: "Ягон манбаи мусиқии онлайн дастрас нест.",
+    music_source_jamendo_missing_key: "Jamendo фаъол аст, аммо ягон ID муштарӣ дар Идоракунии манбаъ муқаррар карда нашудааст.",
+    music_license: "Иҷозатнома: {n}"
 });

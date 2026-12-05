@@ -45,7 +45,9 @@ const BUILTIN_SOURCES = {
         { id: 'xkcd', name: 'xkcd Comics', url: 'https://xkcd.com' }
     ],
     music: [
-        { id: 'netease', name: 'NetEase Cloud Music', url: 'http://iwenwiki.com:3000' }
+        { id: 'netease', name: 'NetEase Cloud Music', url: 'http://iwenwiki.com:3000' },
+        { id: 'jamendo', name: 'Jamendo (client ID required)', url: 'https://api.jamendo.com/v3.0' },
+        { id: 'audius', name: 'Audius', url: 'https://discoveryprovider.audius.co/v1' }
     ],
     podcast: [
         { id: 'apple', name: 'Apple Podcasts Search', lang: 'en', url: 'https://itunes.apple.com/search' }

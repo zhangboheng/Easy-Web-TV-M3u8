@@ -468,5 +468,11 @@ registerLocale("ko", {
     settings_podcast_country: "검색 지역",
     settings_podcast_country_auto: "자동(앱 언어 따르기)",
     settings_podcast_limit: "검색당 결과",
-    music_discover_disabled: "소스 제어에서 온라인 팟캐스트 검색이 꺼져 있습니다."
+    music_discover_disabled: "소스 제어에서 온라인 팟캐스트 검색이 꺼져 있습니다.",
+    settings_music_options_title: "온라인 음원",
+    settings_jamendo_client_id: "Jamendo 클라이언트 ID",
+    settings_jamendo_client_id_hint: "Jamendo를 비활성화하려면 비워 두세요. 클라이언트 ID는 귀하의 것이며 이 브라우저에만 저장됩니다.",
+    music_source_unavailable: "활성화된 온라인 음원이 없습니다.",
+    music_source_jamendo_missing_key: "Jamendo가 활성화되어 있지만 소스 제어에 클라이언트 ID가 설정되어 있지 않습니다.",
+    music_license: "라이센스: {n}"
 });

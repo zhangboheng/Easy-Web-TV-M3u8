@@ -466,5 +466,11 @@ registerLocale("nl", {
     settings_podcast_country: "Zoek regio",
     settings_podcast_country_auto: "Automatisch (app-taal volgen)",
     settings_podcast_limit: "Resultaten per zoekopdracht",
-    music_discover_disabled: "Online podcastdetectie is uitgeschakeld in Bronbeheer."
+    music_discover_disabled: "Online podcastdetectie is uitgeschakeld in Bronbeheer.",
+    settings_music_options_title: "Online muziekbronnen",
+    settings_jamendo_client_id: "Jamendo-client-ID",
+    settings_jamendo_client_id_hint: "Laat leeg om Jamendo uit te schakelen. De client-ID is van u en wordt alleen in deze browser opgeslagen.",
+    music_source_unavailable: "Er is geen ingeschakelde online muziekbron beschikbaar.",
+    music_source_jamendo_missing_key: "Jamendo is ingeschakeld, maar er is geen client-ID ingesteld in Bronbeheer.",
+    music_license: "Licentie: {n}"
 });

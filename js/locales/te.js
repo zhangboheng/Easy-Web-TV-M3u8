@@ -466,5 +466,11 @@ registerLocale("te", {
     settings_podcast_country: "శోధన ప్రాంతం",
     settings_podcast_country_auto: "స్వీయ (యాప్ భాషను అనుసరించండి)",
     settings_podcast_limit: "ఒక్కో శోధనకు ఫలితాలు",
-    music_discover_disabled: "ఆన్‌లైన్ పాడ్‌క్యాస్ట్ డిస్కవరీ సోర్స్ కంట్రోల్‌లో ఆఫ్ చేయబడింది."
+    music_discover_disabled: "ఆన్‌లైన్ పాడ్‌క్యాస్ట్ డిస్కవరీ సోర్స్ కంట్రోల్‌లో ఆఫ్ చేయబడింది.",
+    settings_music_options_title: "ఆన్‌లైన్ సంగీత మూలాలు",
+    settings_jamendo_client_id: "జమెండో క్లయింట్ ID",
+    settings_jamendo_client_id_hint: "జమెండోను నిలిపివేయడానికి ఖాళీగా వదిలివేయండి. క్లయింట్ ID మీదే మరియు ఈ బ్రౌజర్‌లో మాత్రమే నిల్వ చేయబడుతుంది.",
+    music_source_unavailable: "ప్రారంభించబడిన ఆన్‌లైన్ సంగీత మూలం అందుబాటులో లేదు.",
+    music_source_jamendo_missing_key: "జమెండో ప్రారంభించబడింది కానీ సోర్స్ కంట్రోల్‌లో క్లయింట్ ID సెట్ చేయబడలేదు.",
+    music_license: "లైసెన్స్: {n}"
 });

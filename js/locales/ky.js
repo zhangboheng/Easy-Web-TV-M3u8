@@ -466,5 +466,11 @@ registerLocale("ky", {
     settings_podcast_country: "Регионду издөө",
     settings_podcast_country_auto: "Авто (колдонмонун тилин ээрчүү)",
     settings_podcast_limit: "Издөө боюнча жыйынтыктар",
-    music_discover_disabled: "Подкастты онлайн табуу Булакты башкарууда өчүрүлгөн."
+    music_discover_disabled: "Подкастты онлайн табуу Булакты башкарууда өчүрүлгөн.",
+    settings_music_options_title: "Онлайн музыка булактары",
+    settings_jamendo_client_id: "Jamendo кардар ID",
+    settings_jamendo_client_id_hint: "Жамендону өчүрүү үчүн бош калтырыңыз. Кардар ID сиздики жана бул браузерде гана сакталат.",
+    music_source_unavailable: "Эч кандай иштетилген онлайн музыка булагы жеткиликтүү эмес.",
+    music_source_jamendo_missing_key: "Jamendo иштетилген, бирок Source Control'до кардар идентификатору коюлган эмес.",
+    music_license: "Лицензия: {n}"
 });

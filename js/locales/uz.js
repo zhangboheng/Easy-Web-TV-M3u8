@@ -466,5 +466,11 @@ registerLocale("uz", {
     settings_podcast_country: "Mintaqani qidirish",
     settings_podcast_country_auto: "Avtomatik (ilova tilini kuzatish)",
     settings_podcast_limit: "Har bir qidiruv natijalari",
-    music_discover_disabled: "Onlayn podkastni topish Manba boshqaruvida oʻchirilgan."
+    music_discover_disabled: "Onlayn podkastni topish Manba boshqaruvida oʻchirilgan.",
+    settings_music_options_title: "Onlayn musiqa manbalari",
+    settings_jamendo_client_id: "Jamendo mijoz identifikatori",
+    settings_jamendo_client_id_hint: "Jamendo-ni o'chirish uchun bo'sh qoldiring. Mijoz identifikatori sizniki va faqat shu brauzerda saqlanadi.",
+    music_source_unavailable: "Yoqilgan onlayn musiqa manbasi mavjud emas.",
+    music_source_jamendo_missing_key: "Jamendo yoqilgan, lekin Source Controlda mijoz identifikatori oʻrnatilmagan.",
+    music_license: "Litsenziya: {n}"
 });

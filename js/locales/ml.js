@@ -466,5 +466,11 @@ registerLocale("ml", {
     settings_podcast_country: "തിരയൽ മേഖല",
     settings_podcast_country_auto: "സ്വയമേവ (ആപ്പ് ഭാഷ പിന്തുടരുക)",
     settings_podcast_limit: "ഓരോ തിരയലിനും ഫലങ്ങൾ",
-    music_discover_disabled: "ഉറവിട നിയന്ത്രണത്തിൽ ഓൺലൈൻ പോഡ്‌കാസ്റ്റ് കണ്ടെത്തൽ ഓഫാക്കിയിരിക്കുന്നു."
+    music_discover_disabled: "ഉറവിട നിയന്ത്രണത്തിൽ ഓൺലൈൻ പോഡ്‌കാസ്റ്റ് കണ്ടെത്തൽ ഓഫാക്കിയിരിക്കുന്നു.",
+    settings_music_options_title: "ഓൺലൈൻ സംഗീത ഉറവിടങ്ങൾ",
+    settings_jamendo_client_id: "ജമെൻഡോ ക്ലയൻ്റ് ഐഡി",
+    settings_jamendo_client_id_hint: "ജമെൻഡോ പ്രവർത്തനരഹിതമാക്കാൻ ശൂന്യമായി വിടുക. ക്ലയൻ്റ് ഐഡി നിങ്ങളുടേതാണ്, അത് ഈ ബ്രൗസറിൽ മാത്രം സംഭരിച്ചിരിക്കുന്നു.",
+    music_source_unavailable: "പ്രവർത്തനക്ഷമമാക്കിയ ഓൺലൈൻ സംഗീത ഉറവിടം ലഭ്യമല്ല.",
+    music_source_jamendo_missing_key: "Jamendo പ്രവർത്തനക്ഷമമാക്കിയെങ്കിലും ഉറവിട നിയന്ത്രണത്തിൽ ഒരു ക്ലയൻ്റ് ഐഡിയും സജ്ജീകരിച്ചിട്ടില്ല.",
+    music_license: "ലൈസൻസ്: {n}"
 });

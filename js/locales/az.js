@@ -466,5 +466,11 @@ registerLocale("az", {
     settings_podcast_country: "Axtarış bölgəsi",
     settings_podcast_country_auto: "Avtomatik (tətbiq dilini izləyin)",
     settings_podcast_limit: "Axtarış üzrə nəticələr",
-    music_discover_disabled: "Onlayn podkast kəşfi Mənbəyə Nəzarətdə deaktiv edilib."
+    music_discover_disabled: "Onlayn podkast kəşfi Mənbəyə Nəzarətdə deaktiv edilib.",
+    settings_music_options_title: "Onlayn musiqi mənbələri",
+    settings_jamendo_client_id: "Jamendo müştəri ID",
+    settings_jamendo_client_id_hint: "Jamendo-nu deaktiv etmək üçün boş buraxın. Müştəri ID-si sizindir və yalnız bu brauzerdə saxlanılır.",
+    music_source_unavailable: "Aktivləşdirilmiş onlayn musiqi mənbəyi mövcud deyil.",
+    music_source_jamendo_missing_key: "Jamendo aktivdir, lakin Mənbəyə Nəzarətdə heç bir müştəri ID-si təyin edilməyib.",
+    music_license: "Lisenziya: {n}"
 });

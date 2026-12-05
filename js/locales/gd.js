@@ -466,5 +466,11 @@ registerLocale("gd", {
     settings_podcast_country: "Lorg sgìre",
     settings_podcast_country_auto: "Auto (lean cànan an aplacaid)",
     settings_podcast_limit: "Toraidhean gach rannsachaidh",
-    music_discover_disabled: "Tha lorg podcast air-loidhne air a chuir dheth ann an Source Control."
+    music_discover_disabled: "Tha lorg podcast air-loidhne air a chuir dheth ann an Source Control.",
+    settings_music_options_title: "Stòr music air-loidhne",
+    settings_jamendo_client_id: "ID cliant Jamendo",
+    settings_jamendo_client_id_hint: "Fàg falamh gus Jamendo a chur à comas. Is ann leatsa a tha ID an neach-dèiligidh agus tha e air a stòradh sa bhrobhsair seo a-mhàin.",
+    music_source_unavailable: "Chan eil stòr ciùil air-loidhne comasach ri fhaighinn.",
+    music_source_jamendo_missing_key: "Tha Jamendo air a chomasachadh ach chan eil ID teachdaiche air a shuidheachadh ann an Source Control.",
+    music_license: "Cead: {n}"
 });

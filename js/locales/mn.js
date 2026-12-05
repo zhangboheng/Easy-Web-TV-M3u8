@@ -466,5 +466,11 @@ registerLocale("mn", {
     settings_podcast_country: "Хайлтын бүс",
     settings_podcast_country_auto: "Автомат (програмын хэлийг дагах)",
     settings_podcast_limit: "Хайлтын үр дүн",
-    music_discover_disabled: "Онлайн подкаст илрүүлэлтийг Эх сурвалжийн хяналт дээр унтраасан."
+    music_discover_disabled: "Онлайн подкаст илрүүлэлтийг Эх сурвалжийн хяналт дээр унтраасан.",
+    settings_music_options_title: "Онлайн хөгжмийн эх сурвалжууд",
+    settings_jamendo_client_id: "Жамендо үйлчлүүлэгчийн ID",
+    settings_jamendo_client_id_hint: "Jamendo-г идэвхгүй болгохын тулд хоосон орхино уу. Үйлчлүүлэгчийн ID нь таных бөгөөд зөвхөн энэ хөтөч дээр хадгалагдана.",
+    music_source_unavailable: "Идэвхжүүлсэн онлайн хөгжмийн эх сурвалж байхгүй.",
+    music_source_jamendo_missing_key: "Jamendo идэвхжсэн боловч Source Control-д үйлчлүүлэгчийн ID-г тохируулаагүй байна.",
+    music_license: "Лиценз: {n}"
 });

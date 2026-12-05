@@ -466,5 +466,11 @@ registerLocale("sn", {
     settings_podcast_country: "Tsvaga nzvimbo",
     settings_podcast_country_auto: "Auto (tevera mutauro weapp)",
     settings_podcast_limit: "Mibairo patsvakiridzo",
-    music_discover_disabled: "Pamhepo podcast kuwanikwa kunodzimwa mu Source Control."
+    music_discover_disabled: "Pamhepo podcast kuwanikwa kunodzimwa mu Source Control.",
+    settings_music_options_title: "Online music sources",
+    settings_jamendo_client_id: "Jamendo mutengi ID",
+    settings_jamendo_client_id_hint: "Siya isina chinhu kudzima Jamendo. ID yemutengi ndeyako uye inochengetwa mubrowser ino chete.",
+    music_source_unavailable: "Hapana mimhanzi yepamhepo yakabatidzwa inowanikwa.",
+    music_source_jamendo_missing_key: "Jamendo inogoneswa asi hapana ID yemutengi yakaiswa muKudzora Kudzora.",
+    music_license: "Rezinesi: {n}"
 });

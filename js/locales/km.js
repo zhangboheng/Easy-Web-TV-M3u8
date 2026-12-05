@@ -466,5 +466,11 @@ registerLocale("km", {
     settings_podcast_country: "តំបន់ស្វែងរក",
     settings_podcast_country_auto: "ស្វ័យប្រវត្តិ (ធ្វើតាមភាសាកម្មវិធី)",
     settings_podcast_limit: "លទ្ធផលក្នុងមួយការស្វែងរក",
-    music_discover_disabled: "ការរកឃើញផតខាសតាមអ៊ីនធឺណិតត្រូវបានបិទនៅក្នុងការគ្រប់គ្រងប្រភព។"
+    music_discover_disabled: "ការរកឃើញផតខាសតាមអ៊ីនធឺណិតត្រូវបានបិទនៅក្នុងការគ្រប់គ្រងប្រភព។",
+    settings_music_options_title: "ប្រភពតន្ត្រីតាមអ៊ីនធឺណិត",
+    settings_jamendo_client_id: "លេខសម្គាល់អតិថិជន Jamendo",
+    settings_jamendo_client_id_hint: "ទុកទទេដើម្បីបិទ Jamendo ។ លេខសម្គាល់អតិថិជនគឺជារបស់អ្នក ហើយត្រូវបានរក្សាទុកតែនៅក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ។",
+    music_source_unavailable: "មិន​មាន​ប្រភព​តន្ត្រី​អនឡាញ​ដែល​បាន​បើក​នោះ​ទេ។",
+    music_source_jamendo_missing_key: "Jamendo ត្រូវបានបើក ប៉ុន្តែគ្មានលេខសម្គាល់អតិថិជនត្រូវបានកំណត់នៅក្នុងការគ្រប់គ្រងប្រភពទេ។",
+    music_license: "អាជ្ញាប័ណ្ណ៖ {n}"
 });

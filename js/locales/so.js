@@ -466,5 +466,11 @@ registerLocale("so", {
     settings_podcast_country: "Ka raadi gobolka",
     settings_podcast_country_auto: "Toos ah (raac luqadda abka)",
     settings_podcast_limit: "Natiijooyinka goob kasta",
-    music_discover_disabled: "Helitaanka podcast onlaynka ah waa la damiyay Xakamaynta Isha."
+    music_discover_disabled: "Helitaanka podcast onlaynka ah waa la damiyay Xakamaynta Isha.",
+    settings_music_options_title: "Ilaha muusiga onlaynka ah",
+    settings_jamendo_client_id: "Jamendo aqoonsiga macmiilka",
+    settings_jamendo_client_id_hint: "Ka tag faaruq si aad u joojiso Jamendo. Aqoonsiga macmiilka adigaa leh waxaana lagu kaydiyaa barowsarkan oo keliya.",
+    music_source_unavailable: "Ma jiro il muusig oo toos ah oo online ah oo la heli karo",
+    music_source_jamendo_missing_key: "Jamendo waa la dajiyay laakiin ma jiro aqoonsi macmiil oo lagu dejiyay Xakamaynta Isha.",
+    music_license: "Shatiga: {n}"
 });

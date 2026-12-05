@@ -6,14 +6,14 @@
 [![Forks](https://img.shields.io/github/forks/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/network/members)
 [![Stars](https://img.shields.io/github/stars/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/stargazers)
 [![License](https://img.shields.io/github/license/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-8.6.5-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
+[![Version](https://img.shields.io/badge/version-8.6.6-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
 
 An all-in-one web entertainment platform to watch TV, movies, series, anime, shows, listen to music and radio, read novels and manga, and play games - all in one place.
 
 ## 📋 Table of Contents
 
 - [Demo](#-demo)
-- [What's New](#-whats-new-v865)
+- [What's New](#-whats-new-v866)
 - [Features](#-features)
 - [Screenshots](#-screenshots)
 - [Tech Stack](#-tech-stack)
@@ -23,6 +23,12 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - [Sponsor](#-sponsor)
 - [Thanks](#-thanks)
 - [License](#-license)
+
+## ✨ What's New v8.6.6
+
+- Added Jamendo and Audius as selectable online music sources alongside NetEase, with Source Control ordering, failover and a Theater-style source picker.
+- Made favorites provider-aware and preserved Jamendo playback metadata and license display; fixed music listing, stream resolution, source switching and i18n placeholder issues.
+- Condensed newer changelog entries while keeping every release and version.
 
 ## ✨ What's New v8.6.5
 
@@ -54,6 +60,8 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 
 ### 🎵 Music & Radio
 - Search and listen to music
+- Online music sources are configurable under Settings → Source Control → 🎵 Music: NetEase Cloud Music (existing API), Jamendo (requires your own free `client_id`, stored only in this browser; leave empty to disable), and Audius (keyless). Drag the provider rows to set failover order
+- Jamendo tracks are Creative Commons licensed and show their license in the player; Audius content is artist-uploaded, so rights vary by track. Local music files, podcast discovery and RSS/OPML subscriptions are unaffected
 - Browse and play podcasts with cover art and titles
 - Podcast episode list with search and playback controls
 - Apple Podcasts discovery is configurable under Settings → Source Control → 🎧 Podcast: turn online discovery off, override the search region, or choose 10/25/50/100/200 results per search; local RSS and OPML subscriptions keep working when discovery is off

@@ -466,5 +466,11 @@ registerLocale("zu", {
     settings_podcast_country: "Sesha isifunda",
     settings_podcast_country_auto: "Okuzenzakalelayo (landela ulimi lohlelo lokusebenza)",
     settings_podcast_limit: "Imiphumela yosesho ngalunye",
-    music_discover_disabled: "Ukutholwa kwe-podcast ku-inthanethi kuvaliwe ku-Source Control."
+    music_discover_disabled: "Ukutholwa kwe-podcast ku-inthanethi kuvaliwe ku-Source Control.",
+    settings_music_options_title: "Imithombo yomculo eku-inthanethi",
+    settings_jamendo_client_id: "I-ID yeklayenti le-Jamendo",
+    settings_jamendo_client_id_hint: "Shiya ingenalutho ukuze ukhubaze i-Jamendo. I-ID yeklayenti ingeyakho futhi igcinwe kulesi siphequluli kuphela.",
+    music_source_unavailable: "Awukho umthombo womculo ovunyelwe ku-inthanethi otholakalayo.",
+    music_source_jamendo_missing_key: "I-Jamendo inikwe amandla kodwa ayikho i-ID yeklayenti esethwe ku-Source Control.",
+    music_license: "Ilayisensi: {n}"
 });

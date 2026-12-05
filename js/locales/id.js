@@ -466,5 +466,11 @@ registerLocale("id", {
     settings_podcast_country: "Wilayah pencarian",
     settings_podcast_country_auto: "Otomatis (ikuti bahasa aplikasi)",
     settings_podcast_limit: "Hasil per pencarian",
-    music_discover_disabled: "Penemuan podcast online dinonaktifkan di Kontrol Sumber."
+    music_discover_disabled: "Penemuan podcast online dinonaktifkan di Kontrol Sumber.",
+    settings_music_options_title: "Sumber musik online",
+    settings_jamendo_client_id: "ID klien Jamendo",
+    settings_jamendo_client_id_hint: "Biarkan kosong untuk menonaktifkan Jamendo. ID klien adalah milik Anda dan hanya disimpan di browser ini.",
+    music_source_unavailable: "Tidak ada sumber musik online aktif yang tersedia.",
+    music_source_jamendo_missing_key: "Jamendo diaktifkan tetapi tidak ada ID klien yang diatur di Kontrol Sumber.",
+    music_license: "Lisensi: {n}"
 });

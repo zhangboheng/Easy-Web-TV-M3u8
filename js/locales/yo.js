@@ -466,5 +466,11 @@ registerLocale("yo", {
     settings_podcast_country: "Wa agbegbe",
     settings_podcast_country_auto: "Aifọwọyi (tẹle ede app)",
     settings_podcast_limit: "Awọn abajade fun wiwa",
-    music_discover_disabled: "Awari adarọ ese ori ayelujara wa ni pipa ni Iṣakoso Orisun."
+    music_discover_disabled: "Awari adarọ ese ori ayelujara wa ni pipa ni Iṣakoso Orisun.",
+    settings_music_options_title: "Awọn orisun orin ori ayelujara",
+    settings_jamendo_client_id: "Jamendo onibara ID",
+    settings_jamendo_client_id_hint: "Fi sofo silẹ lati mu Jamendo kuro. ID onibara jẹ tirẹ ati pe o wa ni ipamọ nikan ni ẹrọ aṣawakiri yii.",
+    music_source_unavailable: "Ko si orisun orin ori ayelujara ti o ṣiṣẹ.",
+    music_source_jamendo_missing_key: "Jamendo ti ṣiṣẹ ṣugbọn ko si ID alabara ti o ṣeto ni Iṣakoso Orisun.",
+    music_license: "Iwe-aṣẹ: {n}"
 });

@@ -466,5 +466,11 @@ registerLocale("vi", {
     settings_podcast_country: "Tìm kiếm khu vực",
     settings_podcast_country_auto: "Tự động (theo ngôn ngữ ứng dụng)",
     settings_podcast_limit: "Kết quả trên mỗi tìm kiếm",
-    music_discover_disabled: "Tính năng phát hiện podcast trực tuyến bị tắt trong Kiểm soát nguồn."
+    music_discover_disabled: "Tính năng phát hiện podcast trực tuyến bị tắt trong Kiểm soát nguồn.",
+    settings_music_options_title: "Nguồn nhạc trực tuyến",
+    settings_jamendo_client_id: "ID khách hàng Jamendo",
+    settings_jamendo_client_id_hint: "Để trống để tắt Jamendo. ID khách hàng là của bạn và chỉ được lưu trữ trong trình duyệt này.",
+    music_source_unavailable: "Không có nguồn nhạc trực tuyến nào được kích hoạt.",
+    music_source_jamendo_missing_key: "Jamendo được bật nhưng không có ID khách hàng nào được đặt trong Kiểm soát nguồn.",
+    music_license: "Giấy phép: {n}"
 });

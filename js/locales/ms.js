@@ -466,5 +466,11 @@ registerLocale("ms", {
     settings_podcast_country: "Cari wilayah",
     settings_podcast_country_auto: "Auto (ikut bahasa apl)",
     settings_podcast_limit: "Hasil setiap carian",
-    music_discover_disabled: "Penemuan podcast dalam talian dimatikan dalam Kawalan Sumber."
+    music_discover_disabled: "Penemuan podcast dalam talian dimatikan dalam Kawalan Sumber.",
+    settings_music_options_title: "Sumber muzik dalam talian",
+    settings_jamendo_client_id: "ID pelanggan Jamendo",
+    settings_jamendo_client_id_hint: "Biarkan kosong untuk melumpuhkan Jamendo. ID pelanggan adalah milik anda dan hanya disimpan dalam penyemak imbas ini.",
+    music_source_unavailable: "Tiada sumber muzik dalam talian yang didayakan tersedia.",
+    music_source_jamendo_missing_key: "Jamendo didayakan tetapi tiada ID klien ditetapkan dalam Kawalan Sumber.",
+    music_license: "Lesen: {n}"
 });

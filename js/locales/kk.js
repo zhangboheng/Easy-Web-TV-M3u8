@@ -466,5 +466,11 @@ registerLocale("kk", {
     settings_podcast_country: "Аймақты іздеу",
     settings_podcast_country_auto: "Автоматты (қолданба тілін орындау)",
     settings_podcast_limit: "Әр іздеу нәтижелері",
-    music_discover_disabled: "Онлайн подкастты табу Source Control қолданбасында өшірілген."
+    music_discover_disabled: "Онлайн подкастты табу Source Control қолданбасында өшірілген.",
+    settings_music_options_title: "Интернеттегі музыка көздері",
+    settings_jamendo_client_id: "Jamendo клиентінің идентификаторы",
+    settings_jamendo_client_id_hint: "Жамендоны өшіру үшін бос қалдырыңыз. Клиент идентификаторы сіздікі және тек осы шолғышта сақталады.",
+    music_source_unavailable: "Қосылған онлайн музыка көзі қолжетімді емес.",
+    music_source_jamendo_missing_key: "Jamendo қосылған, бірақ Source Control ішінде клиент идентификаторы орнатылмаған.",
+    music_license: "Лицензия: {n}"
 });

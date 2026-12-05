@@ -466,5 +466,11 @@ registerLocale("od", {
     settings_podcast_country: "ସନ୍ଧାନ ଅଞ୍ଚଳ |",
     settings_podcast_country_auto: "ଅଟୋ (ଆପ୍ ଭାଷା ଅନୁସରଣ କରନ୍ତୁ)",
     settings_podcast_limit: "ସନ୍ଧାନ ପ୍ରତି ଫଳାଫଳ |",
-    music_discover_disabled: "ଉତ୍ସ ନିୟନ୍ତ୍ରଣରେ ଅନଲାଇନ୍ ପୋଡକାଷ୍ଟ ଆବିଷ୍କାର ବନ୍ଦ |"
+    music_discover_disabled: "ଉତ୍ସ ନିୟନ୍ତ୍ରଣରେ ଅନଲାଇନ୍ ପୋଡକାଷ୍ଟ ଆବିଷ୍କାର ବନ୍ଦ |",
+    settings_music_options_title: "ଅନଲାଇନ୍ ସଙ୍ଗୀତ ଉତ୍ସ |",
+    settings_jamendo_client_id: "ଜାମେଣ୍ଡୋ କ୍ଲାଏଣ୍ଟ ID |",
+    settings_jamendo_client_id_hint: "ଜାମେଣ୍ଡୋକୁ ଅକ୍ଷମ କରିବାକୁ ଖାଲି ଛାଡିଦିଅ | କ୍ଲାଏଣ୍ଟ ID ଆପଣଙ୍କର ଏବଂ କେବଳ ଏହି ବ୍ରାଉଜରରେ ଗଚ୍ଛିତ ଅଛି |",
+    music_source_unavailable: "କ online ଣସି ସକ୍ଷମ ଅନ୍ଲାଇନ୍ ମ୍ୟୁଜିକ୍ ଉତ୍ସ ଉପଲବ୍ଧ ନାହିଁ |",
+    music_source_jamendo_missing_key: "ଜାମେଣ୍ଡୋ ସକ୍ଷମ ହୋଇଛି କିନ୍ତୁ ଉତ୍ସ ନିୟନ୍ତ୍ରଣରେ କ client ଣସି କ୍ଲାଏଣ୍ଟ ID ସେଟ୍ ହୋଇନାହିଁ |",
+    music_license: "ଲାଇସେନ୍ସ: {n}"
 });

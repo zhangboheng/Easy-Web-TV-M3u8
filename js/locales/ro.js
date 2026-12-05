@@ -466,5 +466,11 @@ registerLocale("ro", {
     settings_podcast_country: "Caută regiunea",
     settings_podcast_country_auto: "Auto (urmăriți limba aplicației)",
     settings_podcast_limit: "Rezultate per căutare",
-    music_discover_disabled: "Descoperirea podcastului online este dezactivată în Controlul sursei."
+    music_discover_disabled: "Descoperirea podcastului online este dezactivată în Controlul sursei.",
+    settings_music_options_title: "Surse muzicale online",
+    settings_jamendo_client_id: "ID-ul clientului Jamendo",
+    settings_jamendo_client_id_hint: "Lăsați gol pentru a dezactiva Jamendo. ID-ul clientului este al tău și este stocat numai în acest browser.",
+    music_source_unavailable: "Nu este disponibilă nicio sursă de muzică online activată.",
+    music_source_jamendo_missing_key: "Jamendo este activat, dar nu este setat niciun ID de client în Controlul sursei.",
+    music_license: "Licență: {n}"
 });

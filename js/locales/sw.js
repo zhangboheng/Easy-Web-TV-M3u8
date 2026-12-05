@@ -466,5 +466,11 @@ registerLocale("sw", {
     settings_podcast_country: "Tafuta eneo",
     settings_podcast_country_auto: "Otomatiki (fuata lugha ya programu)",
     settings_podcast_limit: "Matokeo kwa kila utafutaji",
-    music_discover_disabled: "Ugunduzi wa podikasti mtandaoni umezimwa katika Udhibiti wa Chanzo."
+    music_discover_disabled: "Ugunduzi wa podikasti mtandaoni umezimwa katika Udhibiti wa Chanzo.",
+    settings_music_options_title: "Vyanzo vya muziki mtandaoni",
+    settings_jamendo_client_id: "Kitambulisho cha mteja wa Jamendo",
+    settings_jamendo_client_id_hint: "Acha tupu ili kuzima Jamendo. Kitambulisho cha mteja ni chako na kimehifadhiwa katika kivinjari hiki pekee.",
+    music_source_unavailable: "Hakuna chanzo cha muziki kilichowezeshwa mtandaoni kinachopatikana.",
+    music_source_jamendo_missing_key: "Jamendo imewashwa lakini hakuna kitambulisho cha mteja kilichowekwa katika Udhibiti wa Chanzo.",
+    music_license: "Leseni: {n}"
 });

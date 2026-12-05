@@ -466,5 +466,11 @@ registerLocale("ta", {
     settings_podcast_country: "தேடல் பகுதி",
     settings_podcast_country_auto: "தானியங்கு (பயன்பாட்டு மொழியைப் பின்பற்றவும்)",
     settings_podcast_limit: "ஒரு தேடலுக்கு முடிவுகள்",
-    music_discover_disabled: "ஆன்லைன் பாட்காஸ்ட் கண்டுபிடிப்பு மூலக் கட்டுப்பாட்டில் முடக்கப்பட்டுள்ளது."
+    music_discover_disabled: "ஆன்லைன் பாட்காஸ்ட் கண்டுபிடிப்பு மூலக் கட்டுப்பாட்டில் முடக்கப்பட்டுள்ளது.",
+    settings_music_options_title: "ஆன்லைன் இசை ஆதாரங்கள்",
+    settings_jamendo_client_id: "ஜமெண்டோ கிளையன்ட் ஐடி",
+    settings_jamendo_client_id_hint: "ஜமெண்டோவை முடக்க காலியாக விடவும். கிளையன்ட் ஐடி உங்களுடையது மற்றும் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும்.",
+    music_source_unavailable: "இயக்கப்பட்ட ஆன்லைன் இசை ஆதாரம் எதுவும் இல்லை.",
+    music_source_jamendo_missing_key: "Jamendo இயக்கப்பட்டது, ஆனால் மூலக் கட்டுப்பாட்டில் கிளையன்ட் ஐடி அமைக்கப்படவில்லை.",
+    music_license: "உரிமம்: {n}"
 });

@@ -468,5 +468,11 @@ registerLocale("es", {
     settings_podcast_country: "Región de búsqueda",
     settings_podcast_country_auto: "Auto (seguir el idioma de la aplicación)",
     settings_podcast_limit: "Resultados por búsqueda",
-    music_discover_disabled: "La detección de podcasts en línea está desactivada en Control de código fuente."
+    music_discover_disabled: "La detección de podcasts en línea está desactivada en Control de código fuente.",
+    settings_music_options_title: "Fuentes de música en línea",
+    settings_jamendo_client_id: "ID de cliente de Jamendo",
+    settings_jamendo_client_id_hint: "Déjelo vacío para desactivar Jamendo. La identificación del cliente es suya y se almacena únicamente en este navegador.",
+    music_source_unavailable: "No hay ninguna fuente de música en línea habilitada disponible.",
+    music_source_jamendo_missing_key: "Jamendo está habilitado pero no hay ningún ID de cliente configurado en el control de código fuente.",
+    music_license: "Licencia: {n}"
 });

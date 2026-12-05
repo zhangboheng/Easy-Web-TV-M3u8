@@ -466,5 +466,11 @@ registerLocale("la", {
     settings_podcast_country: "Quaerere regionem",
     settings_podcast_country_auto: "Auto (sequare linguam app)",
     settings_podcast_limit: "Proventus per search",
-    music_discover_disabled: "Online podcast inventa est in Source Control."
+    music_discover_disabled: "Online podcast inventa est in Source Control.",
+    settings_music_options_title: "Online musica fontes",
+    settings_jamendo_client_id: "Jamendo client ID",
+    settings_jamendo_client_id_hint: "Vacua relinquere ut disable Jamendo. Cliens tuus est et solum in hoc navigatro reponitur.",
+    music_source_unavailable: "Nulla para online musicae fons praesto est.",
+    music_source_jamendo_missing_key: "Jamendo idoneus est, sed nullus cliens tuus est in Source Control.",
+    music_license: "Licentia: {n}"
 });

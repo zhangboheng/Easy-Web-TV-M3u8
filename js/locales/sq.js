@@ -466,5 +466,11 @@ registerLocale("sq", {
     settings_podcast_country: "Kërko rajonin",
     settings_podcast_country_auto: "Auto (ndiq gjuhën e aplikacionit)",
     settings_podcast_limit: "Rezultatet për kërkim",
-    music_discover_disabled: "Zbulimi i podkastit në internet është çaktivizuar në Kontrollin e burimit."
+    music_discover_disabled: "Zbulimi i podkastit në internet është çaktivizuar në Kontrollin e burimit.",
+    settings_music_options_title: "Burimet e muzikës në internet",
+    settings_jamendo_client_id: "ID-ja e klientit Jamendo",
+    settings_jamendo_client_id_hint: "Lëreni bosh për të çaktivizuar Jamendo. ID-ja e klientit është e juaja dhe ruhet vetëm në këtë shfletues.",
+    music_source_unavailable: "Nuk disponohet asnjë burim muzikor i aktivizuar në internet.",
+    music_source_jamendo_missing_key: "Jamendo është aktivizuar, por asnjë ID e klientit nuk është caktuar në Kontrollin e Burimit.",
+    music_license: "Licenca: {n}"
 });

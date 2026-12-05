@@ -466,5 +466,11 @@ registerLocale("ug", {
     settings_podcast_country: "ئىزدەش رايونى",
     settings_podcast_country_auto: "ئاپتوماتىك (ئەپ تىلىغا ئەگىشىڭ)",
     settings_podcast_limit: "ھەر بىر ئىزدەش نەتىجىسى",
-    music_discover_disabled: "مەنبە كونتروللۇقىدا توردىكى podcast بايقاش ئېتىۋېتىلدى."
+    music_discover_disabled: "مەنبە كونتروللۇقىدا توردىكى podcast بايقاش ئېتىۋېتىلدى.",
+    settings_music_options_title: "تور مۇزىكا مەنبەلىرى",
+    settings_jamendo_client_id: "Jamendo خېرىدار كىملىكى",
+    settings_jamendo_client_id_hint: "جامېندونى چەكلەش ئۈچۈن بوش قويۇڭ. خېرىدار كىملىكى سىزنىڭ بولۇپ ، پەقەت بۇ توركۆرگۈچتە ساقلىنىدۇ.",
+    music_source_unavailable: "قوزغىتىلغان تور مۇزىكا مەنبەسى يوق.",
+    music_source_jamendo_missing_key: "Jamendo قوزغىتىلغان ، ئەمما مەنبە كونتروللۇقىدا ھېچقانداق خېرىدار كىملىكى بېكىتىلمىگەن.",
+    music_license: "ئىجازەتنامە: {n}"
 });

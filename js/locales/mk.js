@@ -466,5 +466,11 @@ registerLocale("mk", {
     settings_podcast_country: "Пребарај регион",
     settings_podcast_country_auto: "Автоматски (следете го јазикот на апликацијата)",
     settings_podcast_limit: "Резултати по пребарување",
-    music_discover_disabled: "Откривањето на онлајн подкаст е исклучено во Контрола на изворот."
+    music_discover_disabled: "Откривањето на онлајн подкаст е исклучено во Контрола на изворот.",
+    settings_music_options_title: "Онлајн музички извори",
+    settings_jamendo_client_id: "ID на клиентот Jamendo",
+    settings_jamendo_client_id_hint: "Оставете празно за да се оневозможи Џамендо. ИД на клиентот е ваш и е зачуван само во овој прелистувач.",
+    music_source_unavailable: "Не е достапен овозможен онлајн музички извор.",
+    music_source_jamendo_missing_key: "Jamendo е овозможено, но не е поставен ID на клиентот во Контрола на изворот.",
+    music_license: "Лиценца: {n}"
 });

@@ -466,5 +466,11 @@ registerLocale("fi", {
     settings_podcast_country: "Etsi alue",
     settings_podcast_country_auto: "Automaattinen (seuraa sovelluksen kieltä)",
     settings_podcast_limit: "Tulokset hakua kohden",
-    music_discover_disabled: "Online-podcast-etsintä on poistettu käytöstä lähteenhallinnassa."
+    music_discover_disabled: "Online-podcast-etsintä on poistettu käytöstä lähteenhallinnassa.",
+    settings_music_options_title: "Musiikkilähteitä verkossa",
+    settings_jamendo_client_id: "Jamendo asiakastunnus",
+    settings_jamendo_client_id_hint: "Jätä tyhjäksi poistaaksesi Jamendon. Asiakastunnus on sinun ja se tallennetaan vain tähän selaimeen.",
+    music_source_unavailable: "Käytössä olevaa online-musiikkilähdettä ei ole saatavilla.",
+    music_source_jamendo_missing_key: "Jamendo on käytössä, mutta asiakastunnusta ei ole asetettu lähteen hallinnassa.",
+    music_license: "Lisenssi: {n}"
 });

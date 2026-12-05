@@ -466,5 +466,11 @@ registerLocale("lt", {
     settings_podcast_country: "Ieškoti regione",
     settings_podcast_country_auto: "Automatinis (sekite programos kalbą)",
     settings_podcast_limit: "Rezultatai pagal paiešką",
-    music_discover_disabled: "Internetinių podcast'ų aptikimas išjungtas šaltinio valdyme."
+    music_discover_disabled: "Internetinių podcast'ų aptikimas išjungtas šaltinio valdyme.",
+    settings_music_options_title: "Internetiniai muzikos šaltiniai",
+    settings_jamendo_client_id: "Jamendo kliento ID",
+    settings_jamendo_client_id_hint: "Palikite tuščią, kad išjungtumėte Jamendo. Kliento ID yra jūsų ir saugomas tik šioje naršyklėje.",
+    music_source_unavailable: "Nėra įgalinto internetinio muzikos šaltinio.",
+    music_source_jamendo_missing_key: "Jamendo įjungtas, bet šaltinio valdyme nenustatytas joks kliento ID.",
+    music_license: "Licencija: {n}"
 });

@@ -466,5 +466,11 @@ registerLocale("yi", {
     settings_podcast_country: "זוכן געגנט",
     settings_podcast_country_auto: "אַוטאָ (נאָכפאָלגן אַפּ שפּראַך)",
     settings_podcast_limit: "רעזולטאַטן פּער זוכן",
-    music_discover_disabled: "אָנליין פּאָדקאַסט ופדעקונג איז אויסגעדרייט אַוועק אין מקור קאָנטראָל."
+    music_discover_disabled: "אָנליין פּאָדקאַסט ופדעקונג איז אויסגעדרייט אַוועק אין מקור קאָנטראָל.",
+    settings_music_options_title: "אָנליין מוזיק מקורים",
+    settings_jamendo_client_id: "Jamendo קליענט שייַן",
+    settings_jamendo_client_id_hint: "לאָזן ליידיק צו דיסייבאַל Jamendo. דער קליענט שייַן איז דייַן און איז סטאָרד בלויז אין דעם בלעטערער.",
+    music_source_unavailable: "קיין ענייבאַלד אָנליין מוזיק מקור איז בנימצא.",
+    music_source_jamendo_missing_key: "דזשאַמענדאָ איז ענייבאַלד אָבער קיין קליענט שייַן איז באַשטימט אין מקור קאָנטראָל.",
+    music_license: "ליסענסע: {n}"
 });

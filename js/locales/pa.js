@@ -466,5 +466,11 @@ registerLocale("pa", {
     settings_podcast_country: "ਖੋਜ ਖੇਤਰ",
     settings_podcast_country_auto: "ਆਟੋ (ਐਪ ਭਾਸ਼ਾ ਦੀ ਪਾਲਣਾ ਕਰੋ)",
     settings_podcast_limit: "ਖੋਜ ਪ੍ਰਤੀ ਨਤੀਜੇ",
-    music_discover_disabled: "ਔਨਲਾਈਨ ਪੋਡਕਾਸਟ ਖੋਜ ਸਰੋਤ ਨਿਯੰਤਰਣ ਵਿੱਚ ਬੰਦ ਹੈ।"
+    music_discover_disabled: "ਔਨਲਾਈਨ ਪੋਡਕਾਸਟ ਖੋਜ ਸਰੋਤ ਨਿਯੰਤਰਣ ਵਿੱਚ ਬੰਦ ਹੈ।",
+    settings_music_options_title: "ਔਨਲਾਈਨ ਸੰਗੀਤ ਸਰੋਤ",
+    settings_jamendo_client_id: "Jamendo ਕਲਾਇੰਟ ਆਈ.ਡੀ",
+    settings_jamendo_client_id_hint: "Jamendo ਨੂੰ ਅਯੋਗ ਕਰਨ ਲਈ ਖਾਲੀ ਛੱਡੋ। ਕਲਾਇੰਟ ਆਈਡੀ ਤੁਹਾਡੀ ਹੈ ਅਤੇ ਸਿਰਫ਼ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸਟੋਰ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।",
+    music_source_unavailable: "ਕੋਈ ਸਮਰਥਿਤ ਔਨਲਾਈਨ ਸੰਗੀਤ ਸਰੋਤ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
+    music_source_jamendo_missing_key: "Jamendo ਸਮਰਥਿਤ ਹੈ ਪਰ ਸਰੋਤ ਨਿਯੰਤਰਣ ਵਿੱਚ ਕੋਈ ਕਲਾਇੰਟ ਆਈਡੀ ਸੈਟ ਨਹੀਂ ਕੀਤੀ ਗਈ ਹੈ।",
+    music_license: "ਲਾਇਸੰਸ: {n}"
 });

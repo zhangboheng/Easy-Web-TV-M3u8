@@ -466,5 +466,11 @@ registerLocale("sl", {
     settings_podcast_country: "Regija iskanja",
     settings_podcast_country_auto: "Samodejno (sledi jeziku aplikacije)",
     settings_podcast_limit: "Rezultati na iskanje",
-    music_discover_disabled: "Spletno odkrivanje podcastov je izklopljeno v Source Control."
+    music_discover_disabled: "Spletno odkrivanje podcastov je izklopljeno v Source Control.",
+    settings_music_options_title: "Spletni glasbeni viri",
+    settings_jamendo_client_id: "ID odjemalca Jamendo",
+    settings_jamendo_client_id_hint: "Pustite prazno, da onemogočite Jamendo. ID stranke je vaš in je shranjen samo v tem brskalniku.",
+    music_source_unavailable: "Na voljo ni noben omogočen spletni glasbeni vir.",
+    music_source_jamendo_missing_key: "Jamendo je omogočen, vendar ID odjemalca ni nastavljen v Source Control.",
+    music_license: "Licenca: {n}"
 });

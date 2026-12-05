@@ -466,5 +466,11 @@ registerLocale("si", {
     settings_podcast_country: "සෙවුම් කලාපය",
     settings_podcast_country_auto: "ස්වයංක්‍රීය (යෙදුම් භාෂාව අනුගමනය කරන්න)",
     settings_podcast_limit: "සෙවුමකට ප්‍රතිඵල",
-    music_discover_disabled: "සබැඳි පොඩ්කාස්ට් සොයාගැනීම මූලාශ්‍ර පාලනය තුළ අක්‍රිය කර ඇත."
+    music_discover_disabled: "සබැඳි පොඩ්කාස්ට් සොයාගැනීම මූලාශ්‍ර පාලනය තුළ අක්‍රිය කර ඇත.",
+    settings_music_options_title: "මාර්ගගත සංගීත මූලාශ්ර",
+    settings_jamendo_client_id: "Jamendo සේවාදායක ID",
+    settings_jamendo_client_id_hint: "Jamendo අක්‍රිය කිරීමට හිස්ව තබන්න. සේවාලාභී හැඳුනුම්පත ඔබගේ වන අතර මෙම බ්‍රවුසරයේ පමණක් ගබඩා කර ඇත.",
+    music_source_unavailable: "සබල කළ සබැඳි සංගීත මූලාශ්‍රයක් නොමැත.",
+    music_source_jamendo_missing_key: "Jamendo සබල කර ඇති නමුත් මූලාශ්‍ර පාලනය තුළ සේවාදායක හැඳුනුම්පතක් සකසා නොමැත.",
+    music_license: "බලපත්‍රය: {n}"
 });

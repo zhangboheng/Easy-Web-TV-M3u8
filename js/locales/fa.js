@@ -466,5 +466,11 @@ registerLocale("fa", {
     settings_podcast_country: "جستجوی منطقه",
     settings_podcast_country_auto: "خودکار (دنبال کردن زبان برنامه)",
     settings_podcast_limit: "نتایج در هر جستجو",
-    music_discover_disabled: "کشف پادکست آنلاین در کنترل منبع خاموش است."
+    music_discover_disabled: "کشف پادکست آنلاین در کنترل منبع خاموش است.",
+    settings_music_options_title: "منابع موسیقی آنلاین",
+    settings_jamendo_client_id: "شناسه مشتری Jamendo",
+    settings_jamendo_client_id_hint: "برای غیرفعال کردن Jamendo خالی بگذارید. شناسه مشتری متعلق به شماست و فقط در این مرورگر ذخیره می شود.",
+    music_source_unavailable: "هیچ منبع موسیقی آنلاین فعالی در دسترس نیست.",
+    music_source_jamendo_missing_key: "Jamendo فعال است اما هیچ شناسه مشتری در Source Control تنظیم نشده است.",
+    music_license: "مجوز: {n}"
 });

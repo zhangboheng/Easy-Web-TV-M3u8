@@ -466,5 +466,11 @@ registerLocale("it", {
     settings_podcast_country: "Cerca regione",
     settings_podcast_country_auto: "Automatico (segui la lingua dell'app)",
     settings_podcast_limit: "Risultati per ricerca",
-    music_discover_disabled: "Il rilevamento dei podcast online è disattivato nel controllo del codice sorgente."
+    music_discover_disabled: "Il rilevamento dei podcast online è disattivato nel controllo del codice sorgente.",
+    settings_music_options_title: "Fonti musicali online",
+    settings_jamendo_client_id: "ID cliente Jamendo",
+    settings_jamendo_client_id_hint: "Lascia vuoto per disabilitare Jamendo. L'ID cliente è tuo e viene memorizzato solo in questo browser.",
+    music_source_unavailable: "Non è disponibile alcuna fonte musicale online abilitata.",
+    music_source_jamendo_missing_key: "Jamendo è abilitato ma non è impostato alcun ID client nel controllo del codice sorgente.",
+    music_license: "Licenza: {n}"
 });

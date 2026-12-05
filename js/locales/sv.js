@@ -466,5 +466,11 @@ registerLocale("sv", {
     settings_podcast_country: "Sök region",
     settings_podcast_country_auto: "Auto (följ appens språk)",
     settings_podcast_limit: "Resultat per sökning",
-    music_discover_disabled: "Onlinepoddupptäckt är avstängt i källkontroll."
+    music_discover_disabled: "Onlinepoddupptäckt är avstängt i källkontroll.",
+    settings_music_options_title: "Musikkällor online",
+    settings_jamendo_client_id: "Jamendo klient-ID",
+    settings_jamendo_client_id_hint: "Lämna tomt för att inaktivera Jamendo. Klient-ID:t är ditt och lagras endast i den här webbläsaren.",
+    music_source_unavailable: "Ingen aktiverad musikkälla online är tillgänglig.",
+    music_source_jamendo_missing_key: "Jamendo är aktiverat men inget klient-ID är inställt i källkontroll.",
+    music_license: "Licens: {n}"
 });

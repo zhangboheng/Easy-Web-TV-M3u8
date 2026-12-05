@@ -466,5 +466,11 @@ registerLocale("he", {
     settings_podcast_country: "חיפוש אזור",
     settings_podcast_country_auto: "אוטומטי (עקוב אחר שפת האפליקציה)",
     settings_podcast_limit: "תוצאות לכל חיפוש",
-    music_discover_disabled: "גילוי פודקאסט מקוון כבוי בבקרת מקור."
+    music_discover_disabled: "גילוי פודקאסט מקוון כבוי בבקרת מקור.",
+    settings_music_options_title: "מקורות מוזיקה מקוונים",
+    settings_jamendo_client_id: "מזהה לקוח של Jamendo",
+    settings_jamendo_client_id_hint: "השאר ריק כדי להשבית את Jamendo. מזהה הלקוח הוא שלך והוא מאוחסן רק בדפדפן זה.",
+    music_source_unavailable: "אין מקור מוזיקה מקוון זמין.",
+    music_source_jamendo_missing_key: "Jamendo מופעל אך לא הוגדר מזהה לקוח בבקרת המקור.",
+    music_license: "רישיון: {n}"
 });

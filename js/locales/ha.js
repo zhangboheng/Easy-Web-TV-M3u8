@@ -466,5 +466,11 @@ registerLocale("ha", {
     settings_podcast_country: "Nemo yanki",
     settings_podcast_country_auto: "Auto (bi harshen app)",
     settings_podcast_limit: "Sakamako a kowane bincike",
-    music_discover_disabled: "Ana kashe gano kwasfan fayiloli akan layi a cikin Ikon Tushen."
+    music_discover_disabled: "Ana kashe gano kwasfan fayiloli akan layi a cikin Ikon Tushen.",
+    settings_music_options_title: "Kafofin kiɗa na kan layi",
+    settings_jamendo_client_id: "Jamendo abokin ciniki ID",
+    settings_jamendo_client_id_hint: "Bar komai don kashe Jamendo. ID ɗin abokin ciniki naka ne kuma ana adana shi kawai a cikin wannan mazugi.",
+    music_source_unavailable: "Babu tushen kiɗan kan layi mai kunnawa da yake samuwa.",
+    music_source_jamendo_missing_key: "An kunna Jamendo amma ba a saita ID na abokin ciniki a cikin Ikon Source.",
+    music_license: "Lasisi: {n}"
 });

@@ -466,5 +466,11 @@ registerLocale("sk", {
     settings_podcast_country: "Hľadať región",
     settings_podcast_country_auto: "Automaticky (postupujte v jazyku aplikácie)",
     settings_podcast_limit: "Výsledky na vyhľadávanie",
-    music_discover_disabled: "Zisťovanie online podcastov je vypnuté v ovládaní zdroja."
+    music_discover_disabled: "Zisťovanie online podcastov je vypnuté v ovládaní zdroja.",
+    settings_music_options_title: "Online zdroje hudby",
+    settings_jamendo_client_id: "ID klienta Jamendo",
+    settings_jamendo_client_id_hint: "Ak chcete službu Jamendo deaktivovať, nechajte prázdne. ID klienta je vaše a je uložené iba v tomto prehliadači.",
+    music_source_unavailable: "Nie je k dispozícii žiadny povolený online zdroj hudby.",
+    music_source_jamendo_missing_key: "Jamendo je povolené, ale v ovládaní zdroja nie je nastavené žiadne ID klienta.",
+    music_license: "Licencia: {n}"
 });

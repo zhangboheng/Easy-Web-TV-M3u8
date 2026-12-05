@@ -466,5 +466,11 @@ registerLocale("mt", {
     settings_podcast_country: "Fittex ir-reġjun",
     settings_podcast_country_auto: "Awtomatiku (segwi l-lingwa tal-app)",
     settings_podcast_limit: "Riżultati għal kull tfittxija",
-    music_discover_disabled: "L-iskoperta tal-podcasts onlajn hija mitfija fil-Kontroll tas-Sors."
+    music_discover_disabled: "L-iskoperta tal-podcasts onlajn hija mitfija fil-Kontroll tas-Sors.",
+    settings_music_options_title: "Sorsi tal-mużika onlajn",
+    settings_jamendo_client_id: "ID tal-klijent Jamendo",
+    settings_jamendo_client_id_hint: "Ħalli vojta biex tiddiżattiva Jamendo. L-ID tal-klijent hija tiegħek u tinħażen biss f'dan il-browser.",
+    music_source_unavailable: "L-ebda sors ta' mużika onlajn attivat mhu disponibbli.",
+    music_source_jamendo_missing_key: "Jamendo huwa attivat iżda l-ebda ID tal-klijent ma hija stabbilita fil-Kontroll tas-Sors.",
+    music_license: "Liċenzja: {n}"
 });

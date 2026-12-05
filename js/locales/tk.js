@@ -466,5 +466,11 @@ registerLocale("tk", {
     settings_podcast_country: "Gözleg sebiti",
     settings_podcast_country_auto: "Awto (programma diline eýeriň)",
     settings_podcast_limit: "Gözlegiň netijeleri",
-    music_discover_disabled: "Onlaýn podkast açyşy Çeşme dolandyryşynda öçürildi."
+    music_discover_disabled: "Onlaýn podkast açyşy Çeşme dolandyryşynda öçürildi.",
+    settings_music_options_title: "Onlaýn aýdym-saz çeşmeleri",
+    settings_jamendo_client_id: "Jamendo müşderi şahsyýetnamasy",
+    settings_jamendo_client_id_hint: "Jamendony öçürmek üçin boş goýuň. Müşderi şahsyýeti siziňki we diňe şu brauzerde saklanýar.",
+    music_source_unavailable: "Işledilen onlaýn aýdym-saz çeşmesi ýok.",
+    music_source_jamendo_missing_key: "“Jamendo” açyk, ýöne “Source Control” -da hiç bir müşderi şahsyýeti kesgitlenmedi.",
+    music_license: "Ygtyýarnama: {n}"
 });

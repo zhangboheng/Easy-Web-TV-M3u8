@@ -466,5 +466,11 @@ registerLocale("kn", {
     settings_podcast_country: "ಹುಡುಕಾಟ ಪ್ರದೇಶ",
     settings_podcast_country_auto: "ಸ್ವಯಂ (ಅಪ್ಲಿಕೇಶನ್ ಭಾಷೆಯನ್ನು ಅನುಸರಿಸಿ)",
     settings_podcast_limit: "ಪ್ರತಿ ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳು",
-    music_discover_disabled: "ಆನ್‌ಲೈನ್ ಪಾಡ್‌ಕ್ಯಾಸ್ಟ್ ಅನ್ವೇಷಣೆಯನ್ನು ಮೂಲ ನಿಯಂತ್ರಣದಲ್ಲಿ ಆಫ್ ಮಾಡಲಾಗಿದೆ."
+    music_discover_disabled: "ಆನ್‌ಲೈನ್ ಪಾಡ್‌ಕ್ಯಾಸ್ಟ್ ಅನ್ವೇಷಣೆಯನ್ನು ಮೂಲ ನಿಯಂತ್ರಣದಲ್ಲಿ ಆಫ್ ಮಾಡಲಾಗಿದೆ.",
+    settings_music_options_title: "ಆನ್‌ಲೈನ್ ಸಂಗೀತ ಮೂಲಗಳು",
+    settings_jamendo_client_id: "ಜಮೆಂಡೋ ಕ್ಲೈಂಟ್ ಐಡಿ",
+    settings_jamendo_client_id_hint: "Jamendo ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲು ಖಾಲಿ ಬಿಡಿ. ಕ್ಲೈಂಟ್ ಐಡಿ ನಿಮ್ಮದಾಗಿದೆ ಮತ್ತು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಸಂಗ್ರಹಿಸಲಾಗಿದೆ.",
+    music_source_unavailable: "ಯಾವುದೇ ಸಕ್ರಿಯಗೊಳಿಸಿದ ಆನ್‌ಲೈನ್ ಸಂಗೀತ ಮೂಲ ಲಭ್ಯವಿಲ್ಲ.",
+    music_source_jamendo_missing_key: "Jamendo ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ ಆದರೆ ಮೂಲ ನಿಯಂತ್ರಣದಲ್ಲಿ ಯಾವುದೇ ಕ್ಲೈಂಟ್ ID ಅನ್ನು ಹೊಂದಿಸಲಾಗಿಲ್ಲ.",
+    music_license: "ಪರವಾನಗಿ: {n}"
 });

@@ -466,5 +466,11 @@ registerLocale("el", {
     settings_podcast_country: "Αναζήτηση περιοχής",
     settings_podcast_country_auto: "Αυτόματο (ακολουθήστε τη γλώσσα της εφαρμογής)",
     settings_podcast_limit: "Αποτελέσματα ανά αναζήτηση",
-    music_discover_disabled: "Η διαδικτυακή ανακάλυψη podcast είναι απενεργοποιημένη στο Source Control."
+    music_discover_disabled: "Η διαδικτυακή ανακάλυψη podcast είναι απενεργοποιημένη στο Source Control.",
+    settings_music_options_title: "Διαδικτυακές πηγές μουσικής",
+    settings_jamendo_client_id: "Αναγνωριστικό πελάτη Jamendo",
+    settings_jamendo_client_id_hint: "Αφήστε κενό για να απενεργοποιήσετε το Jamendo. Το αναγνωριστικό πελάτη είναι δικό σας και αποθηκεύεται μόνο σε αυτό το πρόγραμμα περιήγησης.",
+    music_source_unavailable: "Δεν υπάρχει ενεργοποιημένη πηγή μουσικής στο διαδίκτυο.",
+    music_source_jamendo_missing_key: "Το Jamendo είναι ενεργοποιημένο αλλά δεν έχει οριστεί αναγνωριστικό πελάτη στο Source Control.",
+    music_license: "Άδεια χρήσης: {n}"
 });

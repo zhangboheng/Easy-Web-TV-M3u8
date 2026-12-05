@@ -466,5 +466,11 @@ registerLocale("haw", {
     settings_podcast_country: "Huli ʻāina",
     settings_podcast_country_auto: "Auto (e hahai i ka ʻōlelo app)",
     settings_podcast_limit: "Nā hualoaʻa no ka huli ʻana",
-    music_discover_disabled: "Ua pio ka ʻike podcast pūnaewele ma Source Control."
+    music_discover_disabled: "Ua pio ka ʻike podcast pūnaewele ma Source Control.",
+    settings_music_options_title: "Nā kumu mele pūnaewele",
+    settings_jamendo_client_id: "ID mea kūʻai mai Jamendo",
+    settings_jamendo_client_id_hint: "E waiho hakahaka e hoʻopau iā Jamendo. Nou ka ID mea kūʻai aku a mālama ʻia ma kēia polokalamu kele pūnaewele.",
+    music_source_unavailable: "ʻAʻole loaʻa kahi kumu mele pūnaewele.",
+    music_source_jamendo_missing_key: "Hoʻohana ʻia ʻo Jamendo akā ʻaʻohe ID mea kūʻai aku i hoʻonohonoho ʻia i ka Mana Mana.",
+    music_license: "Laikini: {n}"
 });

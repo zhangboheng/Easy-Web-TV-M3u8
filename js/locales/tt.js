@@ -466,5 +466,11 @@ registerLocale("tt", {
     settings_podcast_country: "Эзләү өлкәсе",
     settings_podcast_country_auto: "Авто (кушымта теленә иярегез)",
     settings_podcast_limit: "Эзләү нәтиҗәләре",
-    music_discover_disabled: "Онлайн подкаст ачу чыганак контролендә сүндерелгән."
+    music_discover_disabled: "Онлайн подкаст ачу чыганак контролендә сүндерелгән.",
+    settings_music_options_title: "Онлайн музыка чыганаклары",
+    settings_jamendo_client_id: "Джамендо клиент ID",
+    settings_jamendo_client_id_hint: "Джамендоны сүндерү өчен буш калдырыгыз. Клиент ID сезнеке һәм бу браузерда гына саклана.",
+    music_source_unavailable: "Онлайн музыка чыганагы юк.",
+    music_source_jamendo_missing_key: "Jamendo кушылган, ләкин чыганак контролендә клиент таныклыгы куелмаган.",
+    music_license: "Лицензия: {n}"
 });

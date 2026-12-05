@@ -5,6 +5,9 @@ var playlist = [];
 var currentSongId = null;
 var artistName = '';
 var artistId = '';
+var providerId = new URLSearchParams(window.location.search).get('provider') || '';
+// Empty is intentional: MusicProviders then fails over across enabled sources,
+// which is required for older artist links saved without ?provider=.
 var FAV_PREFIX = 'fav_music_';
 var pageNum = 1;
 var isLoading = false;
@@ -19,6 +22,50 @@ function $(selector) {
 
 function $$(selector) {
     return document.querySelectorAll(selector);
+}
+
+function musicUnavailableText() {
+    var key = (typeof MusicProviders !== 'undefined' &&
+        MusicProviders.unavailableReason() === 'jamendo-missing-key')
+        ? 'music_source_jamendo_missing_key'
+        : 'music_source_unavailable';
+    var fallback = (key === 'music_source_jamendo_missing_key')
+        ? 'Jamendo is enabled but no client ID is set in Source Control.'
+        : 'No enabled online music source is available.';
+    return (typeof ewtvT === 'function') ? ewtvT(key) : fallback;
+}
+
+function favoriteKey(id, provider) {
+    return FAV_PREFIX + (provider || providerId || 'netease') + '_' + id;
+}
+
+function isFavoriteSong(song) {
+    if (localStorage.getItem(favoriteKey(song.id, song.provider))) return true;
+    return (song.provider === 'netease' || providerId === 'netease') &&
+        !!localStorage.getItem(FAV_PREFIX + song.id);
+}
+
+function favoriteFromKey(key) {
+    var raw = String(key).replace(FAV_PREFIX, '');
+    var parts = raw.split('_');
+    var known = (window.MusicProviders && MusicProviders.IDS) || ['netease', 'jamendo', 'audius'];
+    var provider = known.indexOf(parts[0]) !== -1 ? parts.shift() : 'netease';
+    var stored = localStorage.getItem(key) || '';
+    var meta = { name: stored };
+    try {
+        var parsed = JSON.parse(stored);
+        if (parsed && typeof parsed === 'object' && typeof parsed.name === 'string') meta = parsed;
+    } catch (e) { /* legacy favorites stored the plain song name */ }
+    return {
+        key: key,
+        id: parts.join('_'),
+        provider: provider,
+        name: meta.name || '',
+        playableUrl: meta.playableUrl || '',
+        streamUrls: meta.streamUrls || [],
+        license: meta.license || '',
+        cover: meta.cover || ''
+    };
 }
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -118,7 +165,8 @@ document.addEventListener('DOMContentLoaded', function () {
     player.on('ended', function () {
         if (playlist.length > 0) {
             var randomIndex = Math.floor(Math.random() * playlist.length);
-            playSong(playlist[randomIndex].id, playlist[randomIndex].name);
+            playSong(playlist[randomIndex].id, playlist[randomIndex].name,
+                playlist[randomIndex].provider || providerId);
         }
     });
     
@@ -143,14 +191,27 @@ document.addEventListener('DOMContentLoaded', function () {
             var songItem = favoriteBtn.closest('.song-item');
             var id = songItem.dataset.id;
             var name = songItem.dataset.name;
-            
+            var songProvider = songItem.dataset.provider || providerId;
+            var key = favoriteKey(id, songProvider);
+
             if (favoriteBtn.classList.contains('active')) {
                 // Remove from favorites
-                localStorage.removeItem(FAV_PREFIX + id);
+                localStorage.removeItem(key);
+                if (songProvider === 'netease') localStorage.removeItem(FAV_PREFIX + id);
                 favoriteBtn.classList.remove('active');
             } else {
-                // Add to favorites
-                localStorage.setItem(FAV_PREFIX + id, name);
+                // Add to favorites with the provider-specific playback data so
+                // Jamendo tracks remain playable after leaving this artist page.
+                var track = songs.filter(function (s) {
+                    return String(s.id) === String(id) && (s.provider || providerId) === songProvider;
+                })[0] || {};
+                localStorage.setItem(key, JSON.stringify({
+                    name: name,
+                    playableUrl: track.playableUrl || '',
+                    streamUrls: track.streamUrls || [],
+                    license: track.license || '',
+                    cover: track.cover || ''
+                }));
                 favoriteBtn.classList.add('active');
             }
             
@@ -162,7 +223,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (songItem) {
             var id = songItem.dataset.id;
             var name = songItem.dataset.name;
-            playSong(id, name);
+            playSong(id, name, songItem.dataset.provider || providerId);
         }
     });
     
@@ -177,40 +238,33 @@ document.addEventListener('DOMContentLoaded', function () {
 function loadSongs(id) {
     artistId = id;
     isLoading = true;
-    
+
     $('#songList').innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><span>Loading songs...</span></div>';
-    
-    fetchMusicJSON('/artist/songs?id=' + artistId + '&limit=50&offset=0', function (message) {
+
+    MusicProviders.listTracks({ provider: providerId || undefined, artistId: artistId, page: 1 }).then(function (list) {
         isLoading = false;
-        var songList = message.songs;
-        if (songList && songList.length > 0) {
-            artistName = songList[0].ar[0].name;
+        if (list.length > 0) {
+            if (!providerId && list[0].provider) providerId = list[0].provider;
+            artistName = list[0].artistName || 'Unknown artist';
             $('#artistTitle').textContent = artistName;
             $('#artistName span').textContent = artistName;
-            
-            songs = songList.map(function(x) { return { id: x.id, name: x.name }; });
+
+            songs = list.slice();
             playlist = songs.slice();
-            
             $('#songCount').textContent = songs.length;
-            
-            // Render song list
+
             renderSongList();
-            
-            // Play first song
-            playSong(songs[0].id, songs[0].name);
-            
-            // Check if there might be more songs
-            if (songList.length < 50) {
-                hasMore = false;
-            }
+            playSong(songs[0].id, songs[0].name, songs[0].provider || providerId);
+            if (list.length < 50) hasMore = false;
         } else {
             hasMore = false;
             $('#songList').innerHTML = '<div class="no-songs"><i class="fas fa-music"></i><span>No songs found</span></div>';
         }
-    }, function () {
+    }).catch(function () {
         isLoading = false;
         hasMore = false;
-        $('#songList').innerHTML = '<div class="no-songs"><i class="fas fa-exclamation-circle"></i><span data-pt="play_failed_songs">Failed to load songs</span></div>';
+        $('#songList').innerHTML = '<div class="no-songs"><i class="fas fa-exclamation-circle"></i><span>' +
+            escapeHtml(musicUnavailableText()) + '</span></div>';
     });
 }
 
@@ -219,39 +273,30 @@ function loadMoreSongs() {
     if (isLoading || !hasMore) return;
     isLoading = true;
     pageNum++;
-    
-    // Add loading indicator at bottom
+
     var loadingDiv = document.createElement('div');
     loadingDiv.className = 'loading-more';
     loadingDiv.id = 'loadingMore';
     loadingDiv.innerHTML = '<i class="fas fa-spinner" style="animation: spin 1s linear infinite;"></i><span style="color: rgba(255,255,255,0.5); font-size: 12px; margin-left: 10px;">Loading more...</span>';
     $('#songList').appendChild(loadingDiv);
-    
-    fetchMusicJSON('/artist/songs?id=' + artistId + '&limit=50&offset=' + (50 * (pageNum - 1)), function (message) {
+
+    MusicProviders.listTracks({ provider: providerId || undefined, artistId: artistId, page: pageNum }).then(function (list) {
         isLoading = false;
         $('#loadingMore').remove();
-        
-        var songList = message.songs;
-        if (songList && songList.length > 0) {
-            var newSongs = songList.map(function(x) { return { id: x.id, name: x.name }; });
-            songs = songs.concat(newSongs);
-            playlist = playlist.concat(newSongs);
-            
+        if (list.length) {
+            songs = songs.concat(list);
+            playlist = playlist.concat(list);
             $('#songCount').textContent = songs.length;
-            
-            // Append new songs to list
-            appendSongList(newSongs);
-            
-            if (songList.length < 50) {
-                hasMore = false;
-            }
+            appendSongList(list);
+            if (list.length < 50) hasMore = false;
         } else {
             hasMore = false;
         }
-    }, function () {
+    }).catch(function () {
         isLoading = false;
         pageNum--;
         $('#loadingMore').remove();
+        hasMore = false;
     });
 }
 
@@ -259,11 +304,11 @@ function loadMoreSongs() {
 function renderSongList() {
     var html = '';
     songs.forEach(function (song, index) {
-        var isFavorite = localStorage.getItem(FAV_PREFIX + song.id);
-        html += '<div class="song-item ' + (index === 0 ? 'active' : '') + '" data-id="' + escapeHtml(song.id) + '" data-name="' + escapeHtml(song.name) + '">';
+        html += '<div class="song-item ' + (index === 0 ? 'active' : '') + '" data-id="' + escapeHtml(song.id) +
+            '" data-name="' + escapeHtml(song.name) + '" data-provider="' + escapeHtml(song.provider || providerId) + '">';
         html += '    <div class="song-icon"><i class="fas fa-music"></i></div>';
         html += '    <span class="song-name">' + escapeHtml(song.name) + '</span>';
-        html += '    <i class="fas fa-heart favorite-btn ' + (isFavorite ? 'active' : '') + '"></i>';
+        html += '    <i class="fas fa-heart favorite-btn ' + (isFavoriteSong(song) ? 'active' : '') + '"></i>';
         html += '</div>';
     });
     $('#songList').innerHTML = html;
@@ -273,30 +318,49 @@ function renderSongList() {
 function appendSongList(newSongs) {
     var html = '';
     newSongs.forEach(function (song) {
-        var isFavorite = localStorage.getItem(FAV_PREFIX + song.id);
-        html += '<div class="song-item" data-id="' + escapeHtml(song.id) + '" data-name="' + escapeHtml(song.name) + '">';
+        html += '<div class="song-item" data-id="' + escapeHtml(song.id) +
+            '" data-name="' + escapeHtml(song.name) + '" data-provider="' + escapeHtml(song.provider || providerId) + '">';
         html += '    <div class="song-icon"><i class="fas fa-music"></i></div>';
         html += '    <span class="song-name">' + escapeHtml(song.name) + '</span>';
-        html += '    <i class="fas fa-heart favorite-btn ' + (isFavorite ? 'active' : '') + '"></i>';
+        html += '    <i class="fas fa-heart favorite-btn ' + (isFavoriteSong(song) ? 'active' : '') + '"></i>';
         html += '</div>';
     });
     $('#songList').insertAdjacentHTML('beforeend', html);
 }
 
 // Play song
-function playSong(songId, songName) {
-    currentSongId = songId;
+function playSong(songId, songName, songProvider, fallback) {
+    var track = songs.filter(function (s) {
+        return String(s.id) === String(songId) &&
+            (!songProvider || (s.provider || providerId) === songProvider);
+    })[0] || {
+        id: songId,
+        name: songName,
+        provider: songProvider || providerId,
+        playableUrl: (fallback && fallback.playableUrl) || '',
+        streamUrls: (fallback && fallback.streamUrls) || [],
+        license: (fallback && fallback.license) || '',
+        cover: (fallback && fallback.cover) || ''
+    };
+    currentSongId = track.id;
+    var displayName = track.name || songName || '';
+    if (track.license) {
+        var licenseLabel = (typeof ewtvT === 'function')
+            ? ewtvT('music_license').replace('{n}', track.license)
+            : 'License: ' + track.license;
+        displayName += ' · ' + licenseLabel;
+    }
     
     // Update UI
-    $('#currentSong').textContent = songName;
-    $('#songTitle').textContent = songName;
+    $('#currentSong').textContent = displayName;
+    $('#songTitle').textContent = displayName;
     $('#artistName span').textContent = artistName;
     
     // Update active state
     $$('#songList .song-item').forEach(function(item) {
         item.classList.remove('active');
     });
-    var activeItem = $('#songList .song-item[data-id="' + songId + '"]');
+    var activeItem = $('#songList .song-item[data-id="' + track.id + '"][data-provider="' + (track.provider || providerId) + '"]');
     if (activeItem) {
         activeItem.classList.add('active');
         
@@ -307,20 +371,19 @@ function playSong(songId, songName) {
     }
     
     // Get playable URL and play (removed redundant /check/music pre-flight)
-    fetchMusicJSON('/song/url?id=' + songId, function (data) {
-        var url = data.data && data.data[0] && data.data[0].url;
-        if (url) {
-            var player = videojs(document.querySelector('#video1'));
-            player.src({
-                src: url,
-                type: "audio/mp3"
-            });
-            player.play();
-            $('#musicVisualizer').classList.remove('paused');
-        } else {
+    MusicProviders.resolvePlayableUrl(track).then(function (url) {
+        if (!url) {
             showMusicError('Sorry, this song is not available...');
+            return;
         }
-    }, function () {
+        var player = videojs(document.querySelector('#video1'));
+        player.src({
+            src: url,
+            type: "audio/mp3"
+        });
+        player.play();
+        $('#musicVisualizer').classList.remove('paused');
+    }).catch(function () {
         showMusicError('Sorry, no rights to play...');
     });
 }
@@ -347,9 +410,7 @@ function loadFavorites() {
     var favorites = [];
     Object.keys(localStorage).forEach(function(key) {
         if (key.startsWith(FAV_PREFIX)) {
-            var songId = key.replace(FAV_PREFIX, '');
-            var songName = localStorage.getItem(key);
-            favorites.push({ id: songId, name: songName });
+            favorites.push(favoriteFromKey(key));
         }
     });
     
@@ -360,7 +421,9 @@ function loadFavorites() {
     } else {
         var html = '';
         favorites.forEach(function (fav) {
-            html += '<div class="favorite-item" data-id="' + escapeHtml(fav.id) + '" data-name="' + escapeHtml(fav.name) + '">';
+            html += '<div class="favorite-item" data-id="' + escapeHtml(fav.id) +
+                '" data-name="' + escapeHtml(fav.name) + '" data-provider="' + escapeHtml(fav.provider) +
+                '" data-key="' + escapeHtml(fav.key) + '">';
             html += '    <i class="fas fa-heart"></i>';
             html += '    <span>' + escapeHtml(fav.name) + '</span>';
             html += '    <i class="fas fa-times delete-btn"></i>';
@@ -374,7 +437,8 @@ function loadFavorites() {
                 if (!e.target.classList.contains('delete-btn')) {
                     var id = this.dataset.id;
                     var name = this.dataset.name;
-                    playSong(id, name);
+                    var meta = favoriteFromKey(this.dataset.key);
+                    playSong(id, name, this.dataset.provider || providerId, meta);
                     $('#favoritePanel').classList.remove('show');
                 }
             });
@@ -386,11 +450,13 @@ function loadFavorites() {
                 e.stopPropagation();
                 var songItem = this.closest('.favorite-item');
                 var id = songItem.dataset.id;
-                localStorage.removeItem(FAV_PREFIX + id);
+                var favProvider = songItem.dataset.provider || providerId;
+                localStorage.removeItem(songItem.dataset.key || favoriteKey(id, favProvider));
+                if (favProvider === 'netease') localStorage.removeItem(FAV_PREFIX + id);
                 loadFavorites();
                 
                 // Update song list favorite icon
-                var favBtn = $('#songList .song-item[data-id="' + id + '"] .favorite-btn');
+                var favBtn = $('#songList .song-item[data-id="' + id + '"][data-provider="' + favProvider + '"] .favorite-btn');
                 if (favBtn) {
                     favBtn.classList.remove('active');
                 }
