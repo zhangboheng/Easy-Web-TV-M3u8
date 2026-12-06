@@ -3,7 +3,7 @@
 // after a CORS re-fetch confirms a real 2xx (an opaque no-cors 404 looks like
 // status 0 and would suppress the card's Games-icon onerror fallback).
 // Cache name is kept in sync with js/version.js by check-version.js.
-const CACHE_NAME = 'easy-web-tv-v8.6.6';
+const CACHE_NAME = 'easy-web-tv-v8.6.7';
 
 // Cross-origin-isolated generic Web Game pages are served through this same-origin
 // proxy so COEP require-corp does not block their documents. Both upstreams opt
@@ -57,9 +57,16 @@ const PRECACHE_ASSETS = [
   '/js/version.js',
   '/js/matrix-rain.js',
   '/js/proxy-config.js',
+  '/js/apiproxy.js',
   '/js/source-config.js',
+  '/js/rule-sources.js',
+  '/js/rule-engine.js',
+  '/js/rule-settings-ui.js',
+  '/js/return-nav.js',
   '/js/settings-probe.js',
   '/js/local-media-core.js',
+  '/js/media-history.js',
+  '/js/media-history-ui.js',
   '/js/translator.js',
   '/js/player-i18n.js',
   // Only the translation core (infrastructure + the `en` baseline) is

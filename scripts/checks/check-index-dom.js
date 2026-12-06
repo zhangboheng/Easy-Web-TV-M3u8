@@ -45,6 +45,31 @@ ids.forEach((id) => {
 });
 check(duplicates.length === 0, 'index.html has duplicate id(s): ' + duplicates.join(', '));
 
+// Shared history UI: the core must load before the UI module, and both scripts
+// must exist because the modal is built outside js/index.js.
+check(/<script src="js\/media-history\.js"><\/script>/.test(html),
+    'index.html must load js/media-history.js');
+check(/<script src="js\/media-history-ui\.js"><\/script>/.test(html),
+    'index.html must load js/media-history-ui.js');
+check(html.indexOf('js/media-history.js') < html.indexOf('js/media-history-ui.js'),
+    'media-history core must load before its UI module');
+
+// Rule sources: core/engine load before index.js; renderer loads after it.
+check(/<script src="js\/rule-sources\.js"><\/script>/.test(html) &&
+      /<script src="js\/rule-engine\.js"><\/script>/.test(html),
+    'index.html must load the rule source core and engine');
+check(/<script src="js\/rule-settings-ui\.js"><\/script>/.test(html),
+    'index.html must load the rule source settings UI');
+check(html.indexOf('js/rule-sources.js') < html.indexOf('js/index.js') &&
+      html.indexOf('js/rule-engine.js') < html.indexOf('js/index.js'),
+    'rule source core/engine must load before index.js');
+check(/<script src="js\/apiproxy\.js"><\/script>/.test(html),
+    'index.html must load js/apiproxy.js for rule-source test requests');
+check(html.indexOf('js/apiproxy.js') < html.indexOf('js/rule-engine.js'),
+    'apiproxy.js must load before rule-engine.js');
+check(/data-target="rule"/.test(html) && /id="rule-sources-container"/.test(html) && /id="rule-editor-json"/.test(html),
+    'index.html must declare the Rule Sources category, page and JSON editor');
+
 // 2) The old #selectform hook (category/source dialogs) is fully gone.
 check(!/id="selectform"/.test(html), 'index.html still uses id="selectform"');
 check(!/id="selectform"/.test(js), 'js/index.js still emits id="selectform" in a template');
@@ -221,6 +246,10 @@ check(/#musicSourceSelect\s*\{[^}]*display:\s*none/.test(musicPage) &&
     'music source dropdown must be hidden outside the Music tab');
 check(!/ids\.length < 2/.test(toMusicSrc),
     'music source dropdown must stay visible when only one provider is enabled');
+check(/\.sidebar\.show-mobile \.toggle-sidebar\s*\{[^}]*left:\s*250px/.test(musicPage) &&
+      !/\.sidebar\.show-mobile \+ \.toggle-sidebar/.test(musicPage) &&
+      /\.sidebar:not\(\.show-mobile\) \.toggle-sidebar i\s*\{[^}]*rotate\(180deg\)/.test(musicPage),
+    'music mobile drawer must move and rotate its toggle with the sidebar state');
 check(!/function buildApiUrl\(/.test(toMusicSrc),
     'tomusic.js must not rebuild NetEase API URLs locally');
 

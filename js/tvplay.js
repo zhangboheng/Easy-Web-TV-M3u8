@@ -476,7 +476,17 @@ function playChannel(url, name) {
     // desktop browsers block it as mixed content (a very common reason why a
     // channel works on some devices but not on a PC).
     showStreamNotice(url);
-    
+
+    // online channels only. Reuse the href-based id from catalogue clicks so a
+    // channel stays recognisable across playlist refreshes and is not recorded
+    // twice (once on click, once on play).
+    if (window.MediaHistory) {
+        var historyParams = new URLSearchParams(window.location.search);
+        window.MediaHistory.recordFromHref(
+            window.location.href, name || 'TV channel',
+            historyParams.get('title') || '', 'tv');
+    }
+
     // Update current channel index. Reset first: a URL that is not in the
     // channel list (custom link input, a favorite not in the current list)
     // must clear the index to -1. Otherwise a stale index points at an

@@ -339,6 +339,16 @@ function playVideo(url, name) {
     console.log('Name:', name);
     
     currentPlayUrl = url;
+
+    // adult history is kept but hidden while the sensitive-content gate
+    // is closed. MediaHistory enforces that gate before writing.
+    if (window.MediaHistory) {
+        // name is a play-source label ("Play"/"Episode 1"), not the film title.
+        // Prefer the video title (or the title carried in the URL) and keep the
+        // source label as the subtitle.
+        var historyTitle = (currentVideoName && currentVideoName !== 'Unknown') ? currentVideoName : '';
+        window.MediaHistory.recordFromHref(window.location.href, historyTitle, name || '');
+    }
     
     // Update current play index
     playItems.forEach(function(item, i) {

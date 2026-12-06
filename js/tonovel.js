@@ -75,6 +75,9 @@ var hasMoreNovels = true;
 var lastFirstNovelUrl = '';
 var searchKeyword = '';
 var isLoading = false;
+// Source switches can leave an old fetch in flight. Only the newest request may
+// render results or clear the loading flag.
+var novelRequestSeq = 0;
 
 // Toast notification
 function showToast(message, type = 'info') {
@@ -163,7 +166,7 @@ function renderNovels(novels, append = false) {
 
     novels.forEach(function(novel) {
         var card = document.createElement('a');
-        card.href = '../catalogues/novelplay.html?web=' + encodeURIComponent(novel.url) + '&src=' + encodeURIComponent(novel.src);
+        card.href = novel.href || ('../catalogues/novelplay.html?web=' + encodeURIComponent(novel.url) + '&src=' + encodeURIComponent(novel.src));
         card.className = 'card-item';
         card.innerHTML = `
             <img class="card-image" src="${escapeHtml(novel.image || '../images/noimage.jpeg')}" alt="${escapeHtml(novel.title)}" onerror="this.src='../images/noimage.jpeg'">
@@ -207,6 +210,8 @@ function renderCategories(categories) {
             this.classList.add('active');
 
             currentCategory = this.dataset.id;
+            novelRequestSeq++;
+            isLoading = false;
             currentListUrl = '';
             searchKeyword = '';
             pnum = 1;
@@ -290,11 +295,90 @@ function bibleToNovel(data, url) {
     return { title: data.reference || 'Bible Passage', url: url, src: 'bible', image: '', author: data.translation_name || 'Bible API' };
 }
 
+// Rule sources (Settings → Rule Sources) are exposed as `rule:<id>` options.
+// Novel rules normalise `list` items into cards that open this app's reader.
+function currentRuleSource() {
+    if (currentSource.indexOf('rule:') !== 0 || typeof RuleSources === 'undefined') return null;
+    return RuleSources.get(currentSource.slice(5));
+}
+
+function safeRuleUrl(value, baseUrl) {
+    try {
+        var u = new URL(String(value || ''), baseUrl || undefined);
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+    } catch (e) {
+        return '';
+    }
+}
+
+function ruleItemToNovel(item, rule) {
+    var url = safeRuleUrl(item.url || item.href || item.link || '', rule.baseUrl);
+    var bookId = String(item.id || url || item.title || '');
+    var title = String(item.title || item.name || item.id || 'Untitled');
+    var author = String(item.author || rule.name || '');
+    var cover = safeRuleUrl(item.cover || item.image || '', rule.baseUrl) || '../images/noimage.jpeg';
+    var params = [
+        'src=rule',
+        'id=' + encodeURIComponent(rule.id),
+        'bookId=' + encodeURIComponent(bookId),
+        'title=' + encodeURIComponent(title),
+        'author=' + encodeURIComponent(author),
+        'cover=' + encodeURIComponent(cover)
+    ].join('&');
+    return {
+        title: title,
+        url: url,
+        src: 'rule:' + rule.id,
+        image: cover,
+        author: author,
+        href: '../catalogues/novelplay.html?' + params
+    };
+}
+
+function loadRuleList(append) {
+    var rule = currentRuleSource();
+    if (!rule || typeof RuleEngine === 'undefined') {
+        showLoading(false);
+        isLoading = false;
+        showToast('Rule source unavailable', 'error');
+        return;
+    }
+    var seq = novelRequestSeq;
+    var pageRule = rule.pages.list;
+    var page = append ? pnum : 1;
+    var category = (rule.categories || []).find(function(item) { return item.id === currentCategory; });
+    // Search overrides categories; categories override the plain list page.
+    var listUrl = (searchKeyword && rule.pages.search)
+        ? rule.pages.search.url
+        : ((category && category.url) || pageRule.url);
+    RuleEngine.list(rule, { page: page, keyword: searchKeyword, sourceUrl: listUrl }).then(function(items) {
+        if (seq !== novelRequestSeq) return;
+        renderNovels(items.map(function(item) { return ruleItemToNovel(item, rule); }), append);
+        hasMoreNovels = items.length >= 20;
+        if (hasMoreNovels) pnum = page + 1;
+        isLoading = false;
+        showLoading(false);
+    }).catch(function(error) {
+        if (seq !== novelRequestSeq) return;
+        console.error('Error loading novel rule source:', error);
+        if (!append) renderNovels([], false);
+        showToast('Rule source failed: ' + (error && error.message ? error.message : 'network error'), 'error');
+        isLoading = false;
+        showLoading(false);
+    });
+}
+
 // Load novels from source
 function loadNovels(ignoredUrl, append = false) {
     if (isLoading) return;
     isLoading = true;
     showLoading(true);
+    var seq = ++novelRequestSeq;
+
+    if (currentRuleSource()) {
+        loadRuleList(append);
+        return;
+    }
 
     var page = append ? pnum : 1;
     var url = buildListUrl(page);
@@ -302,6 +386,7 @@ function loadNovels(ignoredUrl, append = false) {
 
     fetchJSONWithProxy(url)
         .then(function(data) {
+            if (seq !== novelRequestSeq) return;
             var novels = [];
             var hasMore = false;
 
@@ -328,6 +413,7 @@ function loadNovels(ignoredUrl, append = false) {
             showLoading(false);
         })
         .catch(function(error) {
+            if (seq !== novelRequestSeq) return;
             console.error('Failed to load novels (' + currentSource + '):', error);
             if (!append) renderNovels([], false);
             showToast('Failed to load books', 'error');
@@ -339,6 +425,16 @@ function loadNovels(ignoredUrl, append = false) {
 // Load categories from source (all categories are predefined per source, no fetch needed)
 function loadCategories() {
     document.getElementById('categoryList').innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><span>Loading...</span></div>';
+    var rule = currentRuleSource();
+    if (rule) {
+        var categories = Array.isArray(rule.categories) && rule.categories.length
+            ? rule.categories
+            : [{ id: 'all', name: (typeof ProxySettings !== 'undefined' && ProxySettings.t)
+                ? ProxySettings.t('rule_all_items', 'All items') : 'All items' }];
+        renderCategories(categories);
+        loadNovels('', false);
+        return;
+    }
     var source = NOVEL_SOURCES[currentSource];
     var categories = source ? source.categories : [];
     renderCategories(categories);
@@ -357,6 +453,8 @@ function loadCategories() {
 // Search novels
 function searchNovels(keyword) {
     if (!keyword) return;
+    novelRequestSeq++;
+    isLoading = false;
     searchKeyword = keyword;
     currentListUrl = '';
     pnum = 1;
@@ -439,6 +537,14 @@ document.addEventListener('DOMContentLoaded', function() {
             option.textContent = NOVEL_SOURCES[id].name;
             sourceSelect.appendChild(option);
         });
+        if (typeof RuleSources !== 'undefined') {
+            RuleSources.getEnabled('novel').forEach(function(rule) {
+                var option = document.createElement('option');
+                option.value = 'rule:' + rule.id;
+                option.textContent = rule.name + ' (Rule)';
+                sourceSelect.appendChild(option);
+            });
+        }
         currentSource = sourceSelect.value;
     }
 
@@ -449,7 +555,9 @@ document.addEventListener('DOMContentLoaded', function() {
     if (sourceSelect) {
         sourceSelect.addEventListener('change', function() {
             currentSource = this.value;
+            novelRequestSeq++;
             pnum = 1;
+            isLoading = false;
             loadCategories();
         });
     }

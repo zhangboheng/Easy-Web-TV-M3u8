@@ -27,6 +27,101 @@ var videoName = '';
 var videoDes = '';
 var player = null;
 var currentEpisodeIndex = -1;  // Track current playing episode
+// Rule-source video state: episode pages are resolved lazily to stream URLs.
+var currentVideoRule = null;
+var currentVideoRuleId = '';
+var videoRuleEpisodes = [];
+var ruleHlsBlobs = [];
+
+function ruleProxyPrefix() {
+    try {
+        var proxies = (typeof ProxyConfig !== 'undefined' && ProxyConfig.getProxies)
+            ? ProxyConfig.getProxies() : [];
+        for (var i = 0; i < proxies.length; i++) {
+            var prefix = typeof proxies[i] === 'string' ? proxies[i] : (proxies[i] && proxies[i].prefix);
+            if (prefix && prefix.indexOf('?') !== -1) return prefix;
+        }
+    } catch (e) { /* fall through to direct URL */ }
+    return '';
+}
+
+function ruleProxiedUrl(url) {
+    var prefix = ruleProxyPrefix();
+    return prefix ? prefix + encodeURIComponent(url) : url;
+}
+
+// Fetch an HLS playlist through the shared proxy pool and rewrite every media
+// URI so video.js never requests a cross-origin segment directly.
+function rewriteRuleHls(url, depth) {
+    if (!fetchWithProxy) return Promise.reject(new Error('fetchWithProxy is unavailable'));
+    if ((depth || 0) > 3) return Promise.reject(new Error('Too many HLS variants'));
+    return fetchWithProxy(url).then(function(text) {
+        var lines = String(text || '').split(/\r?\n/);
+        var variantUrl = '';
+        var streamInfo = false;
+        for (var i = 0; i < lines.length; i++) {
+            var trimmed = lines[i].trim();
+            if (trimmed.indexOf('#EXT-X-STREAM-INF') === 0) { streamInfo = true; continue; }
+            if (trimmed && trimmed.charAt(0) !== '#') {
+                if (streamInfo) {
+                    variantUrl = new URL(trimmed, url).href;
+                    break;
+                }
+                streamInfo = false;
+            }
+        }
+        if (variantUrl) return rewriteRuleHls(variantUrl, (depth || 0) + 1);
+
+        return lines.map(function(line) {
+            var trimmed = line.trim();
+            if (!trimmed || trimmed.charAt(0) === '#') {
+                return line.replace(/(URI=")([^"]+)(")/g, function(match, left, uri, right) {
+                    try {
+                        var resolvedUri = new URL(uri, url).href;
+                        if (new URL(resolvedUri).origin === new URL(url).origin) return left + resolvedUri + right;
+                        return left + ruleProxiedUrl(resolvedUri) + right;
+                    }
+                    catch (e) { return match; }
+                });
+            }
+            try {
+                var resolved = new URL(trimmed, url).href;
+                if (new URL(resolved).origin === new URL(url).origin) return resolved;
+                return ruleProxiedUrl(resolved);
+            }
+            catch (e) { return line; }
+        }).join('\n');
+    });
+}
+
+// Object URLs are process-wide resources: release the previous playlist before
+// swapping in a new one, and on navigation, so long sessions do not leak one
+// blob per episode change.
+function releaseRuleBlobs() {
+    ruleHlsBlobs.forEach(function(url) {
+        try { URL.revokeObjectURL(url); } catch (e) { /* already released */ }
+    });
+    ruleHlsBlobs = [];
+}
+
+function resolveRuleStream(streamUrl) {
+    return rewriteRuleHls(streamUrl, 0).then(function(playlist) {
+        releaseRuleBlobs();
+        var blob = new Blob([playlist], { type: 'application/vnd.apple.mpegurl' });
+        var objectUrl = URL.createObjectURL(blob);
+        ruleHlsBlobs.push(objectUrl);
+        return objectUrl;
+    });
+}
+
+function isRuleVideoSource() {
+    try { return new URLSearchParams(window.location.search).get('src') === 'rule'; }
+    catch (e) { return false; }
+}
+
+if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('pagehide', releaseRuleBlobs);
+}
 
 // Favorite prefix for localStorage - ensures only this app's favorites are shown
 var FAV_PREFIX = 'fav_comprehensive_';
@@ -178,6 +273,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // YouTube channel RSS: tab is the raw video id; title/channel are
         // optional display metadata carried by the card link.
         loadYouTubeRssVideo(id, urlParams.get('title'), urlParams.get('channel'));
+    } else if (srcParam === 'rule') {
+        loadRuleVideo(urlParams.get('id') || '', initlink || id);
     } else {
         loadVideoData(initlink, id);
     }
@@ -290,6 +387,44 @@ function loadArchiveVideo(videoId) {
         .catch(function () {
             showError('<span data-pt="play_failed_video_data">Failed to load video data. Please check your internet connection</span>');
         });
+}
+
+// Rule-source video: the detail page supplies episodes; each episode page is
+// fetched only when selected to resolve its m3u8/mp4 URL.
+function loadRuleVideo(ruleId, videoId) {
+    if (!videoId || typeof RuleSources === 'undefined' || typeof RuleEngine === 'undefined') {
+        showError('Rule source is unavailable');
+        return;
+    }
+    var rule = RuleSources.get(ruleId);
+    if (!rule || !rule.pages || !rule.pages.detail || !rule.pages.content) {
+        showError('Rule source has no detail/content page');
+        return;
+    }
+    currentVideoRule = rule;
+    currentVideoRuleId = videoId;
+    var params = new URLSearchParams(window.location.search);
+    videoName = params.get('title') || videoId;
+    videoDes = 'Loaded from a configured rule source.';
+    document.getElementById('videoTitle').textContent = videoName;
+    document.getElementById('detailContent').innerHTML = '<p>' + escapeHtml(videoDes) + '</p>';
+    document.title = videoName + ' - Video Player';
+    showError('');
+    RuleEngine.detail(rule, { idCode: videoId, page: 1 }).then(function(items) {
+        if (!items.length) throw new Error('No episodes available from this rule');
+        episodes = items.map(function(item, i) {
+            return item.title || item.name || ('Episode ' + (i + 1));
+        });
+        videoRuleEpisodes = items.map(function(item, i) {
+            return { cid: String(item.id || (i + 1)), resolved: false };
+        });
+        links = episodes.map(function() { return ''; });
+        document.getElementById('episodeCount').textContent = episodes.length;
+        renderEpisodeList();
+        playEpisode(0);
+    }).catch(function(error) {
+        showError('Failed to load episodes: ' + (error && error.message ? error.message : 'rule error'));
+    });
 }
 
 function loadVideoData(linkUrl, videoId) {
@@ -436,7 +571,38 @@ function playEpisode(index) {
     currentEpisodeIndex = index;  // Update current index
     var url = links[index];
     var name = episodes[index];
-    
+
+    if (isRuleVideoSource() && currentVideoRule) {
+        var meta = videoRuleEpisodes[index];
+        if (meta && !meta.resolved) {
+            RuleEngine.content(currentVideoRule, {
+                idCode: currentVideoRuleId,
+                cidCode: meta.cid,
+                page: 1
+            }).then(function(items) {
+                var stream = (items || []).map(function(item) {
+                    return item.url || item.href || item.link || '';
+                }).find(function(value) { return /(?:\.m3u8|\.mp4)(?:\?|$)/i.test(value); });
+                if (!stream) throw new Error('No playable stream found');
+                // The rewritten playlist is a blob URL, so the .m3u8 sniffing
+                // below can no longer tell HLS from a plain file. Remember the
+                // stream type here and reuse it on the recursive playEpisode().
+                var streamType = /\.m3u8(?:\?|$)/i.test(stream)
+                    ? 'application/x-mpegURL'
+                    : 'video/mp4';
+                return resolveRuleStream(stream).then(function(playable) {
+                    links[index] = playable;
+                    meta.type = streamType;
+                    meta.resolved = true;
+                    playEpisode(index);
+                });
+            }).catch(function(error) {
+                showError('Failed to load episode: ' + (error && error.message ? error.message : 'rule error'));
+            });
+            return;
+        }
+    }
+
     if (isLocalPlayback()) {
         if (!hasLocalMediaCore()) {
             showError('Local media library is not loaded');
@@ -462,9 +628,19 @@ function playEpisode(index) {
         if (localActive) localActive.classList.add('active');
         return;
     }
+    // Online playback only: the local branch above returns before this point.
+    if (window.MediaHistory) {
+        var historyTitle = (videoName && videoName !== 'Unknown') ? videoName : '';
+        window.MediaHistory.recordFromHref(window.location.href, historyTitle || name, name || '');
+    }
+
     // HLS (.m3u8) needs video.js's VHS engine; plain files (mp4/ogg from
     // archive.org classics) play natively with the matching MIME type.
+    // Rule sources hand back a blob URL, so use the type captured while the
+    // stream was resolved instead of sniffing the (blob) URL suffix.
+    var meta = (isRuleVideoSource() && videoRuleEpisodes[index]) || null;
     var type = url.toLowerCase().indexOf('.m3u8') > -1 ? 'application/x-mpegURL' : 'video/mp4';
+    if (meta && meta.type) type = meta.type;
     player.src({
         src: url,
         type: type

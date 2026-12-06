@@ -122,8 +122,123 @@ function showLoading(show, isSearch) {
     }
 }
 
+// Rule source helpers: `rule:<id>` entries are config-driven HTML sources.
+function currentRuleSource() {
+    if (!currentLink || currentLink.indexOf('rule:') !== 0 || typeof RuleSources === 'undefined') return null;
+    return RuleSources.get(currentLink.slice(5));
+}
+
+function ruleSourceUrl(rule, category) {
+    var found = (rule.categories || []).find(function(item) { return item.id === category; });
+    return (found && found.url) || rule.pages.list.url;
+}
+
+function appendRuleVideoCard(rule, item) {
+    var videoId = String(item.id || item.url || item.title || '');
+    var title = String(item.title || item.name || item.id || 'Untitled');
+    var cover = String(item.cover || item.image || '../images/noimage.jpeg');
+    var params = [
+        'src=rule',
+        'id=' + encodeURIComponent(rule.id),
+        'web=' + encodeURIComponent(videoId),
+        'title=' + encodeURIComponent(title),
+        'cover=' + encodeURIComponent(cover)
+    ].join('&');
+    document.getElementById('contentGrid').insertAdjacentHTML('beforeend',
+        '<a href="../catalogues/complay.html?' + params + '" class="card-item">' +
+        '<img class="card-image" src="' + escapeHtml(cover) + '" alt="' + escapeHtml(title) + '" onerror="this.src=\'../images/noimage.jpeg\'">' +
+        '<div class="card-overlay"></div><div class="card-play-icon"><i class="fas fa-play"></i></div>' +
+        '<div class="card-info"><span class="card-type">' + escapeHtml(rule.name) + '</span>' +
+        '<h4 class="card-title">' + escapeHtml(title) + '</h4></div></a>');
+}
+
+function loadRuleVideos(rule, category, page, seq) {
+    if (typeof RuleEngine === 'undefined') {
+        showLoading(false);
+        isLoading = false;
+        showToast('Rule source unavailable', 'error');
+        return;
+    }
+    if ((page || 1) === 1) {
+        document.getElementById('contentGrid').innerHTML = '';
+        noMoreData = false;
+    }
+    // Search overrides categories; categories override the plain list page.
+    var keyword = document.getElementById('searchInput').value || '';
+    var sourceUrl;
+    if (keyword && rule.pages.search) {
+        sourceUrl = rule.pages.search.url;
+    } else {
+        sourceUrl = ruleSourceUrl(rule, category);
+    }
+    // With decode: 'applecms-vod' the engine returns {id,title,cover} items
+    // from the JSON API; ctx.sourceUrl switches list/search/category URLs.
+    RuleEngine.list(rule, {
+        page: page || 1,
+        keyword: keyword,
+        sourceUrl: sourceUrl
+    }).then(function(items) {
+        if (seq !== videoRequestSeq) return;
+        if (!items.length) {
+            // Only show the empty state on page 1; an exhausted pagination
+            // must keep already-rendered cards.
+            if ((page || 1) === 1) {
+                document.getElementById('contentGrid').innerHTML =
+                    '<div class="empty-state"><i class="fas fa-video-slash"></i><p>' + tcT('noVideos') + '</p></div>';
+            }
+            noMoreData = true;
+        } else {
+            document.getElementById('contentGrid').classList.add('has-results');
+            items.forEach(function(item) { appendRuleVideoCard(rule, item); });
+            // Keep paginating until an empty page, like the other sources.
+            noMoreData = false;
+        }
+        showLoading(false);
+        isLoading = false;
+        checkAutoLoad();
+    }).catch(function(error) {
+        if (seq !== videoRequestSeq) return;
+        if ((page || 1) === 1) {
+            document.getElementById('contentGrid').innerHTML =
+                '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>' + tcT('failVids') + '</p></div>';
+        }
+        showLoading(false);
+        isLoading = false;
+        showToast('Rule source failed: ' + (error && error.message ? error.message : 'network error'), 'error');
+    });
+}
+
+function renderRuleCategories(rule) {
+    var cats = Array.isArray(rule.categories) && rule.categories.length
+        ? rule.categories
+        : [{ id: '', name: tcT('rule_all_items') || 'All items' }];
+    var categoryList = document.getElementById('categoryList');
+    categoryList.innerHTML = '';
+    currentCategory = cats[0].id || '';
+    cats.forEach(function(cat, idx) {
+        var item = document.createElement('div');
+        item.className = 'category-item' + (idx === 0 ? ' active' : '');
+        item.dataset.id = cat.id || '';
+        item.innerHTML = '<i class="fas fa-folder"></i><span>' + escapeHtml(cat.name) + '</span>';
+        item.addEventListener('click', function() {
+            document.querySelectorAll('.category-item').forEach(function(el) { el.classList.remove('active'); });
+            this.classList.add('active');
+            currentCategory = this.dataset.id;
+            pageNum = 1;
+            document.getElementById('searchInput').value = '';
+            loadVideos(currentLink, currentCategory, 1, true);
+        });
+        categoryList.appendChild(item);
+    });
+}
+
 // Load categories
 function loadCategories(link) {
+    var rule = currentRuleSource();
+    if (rule) {
+        renderRuleCategories(rule);
+        return;
+    }
     // archive.org source has fixed "All movies" pseudo-category
     if (link === 'https://archive.org') {
         renderArchiveCategories();
@@ -261,6 +376,13 @@ function loadVideos(link, category, page, force) {
         showLoading(true, false);
     }
     
+    // rule-driven HTML source
+    var rule = currentRuleSource();
+    if (rule) {
+        loadRuleVideos(rule, category, page, seq);
+        return;
+    }
+
     // archive.org source: classic movies via the advancedsearch API
     if (link === 'https://archive.org') {
         loadArchiveVideos(category, page, seq);
@@ -667,7 +789,17 @@ function searchVideos(link, term, page, force) {
     if ((page || 1) === 1) noMoreData = false;
     
     showLoading(true, page === 1);
-    
+
+    // Rule-driven sources: search via the rule's own search page, not by
+    // appending an Apple CMS query to the `rule:<id>` pseudo-link.
+    if (String(link).indexOf('rule:') === 0 && typeof RuleSources !== 'undefined') {
+        var searchRule = RuleSources.get(String(link).slice(5));
+        if (searchRule) {
+            loadRuleVideos(searchRule, currentCategory, page || 1, seq);
+            return;
+        }
+    }
+
     // archive.org source: title search via the advancedsearch API
     if (link === 'https://archive.org') {
         loadArchiveSearch(term, page, seq);
@@ -886,6 +1018,14 @@ function initSourceSelect() {
             option.textContent = src.name || 'Custom source';
             sourceSelect.appendChild(option);
         });
+        if (typeof RuleSources !== 'undefined') {
+            RuleSources.getEnabled('video').forEach(function(rule) {
+                var option = document.createElement('option');
+                option.value = 'rule:' + rule.id;
+                option.textContent = rule.name + ' (Rule)';
+                sourceSelect.appendChild(option);
+            });
+        }
         // Unified YouTube source: one entry in the dropdown; Source Control's
         // YouTube channels (built-in + custom) become sidebar categories.
         var youtubeOpt = document.createElement('option');

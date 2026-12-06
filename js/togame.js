@@ -1742,6 +1742,21 @@ function pushRecent(id) {
     recent.unshift({ id: sid, ts: Date.now() });
     if (recent.length > 12) recent.length = 12;
     saveJson(RECENT_KEY, recent);
+
+    // Shared history covers every game, including external links that do not
+    // use the gameplay.html?game= route. findGameById is hoisted, so the card
+    // title is available even though the helper is declared below.
+    if (window.MediaHistory) {
+        var game = findGameById(sid);
+        window.MediaHistory.record({
+            module: 'game',
+            id: 'game:' + sid,
+            title: (game && game.name) ? game.name : sid,
+            subtitle: (game && game.platform) ? game.platform : '',
+            href: (game && game.url) ? game.url : '',
+            meta: { gameId: sid }
+        });
+    }
 }
 
 function findGameById(id) {
@@ -2246,6 +2261,9 @@ function openCardMenu(button, game) {
         if (action.dataset.action === 'copy') {
             copyToClipboard(new URL(game.url, window.location.href).href, tgT('linkCopied'));
         } else {
+            // Opening in a new tab is still a play action: keep both the
+            // legacy recent list and the shared history in sync.
+            pushRecent(game.id);
             window.open(game.url, '_blank', 'noopener');
         }
         closeCardMenu();

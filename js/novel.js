@@ -22,6 +22,10 @@ var prevChapterUrl = '';
 var nextChapterUrl = '';
 var readerSource = '';
 var readerInitLink = '';
+// Rule-source novel state: content text is cached under one key and split into
+// virtual chapters, the same way Gutendex full texts are handled.
+var currentRule = null;
+var currentRuleBookId = '';
 
 // Helper: escape untrusted plain text before inserting into readerContent
 function escapeText(text) {
@@ -47,6 +51,38 @@ function textToHtml(text) {
     });
     flush();
     return html || '<p>No content available.</p>';
+}
+
+// Decode the AES-CBC payload used by xbiquge-style chapter pages. The payload
+// format is html(x("<base64>", "<utf8 key>", "<base64 iv>")).
+function decodeXbiqugePayload(payload) {
+    if (!window.CryptoJS) throw new Error('CryptoJS is unavailable');
+    var re = /html\(x\(("(?:\\.|[^"\\])*"),\s*("(?:\\.|[^"\\])*"),\s*("(?:\\.|[^"\\])*")\)/g;
+    var best = '';
+    var bestScore = -1;
+    var m;
+    while ((m = re.exec(String(payload || ''))) !== null) {
+        var args;
+        try { args = m.slice(1).map(function(s) { return JSON.parse(s); }); }
+        catch (e) { continue; }
+        try {
+            var decrypted = window.CryptoJS.AES.decrypt(
+                { ciphertext: window.CryptoJS.enc.Base64.parse(args[0]) },
+                window.CryptoJS.enc.Utf8.parse(args[1]),
+                {
+                    iv: window.CryptoJS.enc.Base64.parse(args[2]),
+                    mode: window.CryptoJS.mode.CBC,
+                    padding: window.CryptoJS.pad.ZeroPadding
+                }
+            );
+            var text = decrypted.toString(window.CryptoJS.enc.Utf8).replace(/\0+$/, '');
+            var score = (text.match(/<p[^>]*>/gi) || []).length * 100 +
+                (text.match(/[\u4e00-\u9fa5]/g) || []).length;
+            if (score > bestScore) { best = text; bestScore = score; }
+        } catch (e) { /* skip unrelated encrypted blocks */ }
+    }
+    if (bestScore < 0) throw new Error('Encrypted chapter payload not found');
+    return best;
 }
 
 // Toast notification system
@@ -526,6 +562,53 @@ function loadChapter(url, chapterName) {
             if (!verses.length && data.text) html += textToHtml(data.text);
             return { html: html, title: data.reference || chapterName };
         });
+    } else if (source === 'rule') {
+        if (!currentRule || typeof RuleEngine === 'undefined') {
+            request = Promise.reject(new Error('Rule source is unavailable'));
+        } else {
+            var chapter = chapters.find(function(c) { return c.id === url; });
+            if (!chapter || !chapter.rule) {
+                var m = String(url).match(/^rule::(.+)::(\d+)$/);
+                if (!m) {
+                    request = Promise.reject(new Error('Invalid rule chapter key'));
+                } else {
+                    var cachedChunks = chapterCache.data[m[1]];
+                    var chunk = cachedChunks ? cachedChunks[parseInt(m[2], 10)] : '';
+                    request = Promise.resolve({
+                        html: textToHtml(chunk || 'Chapter not available.'),
+                        title: chapterName
+                    });
+                }
+            } else {
+                var detailKey = 'rule:' + currentRule.id + ':' + chapter.rule.idCode + ':' + chapter.rule.cidCode;
+                var cachedText = chapterCache.data[detailKey];
+                if (typeof cachedText === 'string') {
+                    request = Promise.resolve({ html: textToHtml(cachedText), title: chapterName });
+                } else {
+                    request = RuleEngine.content(currentRule, {
+                        idCode: chapter.rule.idCode,
+                        cidCode: chapter.rule.cidCode,
+                        page: 1
+                    }).then(function(items) {
+                        var payload = (items || []).map(function(item) {
+                            return item.payload || item.text || item.content || item.html || '';
+                        }).join('\n');
+                        var decode = (currentRule.pages.content || {}).decode;
+                        var ready = decode === 'aes-xbiquge'
+                            ? Promise.resolve().then(function() { return decodeXbiqugePayload(payload); })
+                            : Promise.resolve(payload);
+                        return ready.then(function(raw) {
+                            var doc = new DOMParser().parseFromString(String(raw || ''), 'text/html');
+                            var text = (doc.body && doc.body.textContent ? doc.body.textContent : String(raw || ''))
+                                .replace(/更多内容加载中[^\n]*/g, '')
+                                .trim();
+                            chapterCache.data[detailKey] = text;
+                            return { html: textToHtml(text || 'Chapter not available.'), title: chapterName };
+                        });
+                    });
+                }
+            }
+        }
     } else {
         request = Promise.reject(new Error('Unsupported novel source'));
     }
@@ -570,6 +653,90 @@ function loadChapter(url, chapterName) {
             escapeText(reason || 'Unable to load chapter content. Please try another chapter.') + '</p>';
     })
     .finally(function() {
+        showLoading(false);
+    });
+}
+
+// Rule source: fetch the configured content page once, then split its text
+// into readable parts with the same Gutenberg chunker.
+function loadRuleNovel(ruleId, bookId) {
+    if (typeof RuleSources === 'undefined' || typeof RuleEngine === 'undefined') {
+        showToast('Rule source engine is unavailable', 'error');
+        showLoading(false);
+        return;
+    }
+    var rule = RuleSources.get(ruleId);
+    if (!rule) {
+        showToast('Rule source not found', 'error');
+        showLoading(false);
+        return;
+    }
+    currentRule = rule;
+    currentRuleBookId = bookId;
+    showLoading(true);
+    var params = new URLSearchParams(window.location.search);
+    var title = params.get('title') || bookId;
+    var author = params.get('author') || '';
+    setNovelHeader(title, (author ? 'Author: ' + author + '\n\n' : '') +
+        'Loaded from a configured rule source.');
+    var cover = params.get('cover');
+    if (cover) {
+        var coverEl = document.getElementById('novelCover');
+        if (coverEl) coverEl.src = cover;
+    }
+
+    // Detail-style rules describe a book page whose chapters are fetched on demand.
+    if (rule.pages && rule.pages.detail) {
+        RuleEngine.detail(rule, { idCode: bookId, page: 1, keyword: title }).then(function(items) {
+            chapters = (items || []).map(function(item, i) {
+                var virtualId = 'rulechapter-' + i;
+                return {
+                    id: virtualId,
+                    url: virtualId,
+                    name: item.title || item.name || ('Chapter ' + (i + 1)),
+                    rule: { idCode: bookId, cidCode: String(item.id || (i + 1)) },
+                    sourceUrl: item.url || ''
+                };
+            });
+            if (!chapters.length) throw new Error('No chapters available from this rule');
+            renderChapters(chapters);
+            currentChapterIndex = 0;
+            var first = document.querySelector('.chapter-item');
+            if (first) first.classList.add('active');
+            loadChapter(chapters[0].id, chapters[0].name);
+        }).catch(function(error) {
+            console.error('Error loading rule novel chapters:', error);
+            showToast('Failed to load chapters: ' + (error && error.message ? error.message : 'rule error'), 'error');
+            showLoading(false);
+        });
+        return;
+    }
+
+    // Content-only rules fetch one full text and split it into readable parts.
+    if (!rule.pages || !rule.pages.content) {
+        showToast('Rule source has no content page', 'error');
+        showLoading(false);
+        return;
+    }
+    RuleEngine.content(rule, { idCode: bookId, page: 1 }).then(function(items) {
+        var raw = (items || []).map(function(item) {
+            return item.text || item.content || item.html || '';
+        }).join('\n');
+        var chunks = splitGutenbergText(raw).slice(0, 80);
+        if (!chunks.length) throw new Error('No text available from this rule');
+        var cacheKey = ruleId + ':' + bookId;
+        chapterCache.data[cacheKey] = chunks;
+        chapters = chunks.map(function(chunk, i) {
+            return { name: 'Part ' + (i + 1), url: chapterCacheKey('rule', cacheKey, i) };
+        });
+        renderChapters(chapters);
+        currentChapterIndex = 0;
+        var first = document.querySelector('.chapter-item');
+        if (first) first.classList.add('active');
+        loadChapter(chapters[0].url, chapters[0].name);
+    }).catch(function(error) {
+        console.error('Error loading rule novel:', error);
+        showToast('Failed to load book: ' + (error && error.message ? error.message : 'rule error'), 'error');
         showLoading(false);
     });
 }
@@ -746,12 +913,13 @@ document.addEventListener('DOMContentLoaded', function() {
     var params = new URLSearchParams(window.location.search);
     var initlink = params.get('web') || '';
     var srcParam = params.get('src') || '';
+    var bookIdParam = params.get('bookId') || '';
     readerSource = srcParam;
     readerInitLink = initlink;
 
     console.log('Init link:', initlink, 'source:', srcParam);
 
-    if (initlink && srcParam) {
+    if ((initlink && srcParam) || (srcParam === 'rule' && bookIdParam)) {
         showLoading(true);
         if (srcParam === 'local') {
             loadLocalNovel();
@@ -763,6 +931,10 @@ document.addEventListener('DOMContentLoaded', function() {
             parsePoetryDB(initlink);
         } else if (srcParam === 'bible') {
             parseBible(initlink);
+        } else if (srcParam === 'rule') {
+            var ruleId = params.get('id') || '';
+            var bookId = params.get('bookId') || initlink;
+            loadRuleNovel(ruleId, bookId);
         } else {
             showToast('Unsupported novel source.', 'error');
             showLoading(false);

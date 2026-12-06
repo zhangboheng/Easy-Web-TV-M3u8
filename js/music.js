@@ -343,6 +343,17 @@ function playSong(songId, songName, songProvider, fallback) {
         cover: (fallback && fallback.cover) || ''
     };
     currentSongId = track.id;
+    var historyProvider = track.provider || providerId || 'netease';
+    if (window.MediaHistory) {
+        window.MediaHistory.record({
+            module: 'music',
+            id: 'music:' + historyProvider + ':' + track.id,
+            title: track.name || songName || '',
+            subtitle: artistName || '',
+            href: window.location.pathname + window.location.search,
+            meta: { provider: historyProvider, trackId: track.id }
+        });
+    }
     var displayName = track.name || songName || '';
     if (track.license) {
         var licenseLabel = (typeof ewtvT === 'function')

@@ -44,6 +44,9 @@ var searchKeyword = '';
 var totalMangas = [];
 var hasMoreManga = true;
 var currentListUrl = '';
+// Invalidate in-flight list requests on source/category/search changes so a
+// slow old response cannot render over the new selection.
+var mangaRequestSeq = 0;
 
 // Toast notification
 function showToast(message, type) {
@@ -144,6 +147,10 @@ function renderMangas(cards, append) {
         
         var card = document.createElement('a');
         card.href = cardData.href;
+        if (cardData.external) {
+            card.target = '_blank';
+            card.rel = 'noopener noreferrer';
+        }
         card.className = 'card-item';
         card.innerHTML = 
             '<img class="card-image" src="' + escapeHtml(coverUrl) + '" alt="' + escapeHtml(cardData.title) + '" onerror="this.src=\'../images/noimage.jpeg\'">' +
@@ -162,6 +169,85 @@ function renderMangas(cards, append) {
 }
 
 // Jikan / xkcd normalizers are defined above.
+
+// Rule sources (Settings → Rule Sources) are exposed as `rule:<id>` options.
+// List items link into this app's manga reader; detail/content rules supply
+// chapters and page images when configured.
+function currentRuleSource() {
+    if (currentSource.indexOf('rule:') !== 0 || typeof RuleSources === 'undefined') return null;
+    return RuleSources.get(currentSource.slice(5));
+}
+
+function safeRuleUrl(value, baseUrl) {
+    try {
+        var u = new URL(String(value || ''), baseUrl || undefined);
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+    } catch (e) {
+        return '';
+    }
+}
+
+function ruleItemToCard(item, rule) {
+    var cover = safeRuleUrl(item.cover || item.image || '', rule.baseUrl) || '../images/noimage.jpeg';
+    var url = safeRuleUrl(item.url || item.href || item.link || '', rule.baseUrl);
+    var mangaId = String(item.id || url || item.title || '');
+    var title = String(item.title || item.name || item.id || 'Untitled');
+    var params = [
+        'src=rule',
+        'id=' + encodeURIComponent(rule.id),
+        'mangaId=' + encodeURIComponent(mangaId),
+        'title=' + encodeURIComponent(title),
+        'cover=' + encodeURIComponent(cover)
+    ].join('&');
+    return {
+        id: mangaId,
+        href: '../catalogues/mangaplay.html?' + params,
+        title: title,
+        coverUrl: cover,
+        status: rule.name,
+        external: false,
+        sourceUrl: url
+    };
+}
+
+function loadRuleList(append) {
+    var rule = currentRuleSource();
+    if (!rule || typeof RuleEngine === 'undefined') {
+        showLoading(false);
+        isLoading = false;
+        showToast('Rule source unavailable', 'error');
+        return;
+    }
+    var page = append ? pnum : 1;
+    // Search overrides categories; categories override the plain list page.
+    var sourceUrl;
+    if (searchKeyword && rule.pages.search) {
+        sourceUrl = rule.pages.search.url;
+    } else {
+        var category = (Array.isArray(rule.categories) ? rule.categories : [])
+            .find(function(item) { return item.id === currentCategory; });
+        sourceUrl = (category && category.url) || rule.pages.list.url;
+    }
+    var seq = mangaRequestSeq;
+    RuleEngine.list(rule, { page: page, keyword: searchKeyword, sourceUrl: sourceUrl }).then(function(items) {
+        if (seq !== mangaRequestSeq) return;
+        renderMangas(items.map(function(item) { return ruleItemToCard(item, rule); }), append);
+        hasMoreManga = items.length >= 20;
+        if (hasMoreManga) pnum = page + 1;
+        isLoading = false;
+        showLoading(false);
+        checkAutoLoadManga();
+    }).catch(function(error) {
+        if (seq !== mangaRequestSeq) return;
+        console.error('Error loading rule source:', error);
+        if (!append) {
+            document.getElementById('contentGrid').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Failed to load rule source</p></div>';
+        }
+        showToast('Rule source failed: ' + (error && error.message ? error.message : 'network error'), 'error');
+        isLoading = false;
+        showLoading(false);
+    });
+}
 
 // Render categories (fixed filters + optional Jikan genres)
 function renderCategories(categories) {
@@ -183,6 +269,8 @@ function renderCategories(categories) {
             items.forEach(function(i) { i.classList.remove('active'); });
             this.classList.add('active');
             currentCategory = this.getAttribute('data-id');
+            mangaRequestSeq++;
+            isLoading = false;
             pnum = 1;
             searchKeyword = '';
             hasMoreManga = true;
@@ -200,6 +288,18 @@ function loadTags() {
     var source = MANGA_SOURCES[currentSource];
     var base = source ? source.categories : [];
     document.getElementById('categoryList').innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><span>Loading categories...</span></div>';
+
+    var rule = currentRuleSource();
+    if (rule) {
+        var allLabel = (typeof ProxySettings !== 'undefined' && ProxySettings.t)
+            ? ProxySettings.t('rule_all_items', 'All items') : 'All items';
+        var ruleCats = Array.isArray(rule.categories) ? rule.categories : [];
+        renderCategories([{ id: 'all', name: allLabel }].concat(
+            ruleCats.map(function(cat) { return { id: String(cat.id || ''), name: String(cat.name || '') }; })
+        ));
+        loadMangas('all', false);
+        return;
+    }
 
     if (currentSource !== 'jikan') {
         renderCategories(base);
@@ -230,6 +330,11 @@ function loadMangas(tagId, append) {
 
     isLoading = true;
     showLoading(true);
+
+    if (currentRuleSource()) {
+        loadRuleList(append);
+        return;
+    }
 
     if (currentSource === 'xkcd') {
         loadXkcdList(append);
@@ -371,6 +476,8 @@ function loadXkcdList(append) {
 
 // Search mangas
 function searchMangas(keyword) {
+    mangaRequestSeq++;
+    isLoading = false;
     if (!keyword) {
         searchKeyword = '';
         pnum = 1;
@@ -458,6 +565,15 @@ document.addEventListener('DOMContentLoaded', function() {
             option.textContent = MANGA_SOURCES[id].name;
             sourceSelect.appendChild(option);
         });
+        if (typeof RuleSources !== 'undefined') {
+            var ruleSources = RuleSources.getEnabled('gallery').concat(RuleSources.getEnabled('comic'));
+            ruleSources.forEach(function(rule) {
+                var option = document.createElement('option');
+                option.value = 'rule:' + rule.id;
+                option.textContent = rule.name + ' (Rule)';
+                sourceSelect.appendChild(option);
+            });
+        }
         currentSource = sourceSelect.value;
     }
 
@@ -466,7 +582,12 @@ document.addEventListener('DOMContentLoaded', function() {
     if (sourceSelect) {
         sourceSelect.addEventListener('change', function() {
             currentSource = this.value;
-            currentCategory = MANGA_SOURCES[currentSource].categories[0].id;
+            mangaRequestSeq++;
+            isLoading = false;
+            var builtin = MANGA_SOURCES[currentSource];
+            currentCategory = currentRuleSource()
+                ? 'all'
+                : (builtin && builtin.categories.length ? builtin.categories[0].id : 'all');
             pnum = 1;
             searchKeyword = '';
             hasMoreManga = true;

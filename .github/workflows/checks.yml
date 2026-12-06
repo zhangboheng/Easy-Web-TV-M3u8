@@ -46,6 +46,12 @@ jobs:
         run: node scripts/checks/check-settings-probe.js
       - name: Settings data management
         run: node scripts/checks/check-settings-data.js
+      - name: Rule-driven sources
+        run: node scripts/checks/check-rule-sources.js
+      - name: Return navigation
+        run: node scripts/checks/check-return-nav.js
+      - name: Shared media history
+        run: node scripts/checks/check-media-history.js
       - name: Settings P1
         run: node scripts/checks/check-settings-p1.js
       - name: Settings P2

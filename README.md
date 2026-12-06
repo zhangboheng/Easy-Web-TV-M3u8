@@ -6,14 +6,14 @@
 [![Forks](https://img.shields.io/github/forks/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/network/members)
 [![Stars](https://img.shields.io/github/stars/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/stargazers)
 [![License](https://img.shields.io/github/license/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-8.6.6-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
+[![Version](https://img.shields.io/badge/version-8.6.7-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
 
 An all-in-one web entertainment platform to watch TV, movies, series, anime, shows, listen to music and radio, read novels and manga, and play games - all in one place.
 
 ## 📋 Table of Contents
 
 - [Demo](#-demo)
-- [What's New](#-whats-new-v866)
+- [What's New](#-whats-new-v867)
 - [Features](#-features)
 - [Screenshots](#-screenshots)
 - [Tech Stack](#-tech-stack)
@@ -24,19 +24,11 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - [Thanks](#-thanks)
 - [License](#-license)
 
-## ✨ What's New v8.6.6
+## ✨ What's New v8.6.7
 
-- Added Jamendo and Audius as selectable online music sources alongside NetEase, with Source Control ordering, failover and a Theater-style source picker.
-- Made favorites provider-aware and preserved Jamendo playback metadata and license display; fixed music listing, stream resolution, source switching and i18n placeholder issues.
-- Condensed newer changelog entries while keeping every release and version.
-
-## ✨ What's New v8.6.5
-
-- Added Apple/iTunes online podcast discovery and a unified header search with My Podcasts / Discover scopes; found podcasts can be added to subscriptions in one click.
-- Completed 96-language translations for music, podcast, discovery and settings copy, including dynamic status and placeholder text.
-- Improved podcast result cards, scrolling, narrow-screen import layout and mobile search controls.
-- Fixed podcast RSS artwork parsing, radio pagination, TV channel lists, manifest shortcuts, favicon/service-worker caching and subdirectory deployment.
-
+- Added beta Rule Sources: JSON/HTML rules with request headers, category and search browsing in Manga/Theater/Novel, generic JSON decoding and per-step testing in Settings.
+- Added shared viewing/listening history with an Open/Remove/Clear panel, and smart Back navigation that restores source, category, search and scroll position from player pages.
+- Fixed edited built-in rule toggles, duplicate TV/radio history entries, stale rule listings after fast source/search changes, and ikunzy episode titles that exposed raw stream URLs.
 
 ## 🎬 Demo
 
@@ -55,7 +47,7 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - Multiple source options
 - **Source selection dialog** with language badges (EN/CN), an archive.org classic-movies source (public-domain films) and Chinese CMS sources; reopen it anytime from the source dropdown
 - **YouTube channels**: two built-in channels (Blender, Blender Studio) are listed with their official RSS URLs under Settings → Source Control → 📺 YouTube; add any other channel's `videos.xml?channel_id=...` RSS feed there too, then pick a channel in Theater to load its latest ~15 videos live from RSS (fetched through the configurable CORS proxy pool, played via YouTube's official youtube-nocookie iframe; no video is downloaded or stored)
-- Favorites and watch history
+- Favorites; online viewing history is available from the clock button or Settings → Viewing History
 - 🎮 **Player controls**: playback speed (0.5x–2x), ±10s skip buttons around the progress bar, keyboard shortcuts (Space = play/pause, ←/→ = seek ±10s), plus Video.js built-ins (F fullscreen, M mute); mobile-friendly control bar
 
 ### 🎵 Music & Radio
@@ -89,10 +81,12 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - 🌐 Support for 96 interface languages
 - ⭐ Favorites system for all content types
 - 🔍 Powerful search functionality
+- ↩️ **Smart Back**: pressing Back in any player returns to the exact list page you came from, restoring the selected source dropdown, sidebar category, tab and search text (falls back to the module home page when the player was opened directly)
 - 📱 Responsive design for mobile devices
 - 🎨 Modern dark theme UI
 - 🔒 Sensitive content filter (adult content)
-- 💾 **Backup & Restore**: export all app data (favorites, history, settings) as a JSON file and import it on any device
+- 🕘 **Viewing & listening history**: online movies/TV, music, podcasts, radio, reading, games and adult entries (only while sensitive content is enabled) are listed in one place. Local files are never recorded; entries can be removed individually or cleared in Settings.
+- 💾 **Backup & Restore**: export all app data (favorites, viewing/listening history including adult entries, settings) as a JSON file and import it on any device
 
 ## 📸 Screenshots
 
@@ -133,7 +127,7 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript (ES6+, no framework - jQuery was fully removed in v8.4.2)
 - **Video Player**: Video.js
 - **Emulator**: EmulatorJS (RetroArch-based), plus vendored engines: js-dos, Ruffle, WASM-4, v86
-- **Persistence**: localStorage (favorites, settings, backups) + IndexedDB (Tamaweb saves)
+- **Persistence**: localStorage (favorites, `ewtv_media_history`, settings, backups) + IndexedDB (local-media progress and Tamaweb saves)
 - **APIs**:
   - [iptv-org](https://github.com/iptv-org/iptv) - TV channels
   - [Radiobrowser](https://github.com/segler-alex/radiobrowser-api-rust) - Radio stations
@@ -283,6 +277,27 @@ All 43 EmulatorJS-based emulators + 10 standalone/hot-linked engines and their c
 - **No core selection UI**: Simplified interface with automatic detection
 - **Error handling**: Comprehensive error handling with user-friendly messages
 - **Smart CORS strategy**: direct fetch first for CORS-enabled hosts (GitHub raw, archive.org APIs), then failover through one shared proxy pool with a persistent health cache - a proxy that just failed is demoted for 1-30 minutes, text-transcoding proxies that mangle binary bodies (U+FFFD) get a long cooldown and are skipped by the downloaders, the pool is re-read on every request, and each attempt has its own timeout so a hung proxy cannot freeze the page
+
+### Rule Sources (user configuration)
+
+Settings → **Rule Sources** lets you add JSON configurations that describe how to browse a website: page URL templates, an item selector, and a small set of extractors (`text`, `html`, `attr`, optional `regex`/`replacement`, `trim`, `absoluteUrl`). Supported placeholders are `{page:1}`, `{idCode}`/`{idCode:}`, `{cidCode}`/`{cidCode:}` and `{keyword}`/`{keyword:}`. Each rule has a `kind` (`gallery`, `comic`, `novel`, `video`), an enabled flag and an adult flag. Adult rules stay hidden unless Sensitive Content is open and the country is not banned. `request.headers` (e.g. `Referer`, `User-Agent`, `Cookie`) can be supplied for sites that check request headers.
+
+For JSON APIs that do not follow Apple CMS field names, a page can set `decode: 'json'`: `item` is a dot path to the array (e.g. `data.results`) and each field is either a dot path string or an object with `path`, `regex`, `replacement`, `trim` and `absoluteUrl`. `decode: 'applecms-vod'` remains available for Apple CMS `list` endpoints (`vod_id`/`vod_name`/`vod_pic`). Both decoders share one registry in the engine.
+
+The ⚡ test button now reports each configured step (list, search, category, detail, content) instead of only the first list page, so a broken detail/content rule is visible before you open a player.
+
+Enabled `gallery`/`comic` rules appear in the Manga page source dropdown, and `novel` rules appear in the Novel page dropdown. A rule can define `list`, `detail` and `content` pages: the list page renders the browse grid, `detail` supplies chapters and `content` supplies page images, so configured sites can be read inside the app's manga reader. Novel rules can use `content` to read full text in the novel reader. Rule sources are stored under `ewtv-rule-sources`, survive “Clear History & Favorites”, are included in backup export, and are removed by “Reset Everything”. The app does not bundle third-party site rules.
+
+### Built-in rule sources (shipped, disabled by default)
+
+Two rules ship inside the app and show up in Settings → Rule Sources, but stay **disabled** until you enable them, so nothing is fetched or scraped by default:
+
+- **ikun资源站** (`ikunzy`, kind `video`) - video episodes playable in the Theater player, with sidebar categories (剧情片/国产剧/欧美剧/日本剧/泰国剧/大陆综艺/日韩综艺/国产动漫/日本动漫) and keyword search. Its list/category/search pages use the site's Apple CMS JSON API (`decode: 'applecms-vod'`), so every card carries a real cover image; detail/episode pages are still scraped from the site's HTML.
+- **包子漫画** (`baozimh`, kind `comic`) - comics readable in the manga reader, with sidebar categories (国漫/日漫/韩漫) and keyword search; chapter lists and the obfuscated per-chapter image payload are decoded by the app's reader (manga.js).
+
+A rule can expose a sidebar category list (`categories` with paginated `url` templates) and a `pages.search` page (`{keyword}` + `{page:1}` placeholders); the Manga, Theater and Novel pages render those categories in the left menu and switch to the search URL while a keyword is set.
+
+Enabling, disabling and deleting a built-in rule is persisted separately (`ewtv-rule-builtin-enabled` / `ewtv-rule-builtin-deleted`), so deleted rules do not come back after an app update.
 
 ## 🚀 Getting Started
 

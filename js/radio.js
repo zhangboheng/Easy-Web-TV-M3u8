@@ -379,7 +379,15 @@ function playStation(url, name, country) {
     // Explain why a station may fail on this device (mixed content is the #1
     // reason a station works on some devices but not on a PC).
     showStreamNotice(url);
-    
+
+    // radio stations are online-only; local files are never routed here.
+    // Use the same href-based id as catalogue clicks so one station does not
+    // end up twice in history (list click + play would hash different URLs).
+    if (window.MediaHistory) {
+        window.MediaHistory.recordFromHref(
+            window.location.href, name || 'Radio station', country || '', 'radio');
+    }
+
     player.src({
         src: url,
         type: type

@@ -476,6 +476,26 @@ function playEpisode(index) {
     currentEpisodeIndex = index;
     var ep = episodes[index];
 
+    // podcasts are RSS-backed, so the episode is identified by the
+    // feed plus its stable index/audio URL. No signed enclosure URL is stored.
+    if (window.MediaHistory) {
+        var episodeKey = String(ep.index !== undefined ? ep.index : index);
+        var showTitle = podcastInfo.title || '';
+        var episodeTitle = ep.title || '';
+        // Show name is the stable thing the user recognises; the episode label
+        // belongs in the subtitle, the same way Theater shows film + episode.
+        var historyTitle = (showTitle && showTitle !== 'Unknown Podcast') ? showTitle : episodeTitle;
+        var historySubtitle = (historyTitle === showTitle) ? episodeTitle : '';
+        window.MediaHistory.record({
+            module: 'podcast',
+            id: 'podcast:' + window.MediaHistory.hash(feedUrl) + ':' + episodeKey + ':' + window.MediaHistory.hash(ep.audioUrl),
+            title: historyTitle || 'Podcast',
+            subtitle: historySubtitle,
+            href: window.location.pathname + window.location.search,
+            meta: { provider: 'rss', feedId: window.MediaHistory.hash(feedUrl), episode: episodeKey }
+        });
+    }
+
     scrollEpisodeIntoView(index);
     setActiveEpisode(index);
 

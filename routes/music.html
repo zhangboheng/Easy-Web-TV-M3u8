@@ -1086,8 +1086,17 @@
                 left: 0;
             }
             
-            .sidebar.show-mobile + .toggle-sidebar {
+            .sidebar.show-mobile .toggle-sidebar {
                 left: 250px;
+            }
+
+            /* Point the chevron toward the side the drawer will move to. */
+            .sidebar:not(.show-mobile) .toggle-sidebar i {
+                transform: rotate(180deg);
+            }
+
+            .sidebar.show-mobile .toggle-sidebar i {
+                transform: rotate(0deg);
             }
             
             .music-main-content {
@@ -2392,7 +2401,9 @@
     <script src="../js/local-media-core.js"></script>
     <script src="../js/local-music.js"></script>
     <script src="../js/podcast-discovery.js"></script>
+    <script src="../js/media-history.js"></script>
     <script src="../js/tomusic.js?music-fix=3"></script>
+    <script src="../js/return-nav.js"></script>
 </body>
 
 </html>

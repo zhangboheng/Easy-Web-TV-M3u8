@@ -36,10 +36,14 @@
     
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/proxy-config.js"></script>
+    <script src="js/apiproxy.js"></script>
     <script src="js/version.js"></script>
     <script src="js/source-config.js"></script>
+    <script src="js/rule-sources.js"></script>
+    <script src="js/rule-engine.js"></script>
     <script src="js/settings-probe.js"></script>
     <script src="js/local-media-core.js"></script>
+    <script src="js/media-history.js"></script>
     <script src="js/dom.js"></script>
     <script src="js/changelog.js"></script>
     <script src="js/index.js"></script>
@@ -122,6 +126,16 @@
                         <span class="nav-title" data-i18n="settings_source">Source Control</span>
                         <span class="nav-arrow">›</span>
                     </div>
+                    <div class="settings-nav-item" data-target="rule">
+                        <span class="nav-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 7h-3a2 2 0 0 1-2-2V2H9v3a2 2 0 0 1-2 2H4v5h3a2 2 0 0 1 2 2v5h6v-3a2 2 0 0 1 2-2h3z"></path>
+                            </svg>
+                        </span>
+                        <span class="nav-title" data-i18n="settings_rule_sources">Rule Sources</span>
+                        <span class="beta-badge">BETA</span>
+                        <span class="nav-arrow">›</span>
+                    </div>
                     <div class="settings-nav-item" data-target="about">
                         <span class="nav-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -183,6 +197,15 @@
                             <button class="settings-btn" id="export-data-btn" data-i18n="settings_data_btn_export">Export</button>
                             <button class="settings-btn" id="import-data-btn" data-i18n="settings_data_btn_import">Import</button>
                             <input type="file" id="import-data-input" accept=".json" hidden>
+                        </div>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <div class="item-label" data-i18n="settings_history_label">Viewing History</div>
+                            <div class="item-description" data-i18n="settings_history_desc">Recently watched or listened-to online content. Local files are not included.</div>
+                        </div>
+                        <div class="item-control">
+                            <button class="settings-btn" id="open-history-btn" data-i18n="settings_history_btn">Open</button>
                         </div>
                     </div>
                     <div class="settings-item">
@@ -338,6 +361,22 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Rule Sources Page (separate from Source Control) -->
+            <div class="settings-page" data-page="rule">
+                <header class="settings-header">
+                    <h2 data-i18n="settings_rule_sources">Rule Sources</h2>
+                </header>
+                <div class="settings-content">
+                    <div class="settings-item">
+                        <div>
+                            <div class="item-label" data-i18n="settings_rule_desc_title">Configuration-based sources</div>
+                            <div class="item-description" data-i18n="settings_rule_desc">Describe a website with page URLs and selectors. Rules are stored in this browser and are separate from built-in sources.</div>
+                        </div>
+                    </div>
+                    <div id="rule-sources-container"></div>
+                </div>
+            </div>
             
             <!-- About Page -->
             <div class="settings-page" data-page="about">
@@ -364,7 +403,7 @@
                         </div>
                         <div class="item-control">
                             <button type="button" id="version-history-btn" class="settings-version version-history-btn" aria-haspopup="dialog" title="View version history">
-                                <span id="app-version">8.6.6</span>
+                                <span id="app-version">8.6.7</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </button>
                         </div>
@@ -429,6 +468,12 @@
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                 </svg>
             </button>
+            <button id="history-btn" class="icon-btn" tabindex="0" aria-label="View history" data-i18n-aria-label="history_open">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+            </button>
             <button id="share-btn" class="icon-btn" tabindex="0" aria-label="Share this app" data-i18n-aria-label="aria_share_app">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="18" cy="5" r="3"></circle>
@@ -456,6 +501,34 @@
             <button type="button" class="version-history-close" aria-label="Close version history" data-i18n-aria-label="version_history_close">&times;</button>
         </header>
         <div id="version-history-content" class="version-history-content"></div>
+    </div>
+
+    <!-- Viewing / Listening History Modal -->
+    <div id="history-modal-overlay" class="modal-overlay" aria-hidden="true"></div>
+    <div id="history-modal" class="history-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="history-title">
+        <header class="history-header">
+            <h2 id="history-title" data-i18n="history_title">Viewing &amp; Listening History</h2>
+            <button type="button" id="history-close" class="history-close" aria-label="Close history" data-i18n-aria-label="history_close">&times;</button>
+        </header>
+        <div class="history-toolbar">
+            <select id="history-filter" class="settings-select" aria-label="Filter history" data-i18n-aria-label="history_all">
+                <option value="" data-i18n="history_all">All</option>
+                <option value="movie" data-i18n="shortcuts_movies">Movies &amp; Series</option>
+                <option value="tv" data-i18n="shortcuts_tv">TV Channels</option>
+                <option value="music" data-i18n="shortcuts_music">Music</option>
+                <option value="podcast" data-i18n="history_type_podcast">Podcasts</option>
+                <option value="radio" data-i18n="shortcuts_radio">Radio Stations</option>
+                <option value="novel" data-i18n="shortcuts_novels">Novels</option>
+                <option value="manga" data-i18n="shortcuts_manga">Manga</option>
+                <option value="game" data-i18n="shortcuts_games">Games</option>
+                <option value="adult" data-i18n="history_type_adult">Adult Content</option>
+            </select>
+            <button type="button" id="history-clear" class="settings-btn settings-btn-danger" data-i18n="history_clear">Clear history</button>
+        </div>
+        <p class="history-desc" data-i18n="history_desc">Recently watched or listened-to online content. Local files are not included.</p>
+        <div id="history-list" class="history-list"></div>
+        <p id="history-empty" class="history-empty" data-i18n="history_empty" hidden>No history yet</p>
+        <p id="history-sensitive-note" class="history-sensitive-note" data-i18n="history_sensitive_note" hidden>Adult entries appear only when sensitive content is enabled.</p>
     </div>
 
     <!-- Version Log Dialog -->
@@ -569,6 +642,33 @@
         <span class="error-message"></span>
     </div>
 
+    <!-- Rule source JSON editor (Source Control > Rule Sources) -->
+    <div id="rule-editor-overlay" class="rule-editor-overlay" aria-hidden="true">
+        <div class="rule-editor" role="dialog" aria-modal="true" aria-labelledby="rule-editor-title">
+            <div class="rule-editor-header">
+                <div class="rule-editor-heading">
+                    <span class="rule-editor-icon" aria-hidden="true">{ }</span>
+                    <div>
+                        <h3 id="rule-editor-title" data-i18n="rule_editor_title">Rule source</h3>
+                        <p class="rule-editor-hint" data-i18n="rule_editor_hint">Paste a JSON rule. Test it before saving.</p>
+                    </div>
+                </div>
+                <button type="button" id="rule-editor-close" class="rule-editor-close" aria-label="Close dialog" data-i18n-aria-label="aria_close_dialog">&times;</button>
+            </div>
+            <input type="hidden" id="rule-editor-id">
+            <div class="rule-editor-code">
+                <span class="rule-editor-code-label" aria-hidden="true">JSON</span>
+                <textarea id="rule-editor-json" class="rule-editor-json" spellcheck="false" aria-label="Rule source" data-i18n-aria-label="rule_editor_title"></textarea>
+            </div>
+            <pre id="rule-editor-message" class="rule-editor-message" role="alert"></pre>
+            <div class="rule-editor-actions">
+                <button type="button" class="settings-btn" id="rule-editor-test" data-i18n="settings_proxy_test">Test</button>
+                <button type="button" class="settings-btn" id="rule-editor-cancel" data-i18n="rule_cancel">Cancel</button>
+                <button type="button" class="settings-btn primary" id="rule-editor-save" data-i18n="rule_save">Save</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Themed Confirm Modal -->
     <div id="confirm-modal-overlay" class="confirm-modal-overlay" aria-hidden="true"></div>
     <div id="confirm-modal" class="confirm-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="confirm-modal-title">
@@ -660,6 +760,8 @@
     <script src="js/matrix-rain.js"></script>
     <script src="js/translations.js"></script>
     <script src="js/translator.js"></script>
+    <script src="js/media-history-ui.js"></script>
+    <script src="js/rule-settings-ui.js"></script>
     <script>
         // Register Service Worker
         if ('serviceWorker' in navigator) {

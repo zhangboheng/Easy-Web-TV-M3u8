@@ -1,4 +1,4 @@
-// Verify the application version is consistent everywhere (v8.6.6).
+// Verify the application version is consistent everywhere (v8.6.7).
 // Usage: node scripts/checks/check-version.js
 const fs = require('fs');
 const path = require('path');

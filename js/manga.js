@@ -20,6 +20,10 @@ let mangaInfo = null;
 let isScrollMode = true;
 let localMangaSession = null;
 let localMangaFiles = {};
+// Rule-source reader state: `currentRule` is the config behind src=rule, and
+// `currentRuleMangaId` is the list-page id used for {idCode} placeholders.
+let currentRule = null;
+let currentRuleMangaId = '';
 // Object URLs created for rendered PDF pages. They are not part of the core
 // objectUrls registry, so they must be revoked here when a chapter is replaced.
 let pdfObjectUrls = [];
@@ -257,7 +261,10 @@ function getReaderParams() {
     return {
         src: params.get('src') || 'jikan',
         id: params.get('id') || params.get('mangaId'),
-        chapterId: params.get('chapter')
+        mangaId: params.get('mangaId') || params.get('id'),
+        chapterId: params.get('chapter'),
+        title: params.get('title') || '',
+        cover: params.get('cover') || ''
     };
 }
 
@@ -267,6 +274,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (p.src === 'local') {
         loadLocalManga();
+    } else if (p.src === 'rule' && p.id && p.mangaId) {
+        loadRuleManga(p.id, p.mangaId, p.chapterId);
     } else if (p.src === 'xkcd' && p.id) {
         loadXkcd(p.id, p.chapterId);
     } else if (p.id) {
@@ -498,6 +507,171 @@ async function loadXkcd(comicId, chapterId) {
     }
 }
 
+function ruleAbsoluteUrl(value, base) {
+    try {
+        var u = new URL(String(value || ''), base || undefined);
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+    } catch (error) {
+        return '';
+    }
+}
+
+function normalizeRuleChapters(items, mangaId) {
+    return (items || []).map(function(item, index) {
+        var rawTitle = String(item.title || item.name || '').trim();
+        var numMatch = rawTitle.match(/^\s*(\d+)/);
+        var chapterNum = numMatch ? numMatch[1] : String(item.id || (index + 1));
+        var title = rawTitle.replace(/^\s*\d+\s*/, '').trim() || rawTitle || ('Chapter ' + chapterNum);
+        var chapterId = String(item.id || item.url || ('chapter-' + index));
+        return {
+            id: chapterId,
+            pageUrl: '',
+            attributes: { chapter: chapterNum, title: title },
+            rule: { idCode: mangaId, cidCode: String(item.id || (index + 1)) }
+        };
+    });
+}
+
+// Baozimh (包子漫画) ships a JSON chapter API keyed by the numeric manga id
+// embedded in the manga page (data-mid), which the rule's detail page extracts.
+function baozimhApiJson(path) {
+    if (typeof fetchJSONWithProxy === 'function') return fetchJSONWithProxy(path);
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch is unavailable'));
+    return fetch(path).then(function(response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+    });
+}
+
+function decodeBaozimhChapters(items, mangaId) {
+    var mid = String((items && items[0] && items[0].mid) || '').trim();
+    if (!/^[0-9]+$/.test(mid)) {
+        throw new Error('Baozi manga id missing');
+    }
+    return baozimhApiJson('https://v2.apikk.top/api/manga/get?mid=' + mid + '&mode=all')
+        .then(function(data) {
+            var list = data && data.data && Array.isArray(data.data.chapters) ? data.data.chapters : [];
+            return list.map(function(chapter) {
+                var attrs = chapter.attributes || {};
+                var slug = String(attrs.slug || chapter.id || '').trim();
+                return {
+                    id: slug || String(chapter.id || ''),
+                    pageUrl: '',
+                    attributes: {
+                        chapter: attrs.order != null ? String(attrs.order) : '',
+                        title: String(attrs.title || '')
+                    },
+                    rule: { idCode: mangaId, cidCode: slug }
+                };
+            }).filter(function(chapter) { return chapter.id; });
+        });
+}
+
+// Baozimh obfuscates each chapter's image list. Decoding matches the site's own
+// chapter-decoder runtime: strip the J7r/nQ markers, reassemble the segments
+// around the fixed kD/W4s markers, reverse alternating 7-char chunks, remap the
+// custom base64 alphabet and base64-decode into a JSON image list.
+var BAOZIMH_IMAGE_HOSTS = {
+    c: { 2: 'https://c-nd2-1.6wm.top', default: 'https://c-nd3-1.6wm.top' },
+    t: { 2: 'https://t-nd2-1.6wm.top', default: 'https://t-nd3-1.6wm.top' }
+};
+
+function decodeBaozimhImages(payload) {
+    var data;
+    try { data = typeof payload === 'string' ? JSON.parse(payload) : payload; }
+    catch (error) { return []; }
+    var images = data && data.data && data.data.info && data.data.info.images;
+    var encoded = images && typeof images.images === 'string' ? images.images : '';
+    if (encoded.indexOf('J7r') === -1 || encoded.slice(-2) !== 'nQ') return [];
+    var body = encoded.slice(3, encoded.length - 2);
+    var length = body.length - 2 - 3;
+    if (length <= 0) return [];
+    var n7 = Math.floor(length / 3);
+    var a04 = Math.floor((length - n7) / 2);
+    var rest = (length - n7) - a04;
+    if (body.slice(a04, a04 + 2) !== 'kD') return [];
+    if (body.slice(a04 + 2 + rest, a04 + 2 + rest + 3) !== 'W4s') return [];
+    var reassembled = body.slice(a04 + 2 + rest + 3) +
+        body.slice(0, a04) +
+        body.slice(a04 + 2, a04 + 2 + rest);
+    var rotated = '';
+    for (var k = 0, i = 0; i < reassembled.length; k++, i += 7) {
+        var chunk = reassembled.slice(i, i + 7);
+        rotated += k % 2 === 1 ? chunk.split('').reverse().join('') : chunk;
+    }
+    var inAlphabet = '_-9876543210abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    var outAlphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+    var mapped = '';
+    for (var j = 0; j < rotated.length; j++) {
+        var index = inAlphabet.indexOf(rotated.charAt(j));
+        if (index === -1) return [];
+        mapped += outAlphabet.charAt(index);
+    }
+    var b64 = mapped.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4 !== 0) b64 += '=';
+    var list;
+    try {
+        var binary = atob(b64);
+        var bytes = new Uint8Array(binary.length);
+        for (var b = 0; b < binary.length; b++) bytes[b] = binary.charCodeAt(b);
+        list = JSON.parse(new TextDecoder().decode(bytes));
+    } catch (error) { return []; }
+    if (!Array.isArray(list)) return [];
+    var line = Number(images.line) || 1;
+    var routeHosts = BAOZIMH_IMAGE_HOSTS.c;
+    var host = line === 2 ? routeHosts[2] : routeHosts.default;
+    return list.map(function(img) {
+        var path = String((img && img.url) || '');
+        return /^https?:\/\//.test(path) ? path : host + path;
+    }).filter(function(url) { return /^https?:\/\//.test(url); });
+}
+
+function updateRuleMangaInfo(title, cover, ruleName) {
+    document.getElementById('mangaTitle').textContent = title;
+    document.getElementById('mangaInfoTitle').textContent = title;
+    if (cover) document.getElementById('mangaCover').src = cover;
+    document.getElementById('mangaTags').innerHTML =
+        '<span class="tag">' + escapeHtml(ruleName || 'Rule source') + '</span>';
+    document.getElementById('mangaInfoContent').innerHTML =
+        '<p>' + escapeHtml(title) + '</p><p>Loaded from a configured rule source.</p>';
+    document.title = title + ' - Manga Reader';
+}
+
+async function loadRuleManga(ruleId, mangaId, chapterId) {
+    try {
+        if (typeof RuleSources === 'undefined' || typeof RuleEngine === 'undefined') {
+            throw new Error('Rule source engine is unavailable');
+        }
+        var rule = RuleSources.get(ruleId);
+        if (!rule) throw new Error('Rule source not found');
+        if (!rule.pages || !rule.pages.detail) {
+            throw new Error('Rule source has no detail page');
+        }
+        currentRule = rule;
+        currentRuleMangaId = mangaId;
+        showLoading('Loading manga...');
+        var p = getReaderParams();
+        var items = await RuleEngine.detail(rule, {
+            idCode: mangaId,
+            page: 1,
+            keyword: p.title || ''
+        });
+        var detailDecode = (rule.pages.detail || {}).decode;
+        chapters = detailDecode === 'baozimh-chapters'
+            ? await decodeBaozimhChapters(items, mangaId)
+            : normalizeRuleChapters(items, mangaId);
+        if (!chapters.length) throw new Error('No chapters available from this rule');
+        updateRuleMangaInfo(p.title || mangaId, p.cover || '', rule.name);
+        currentManga = { title: p.title || mangaId, cover: p.cover || '' };
+        mangaInfo = currentManga;
+        displayChapters();
+        await loadChapter(chapterId || chapters[0].id);
+    } catch (error) {
+        console.error('Error loading manga (rule):', error);
+        showError('Failed to load manga: ' + error.message);
+    }
+}
+
 // Update Manga Info (Jikan full entry)
 function updateMangaInfo() {
     if (!mangaInfo) return;
@@ -651,6 +825,41 @@ async function loadChapter(chapterId) {
             }
             currentPageIndex = 0;
             document.getElementById('currentChapter').textContent = 'Ch. ' + chapter.attributes.chapter + ': ' + chapter.attributes.title;
+        } else if (src === 'rule') {
+            if (!currentRule || typeof RuleEngine === 'undefined') {
+                throw new Error('Rule source is unavailable');
+            }
+            const chapter = chapters.find(c => c.id === chapterId);
+            if (!chapter) throw new Error('Chapter not found');
+            const contentDecode = (currentRule.pages.content || {}).decode;
+            if (contentDecode === 'baozimh-images') {
+                const items = await RuleEngine.content(currentRule, {
+                    idCode: chapter.rule.idCode || currentRuleMangaId,
+                    cidCode: chapter.rule.cidCode,
+                    page: 1
+                });
+                const first = items[0] || {};
+                const mid = String(first.mid || '').trim();
+                const cs = String(first.cs || '').trim();
+                if (!/^[0-9]+$/.test(mid) || !/^[0-9]+$/.test(cs)) {
+                    throw new Error('Baozi chapter id missing');
+                }
+                const payload = await baozimhApiJson(
+                    'https://v2.apikk.top/api/v2/chapter/getinfo?m=' + mid + '&c=' + cs);
+                currentPages = decodeBaozimhImages(payload);
+            } else {
+                const items = await RuleEngine.content(currentRule, {
+                    idCode: chapter.rule.idCode || currentRuleMangaId,
+                    cidCode: chapter.rule.cidCode,
+                    page: 1
+                });
+                currentPages = items.map(function(item) {
+                    return ruleAbsoluteUrl(item.url || item.image || item.src || item.href, currentRule.baseUrl);
+                }).filter(Boolean);
+            }
+            currentPageIndex = 0;
+            document.getElementById('currentChapter').textContent =
+                'Ch. ' + chapter.attributes.chapter + ': ' + chapter.attributes.title;
         } else {
             throw new Error('Unsupported manga source');
         }

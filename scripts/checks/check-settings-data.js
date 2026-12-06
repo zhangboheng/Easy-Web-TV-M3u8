@@ -52,6 +52,8 @@ check(/'fav_'/.test(keysFn) && /radio_fav_/.test(keysFn),
     'userDataKeys must match the favorite prefixes (fav_/radio_fav_)');
 check(/ewtv_game_recent/.test(keysFn) && /ewtv_game_favs/.test(keysFn),
     'userDataKeys must include the game favorites/recents keys');
+check(/ewtv_media_history/.test(keysFn),
+    'userDataKeys must include the shared viewing/listening history key');
 // Backup/restore toasts used to be hardcoded English in an app translated into
 // 96 languages: every one of them must go through ProxySettings.t().
 ['exportData', 'importData'].forEach(function (name) {
@@ -123,6 +125,14 @@ check(/getAttribute\('data-page'\) === 'source'/.test(badgeFn) && /\.source-type
     'Source Control badge must count visible source category tabs');
 check(/class=\"settings-select podcast-select\"/.test(js),
     'Podcast search dropdowns must use the themed settings-select/podcast-select classes');
+// Rule sources live in their own storage and renderer. They must appear as a
+// dedicated Settings category but stay out of the Save Sources checkbox flow.
+check(/data-target="rule"/.test(html) && /rule-sources-container/.test(js) && /RuleSettingsUI\.render/.test(js),
+    'Settings must expose Rule Sources as a dedicated category');
+const ruleSaveFn = (js.match(/saveSources:\s*function\(\)\s*\{([\s\S]*?)\n    \},/) || ['', ''])[1];
+check(!/'rule'/.test(ruleSaveFn),
+    'rule sources must not be saved by the built-in source checkbox flow');
+
 // An empty saved value means the user turned discovery off. It must not be
 // mistaken for "no saved setting" on the next load.
 const loadSourcesFn = body('loadSavedSources');

@@ -216,6 +216,16 @@ const KEYS = [
     'tv_search_placeholder',
     'radio_search_placeholder',
     'settings_proxy_builtin_n',
+    'history_open', 'history_title', 'history_close', 'history_all',
+    'history_desc', 'history_empty', 'history_clear', 'history_clear_confirm',
+    'history_delete', 'history_open_item', 'history_sensitive_note',
+    'history_type_podcast', 'history_type_adult',
+    'settings_rule_sources', 'settings_rule_desc_title', 'settings_rule_desc',
+    'rule_title', 'rule_add', 'rule_edit', 'rule_cancel', 'rule_save',
+    'rule_empty', 'rule_disabled', 'rule_editor_title', 'rule_editor_hint',
+    'rule_invalid_json', 'rule_test_ok', 'rule_test_fail', 'rule_saved',
+    'rule_delete_title', 'rule_delete_msg', 'rule_all_items',
+    'settings_history_label', 'settings_history_desc', 'settings_history_btn',
     ...MODULE_KEYS
 ];
 

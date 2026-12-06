@@ -1,10 +1,10 @@
 /**
  * Easy Web TV - Main Application
  * Native JavaScript (No jQuery)
- * @version 8.6.6
+ * @version 8.6.7
  */
 
-// Keep the visible version badge in sync with js/version.js (v8.6.6).
+// Keep the visible version badge in sync with js/version.js (v8.6.7).
 document.addEventListener('DOMContentLoaded', function () {
     var el = document.getElementById('app-version');
     if (el && window.EWTV_VERSION) el.textContent = window.EWTV_VERSION;
@@ -1859,7 +1859,7 @@ const SettingsModal = {
         }
     },
     
-    SETTINGS_PAGES: ['basic', 'advanced', 'appearance', 'source', 'about'],
+    SETTINGS_PAGES: ['basic', 'advanced', 'appearance', 'source', 'rule', 'about'],
 
     // Settings used to reopen on the Basic page, which buried the Advanced rows
     // people actually revisit (proxies, data management). Remember the last one.
@@ -1908,6 +1908,9 @@ const SettingsModal = {
             } catch (e) { /* private mode / quota */ }
         }
         if (pageName === 'advanced') this.refreshStorageStats();
+        if (pageName === 'rule' && typeof RuleSettingsUI !== 'undefined') {
+            RuleSettingsUI.render(DOM.$('#rule-sources-container'));
+        }
         if (pageName === 'about' && typeof AppUpdate !== 'undefined') {
             AppUpdate.showCachedVersion();
         }
@@ -2082,6 +2085,17 @@ const SettingsModal = {
         // custom-source handlers, then re-apply the saved checkbox state.
         SourceSettings.render();
         SourceSettings.bindEvents();
+        if (typeof RuleSettingsUI !== 'undefined') {
+            RuleSettingsUI.bindEditor();
+            var ruleContainer = DOM.$('#rule-sources-container');
+            if (ruleContainer && !ruleContainer.dataset.bound) {
+                ruleContainer.dataset.bound = '1';
+                ruleContainer.addEventListener('click', function(e) {
+                    RuleSettingsUI.handleClick(e, ruleContainer);
+                });
+                RuleSettingsUI.render(ruleContainer);
+            }
+        }
         this.loadSavedSources();
         
         // Save button click handler
@@ -2157,7 +2171,7 @@ const SettingsModal = {
     // fav_adult_, fav_comprehensive_, fav_podcast_, fav_tvplay_, radio_fav_)
     // plus the Games keys, so match by prefix instead of enumerating modules.
     userDataKeys: function() {
-        var exact = { ewtv_game_favs: 1, ewtv_game_recent: 1 };
+        var exact = { ewtv_game_favs: 1, ewtv_game_recent: 1, ewtv_media_history: 1 };
         var keys = [];
         for (var i = 0; i < localStorage.length; i++) {
             var key = localStorage.key(i);
@@ -2385,7 +2399,7 @@ const SettingsModal = {
             try {
                 var payload = {
                     app: 'easy-web-tv',
-                    version: (window.EWTV_VERSION || '8.6.6'),
+                    version: (window.EWTV_VERSION || '8.6.7'),
                     exportedAt: new Date().toISOString(),
                     data: data,
                     localMedia: localMedia

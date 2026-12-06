@@ -616,7 +616,9 @@ function renderVideos(videos, link, clear) {
         var videoPic = video.vod_pic || '../images/noimage.jpeg';
         var videoType = filterTypeName(video.type_name) || '';
         
-        var playUrl = '../catalogues/adultplay.html?web=' + encodeURIComponent(link) + '&tab=' + videoId;
+        var playUrl = '../catalogues/adultplay.html?web=' + encodeURIComponent(link) +
+            '&tab=' + encodeURIComponent(videoId) +
+            '&title=' + encodeURIComponent(videoName);
         
         var cardHtml = `
             <a href="${playUrl}" class="card-item">

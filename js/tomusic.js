@@ -1508,6 +1508,19 @@ function playSong(index) {
         return;
     }
 
+    // Local files returned above; this branch is online content only.
+    if (window.MediaHistory && !song.file && !song.localUrl) {
+        var historyProvider = song.provider || 'netease';
+        window.MediaHistory.record({
+            module: 'music',
+            id: 'music:' + historyProvider + ':' + song.id,
+            title: song.name || 'Unknown',
+            subtitle: song.artistName || '',
+            href: window.location.pathname + window.location.search,
+            meta: { provider: historyProvider, trackId: song.id }
+        });
+    }
+
     // Get song URL and play
     getSongUrl(song, function (url) {
         if (url) {

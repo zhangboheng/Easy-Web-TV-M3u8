@@ -1,8 +1,9 @@
-// Version history for the About dialog and the version-history modal (v8.6.6).
+// Version history for the About dialog and the version-history modal (v8.6.7).
 // One "[YYYY-MM-DD] <text>" string per release, newest first. Rendered by
 // js/index.js and validated by scripts/checks/check-settings-p2.js, so the list
 // cannot drift from js/version.js or grow duplicate releases.
 window.EWTV_CHANGELOG = [
+    "[2026-12-06] V8.6.7 Add beta Rule Sources with JSON decoding, category/search browsing, shared viewing history and smart player back navigation, and fix rule toggles, stale lists and episode titles",
     "[2026-12-06] V8.6.6 Add Jamendo and Audius music providers with source switching, provider-aware favorites and playback fixes, and shorten newer changelog entries",
     "[2026-12-04] V8.6.5 Add Apple/iTunes podcast discovery, unified header search, complete music/podcast localization and podcast UI fixes",
     "[2026-11-29] V8.6.4 Move UI copy into the 96-locale dictionary, add ten open-source web games and fix language switching and README links",

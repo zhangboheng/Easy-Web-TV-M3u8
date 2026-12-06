@@ -91,7 +91,7 @@ function getMusicApiBase() {
 var REQUEST_TIMEOUT_MS = 15000;
 var PROXY_TIMEOUT_MS = 30000;
 
-function tryProxies(url, consume) {
+function tryProxies(url, consume, options) {
     return new Promise(function (resolve, reject) {
         // Snapshot the pool for this request: the sequential attempts index into
         // the list, so it must not change while the failover chain is running.
@@ -115,6 +115,7 @@ function tryProxies(url, consume) {
             var timeout = current.isDirect ? REQUEST_TIMEOUT_MS : PROXY_TIMEOUT_MS;
             var timer = controller ? setTimeout(function() { controller.abort(); }, timeout) : null;
             var fetchOptions = controller ? { signal: controller.signal } : {};
+            if (options && options.headers) fetchOptions.headers = options.headers;
             if (current.isDirect && wantsCredentials(url)) {
                 fetchOptions.credentials = 'include';
             }
@@ -139,8 +140,8 @@ function tryProxies(url, consume) {
 // Generic: fetch any URL through the proxy pool and resolve with its TEXT.
 // (Works for JSON or XML APIs; the caller parses as needed.)
 //   fetchWithProxy(url).then(function(text){ ... }).catch(function(){ ... });
-function fetchWithProxy(url) {
-    return tryProxies(url, function (response) { return response.text(); });
+function fetchWithProxy(url, options) {
+    return tryProxies(url, function (response) { return response.text(); }, options);
 }
 
 // Generic: fetch any URL through the proxy pool and resolve with parsed JSON.
