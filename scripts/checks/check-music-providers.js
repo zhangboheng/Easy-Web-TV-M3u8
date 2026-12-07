@@ -12,7 +12,8 @@ const check = (ok, msg) => { if (!ok) failures.push(msg); };
 
 // The NetEase adapter chains .then() on fetchMusicJSON; a callback-only helper
 // returned undefined and silently disabled every NetEase listing/playback.
-check(/function fetchMusicJSON[\s\S]*?\n\s*return promise;\n\}/.test(apiProxySrc),
+// Tolerate CRLF checkouts: on Windows the closing brace follows `return promise;` via \r\n.
+check(/function fetchMusicJSON[\s\S]*?\n\s*return promise;\s*\}/.test(apiProxySrc),
     'fetchMusicJSON must return its promise for MusicProviders');
 check(/typeof onDone === 'function'/.test(apiProxySrc) &&
       /onDone\(data\)/.test(apiProxySrc) && /onFail\(err\)/.test(apiProxySrc),

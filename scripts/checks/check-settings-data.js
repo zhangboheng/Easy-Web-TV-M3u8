@@ -142,7 +142,8 @@ check(/saved !== null/.test(loadSourcesFn),
 // The mobile single-column override must come after the desktop grid rule,
 // otherwise equal-specificity desktop CSS wins the cascade at narrow widths.
 const podcastGridIdx = css.indexOf('.podcast-settings {');
-const podcastMobileIdx = css.indexOf('@media screen and (max-width: 768px) {\n    .podcast-settings {');
+// Use a regex so this holds on both LF (CI) and CRLF (Windows checkout).
+const podcastMobileIdx = css.search(/@media screen and \(max-width: 768px\)\s*\{\s*\.podcast-settings\s*\{/);
 check(podcastGridIdx !== -1 && podcastMobileIdx > podcastGridIdx,
     'mobile podcast grid override must be declared after the base grid');
 

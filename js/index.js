@@ -1517,6 +1517,7 @@ const SettingsModal = {
     init: function() {
         this.bindEvents();
         this.syncLanguageSelect();
+        this.syncAIConfig();
         this.syncThemeToggle();
         this.syncBackground();
         this.updateNavBadges();
@@ -1588,6 +1589,36 @@ const SettingsModal = {
         DOM.on('#proxy-health-reorder-btn', 'click', function() {
             ProxySettings.reorderByHealth();
         });
+
+        // AI assistant (Basic settings): save on switch toggle, explicit save
+        // for the endpoint fields, and a real API probe. Model discovery runs
+        // automatically shortly after the endpoint/key fields change.
+        var aiBaseUrl = DOM.$('#ai-config-base-url');
+        var aiKeyInput = DOM.$('#ai-config-api-key');
+        var aiModelsTimer = null;
+        var scheduleAIModels = function() {
+            if (aiModelsTimer) clearTimeout(aiModelsTimer);
+            aiModelsTimer = setTimeout(function() {
+                SettingsModal.fetchAIModels();
+            }, 600);
+        };
+        if (aiBaseUrl) {
+            aiBaseUrl.addEventListener('input', scheduleAIModels);
+            aiBaseUrl.addEventListener('change', scheduleAIModels);
+        }
+        if (aiKeyInput) aiKeyInput.addEventListener('change', scheduleAIModels);
+        DOM.on('#ai-config-test', 'click', function() {
+            SettingsModal.testAIConnection();
+        });
+        DOM.on('#ai-config-save', 'click', function() {
+            SettingsModal.saveAIConfig();
+        });
+        var aiEnabled = DOM.$('#ai-config-enabled');
+        if (aiEnabled) {
+            aiEnabled.addEventListener('change', function() {
+                SettingsModal.saveAIConfig();
+            });
+        }
 
         // About: SW update check (sw.js installs with skipWaiting(), the page
         // still runs the old scripts until it reloads).
@@ -1942,7 +1973,7 @@ const SettingsModal = {
             });
             return count;
         }
-        page.querySelectorAll('.settings-item').forEach(function(item) {
+        page.querySelectorAll('.settings-item:not([data-subitem])').forEach(function(item) {
             if (item.style.display !== 'none') count++;
         });
         return count;
@@ -2377,6 +2408,151 @@ const SettingsModal = {
         );
     },
     
+    // --- AI assistant configuration ----------------------------------------
+    // The saved key is never written back into the password field: it is shown
+    // masked as a placeholder, and an empty field means "keep the saved key".
+    aiConfigMessage: function(text, ok) {
+        var el = DOM.$('#ai-config-message');
+        if (!el) return;
+        el.textContent = text || '';
+        el.style.color = ok ? '#7ee787' : '';
+    },
+
+    readAIConfigForm: function() {
+        var enabled = DOM.$('#ai-config-enabled');
+        var provider = DOM.$('#ai-config-provider');
+        var baseUrl = DOM.$('#ai-config-base-url');
+        var key = DOM.$('#ai-config-api-key');
+        var model = DOM.$('#ai-config-model');
+        if (!enabled || !provider || !baseUrl || !key || !model) return null;
+        var patch = {
+            enabled: !!enabled.checked,
+            provider: provider.value,
+            baseUrl: baseUrl.value,
+            model: model.value
+        };
+        var typed = String(key.value || '').trim();
+        if (typed) patch.apiKey = typed;
+        return patch;
+    },
+
+    syncAIConfig: function(keepMessage) {
+        var cfg = (typeof AIConfig !== 'undefined') ? AIConfig.get() : null;
+        if (!cfg || !this.readAIConfigForm()) return;
+        DOM.$('#ai-config-enabled').checked = !!cfg.enabled;
+        var fields = DOM.$('#ai-config-fields');
+        if (fields) fields.hidden = !cfg.enabled;
+        DOM.$('#ai-config-provider').value = cfg.provider;
+        DOM.$('#ai-config-base-url').value = cfg.baseUrl;
+        DOM.$('#ai-config-model').value = cfg.model;
+        var key = DOM.$('#ai-config-api-key');
+        key.value = '';
+        key.placeholder = cfg.apiKey ? AIConfig.maskKey(cfg.apiKey) : '';
+        if (!keepMessage) this.aiConfigMessage('', true);
+    },
+
+    saveAIConfig: function() {
+        if (typeof AIConfig === 'undefined') return;
+        var patch = this.readAIConfigForm();
+        if (!patch) return;
+        var result = AIConfig.save(patch);
+        if (!result.ok) {
+            this.aiConfigMessage(ProxySettings.t('settings_ai_invalid',
+                'Invalid settings') + ': ' + result.errors.join('; '), false);
+            return;
+        }
+        this.aiConfigMessage(ProxySettings.t('settings_ai_saved', 'AI settings saved.'), true);
+        this.syncAIConfig(true);
+    },
+
+    testAIConnection: function() {
+        var self = this;
+        if (typeof AIConfig === 'undefined') return;
+        var patch = this.readAIConfigForm();
+        if (!patch) return;
+        var saved = AIConfig.save(patch);
+        if (!saved.ok) {
+            this.aiConfigMessage(ProxySettings.t('settings_ai_invalid',
+                'Invalid settings') + ': ' + saved.errors.join('; '), false);
+            return;
+        }
+        var cfg = saved.config;
+        if (!cfg.baseUrl || !cfg.apiKey || !cfg.model) {
+            this.aiConfigMessage(ProxySettings.t('settings_ai_missing',
+                'Base URL, API Key and Model are all required.'), false);
+            return;
+        }
+        this.aiConfigMessage(ProxySettings.t('settings_ai_testing', 'Testing connection...'), true);
+        var req = AIConfig.buildRequest(cfg.provider, cfg.baseUrl, cfg.apiKey, cfg.model);
+        AIConfig.fetch({
+            url: req.url,
+            method: 'POST',
+            headers: req.headers,
+            body: req.body
+        }, function(resp) { return resp.json(); }).then(function() {
+            self.aiConfigMessage(ProxySettings.t('settings_ai_test_ok',
+                'Connected: {model}').replace('{model}', cfg.model), true);
+        }).catch(function(err) {
+            var msg = err && err.message ? err.message : String(err);
+            var text = ProxySettings.t('settings_ai_test_fail',
+                'Connection failed: {msg}').replace('{msg}', msg);
+            // fetch() surfaces CORS/preflight rejection as a bare TypeError.
+            // Give the user an actionable hint instead of "Failed to fetch".
+            if (err instanceof TypeError) {
+                text += ' ' + ProxySettings.t('settings_ai_cors_note',
+                    'Direct browser calls to official AI services may be blocked by CORS. Use a self-hosted gateway.');
+            }
+            self.aiConfigMessage(text, false);
+        });
+    },
+
+    // Best-effort model discovery, triggered when the endpoint fields change.
+    // No storage writes and no toasts: a gateway without /models (or without
+    // CORS headers) simply leaves the Model field editable by hand.
+    fetchAIModels: function() {
+        if (typeof AIConfig === 'undefined') return;
+        var baseEl = DOM.$('#ai-config-base-url');
+        var providerEl = DOM.$('#ai-config-provider');
+        var keyEl = DOM.$('#ai-config-api-key');
+        if (!baseEl || !providerEl || !keyEl) return;
+        var url = String(baseEl.value || '').trim();
+        if (!AIConfig.isValidUrl(url)) return;
+        var req = AIConfig.buildModelsRequest(
+            providerEl.value, url, String(keyEl.value || '').trim());
+        this._aiModelsSeq = (this._aiModelsSeq || 0) + 1;
+        var seq = this._aiModelsSeq;
+        var self = this;
+        AIConfig.fetch({
+            url: req.url,
+            method: req.method,
+            headers: req.headers
+        }, function(resp) { return resp.json(); }).then(function(data) {
+            if (seq !== self._aiModelsSeq) return; // ignore stale responses
+            var rows = (data && Array.isArray(data.data)) ? data.data : [];
+            var ids = rows.map(function(row) {
+                return row && (row.id || row.name);
+            }).filter(function(v) {
+                return typeof v === 'string' && !!v.trim();
+            });
+            if (!ids.length) return;
+            function esc(s) {
+                return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+                    .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+            var list = DOM.$('#ai-config-model-list');
+            if (list) {
+                list.innerHTML = ids.map(function(id) {
+                    return '<option value="' + esc(id) + '"></option>';
+                }).join('');
+            }
+            var modelInput = DOM.$('#ai-config-model');
+            if (modelInput && !String(modelInput.value).trim()) modelInput.value = ids[0];
+        }).catch(function() {
+            // Silent by design - the Model field stays fully editable.
+        });
+    },
+
+
     // v8.5.0: export a full localStorage snapshot as a JSON backup file.
     // P1: also include the local-media IndexedDB metadata (progress, folder
     // handles, staged-file metadata). File bodies and live permission grants
@@ -2388,6 +2564,12 @@ const SettingsModal = {
             for (var i = 0; i < localStorage.length; i++) {
                 var key = localStorage.key(i);
                 data[key] = localStorage.getItem(key);
+            }
+            // The AI API key is a credential, not a preference: blank it before
+            // the snapshot becomes a downloadable file. The rest of the config
+            // stays so a restore still rebuilds the endpoint.
+            if (typeof AIConfig !== 'undefined' && AIConfig.sanitizeForBackup) {
+                data = AIConfig.sanitizeForBackup(data);
             }
         } catch (e) {
             console.error('Backup export failed:', e);
@@ -2817,7 +2999,7 @@ function hideSensitiveContent() {
     if (basicPage && basicNav) {
         var badge = basicNav.querySelector('.nav-badge');
         var visibleItems = Array.prototype.filter.call(
-            basicPage.querySelectorAll('.settings-item'),
+            basicPage.querySelectorAll('.settings-item:not([data-subitem])'),
             function (item) { return item.style.display !== 'none'; }
         ).length;
         if (badge) badge.textContent = String(visibleItems);

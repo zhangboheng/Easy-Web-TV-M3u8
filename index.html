@@ -36,6 +36,7 @@
     
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/proxy-config.js"></script>
+    <script src="js/ai-config.js"></script>
     <script src="js/apiproxy.js"></script>
     <script src="js/version.js"></script>
     <script src="js/source-config.js"></script>
@@ -177,6 +178,72 @@
                         <div class="item-control">
                             <select id="settings-languages" class="settings-select" aria-label="Select language" data-i18n-aria-label="aria_select_language">
                             </select>
+                        </div>
+                    </div>
+
+                    <!-- AI assistant: endpoint + credentials for rule generation.
+                         The form is collapsed until the switch is turned on;
+                         SettingsModal.syncAIConfig() toggles #ai-config-fields. -->
+                    <div class="settings-item ai-config-item" id="ai-config-panel">
+                        <div>
+                            <div class="item-label" data-i18n="settings_ai_title">AI Assistant</div>
+                            <div class="item-description" data-i18n="settings_ai_desc">Configure an AI API to help generate rule sources.</div>
+                            <div class="item-description" data-i18n="settings_ai_cors_note">Direct browser calls to official AI services may be blocked by CORS. Use a self-hosted gateway.</div>
+                        </div>
+                        <div class="item-control">
+                            <label class="switch">
+                                <input id="ai-config-enabled" type="checkbox" aria-label="Enable AI assistant" data-i18n-aria-label="settings_ai_enable">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ai-config-fields" id="ai-config-fields" hidden>
+                        <div class="settings-item" data-subitem="1">
+                            <div>
+                                <div class="item-label" data-i18n="settings_ai_provider">Provider</div>
+                            </div>
+                            <div class="item-control">
+                                <select id="ai-config-provider" class="settings-select">
+                                    <option value="openai-compatible">OpenAI Compatible</option>
+                                    <option value="openai-responses">OpenAI Responses API</option>
+                                    <option value="anthropic">Anthropic Messages</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="settings-item" data-subitem="1">
+                            <div>
+                                <div class="item-label" data-i18n="settings_ai_base_url">Base URL</div>
+                                <div class="item-description" data-i18n="settings_ai_security_note">The API key stays on this device and is never included in backups.</div>
+                            </div>
+                            <div class="item-control">
+                                <input id="ai-config-base-url" class="settings-input" type="url" placeholder="https://your-gateway/v1" autocomplete="off" spellcheck="false">
+                            </div>
+                        </div>
+                        <div class="settings-item" data-subitem="1">
+                            <div>
+                                <div class="item-label" data-i18n="settings_ai_api_key">API Key</div>
+                            </div>
+                            <div class="item-control">
+                                <input id="ai-config-api-key" type="password" class="settings-input" autocomplete="off" spellcheck="false">
+                            </div>
+                        </div>
+                        <div class="settings-item" data-subitem="1">
+                            <div>
+                                <div class="item-label" data-i18n="settings_ai_model">Model</div>
+                            </div>
+                            <div class="item-control" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <input id="ai-config-model" class="settings-input" type="text" placeholder="gpt-4o-mini" list="ai-config-model-list" autocomplete="off" spellcheck="false">
+                                <datalist id="ai-config-model-list"></datalist>
+                            </div>
+                        </div>
+                        <div class="settings-item" data-subitem="1">
+                            <div>
+                                <div class="item-description" id="ai-config-message" role="status"></div>
+                            </div>
+                            <div class="item-control" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <button type="button" class="settings-btn" id="ai-config-test" data-i18n="settings_ai_test">Test connection</button>
+                                <button type="button" class="settings-btn primary" id="ai-config-save" data-i18n="settings_ai_save">Save</button>
+                            </div>
                         </div>
                     </div>
                 </div>

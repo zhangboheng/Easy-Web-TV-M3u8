@@ -32,12 +32,14 @@ const localesDir = path.join(root, 'js', 'locales');
 
 // The eager core holds the en baseline plus the lazy-loading helpers; a locale
 // file is one dictionary and nothing else.
-const CORE_SIZE_BUDGET = 48 * 1024;
-// The baseline grew to 1080 keys for route/UI i18n. Indic scripts such as
-// Tamil, Malayalam and Kannada are multi-byte UTF-8 and legitimately land just
-// over 48KB once every key is translated. 64KB still catches a regression to a
+// Both budgets are 64KB: the baseline grew past 48KB when route/UI i18n and the
+// AI settings copy were added to `en`, and Indic scripts such as Tamil,
+// Malayalam and Kannada are multi-byte UTF-8 and legitimately land just over
+// 48KB once every key is translated. 64KB still catches a regression to a
 // monolithic bundle while leaving headroom for translated UI growth.
-const LOCALE_SIZE_BUDGET = 64 * 1024;
+const CORE_SIZE_BUDGET = 64 * 1024;
+// Kept as a named alias so the per-locale assertion below reads clearly.
+const LOCALE_SIZE_BUDGET = CORE_SIZE_BUDGET;
 // 144KB per game locale: 525 UTF-8 strings in scripts such as Malayalam and
 // Tamil legitimately reach ~127KB. The budget still catches a regression to a
 // second monolithic bundle while leaving headroom for translated UI growth.
