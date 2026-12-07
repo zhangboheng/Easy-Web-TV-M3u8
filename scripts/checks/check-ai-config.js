@@ -258,14 +258,21 @@ check(fmSrc.length > 0 && !/AIConfig\.save\(/.test(fmSrc),
     'automatic model discovery must not persist a half-typed config');
 check(!/aiConfigMessage\(/.test(fmSrc),
     'automatic model discovery must fail silently when the gateway is unreachable');
+check(/AIConfig\.get\(\)/.test(fmSrc) && /savedCfg\.apiKey/.test(fmSrc),
+    'model discovery must reuse the saved key when the password field is empty');
+check(fmSrc.indexOf('_aiModelsSeq') < fmSrc.indexOf('isValidUrl'),
+    'invalid input must invalidate in-flight discovery before returning');
+check(/ai-config-provider'/.test(bind) && /addEventListener\('change', scheduleAIModels\)/.test(bind),
+    'changing the protocol must re-run model discovery');
 check(!/ErrorToast\.show\('/.test(aiMethods),
     'AI settings methods must not show hardcoded English toasts');
 
 // --- 5. ProxyConfig failover ------------------------------------------------
 check(typeof AIConfig.fetch === 'function',
     'AIConfig must expose a proxy-aware fetch helper');
-check(!/never through a public CORS proxy/.test(js),
-    'the outdated no-proxy comment must be removed');
+check(!/never through a public CORS proxy/.test(js) &&
+      !/never sent to a CORS proxy|Only OpenAI-compatible chat endpoints/.test(read('js/ai-config.js')),
+    'AI config comments must accurately describe proxy failover and all three protocols');
 check(/AIConfig\.fetch\(/.test(tcSrc),
     'connection test must use the proxy-aware AI fetch');
 check(/AIConfig\.fetch\(/.test(fmSrc),
@@ -298,6 +305,21 @@ const proxySandbox = {
 vm.runInNewContext(read('js/ai-config.js'), proxySandbox, { filename: 'ai-config-proxy.js' });
 const ProxyAI = proxySandbox.module.exports.AIConfig;
 
+// Exhausted failover must preserve the original error so the UI can tell a
+// CORS/preflight failure from a bad key (HTTP 401).
+const failSandbox = {
+    console: console,
+    module: { exports: {} },
+    window: { localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} } },
+    ProxyConfig: { getProxies: () => [] },
+    AbortController: function() { this.signal = {}; this.abort = function() {}; },
+    setTimeout: () => 1,
+    clearTimeout: () => {},
+    fetch: () => Promise.reject(new TypeError('blocked by CORS'))
+};
+vm.runInNewContext(read('js/ai-config.js'), failSandbox, { filename: 'ai-config-fail.js' });
+const FailAI = failSandbox.module.exports.AIConfig;
+
 async function runProxyTests() {
     if (typeof ProxyAI.fetch !== 'function') return;
     const req = {
@@ -311,6 +333,13 @@ async function runProxyTests() {
         'proxy entries must wrap the target with encodeURIComponent');
     check(result && result.data && result.data[0].id === 'm1',
         'the first usable proxy response must be returned');
+
+    let caught = null;
+    try {
+        await FailAI.fetch({ url: 'https://x.test/models', method: 'GET' }, (r) => r.json());
+    } catch (e) { caught = e; }
+    check(caught && caught.name === 'TypeError' && /CORS/.test(String(caught.message)),
+        'a CORS TypeError must survive failover exhaustion so the UI can explain it');
 }
 
 runProxyTests().then(function() {

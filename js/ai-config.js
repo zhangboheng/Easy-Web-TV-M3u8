@@ -6,9 +6,12 @@
  * the browser. Node-friendly export so scripts/checks/check-ai-config.js can
  * exercise the real behaviour.
  *
- * The API key is stored in localStorage on this device only. It is never sent
- * to a CORS proxy, and sanitizeForBackup() blanks it before a backup file is
- * written. Only OpenAI-compatible chat endpoints are supported for now.
+ * The API key is stored in localStorage on this device only, and
+ * sanitizeForBackup() blanks it before a backup file is written. Direct calls go
+ * straight to the configured endpoint; when CORS blocks them, the same request
+ * (including its auth headers) is retried through the user-ordered ProxyConfig
+ * pool, so keys can reach those proxies. Three wire formats are supported:
+ * OpenAI compatible chat, OpenAI Responses and Anthropic Messages.
  */
 const AIConfig = {
     KEY: 'ewtv-ai-config',
@@ -189,9 +192,13 @@ const AIConfig = {
         }
         return new Promise(function(resolve, reject) {
             var i = 0;
+            var lastError = null;
             function next() {
                 if (i >= attempts.length) {
-                    reject(new Error('all AI request attempts failed'));
+                    // Preserve the real failure (CORS TypeError, HTTP 401, ...)
+                    // so callers can react and explain it instead of showing a
+                    // generic "all attempts failed" message.
+                    reject(lastError || new Error('all AI request attempts failed'));
                     return;
                 }
                 var cur = attempts[i++];
@@ -209,8 +216,9 @@ const AIConfig = {
                 }).then(function(result) {
                     if (timer) clearTimeout(timer);
                     resolve(result);
-                }).catch(function() {
+                }).catch(function(err) {
                     if (timer) clearTimeout(timer);
+                    lastError = err;
                     next();
                 });
             }

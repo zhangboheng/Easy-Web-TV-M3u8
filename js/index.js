@@ -1606,6 +1606,8 @@ const SettingsModal = {
             aiBaseUrl.addEventListener('input', scheduleAIModels);
             aiBaseUrl.addEventListener('change', scheduleAIModels);
         }
+        var aiProvider = DOM.$('#ai-config-provider');
+        if (aiProvider) aiProvider.addEventListener('change', scheduleAIModels);
         if (aiKeyInput) aiKeyInput.addEventListener('change', scheduleAIModels);
         DOM.on('#ai-config-test', 'click', function() {
             SettingsModal.testAIConnection();
@@ -2515,12 +2517,17 @@ const SettingsModal = {
         var providerEl = DOM.$('#ai-config-provider');
         var keyEl = DOM.$('#ai-config-api-key');
         if (!baseEl || !providerEl || !keyEl) return;
-        var url = String(baseEl.value || '').trim();
-        if (!AIConfig.isValidUrl(url)) return;
-        var req = AIConfig.buildModelsRequest(
-            providerEl.value, url, String(keyEl.value || '').trim());
+        // Invalidate any in-flight discovery first, including when the new URL
+        // is invalid: a stale response must never repopulate the model list.
         this._aiModelsSeq = (this._aiModelsSeq || 0) + 1;
         var seq = this._aiModelsSeq;
+        var url = String(baseEl.value || '').trim();
+        if (!AIConfig.isValidUrl(url)) return;
+        // The password field is intentionally cleared on sync; fall back to the
+        // saved key so model discovery still works after reopening settings.
+        var savedCfg = AIConfig.get();
+        var key = String(keyEl.value || '').trim() || savedCfg.apiKey || '';
+        var req = AIConfig.buildModelsRequest(providerEl.value, url, key);
         var self = this;
         AIConfig.fetch({
             url: req.url,
