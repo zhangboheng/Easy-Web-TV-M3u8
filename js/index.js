@@ -1,10 +1,10 @@
 /**
  * Easy Web TV - Main Application
  * Native JavaScript (No jQuery)
- * @version 8.6.7
+ * @version 8.6.8
  */
 
-// Keep the visible version badge in sync with js/version.js (v8.6.7).
+// Keep the visible version badge in sync with js/version.js (v8.6.8).
 document.addEventListener('DOMContentLoaded', function () {
     var el = document.getElementById('app-version');
     if (el && window.EWTV_VERSION) el.textContent = window.EWTV_VERSION;
@@ -1618,7 +1618,9 @@ const SettingsModal = {
         var aiEnabled = DOM.$('#ai-config-enabled');
         if (aiEnabled) {
             aiEnabled.addEventListener('change', function() {
-                SettingsModal.saveAIConfig();
+                // Only the enable flag changes here: half-typed endpoint fields
+                // must be neither validated nor silently saved.
+                SettingsModal.saveAIEnabled(aiEnabled.checked);
             });
         }
 
@@ -2413,11 +2415,41 @@ const SettingsModal = {
     // --- AI assistant configuration ----------------------------------------
     // The saved key is never written back into the password field: it is shown
     // masked as a placeholder, and an empty field means "keep the saved key".
-    aiConfigMessage: function(text, ok) {
+    aiConfigMessage: function(text, ok, rebuild) {
         var el = DOM.$('#ai-config-message');
         if (!el) return;
         el.textContent = text || '';
         el.style.color = ok ? '#7ee787' : '';
+        // applyTranslation() only walks static data-i18n attributes, so a
+        // dynamic status line needs its recipe to follow a language switch.
+        // An empty message drops the recipe.
+        if (rebuild) this._aiMessageRebuild = rebuild;
+        else if (!text) this._aiMessageRebuild = null;
+    },
+
+    setAIMessage: function(builder, ok) {
+        var self = this;
+        var apply = function() { self.aiConfigMessage(builder(), ok, apply); };
+        apply();
+    },
+
+    retranslateAIMessage: function() {
+        if (typeof this._aiMessageRebuild === 'function') this._aiMessageRebuild();
+        if (typeof RuleSettingsUI !== 'undefined' && RuleSettingsUI.retranslateMessage) {
+            RuleSettingsUI.retranslateMessage();
+        }
+    },
+
+    aiInvalidMessage: function(result) {
+        return ProxySettings.t('settings_ai_invalid', 'Invalid settings') + ': ' + this.aiErrorText(result);
+    },
+
+    // AIConfig keeps readable English errors for logs/checks; the visible
+    // message uses the stable key so it follows the selected UI language.
+    aiErrorText: function(result) {
+        var keys = (result && result.errorKeys) || [];
+        if (!keys.length) return ((result && result.errors) || []).join('; ');
+        return keys.map(function(k) { return ProxySettings.t(k, k); }).join('; ');
     },
 
     readAIConfigForm: function() {
@@ -2453,58 +2485,102 @@ const SettingsModal = {
         if (!keepMessage) this.aiConfigMessage('', true);
     },
 
+    // Toggling the switch only changes the enable flag. It must not validate
+    // or persist half-typed endpoint fields, and it must not wipe what the
+    // user is currently typing when the saved state is restored.
+    syncAIConfigEnabled: function() {
+        var cfg = (typeof AIConfig !== 'undefined') ? AIConfig.get() : null;
+        if (!cfg || !this.readAIConfigForm()) return;
+        DOM.$('#ai-config-enabled').checked = !!cfg.enabled;
+        var fields = DOM.$('#ai-config-fields');
+        if (fields) fields.hidden = !cfg.enabled;
+    },
+
+    saveAIEnabled: function(enabled) {
+        if (typeof AIConfig === 'undefined') return;
+        var result = AIConfig.save({ enabled: !!enabled });
+        if (!result.ok) {
+            var self = this;
+            this.setAIMessage(function() { return self.aiInvalidMessage(result); }, false);
+            this.syncAIConfigEnabled();
+            return;
+        }
+        this.syncAIConfigEnabled();
+        this.aiConfigMessage('', true);
+    },
+
     saveAIConfig: function() {
         if (typeof AIConfig === 'undefined') return;
         var patch = this.readAIConfigForm();
         if (!patch) return;
         var result = AIConfig.save(patch);
         if (!result.ok) {
-            this.aiConfigMessage(ProxySettings.t('settings_ai_invalid',
-                'Invalid settings') + ': ' + result.errors.join('; '), false);
+            var self = this;
+            this.setAIMessage(function() { return self.aiInvalidMessage(result); }, false);
             return;
         }
-        this.aiConfigMessage(ProxySettings.t('settings_ai_saved', 'AI settings saved.'), true);
+        this.setAIMessage(function() {
+            return ProxySettings.t('settings_ai_saved', 'AI settings saved.');
+        }, true);
         this.syncAIConfig(true);
     },
 
     testAIConnection: function() {
         var self = this;
+        // A second Test click must win: a slow first probe must not repaint
+        // the status line after the newer one has finished.
+        var seq = (this._aiTestSeq || 0) + 1;
+        this._aiTestSeq = seq;
         if (typeof AIConfig === 'undefined') return;
         var patch = this.readAIConfigForm();
         if (!patch) return;
-        var saved = AIConfig.save(patch);
+        // A probe is read-only: reuse the saved key when the password field is
+        // empty, but never persist a key the user only typed to test with.
+        var savedCfg = AIConfig.get();
+        if (!patch.apiKey) patch.apiKey = savedCfg.apiKey;
+        var saved = AIConfig.prepare(patch);
         if (!saved.ok) {
-            this.aiConfigMessage(ProxySettings.t('settings_ai_invalid',
-                'Invalid settings') + ': ' + saved.errors.join('; '), false);
+            this.setAIMessage(function() { return self.aiInvalidMessage(saved); }, false);
             return;
         }
         var cfg = saved.config;
-        if (!cfg.baseUrl || !cfg.apiKey || !cfg.model) {
-            this.aiConfigMessage(ProxySettings.t('settings_ai_missing',
-                'Base URL, API Key and Model are all required.'), false);
+        // A local gateway needs no key; only the endpoint and model are required.
+        if (!cfg.baseUrl || !cfg.model) {
+            this.setAIMessage(function() {
+                return ProxySettings.t('settings_ai_missing',
+                    'Base URL and Model are required.');
+            }, false);
             return;
         }
-        this.aiConfigMessage(ProxySettings.t('settings_ai_testing', 'Testing connection...'), true);
+        this.setAIMessage(function() {
+            return ProxySettings.t('settings_ai_testing', 'Testing connection...');
+        }, true);
         var req = AIConfig.buildRequest(cfg.provider, cfg.baseUrl, cfg.apiKey, cfg.model);
         AIConfig.fetch({
             url: req.url,
             method: 'POST',
             headers: req.headers,
             body: req.body
-        }, function(resp) { return resp.json(); }).then(function() {
-            self.aiConfigMessage(ProxySettings.t('settings_ai_test_ok',
-                'Connected: {model}').replace('{model}', cfg.model), true);
+        }, function(resp) { return resp.text(); }).then(function() {
+            if (seq !== self._aiTestSeq) return;
+            self.setAIMessage(function() {
+                return ProxySettings.t('settings_ai_test_ok',
+                    'Connected: {model}').replace('{model}', cfg.model);
+            }, true);
         }).catch(function(err) {
-            var msg = err && err.message ? err.message : String(err);
-            var text = ProxySettings.t('settings_ai_test_fail',
-                'Connection failed: {msg}').replace('{msg}', msg);
-            // fetch() surfaces CORS/preflight rejection as a bare TypeError.
-            // Give the user an actionable hint instead of "Failed to fetch".
-            if (err instanceof TypeError) {
-                text += ' ' + ProxySettings.t('settings_ai_cors_note',
-                    'Direct browser calls to official AI services may be blocked by CORS. Use a self-hosted gateway.');
-            }
-            self.aiConfigMessage(text, false);
+            if (seq !== self._aiTestSeq) return;
+            self.setAIMessage(function() {
+                var msg = err && err.message ? err.message : String(err);
+                var text = ProxySettings.t('settings_ai_test_fail',
+                    'Connection failed: {msg}').replace('{msg}', msg);
+                // fetch() surfaces CORS/preflight rejection as a bare TypeError.
+                // Give the user an actionable hint instead of "Failed to fetch".
+                if (err instanceof TypeError) {
+                    text += ' ' + ProxySettings.t('settings_ai_cors_note',
+                        'Direct browser calls to official AI services may be blocked by CORS. Use a self-hosted gateway.');
+                }
+                return text;
+            }, false);
         });
     },
 
@@ -2521,6 +2597,11 @@ const SettingsModal = {
         // is invalid: a stale response must never repopulate the model list.
         this._aiModelsSeq = (this._aiModelsSeq || 0) + 1;
         var seq = this._aiModelsSeq;
+        // Never keep suggestions from a different gateway: if the new endpoint
+        // has no /models, the Model field stays editable but the stale list is
+        // no longer offered as a shortcut.
+        var oldList = DOM.$('#ai-config-model-list');
+        if (oldList) oldList.innerHTML = '';
         var url = String(baseEl.value || '').trim();
         if (!AIConfig.isValidUrl(url)) return;
         // The password field is intentionally cleared on sync; fall back to the
@@ -2588,7 +2669,7 @@ const SettingsModal = {
             try {
                 var payload = {
                     app: 'easy-web-tv',
-                    version: (window.EWTV_VERSION || '8.6.7'),
+                    version: (window.EWTV_VERSION || '8.6.8'),
                     exportedAt: new Date().toISOString(),
                     data: data,
                     localMedia: localMedia

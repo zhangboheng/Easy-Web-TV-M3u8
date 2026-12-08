@@ -1,4 +1,4 @@
-// Shared custom-background manager (v8.6.7).
+// Shared custom-background manager (v8.6.8).
 // The uploaded image never leaves the device: it is decoded, downscaled and
 // encoded to a small data URL, then stored in localStorage. Every page loads
 // this script in <head> and sets --ewtv-background-image before first paint,

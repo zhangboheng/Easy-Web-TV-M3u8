@@ -41,7 +41,6 @@ const BUILTIN_SOURCES = {
         { id: 'bible', name: 'Bible API', url: 'https://bible-api.com' }
     ],
     manga: [
-        { id: 'jikan', name: 'Jikan (Manga)', url: 'https://api.jikan.moe/v4' },
         { id: 'xkcd', name: 'xkcd Comics', url: 'https://xkcd.com' }
     ],
     music: [

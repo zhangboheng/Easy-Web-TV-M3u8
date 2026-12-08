@@ -23,7 +23,7 @@ function getProxyPool() {
 // Hosts documented as CORS=Yes in Downloads/public-apis-master/README.md.
 // These are requested directly first; if that ever fails, the proxy pool below
 // still acts as a fallback (tryProxies always appends proxy attempts).
-//   Jikan (Anime), Bible-api + PoetryDB (Books): CORS = Yes
+//   Bible-api + PoetryDB (Books): CORS = Yes
 // Sources documented as CORS=No (xkcd, Open Library) or Unknown (Gutendex,
 // Project Gutenberg) are intentionally NOT listed here: they go straight to
 // the CORS-proxy pool, because an API being public/keyless does not imply the
@@ -31,7 +31,6 @@ function getProxyPool() {
 var directHosts = [
     'poetrydb.org',
     'bible-api.com',
-    'api.jikan.moe',
     'api.github.com',
     'archive.org',
     // Apple Podcasts search/lookup: CORS=* verified, used by podcast discovery.
@@ -116,6 +115,21 @@ function tryProxies(url, consume, options) {
             var timer = controller ? setTimeout(function() { controller.abort(); }, timeout) : null;
             var fetchOptions = controller ? { signal: controller.signal } : {};
             if (options && options.headers) fetchOptions.headers = options.headers;
+            // Jina Reader returns a text/markdown summary by default. The HTML
+            // mode header is required for rule generation (CSS selectors need
+            // the original class names); it is preflight-approved by Jina.
+            if (current.fetchUrl.indexOf('https://r.jina.ai/') === 0) {
+                var merged = {};
+                if (fetchOptions.headers && typeof fetchOptions.headers.forEach === 'function') {
+                    fetchOptions.headers.forEach(function(v, k) { merged[k] = v; });
+                } else if (fetchOptions.headers) {
+                    Object.keys(fetchOptions.headers).forEach(function(k) {
+                        merged[k] = fetchOptions.headers[k];
+                    });
+                }
+                merged['x-respond-with'] = 'html';
+                fetchOptions.headers = merged;
+            }
             if (current.isDirect && wantsCredentials(url)) {
                 fetchOptions.credentials = 'include';
             }

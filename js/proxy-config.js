@@ -22,6 +22,9 @@
 //                    429 "error code: 1027" when its quota is exhausted.
 //   4. cors.lol    - rate limits aggressively ("Rate limit exceeded") and does
 //                    not always send CORS headers.
+//   5. jina reader - returns the original HTML when the x-respond-with: html
+//                    header is sent (injected by apiproxy.js for this prefix).
+//                    Free tier: 20 requests/minute, text responses only.
 //
 // codetabs was removed: it answers 522 (origin handshake timeout) and stalls
 // ~22s before failing, which made every download wait for it.
@@ -32,7 +35,8 @@ const BUILTIN_PROXIES = [
     'https://corsmirror.onrender.com/v1/cors?url=',
     'https://proxy.corsfix.com/?url=',
     'https://cors.luckydesigner.workers.dev/?',
-    'https://api.cors.lol/?url='
+    'https://api.cors.lol/?url=',
+    'https://r.jina.ai/'
 ];
 
 // localStorage key for the user-defined order of built-in proxies (URL list).

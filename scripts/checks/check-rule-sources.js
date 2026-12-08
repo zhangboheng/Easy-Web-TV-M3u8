@@ -24,7 +24,7 @@ const RuleEngine = require(path.join(root, 'js', 'rule-engine.js'));
 const good = {
     id: 'demo',
     name: 'Demo site',
-    kind: 'gallery',
+    kind: 'comic',
     baseUrl: 'https://example.com',
     pages: {
         list: {
@@ -106,6 +106,29 @@ const ikunzyRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 
 const ikunzyValidated = RuleSources.validate(ikunzyRule);
 check(ikunzyValidated.ok,
     'shipped ikunzy rule must validate: ' + ikunzyValidated.errors.join('; '));
+const picaRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'pica177'; });
+check(picaRule && picaRule.enabled === false && picaRule.adult === true && picaRule.kind === 'comic',
+    'shipped 177pica rule must be an adult manga source that is disabled by default');
+const picaValidated = RuleSources.validate(picaRule);
+check(picaValidated.ok,
+    'shipped 177pica rule must validate: ' + picaValidated.errors.join('; '));
+check(picaRule.pages.content && picaRule.pages.content.url.indexOf('{page:1}') !== -1,
+    'shipped 177pica rule must define a paginated content page');
+check(RuleSources.getEnabled('comic').every(function(r) { return r.id !== 'pica177'; }),
+    'the adult 177pica rule must stay hidden while the adult gate is closed');
+const mtRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'mangatown'; });
+check(mtRule && mtRule.enabled === false && mtRule.adult === false && mtRule.kind === 'comic',
+    'shipped MangaTown rule must be a general manga source that is disabled by default');
+const mtValidated = RuleSources.validate(mtRule);
+check(mtValidated.ok, 'shipped MangaTown rule must validate: ' + mtValidated.errors.join('; '));
+check(['list', 'detail', 'content', 'search'].every(function(name) {
+        return mtRule.pages[name] && mtRule.pages[name].fields;
+    }) && Array.isArray(mtRule.categories) && mtRule.categories.length >= 3 &&
+      mtRule.categories.every(function(cat) { return cat.url.indexOf('{page:1}') !== -1; }) &&
+      mtRule.pages.content.url.indexOf('{page:1}') !== -1,
+    'shipped MangaTown rule must define paginated list/detail/content/search and categories');
+check(RuleSources.getEnabled('comic').every(function(r) { return r.id !== 'mangatown'; }),
+    'shipped MangaTown rule must stay hidden until enabled');
 check(baozimhRule.pages.search && baozimhRule.pages.search.url.indexOf('{keyword}') !== -1 &&
       baozimhRule.pages.search.url.indexOf('{page:1}') !== -1,
     'shipped baozimh rule must define a paginated search page');
@@ -132,26 +155,27 @@ check(typeof RuleEngine.parseAppleCmsVod === 'function' &&
         '{"vod_id":0,"vod_name":"skip-me"},{"vod_id":61,"vod_name":""}]}')) ===
       JSON.stringify([{ id: '60754', title: '武炼巅峰', cover: 'https://example.com/a.webp' }]),
     'parseAppleCmsVod must map vod_id/vod_name/vod_pic and drop empty rows');
-check(RuleSources.getEnabled('comic').length === 0,
-    'disabled shipped comic rule source must not be enabled by default');
+check(RuleSources.getEnabled('comic').length === 1,
+    'saved comic rule stays visible while the shipped comic rule is disabled');
 RuleSources.setEnabled('baozimh', true);
 check(RuleSources.get('baozimh').enabled === true, 'user can enable the shipped comic rule source');
-check(RuleSources.getEnabled('comic').length === 1 && RuleSources.getEnabled('comic')[0].id === 'baozimh',
+check(RuleSources.getEnabled('comic').length === 2 &&
+      RuleSources.getEnabled('comic').some(function(r) { return r.id === 'baozimh'; }),
     'enabled shipped comic rule source must become visible');
 RuleSources.setEnabled('baozimh', false);
-check(RuleSources.getEnabled('comic').length === 0,
+check(RuleSources.getEnabled('comic').length === 1,
     'disabling the shipped comic rule source must hide it again');
 window.localStorage.setItem('adult', 'open');
-check(RuleSources.getEnabled('gallery').length === 1, 'enabled gallery rule should be visible');
+check(RuleSources.getEnabled('comic').length === 1, 'enabled comic rule should be visible');
 const adultRule = Object.assign({}, good, { id: 'adult', name: 'Adult', adult: true });
 RuleSources.add(adultRule);
 window.localStorage.setItem('adult', 'closed');
-check(RuleSources.getEnabled('gallery').length === 1 &&
-      RuleSources.getEnabled('gallery')[0].id === 'demo',
+check(RuleSources.getEnabled('comic').length === 1 &&
+      RuleSources.getEnabled('comic')[0].id === 'demo',
     'adult rule must be hidden when the adult switch is closed');
 window.localStorage.setItem('adult', 'open');
 window.localStorage.setItem('bannedcountries', 'true');
-check(RuleSources.getEnabled('gallery').length === 1,
+check(RuleSources.getEnabled('comic').length === 1,
     'adult rule must stay hidden in banned countries');
 window.localStorage.removeItem('bannedcountries');
 
@@ -262,6 +286,11 @@ check(/loadRuleVideo/.test(comprehensiveReader) && /isRuleVideoSource/.test(comp
 // request headers and full-chain test coverage.
 check(RuleSources.KINDS.indexOf('audio') === -1,
     'audio kind must not be offered without a consuming module');
+check(RuleSources.KINDS.indexOf('gallery') === -1,
+    'gallery must not be offered as a rule kind');
+const legacyValidated = RuleSources.validate(Object.assign({}, good, { id: 'legacy', kind: 'gallery' }));
+check(legacyValidated.ok && legacyValidated.rule.kind === 'comic',
+    'legacy gallery rules must be migrated to comic on validation');
 check(/pages\.search/.test(toNovel) && /hasMoreNovels = items\.length/.test(toNovel),
     'novel rules must use their search page and support pagination');
 check(/rule\.request\.headers/.test(fs.readFileSync(path.join(root, 'js', 'rule-engine.js'), 'utf8')) &&
@@ -303,6 +332,28 @@ check(/self\.step\('search'/.test(fs.readFileSync(path.join(root, 'js', 'rule-en
     'rule test button must exercise search, detail and content pages');
 check(/formatTestResult/.test(fs.readFileSync(path.join(root, 'js', 'rule-settings-ui.js'), 'utf8')),
     'settings UI must display per-step test results');
+const ruleUiSrc = fs.readFileSync(path.join(root, 'js', 'rule-settings-ui.js'), 'utf8');
+const templateRule = JSON.parse(new Function(ruleUiSrc + '\nreturn RuleSettingsUI.template();')());
+const templateValidated = RuleSources.validate(Object.assign({}, templateRule, { name: 'Example site' }));
+check(templateValidated.ok, 'Add rule source template must pass validation: ' +
+      templateValidated.errors.join('; '));
+check(['list', 'detail', 'content', 'search'].every(function(name) {
+        return templateRule.pages[name] && templateRule.pages[name].fields;
+    }) && Array.isArray(templateRule.categories) && templateRule.request.headers,
+    'Add rule source template must show every page type, categories and request headers');
+check(templateRule.pages.search.decode === 'json' &&
+      typeof templateRule.pages.search.fields.id === 'string' &&
+      templateRule.pages.list.fields.cover.absoluteUrl === true,
+    'Add rule source template must include JSON decode and HTML extractor examples');
+const guideMatch = /<details id="rule-editor-guide"[\s\S]*?<\/details>/.exec(html);
+check(!!guideMatch && !/data-i18n/.test(guideMatch[0]) &&
+      /Rule writing guide/.test(guideMatch[0]) && /\{page:1\}/.test(guideMatch[0]) &&
+      /decode: "json"/.test(guideMatch[0]),
+    'rule editor must ship a static English writing guide, not translated strings');
+['js/manga.js', 'js/tomanga.js', 'js/source-config.js', 'js/apiproxy.js'].forEach(function(file) {
+    const source = fs.readFileSync(path.join(root, file), 'utf8');
+    check(!/jikan/i.test(source), file + ' must not contain the removed Jikan source');
+});
 
 check((html.match(/class="beta-badge">BETA<\/span>/g) || []).length === 1 &&
       /<div class="settings-nav-item" data-target="rule">[\s\S]{0,1200}?<span class="beta-badge">BETA<\/span>/.test(html) &&
@@ -336,6 +387,13 @@ check(/var mangaRequestSeq = 0;/.test(toMangaSrc) &&
 check(/if \(seq !== novelRequestSeq\) return;/.test(toNovelSrc) &&
       (toNovelSrc.match(/novelRequestSeq\+\+/g) || []).length >= 3,
     'novel lists must discard stale rule responses on source/category/search changes');
+
+window.localStorage.setItem('ewtv-rule-sources', JSON.stringify({
+    legacyStored: Object.assign({}, good, { id: 'legacyStored', kind: 'gallery' })
+}));
+check(RuleSources.get('legacyStored').kind === 'comic',
+    'legacy gallery rules in local storage must load as comic');
+window.localStorage.removeItem('ewtv-rule-sources');
 
 check(/check-rule-sources\.js/.test(workflow), 'CI must run check-rule-sources.js');
 

@@ -28,7 +28,7 @@ const ProxyConfig = mod.ProxyConfig;
 const BUILTIN_PROXIES = mod.BUILTIN_PROXIES;
 
 // --- 1. pool ordering -------------------------------------------------------
-check(BUILTIN_PROXIES.length === 4, 'pool must hold 4 proxies, found ' + BUILTIN_PROXIES.length);
+check(BUILTIN_PROXIES.length === 5, 'pool must hold 5 proxies, found ' + BUILTIN_PROXIES.length);
 check(BUILTIN_PROXIES[0].indexOf('corsmirror') !== -1, 'corsmirror must be first');
 check(BUILTIN_PROXIES[1].indexOf('proxy.corsfix.com') !== -1, 'corsfix must be second');
 check(BUILTIN_PROXIES.indexOf('https://api.codetabs.com/v1/proxy/?quest=') === -1, 'codetabs must be removed');
@@ -116,7 +116,7 @@ localStorageShim.setItem(ProxyConfig.KEY, JSON.stringify([
 ]));
 pool = ProxyConfig.getProxies();
 check(pool[0] === 'https://my.example/?u=', 'enabled custom proxy must come first, got ' + pool[0]);
-check(pool.length === 5, 'pool must hold 4 built-ins + 1 custom, got ' + pool.length);
+check(pool.length === 6, 'pool must hold 5 built-ins + 1 custom, got ' + pool.length);
 
 // --- 11. consumers must not snapshot the pool at script load ---------------
 // Regression for BUG #1/#2: every consumer used to do

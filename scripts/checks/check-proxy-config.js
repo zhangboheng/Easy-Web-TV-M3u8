@@ -14,10 +14,10 @@ check(/const BUILTIN_PROXIES\s*=\s*\[/.test(config), 'proxy-config.js must defin
 check(/getProxies:\s*function/.test(config), 'ProxyConfig must expose getProxies()');
 check(/getBuiltins:\s*function/.test(config), 'ProxyConfig must expose getBuiltins()');
 check(/ProxyConfig\s*=\s*\{/.test(config) && /module\.exports/.test(config), 'ProxyConfig global/export missing');
-// De-duplicated built-ins: 4 known proxies, each once.
+// De-duplicated built-ins: 5 known proxies, each once.
 const builtinBlock = config.split('const BUILTIN_PROXIES')[1].split('];')[0];
 const urls = builtinBlock.match(/https:\/\/[^']+/g) || [];
-check(urls.length === 4, 'built-in pool should contain 4 proxies, found ' + urls.length);
+check(urls.length === 5, 'built-in pool should contain 5 proxies, found ' + urls.length);
 check(new Set(urls).size === urls.length, 'built-in pool must be de-duplicated');
 // Health-ordered pool: corsmirror first (JSON APIs), corsfix second (the only
 // proxy that forwards binary bodies byte-exact), then the two rate-limited ones.
@@ -98,7 +98,7 @@ check(/reorder:\s*function\(ids\)/.test(config), 'ProxyConfig must expose reorde
 
 // --- 18. built-in proxies can be reordered and feed the live pool ----------
 PC17.reorderBuiltins(['builtin-2', 'builtin-0']);
-check(PC17.getBuiltins().map(function (x) { return x.id; }).join(',') === 'builtin-2,builtin-0,builtin-1,builtin-3',
+check(PC17.getBuiltins().map(function (x) { return x.id; }).join(',') === 'builtin-2,builtin-0,builtin-1,builtin-3,builtin-4',
       'ProxyConfig.reorderBuiltins() must persist built-in order, omitted ones appended');
 check(PC17.getProxies().slice(0, 2).join(',') === [urls[2], urls[0]].join(','),
       'getProxies() must follow the reordered built-in order');

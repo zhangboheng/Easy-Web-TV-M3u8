@@ -1,30 +1,13 @@
-// Manga List Page JS - public-apis sources (Jikan / xkcd)
+// Manga List Page JS - public-apis source (xkcd)
 // Native JavaScript (No jQuery)
 //
 // Sources from Downloads/public-apis-master/README.md:
-//   Jikan  https://jikan.moe          (Anime) - manga catalog, search, genres
 //   xkcd   https://xkcd.com/json.html (Games & Comics) - single-issue comics
 // MangaDex / MangaPill removed. All requests use apiproxy.js helpers.
 
-var JIKAN_API = 'https://api.jikan.moe/v4';
 var XKCD_API = 'https://xkcd.com';
 
 var MANGA_SOURCES = {
-    jikan: {
-        name: 'Jikan (Manga)',
-        categories: [
-            { id: 'all', name: 'All Manga' },
-            { id: 'top', name: 'Top Manga' },
-            { id: 'publishing', name: 'Publishing' },
-            { id: 'complete', name: 'Completed' },
-            { id: 'manga', name: 'Manga' },
-            { id: 'novels', name: 'Light Novels' },
-            { id: 'oneshots', name: 'One-shots' },
-            { id: 'doujin', name: 'Doujinshi' },
-            { id: 'manhwa', name: 'Manhwa' },
-            { id: 'manhua', name: 'Manhua' }
-        ]
-    },
     xkcd: {
         name: 'xkcd Comics',
         categories: [
@@ -37,13 +20,12 @@ var MANGA_SOURCES = {
 
 // Global variables
 var pnum = 1;
-var currentCategory = 'all';
-var currentSource = 'jikan';
+var currentCategory = 'latest';
+var currentSource = 'xkcd';
 var isLoading = false;
 var searchKeyword = '';
 var totalMangas = [];
 var hasMoreManga = true;
-var currentListUrl = '';
 // Invalidate in-flight list requests on source/category/search changes so a
 // slow old response cannot render over the new selection.
 var mangaRequestSeq = 0;
@@ -102,21 +84,6 @@ function toggleSidebar() {
     }
 }
 
-// Jikan: normalize one manga entry into a card
-function jikanToCard(manga) {
-    var title = manga.title_english || manga.title || (manga.titles && manga.titles[0] && manga.titles[0].title) || 'Unknown Title';
-    var jpg = (manga.images && manga.images.jpg) || {};
-    var coverUrl = jpg.large_image_url || jpg.image_url || jpg.small_image_url || '';
-    var status = manga.status || (manga.score ? 'Score ' + manga.score : 'Manga');
-    return {
-        id: manga.mal_id,
-        href: '../catalogues/mangaplay.html?src=jikan&id=' + encodeURIComponent(manga.mal_id),
-        title: title,
-        coverUrl: coverUrl,
-        status: status
-    };
-}
-
 // xkcd: normalize one comic entry into a card
 function xkcdToCard(comic) {
     return {
@@ -168,7 +135,7 @@ function renderMangas(cards, append) {
     });
 }
 
-// Jikan / xkcd normalizers are defined above.
+// xkcd normalizer is defined above.
 
 // Rule sources (Settings → Rule Sources) are exposed as `rule:<id>` options.
 // List items link into this app's manga reader; detail/content rules supply
@@ -249,7 +216,7 @@ function loadRuleList(append) {
     });
 }
 
-// Render categories (fixed filters + optional Jikan genres)
+// Render categories for the current source
 function renderCategories(categories) {
     var list = document.getElementById('categoryList');
     list.innerHTML = '';
@@ -282,8 +249,7 @@ function renderCategories(categories) {
     });
 }
 
-// Load categories for the current source. Jikan also exposes tags/genres;
-// append safe genre filters when that endpoint is reachable.
+// Load categories for the current source
 function loadTags() {
     var source = MANGA_SOURCES[currentSource];
     var base = source ? source.categories : [];
@@ -301,26 +267,8 @@ function loadTags() {
         return;
     }
 
-    if (currentSource !== 'jikan') {
-        renderCategories(base);
-        loadMangas(base[0].id, false);
-        return;
-    }
-
-    fetchJSONWithProxy(JIKAN_API + '/genres/manga?filter=genres')
-        .then(function(data) {
-            var genres = (data && data.data) || [];
-            var extra = genres.slice(0, 16).map(function(g) {
-                return { id: 'genre:' + g.mal_id, name: g.name };
-            });
-            renderCategories(base.concat(extra));
-            loadMangas(currentCategory, false);
-        })
-        .catch(function(error) {
-            console.warn('Jikan genres unavailable, using fixed filters:', error);
-            renderCategories(base);
-            loadMangas(currentCategory, false);
-        });
+    renderCategories(base);
+    loadMangas(base.length ? base[0].id : 'all', false);
 }
 
 // Load mangas for the current source (dispatches per source)
@@ -341,31 +289,9 @@ function loadMangas(tagId, append) {
         return;
     }
 
-    var page = append ? pnum : 1;
-    var apiUrl = buildJikanUrl(page);
-    currentListUrl = apiUrl;
-
-    fetchJSONWithProxy(apiUrl)
-        .then(function(data) {
-            var items = (data && data.data) || [];
-            var cards = items.map(jikanToCard);
-            renderMangas(cards, append);
-            var pagination = data && data.pagination;
-            hasMoreManga = pagination ? !!pagination.has_next_page : cards.length >= 24;
-            if (hasMoreManga) pnum = page + 1;
-            isLoading = false;
-            showLoading(false);
-            checkAutoLoadManga();
-        })
-        .catch(function(error) {
-            console.error('Error loading manga (Jikan):', error);
-            if (!append) {
-                document.getElementById('contentGrid').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Failed to load manga</p></div>';
-            }
-            showToast('Network error occurred', 'error');
-            isLoading = false;
-            showLoading(false);
-        });
+    isLoading = false;
+    showLoading(false);
+    showToast('Source unavailable', 'error');
 }
 
 // Auto load more when content does not fill the visible area
@@ -380,30 +306,6 @@ function checkAutoLoadManga() {
     if (contentArea.scrollHeight <= contentArea.clientHeight + 100) {
         loadMangas(currentCategory, true);
     }
-}
-
-// Build the Jikan list URL for the current category / keyword / page
-function buildJikanUrl(page) {
-    var url = JIKAN_API;
-    var query = [];
-    var cat = currentCategory;
-
-    if (searchKeyword) {
-        return url + '/manga?q=' + encodeURIComponent(searchKeyword) + '&limit=24&page=' + page + '&sfw=true';
-    }
-    if (cat === 'top') {
-        url += '/top/manga?limit=24&page=' + page;
-    } else if (cat === 'all' || cat === 'publishing' || cat === 'complete') {
-        url += '/manga?limit=24&page=' + page + '&sfw=true&order_by=score&sort=desc';
-        if (cat === 'publishing') query.push('status=publishing');
-        if (cat === 'complete') query.push('status=complete');
-    } else if (cat.indexOf('genre:') === 0) {
-        url += '/manga?limit=24&page=' + page + '&sfw=true&genres=' + encodeURIComponent(cat.slice(6));
-    } else {
-        url += '/manga?limit=24&page=' + page + '&sfw=true&type=' + encodeURIComponent(cat);
-    }
-    if (query.length) url += '&' + query.join('&');
-    return url;
 }
 
 // Build xkcd issue-number list for a page (xkcd has no list endpoint)
@@ -566,7 +468,7 @@ document.addEventListener('DOMContentLoaded', function() {
             sourceSelect.appendChild(option);
         });
         if (typeof RuleSources !== 'undefined') {
-            var ruleSources = RuleSources.getEnabled('gallery').concat(RuleSources.getEnabled('comic'));
+            var ruleSources = RuleSources.getEnabled('comic');
             ruleSources.forEach(function(rule) {
                 var option = document.createElement('option');
                 option.value = 'rule:' + rule.id;

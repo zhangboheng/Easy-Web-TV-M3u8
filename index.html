@@ -42,6 +42,7 @@
     <script src="js/source-config.js"></script>
     <script src="js/rule-sources.js"></script>
     <script src="js/rule-engine.js"></script>
+    <script src="js/ai-rule-generator.js"></script>
     <script src="js/settings-probe.js"></script>
     <script src="js/local-media-core.js"></script>
     <script src="js/media-history.js"></script>
@@ -203,10 +204,10 @@
                                 <div class="item-label" data-i18n="settings_ai_provider">Provider</div>
                             </div>
                             <div class="item-control">
-                                <select id="ai-config-provider" class="settings-select">
-                                    <option value="openai-compatible">OpenAI Compatible</option>
-                                    <option value="openai-responses">OpenAI Responses API</option>
-                                    <option value="anthropic">Anthropic Messages</option>
+                                <select id="ai-config-provider" class="settings-select" aria-label="Provider" data-i18n-aria-label="settings_ai_provider">
+                                    <option value="openai-compatible" data-i18n="settings_ai_provider_openai_compatible">OpenAI Compatible</option>
+                                    <option value="openai-responses" data-i18n="settings_ai_provider_openai_responses">OpenAI Responses API</option>
+                                    <option value="anthropic" data-i18n="settings_ai_provider_anthropic">Anthropic Messages</option>
                                 </select>
                             </div>
                         </div>
@@ -216,7 +217,7 @@
                                 <div class="item-description" data-i18n="settings_ai_security_note">The API key stays on this device and is never included in backups.</div>
                             </div>
                             <div class="item-control">
-                                <input id="ai-config-base-url" class="settings-input" type="url" placeholder="https://your-gateway/v1" autocomplete="off" spellcheck="false">
+                                <input id="ai-config-base-url" class="settings-input" type="url" placeholder="https://your-gateway/v1" data-i18n-placeholder="settings_ai_base_url_placeholder" aria-label="Base URL" data-i18n-aria-label="settings_ai_base_url" autocomplete="off" spellcheck="false">
                             </div>
                         </div>
                         <div class="settings-item" data-subitem="1">
@@ -224,7 +225,7 @@
                                 <div class="item-label" data-i18n="settings_ai_api_key">API Key</div>
                             </div>
                             <div class="item-control">
-                                <input id="ai-config-api-key" type="password" class="settings-input" autocomplete="off" spellcheck="false">
+                                <input id="ai-config-api-key" type="password" class="settings-input" aria-label="API Key" data-i18n-aria-label="settings_ai_api_key" autocomplete="off" spellcheck="false">
                             </div>
                         </div>
                         <div class="settings-item" data-subitem="1">
@@ -232,7 +233,7 @@
                                 <div class="item-label" data-i18n="settings_ai_model">Model</div>
                             </div>
                             <div class="item-control" style="display: flex; gap: 8px; flex-wrap: wrap;">
-                                <input id="ai-config-model" class="settings-input" type="text" placeholder="gpt-4o-mini" list="ai-config-model-list" autocomplete="off" spellcheck="false">
+                                <input id="ai-config-model" class="settings-input" type="text" placeholder="gpt-4o-mini" data-i18n-placeholder="settings_ai_model_placeholder" list="ai-config-model-list" aria-label="Model" data-i18n-aria-label="settings_ai_model" autocomplete="off" spellcheck="false">
                                 <datalist id="ai-config-model-list"></datalist>
                             </div>
                         </div>
@@ -470,7 +471,7 @@
                         </div>
                         <div class="item-control">
                             <button type="button" id="version-history-btn" class="settings-version version-history-btn" aria-haspopup="dialog" title="View version history">
-                                <span id="app-version">8.6.7</span>
+                                <span id="app-version">8.6.8</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </button>
                         </div>
@@ -723,6 +724,22 @@
                 <button type="button" id="rule-editor-close" class="rule-editor-close" aria-label="Close dialog" data-i18n-aria-label="aria_close_dialog">&times;</button>
             </div>
             <input type="hidden" id="rule-editor-id">
+            <details id="rule-editor-guide" class="rule-editor-guide">
+                <summary>Rule writing guide</summary>
+                <div class="rule-editor-guide-body">
+                    <p>Start from the generated template: fill in <code>name</code> and <code>id</code>, then remove pages and fields you do not need. Click <strong>Test</strong> before saving.</p>
+                    <ul>
+                        <li><code>kind</code> is <code>comic</code>, <code>novel</code> or <code>video</code>. <code>adult</code> rules stay hidden until Sensitive Content is unlocked.</li>
+                        <li><code>pages.list</code> is required. Add <code>detail</code> for chapter lists, <code>content</code> for comic images or full novel text, and <code>search</code> for keyword search.</li>
+                        <li>Every page has a URL template, an <code>item</code> CSS selector matching one card, chapter or image, and <code>fields</code>: <code>id</code>, <code>title</code>, <code>url</code>, optional <code>cover</code>.</li>
+                        <li>Field extractors use <code>function: "text" | "html" | "attr"</code>; <code>attr</code> needs <code>param</code> (for example <code>"href"</code> or <code>"src,data-src"</code>). <code>regex</code> with <code>replacement</code> rewrites the value, <code>trim: true</code> strips whitespace and <code>absoluteUrl: true</code> resolves relative links against the page URL.</li>
+                        <li>URL placeholders: <code>{page:1}</code>, <code>{idCode}</code>, <code>{cidCode}</code>, <code>{keyword}</code>. <code>idCode</code> comes from a list item's <code>id</code>, <code>cidCode</code> from a detail item's <code>id</code>.</li>
+                        <li>With <code>decode: "json"</code>, <code>item</code> is a dot path to an array (for example <code>data.results</code>) and fields are dot path strings or objects with <code>path</code>, <code>regex</code>, <code>replacement</code>, <code>trim</code> and <code>absoluteUrl</code>. <code>decode: "applecms-vod"</code> works with Apple CMS list APIs.</li>
+                        <li><code>categories</code> is an array of <code>{ id, name, url }</code> with paginated URL templates. <code>request.headers</code> can set <code>Referer</code>, <code>User-Agent</code> and <code>Cookie</code> (GET only).</li>
+                        <li><strong>Test</strong> checks list, search, category, detail and content separately; a failed step names the page that needs fixing.</li>
+                    </ul>
+                </div>
+            </details>
             <div class="rule-editor-code">
                 <span class="rule-editor-code-label" aria-hidden="true">JSON</span>
                 <textarea id="rule-editor-json" class="rule-editor-json" spellcheck="false" aria-label="Rule source" data-i18n-aria-label="rule_editor_title"></textarea>

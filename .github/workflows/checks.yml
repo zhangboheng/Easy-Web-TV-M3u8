@@ -42,8 +42,12 @@ jobs:
         run: node scripts/checks/check-proxy-config.js
       - name: AI config
         run: node scripts/checks/check-ai-config.js
+      - name: AI rule generation
+        run: node scripts/checks/check-ai-rule.js
       - name: Proxy health cache
         run: node scripts/checks/check-proxy-health.js
+      - name: Jina proxy HTML mode
+        run: node scripts/checks/check-jina-proxy.js
       - name: Settings connectivity probe
         run: node scripts/checks/check-settings-probe.js
       - name: Settings data management

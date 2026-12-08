@@ -147,6 +147,11 @@
                 SettingsModal.loadSavedSources();
             }
         }
+        // The AI status line is built by setAIMessage(), so applyTranslation()
+        // cannot reach it through data-i18n; rebuild it in the new language.
+        if (typeof SettingsModal !== 'undefined' && SettingsModal.retranslateAIMessage) {
+            SettingsModal.retranslateAIMessage();
+        }
         // The adult card is appended dynamically when sensitive content is enabled.
         if (typeof window.updateAdultContentItem === 'function') {
             window.updateAdultContentItem();

@@ -427,6 +427,39 @@ button:focus-visible {
 
 .rule-editor-header h3 { margin: 0; font-size: 19px; letter-spacing: 0.2px; }
 .rule-editor-hint { margin: 6px 0 0; color: rgba(255, 255, 255, 0.6); font-size: 13px; line-height: 1.5; }
+.rule-editor-guide {
+    flex: 0 0 auto;
+    max-height: 24vh;
+    overflow-y: auto;
+    margin: 12px 24px 0;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+.rule-editor-guide summary {
+    padding: 9px 12px;
+    cursor: pointer;
+    color: #ff9aa5;
+    font-weight: 600;
+}
+.rule-editor-guide summary:focus-visible {
+    outline: 2px solid rgba(255, 107, 122, 0.7);
+    outline-offset: -2px;
+}
+.rule-editor-guide-body { padding: 0 14px 10px; }
+.rule-editor-guide-body p { margin: 2px 0 8px; }
+.rule-editor-guide-body ul { margin: 0; padding-left: 20px; }
+.rule-editor-guide-body li { margin: 4px 0; }
+.rule-editor-guide code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #ffc2c9;
+}
+
+
 
 .rule-editor-close {
     flex: 0 0 auto;
@@ -543,6 +576,7 @@ button:focus-visible {
     .rule-editor-header { padding: 18px 16px 14px; }
     .rule-editor-icon { width: 36px; height: 36px; }
     .rule-editor-code { margin: 14px 16px 0; }
+    .rule-editor-guide { margin: 10px 16px 0; max-height: 20vh; }
     .rule-editor-json { min-height: 46vh; font-size: 12px; }
     .rule-editor-message { margin: 10px 16px 0; }
     .rule-editor-actions { padding: 12px 16px 16px; }
@@ -1366,9 +1400,10 @@ button.stylebtn:active {
 }
 
 .settings-item .item-description {
-    color: #777;
+    color: rgba(255, 255, 255, 0.7);
     font-size: 12px;
     margin-top: 4px;
+    line-height: 1.5;
 }
 
 .settings-item .item-control {
@@ -3036,6 +3071,152 @@ button.stylebtn:active {
     font-size: 11px;
     flex: 1;
     min-width: 160px;
+}
+
+/* Rule Sources page: two distinct panels inside the dark settings modal.
+   Use explicit light text everywhere: the modal stays dark in both themes, so
+   `inherit` picks up the light-theme body colour and the text disappears. */
+.rule-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.rule-panel-ai {
+    background: linear-gradient(135deg, rgba(163, 0, 27, 0.18), rgba(255, 255, 255, 0.04) 55%);
+    border-color: rgba(163, 0, 27, 0.35);
+}
+
+.rule-panel-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.rule-panel-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: rgba(163, 0, 27, 0.4);
+    color: #fff;
+    font-size: 16px;
+}
+
+.rule-panel-list .rule-panel-icon { background: rgba(255, 255, 255, 0.1); }
+.rule-panel-heading { flex: 1; min-width: 0; }
+.rule-panel-title { color: #fff; font-size: 15px; font-weight: 600; }
+.rule-panel-subtitle { margin-top: 4px; color: rgba(255, 255, 255, 0.72); font-size: 12px; line-height: 1.55; }
+
+.rule-count {
+    flex: 0 0 auto;
+    min-width: 26px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.rule-ai-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.rule-ai-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.rule-ai-field:nth-child(2) { flex: 0 1 150px; }
+.rule-ai-label { color: rgba(255, 255, 255, 0.82); font-size: 12px; font-weight: 500; }
+
+.rule-ai-input,
+.rule-ai-select {
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    padding: 9px 10px;
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.rule-ai-input::placeholder { color: rgba(255, 255, 255, 0.45); }
+.rule-ai-select option { background: #242424; color: #fff; }
+.rule-ai-input:focus,
+.rule-ai-select:focus {
+    outline: none;
+    border-color: #d22446;
+    box-shadow: 0 0 0 2px rgba(210, 36, 70, 0.25);
+}
+
+.rule-ai-btn { flex: 0 0 auto; white-space: nowrap; }
+
+.rule-status {
+    display: none;
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: rgba(255, 107, 129, 0.12);
+    border: 1px solid rgba(255, 107, 129, 0.32);
+    color: #ffc0cb;
+    font-size: 12px;
+    line-height: 1.55;
+    word-break: break-word;
+}
+
+.rule-status:not(:empty) { display: block; }
+.rule-status.ok {
+    background: rgba(126, 231, 135, 0.12);
+    border-color: rgba(126, 231, 135, 0.3);
+    color: #b6f4bd;
+}
+
+.rule-source-meta { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-family: inherit; }
+.rule-kind-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 10px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+.rule-item-id { color: rgba(255, 255, 255, 0.55); font-family: monospace; font-size: 11px; word-break: break-all; }
+.rule-panel .proxy-item { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.08); }
+.rule-panel .proxy-item-url { color: rgba(255, 255, 255, 0.55); }
+.rule-panel .proxy-empty { color: rgba(255, 255, 255, 0.68); }
+
+.rule-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media screen and (max-width: 640px) {
+    .rule-ai-row { align-items: stretch; }
+    .rule-ai-field, .rule-ai-field:nth-child(2) { flex: 1 1 100%; }
+    .rule-ai-btn { width: 100%; }
 }
 
 .proxy-error {

@@ -22,11 +22,20 @@ const RuleSettingsUI = {
     },
 
     template: function() {
+        // Complete valid example: every supported page, field shape and
+        // top-level option is shown so users can copy the parts they need.
+        var listFields = {
+            id: { selector: 'h2 a', function: 'attr', param: 'href', regex: '/(\\d+)\\.html/', replacement: '$1' },
+            title: { selector: 'h2 a', function: 'text', trim: true },
+            url: { selector: 'h2 a', function: 'attr', param: 'href', absoluteUrl: true },
+            cover: { selector: 'img', function: 'attr', param: 'src,data-src', absoluteUrl: true },
+            desc: { selector: '.summary', function: 'html', regex: '<[^>]+>', replacement: '' }
+        };
         return JSON.stringify({
             version: 1,
             id: '',
             name: '',
-            kind: 'gallery',
+            kind: 'comic',
             baseUrl: 'https://example.com',
             adult: false,
             enabled: true,
@@ -34,12 +43,46 @@ const RuleSettingsUI = {
                 list: {
                     url: 'https://example.com/list/{page:1}',
                     item: '.post',
+                    fields: listFields
+                },
+                detail: {
+                    url: 'https://example.com/comic/{idCode}',
+                    item: '.chapter-list li',
                     fields: {
-                        id: { selector: 'h2 a', function: 'attr', param: 'href', regex: '/(\\d+)\\.html', replacement: '$1' },
-                        title: { selector: 'h2 a', function: 'text' },
-                        url: { selector: 'h2 a', function: 'attr', param: 'href', absoluteUrl: true },
-                        cover: { selector: 'img', function: 'attr', param: 'src', absoluteUrl: true }
+                        id: { selector: 'a', function: 'attr', param: 'href', regex: '/(\\d+)\\.html/', replacement: '$1' },
+                        title: { selector: 'a', function: 'text', trim: true },
+                        url: { selector: 'a', function: 'attr', param: 'href', absoluteUrl: true }
                     }
+                },
+                content: {
+                    url: 'https://example.com/comic/{idCode}/{cidCode}/{page:1}',
+                    item: '.reader img',
+                    fields: {
+                        url: { selector: 'this', function: 'attr', param: 'src,data-src', absoluteUrl: true }
+                    }
+                },
+                search: {
+                    url: 'https://example.com/api/search?q={keyword}&page={page:1}',
+                    item: 'data.results',
+                    decode: 'json',
+                    fields: {
+                        id: 'id',
+                        title: 'info.name',
+                        cover: { path: 'image.url', absoluteUrl: true },
+                        url: { path: 'link', regex: '/(\\d+)$/', replacement: '$1' }
+                    }
+                }
+            },
+            categories: [
+                { id: 'all', name: 'All', url: 'https://example.com/list/{page:1}' },
+                { id: 'action', name: 'Action', url: 'https://example.com/category/action/{page:1}' }
+            ],
+            request: {
+                method: 'GET',
+                headers: {
+                    Referer: 'https://example.com/',
+                    'User-Agent': 'Mozilla/5.0',
+                    Cookie: ''
                 }
             }
         }, null, 2);
@@ -47,6 +90,7 @@ const RuleSettingsUI = {
 
     render: function(container) {
         if (!container || typeof RuleSources === 'undefined') return;
+        var self = this;
         var rules = RuleSources.list();
         var add = this.t('rule_add', 'Add rule source');
         var empty = this.t('rule_empty', 'No rule sources yet.');
@@ -55,8 +99,53 @@ const RuleSettingsUI = {
         var del = this.t('settings_proxy_delete', 'Delete');
         var enable = this.t('settings_proxy_enable', 'Enable');
         var disable = this.t('settings_proxy_disable', 'Disable');
-        var html = '<div class="proxy-section-title proxy-subtitle">' +
-            this.escape(this.t('rule_title', 'My rule sources')) + '</div>';
+        var aiCfg = (typeof AIConfig !== 'undefined') ? AIConfig.get() : null;
+        var aiReady = !!(aiCfg && aiCfg.enabled && AIConfig.isConfigured());
+        var kinds = ['comic', 'novel', 'video'].map(function(kind) {
+            var label = self.t('settings_ai_rule_kind_' + kind, kind);
+            return '<option value="' + kind + '"' + (kind === 'comic' ? ' selected' : '') + '>' +
+                self.escape(label) + '</option>';
+        }).join('');
+        var html = '<section class="rule-panel rule-panel-ai">' +
+            '<div class="rule-panel-head">' +
+                '<span class="rule-panel-icon" aria-hidden="true">✦</span>' +
+                '<div class="rule-panel-heading">' +
+                    '<div class="rule-panel-title">' +
+                        this.escape(this.t('settings_ai_rule_title', 'Generate a rule with AI')) +
+                    '</div>' +
+                    '<div class="rule-panel-subtitle">' +
+                        this.escape(this.t('settings_ai_rule_desc', 'Enter a site URL and AI builds a rule.')) +
+                    '</div>' +
+                '</div>' +
+            '</div>' +
+            '<div class="rule-ai-row">' +
+                '<label class="rule-ai-field" for="rule-ai-url">' +
+                    '<span class="rule-ai-label">' +
+                        this.escape(this.t('settings_ai_rule_url', 'Website URL')) + '</span>' +
+                    '<input id="rule-ai-url" class="rule-ai-input" type="url" spellcheck="false" placeholder="' +
+                        this.escape(this.t('settings_ai_rule_url_placeholder', 'https://example.com/list')) +
+                        '" aria-label="' + this.escape(this.t('settings_ai_rule_url', 'Website URL')) + '">' +
+                '</label>' +
+                '<label class="rule-ai-field" for="rule-ai-kind">' +
+                    '<span class="rule-ai-label">' +
+                        this.escape(this.t('settings_ai_rule_kind', 'Rule type')) + '</span>' +
+                    '<select id="rule-ai-kind" class="rule-ai-select" aria-label="' +
+                        this.escape(this.t('settings_ai_rule_kind', 'Rule type')) + '">' + kinds + '</select>' +
+                '</label>' +
+                '<button type="button" class="settings-btn rule-ai-btn" id="rule-ai-generate" data-act="ai-generate">' +
+                    this.escape(this.t('settings_ai_rule_generate', 'Generate rule')) + '</button>' +
+            '</div>' +
+            '<div id="rule-ai-status" class="rule-status" role="status" aria-live="polite"></div>' +
+        '</section>';
+        html += '<section class="rule-panel rule-panel-list">';
+        html += '<div class="rule-panel-head">' +
+            '<span class="rule-panel-icon" aria-hidden="true">▤</span>' +
+            '<div class="rule-panel-heading">' +
+                '<div class="rule-panel-title">' +
+                    this.escape(this.t('rule_title', 'My rule sources')) + '</div>' +
+            '</div>' +
+            '<span class="rule-count" aria-label="' + rules.length + '">' + rules.length + '</span>' +
+        '</div>';
         html += '<div class="proxy-list" id="rule-source-list">';
         if (rules.length) {
             rules.forEach(function(rule) {
@@ -66,8 +155,10 @@ const RuleSettingsUI = {
                 html += '<div class="proxy-item rule-source-item" data-id="' + this.escape(rule.id) + '">' +
                     '<div class="proxy-item-body">' +
                         '<div class="proxy-item-name">' + this.escape(rule.name) + adult + badge + '</div>' +
-                        '<div class="proxy-item-url">' + this.escape(rule.kind) + ' · ' +
-                            this.escape(rule.id) + '</div>' +
+                        '<div class="proxy-item-url rule-source-meta">' +
+                            '<span class="rule-kind-badge">' + this.escape(rule.kind) + '</span>' +
+                            '<span class="rule-item-id">' + this.escape(rule.id) + '</span>' +
+                        '</div>' +
                     '</div>' +
                     '<div class="proxy-item-actions">' +
                         '<button type="button" class="proxy-mini-btn" data-act="test" aria-label="' + test + '">⚡</button>' +
@@ -82,18 +173,90 @@ const RuleSettingsUI = {
             html += '<div class="proxy-empty">' + this.escape(empty) + '</div>';
         }
         html += '</div>';
-        html += '<div class="proxy-form-actions">' +
+        html += '<div class="rule-actions">' +
             '<button type="button" class="settings-btn" data-act="add">' + this.escape(add) + '</button>' +
             '</div>';
-        html += '<div id="rule-source-message" class="proxy-error" role="alert"></div>';
+        html += '<div id="rule-source-message" class="rule-status" role="alert"></div>';
+        html += '</section>';
         container.innerHTML = html;
+        if (!aiReady) {
+            var aiHint = document.getElementById('rule-ai-status');
+            if (aiHint) aiHint.textContent = this.t('settings_ai_rule_fail_ai_not_configured', 'Configure AI Assistant first.');
+        } else if (this._aiMessage) {
+            this.retranslateMessage();
+        }
     },
 
     message: function(text, ok) {
         var el = document.getElementById('rule-source-message');
         if (!el) return;
         el.textContent = text || '';
-        el.style.color = ok ? '#7ee787' : '';
+        el.classList.toggle('ok', !!ok);
+    },
+
+    aiStatus: function(text, ok) {
+        var el = document.getElementById('rule-ai-status');
+        if (!el) return;
+        el.textContent = text || '';
+        el.classList.toggle('ok', !!ok);
+    },
+
+    aiStatusKey: function(key, detail, ok) {
+        var msg = this.t(key, key);
+        var d = String(detail == null ? '' : detail).slice(0, 240);
+        if (d) msg = /\{msg\}/.test(msg) ? msg.replace('{msg}', d) : msg + ' (' + d + ')';
+        this._aiMessage = { key: key, detail: d, ok: !!ok };
+        this.aiStatus(msg, ok);
+    },
+
+    aiFailure: function(code, detail) {
+        this.aiStatusKey('settings_ai_rule_fail_' + code, detail, false);
+    },
+
+    retranslateMessage: function() {
+        if (!this._aiMessage) return;
+        var m = this._aiMessage;
+        this.aiStatusKey(m.key, m.detail, m.ok);
+    },
+
+    generate: function(container, btn) {
+        var self = this;
+        var input = document.getElementById('rule-ai-url');
+        var kindEl = document.getElementById('rule-ai-kind');
+        var url = String((input && input.value) || '').trim();
+        var kind = (kindEl && kindEl.value) || 'comic';
+        var cfg = (typeof AIConfig !== 'undefined') ? AIConfig.get() : null;
+        if (!cfg || !cfg.enabled || !AIConfig.isConfigured()) {
+            this.aiFailure('ai_not_configured', '');
+            return;
+        }
+        if (!/^https?:\/\//i.test(url)) {
+            this.aiFailure('invalid_url', '');
+            return;
+        }
+        if (typeof AIRuleGenerator === 'undefined') {
+            this.aiFailure('generation_failed', 'generator unavailable');
+            return;
+        }
+        if (btn) btn.disabled = true;
+        this.aiStatus(this.t('settings_ai_rule_generating', 'Generating rule...'), false);
+        var lang = (typeof getCurrentLanguage === 'function') ? getCurrentLanguage() : 'en';
+        AIRuleGenerator.generate(url, kind, lang).then(function(result) {
+            if (btn) btn.disabled = false;
+            if (result && result.ok && result.rule) {
+                self.aiStatusKey('settings_ai_rule_success', '', true);
+                // A generated id is not stored yet: clear it so Save uses add().
+                var editorRule = JSON.parse(JSON.stringify(result.rule));
+                editorRule.id = '';
+                self.openEditor(editorRule);
+                return;
+            }
+            self.aiFailure((result && result.code) || 'generation_failed',
+                ((result && result.detail) || (result && result.diagnostic) || ''));
+        }).catch(function(error) {
+            if (btn) btn.disabled = false;
+            self.aiFailure('generation_failed', error && error.message ? error.message : String(error));
+        });
     },
 
     formatTestResult: function(result) {
@@ -112,6 +275,7 @@ const RuleSettingsUI = {
         var btn = e.target.closest('[data-act]');
         if (!btn || !container.contains(btn)) return;
         var act = btn.getAttribute('data-act');
+        if (act === 'ai-generate') { this.generate(container, btn); return; }
         var row = btn.closest('.rule-source-item');
         var id = row && row.getAttribute('data-id');
         if (act === 'add') { this.openEditor(null); return; }

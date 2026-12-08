@@ -585,14 +585,11 @@ function loadChapter(url, chapterName) {
                 if (typeof cachedText === 'string') {
                     request = Promise.resolve({ html: textToHtml(cachedText), title: chapterName });
                 } else {
-                    request = RuleEngine.content(currentRule, {
+                    request = fetchRuleContentPages(currentRule, {
                         idCode: chapter.rule.idCode,
                         cidCode: chapter.rule.cidCode,
                         page: 1
-                    }).then(function(items) {
-                        var payload = (items || []).map(function(item) {
-                            return item.payload || item.text || item.content || item.html || '';
-                        }).join('\n');
+                    }).then(function(payload) {
                         var decode = (currentRule.pages.content || {}).decode;
                         var ready = decode === 'aes-xbiquge'
                             ? Promise.resolve().then(function() { return decodeXbiqugePayload(payload); })
@@ -657,6 +654,33 @@ function loadChapter(url, chapterName) {
     });
 }
 
+// Content templates with {page:1} paginate the text: keep reading pages until
+// a fetch fails or a repeated page shows up (sites repeat the last page past
+// the end). A failed first page still fails the load; later failures keep what
+// was collected. Pages with a decoder (e.g. aes-xbiquge) are not paginated so
+// the payload stays intact for the decoder.
+function fetchRuleContentPages(rule, ctx) {
+    var pageRule = (rule.pages && rule.pages.content) || {};
+    var paginated = String(pageRule.url || '').indexOf('{page:1}') !== -1 && !pageRule.decode;
+    var seen = {};
+    var collected = [];
+    var load = function(page) {
+        return RuleEngine.content(rule, Object.assign({}, ctx, { page: page })).then(function(items) {
+            var payload = (items || []).map(function(item) {
+                return item.payload || item.text || item.content || item.html || '';
+            }).join('\n');
+            var isNew = payload && seen[payload] === undefined;
+            if (isNew) { seen[payload] = true; collected.push(payload); }
+            if (!paginated || !isNew || page >= 60) return collected.join('\n');
+            return load(page + 1);
+        }, function(err) {
+            if (page === 1) throw err;
+            return collected.join('\n');
+        });
+    };
+    return load(1);
+}
+
 // Rule source: fetch the configured content page once, then split its text
 // into readable parts with the same Gutenberg chunker.
 function loadRuleNovel(ruleId, bookId) {
@@ -718,10 +742,7 @@ function loadRuleNovel(ruleId, bookId) {
         showLoading(false);
         return;
     }
-    RuleEngine.content(rule, { idCode: bookId, page: 1 }).then(function(items) {
-        var raw = (items || []).map(function(item) {
-            return item.text || item.content || item.html || '';
-        }).join('\n');
+    fetchRuleContentPages(rule, { idCode: bookId, page: 1 }).then(function(raw) {
         var chunks = splitGutenbergText(raw).slice(0, 80);
         if (!chunks.length) throw new Error('No text available from this rule');
         var cacheKey = ruleId + ':' + bookId;

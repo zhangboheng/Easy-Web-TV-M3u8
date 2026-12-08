@@ -11,7 +11,7 @@
  */
 const RuleSources = {
     KEY: 'ewtv-rule-sources',
-    KINDS: ['gallery', 'comic', 'novel', 'video'],
+    KINDS: ['comic', 'novel', 'video'],
     VERSION: 1,
     // Shipped rules. They show up in Settings → Rule Sources but stay disabled
     // until the user enables one, so nothing is fetched or scraped by default.
@@ -119,6 +119,109 @@ const RuleSources = {
                 { id: 'jp', name: '日漫', url: 'https://baozimh.org/manga-genre/jp/page/{page:1}' },
                 { id: 'kr', name: '韩漫', url: 'https://baozimh.org/manga-genre/kr/page/{page:1}' }
             ]
+        },
+        {
+            version: 1,
+            id: 'pica177',
+            name: '177pica',
+            kind: 'comic',
+            baseUrl: 'https://www.177pica.com/',
+            adult: true,
+            enabled: false,
+            pages: {
+                list: {
+                    url: 'https://www.177pica.com/',
+                    item: 'article.post, article.picture',
+                    fields: {
+                        id: { selector: 'h2.grid-title a', function: 'attr', param: 'href', regex: '^https:\\/\\/www\\.177pica\\.com\\/(.+)$', replacement: '$1' },
+                        title: { selector: 'h2.grid-title a', function: 'text', trim: true },
+                        cover: { selector: 'figure.picture-img img', function: 'attr', param: 'src' }
+                    }
+                },
+                search: {
+                    url: 'https://www.177pica.com/?s={keyword}&cat=0',
+                    item: 'article.post, article.picture',
+                    fields: {
+                        id: { selector: 'h2.grid-title a', function: 'attr', param: 'href', regex: '^https:\\/\\/www\\.177pica\\.com\\/(.+)$', replacement: '$1' },
+                        title: { selector: 'h2.grid-title a', function: 'text', trim: true },
+                        cover: { selector: 'figure.picture-img img', function: 'attr', param: 'src' }
+                    }
+                },
+                detail: {
+                    url: 'https://www.177pica.com/{idCode}',
+                    item: 'article.post',
+                    fields: {
+                        title: { selector: 'h1', function: 'text', trim: true }
+                    }
+                },
+                content: {
+                    url: 'https://www.177pica.com/{idCode}/{page:1}',
+                    item: '.single-content img',
+                    fields: {
+                        cover: { selector: 'this', function: 'attr', param: 'src' }
+                    }
+                }
+            },
+            categories: [
+                { id: 'tt', name: '中文成人H漫畫', url: 'https://www.177pica.com/html/category/tt/page/{page:1}/' },
+                { id: 'jj', name: '日文成人H漫畫', url: 'https://www.177pica.com/html/category/jj/page/{page:1}/' },
+                { id: 'cg-cn', name: '全彩CG(中文)', url: 'https://www.177pica.com/html/category/cg/cg-cn/page/{page:1}/' },
+                { id: 'cg-jp', name: '全彩CG(日文)', url: 'https://www.177pica.com/html/category/cg/cg-jp/page/{page:1}/' },
+                { id: 'cg-no', name: '全彩CG(純圖)', url: 'https://www.177pica.com/html/category/cg/cg-no/page/{page:1}/' }
+            ]
+        },
+        {
+            version: 1,
+            id: 'mangatown',
+            name: 'MangaTown',
+            kind: 'comic',
+            baseUrl: 'https://www.mangatown.com',
+            adult: false,
+            enabled: false,
+            pages: {
+                list: {
+                    url: 'https://www.mangatown.com/latest/{page:1}.html',
+                    item: 'ul.manga_pic_list > li',
+                    fields: {
+                        id: { selector: 'a.manga_cover', function: 'attr', param: 'href', regex: '^/manga/([^/]+)/', replacement: '$1' },
+                        title: { selector: 'a.manga_cover', function: 'attr', param: 'title', trim: true },
+                        url: { selector: 'a.manga_cover', function: 'attr', param: 'href', absoluteUrl: true },
+                        cover: { selector: 'img', function: 'attr', param: 'src,data-src', absoluteUrl: true }
+                    }
+                },
+                detail: {
+                    url: 'https://www.mangatown.com/manga/{idCode}/',
+                    item: 'ul.chapter_list > li',
+                    fields: {
+                        id: { selector: 'a', function: 'attr', param: 'href', regex: '(c\\d+)', replacement: '$1' },
+                        title: { selector: 'a', function: 'text', trim: true },
+                        url: { selector: 'a', function: 'attr', param: 'href', absoluteUrl: true }
+                    }
+                },
+                content: {
+                    url: 'https://www.mangatown.com/manga/{idCode}/{cidCode}/{page:1}.html',
+                    item: 'img#image, img.image',
+                    fields: {
+                        url: { selector: 'this', function: 'attr', param: 'src', absoluteUrl: true },
+                        title: { selector: 'this', function: 'attr', param: 'alt', trim: true }
+                    }
+                },
+                search: {
+                    url: 'https://www.mangatown.com/search.php?q={keyword}&page={page:1}',
+                    item: 'ul.manga_pic_list > li',
+                    fields: {
+                        id: { selector: 'a.manga_cover', function: 'attr', param: 'href', regex: '^/manga/([^/]+)/', replacement: '$1' },
+                        title: { selector: 'a.manga_cover', function: 'attr', param: 'title', trim: true },
+                        url: { selector: 'a.manga_cover', function: 'attr', param: 'href', absoluteUrl: true },
+                        cover: { selector: 'img', function: 'attr', param: 'src,data-src', absoluteUrl: true }
+                    }
+                }
+            },
+            categories: [
+                { id: 'all', name: 'Latest', url: 'https://www.mangatown.com/latest/{page:1}.html' },
+                { id: 'hot', name: 'Hot', url: 'https://www.mangatown.com/hot/{page:1}.html' },
+                { id: 'completed', name: 'Completed', url: 'https://www.mangatown.com/completed/{page:1}.html' }
+            ]
         }
     ],
     BUILTIN_DELETED_KEY: 'ewtv-rule-builtin-deleted',
@@ -136,7 +239,12 @@ const RuleSources = {
 
     storedList: function() {
         var all = this.all();
-        return Object.keys(all).map(function(id) { return all[id]; });
+        return Object.keys(all).map(function(id) {
+            var rule = all[id];
+            // Migrate local rules saved before gallery was merged into comic.
+            if (rule && rule.kind === 'gallery') rule.kind = 'comic';
+            return rule;
+        });
     },
 
     builtinDeleted: function() {
@@ -280,7 +388,9 @@ const RuleSources = {
         rule.version = this.VERSION;
         rule.id = String(rule.id || this.uid()).trim();
         rule.name = String(rule.name || '').trim();
-        rule.kind = String(rule.kind || 'gallery').toLowerCase();
+        rule.kind = String(rule.kind || 'comic').toLowerCase();
+        // Local rules created before the kind merge used gallery; migrate them silently.
+        if (rule.kind === 'gallery') rule.kind = 'comic';
         rule.baseUrl = String(rule.baseUrl || '').trim();
         rule.adult = !!rule.adult;
         rule.enabled = rule.enabled !== false;

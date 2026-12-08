@@ -1,13 +1,11 @@
 /**
- * Manga Reader - public-apis sources (Jikan / xkcd)
+ * Manga Reader - public-apis source (xkcd), local files and rule sources
  * Native JavaScript (No jQuery)
  *
- * Jikan provides manga metadata and official pictures (no page scans); the
- * reader presents its picture gallery as chapters. xkcd provides actual comic
- * images, one issue per chapter. MangaDex / MangaPill readers were removed.
+ * xkcd provides actual comic images, one issue per chapter. Local manga and
+ * rule sources work through the same reader. MangaDex / MangaPill were removed.
  */
 
-const JIKAN_API = 'https://api.jikan.moe/v4';
 const XKCD_API = 'https://xkcd.com';
 
 // State
@@ -259,7 +257,7 @@ window.addEventListener('pagehide', releasePdfObjectUrls);
 function getReaderParams() {
     const params = new URLSearchParams(window.location.search);
     return {
-        src: params.get('src') || 'jikan',
+        src: params.get('src') || '',
         id: params.get('id') || params.get('mangaId'),
         mangaId: params.get('mangaId') || params.get('id'),
         chapterId: params.get('chapter'),
@@ -279,7 +277,7 @@ document.addEventListener('DOMContentLoaded', function() {
     } else if (p.src === 'xkcd' && p.id) {
         loadXkcd(p.id, p.chapterId);
     } else if (p.id) {
-        loadJikan(p.id, p.chapterId);
+        showError('Source unavailable');
     } else {
         showError('No manga specified');
     }
@@ -421,58 +419,6 @@ function setupEventListeners() {
     });
 }
 
-// Load Jikan manga: metadata + official pictures (Jikan does not expose scan pages).
-// Each picture becomes a one-image "chapter" so the existing gallery UI works.
-async function loadJikan(mangaId, chapterId) {
-    try {
-        showLoading('Loading manga...');
-
-        const [fullData, picturesData] = await Promise.all([
-            fetchJSONWithProxy(`${JIKAN_API}/manga/${encodeURIComponent(mangaId)}/full`),
-            fetchJSONWithProxy(`${JIKAN_API}/manga/${encodeURIComponent(mangaId)}/pictures`).catch(() => ({ data: [] }))
-        ]);
-
-        if (!fullData || !fullData.data) throw new Error('Manga not found');
-        currentManga = fullData.data;
-        mangaInfo = currentManga;
-        updateMangaInfo();
-
-        const jpg = (mangaInfo.images && mangaInfo.images.jpg) || {};
-        const cover = jpg.large_image_url || jpg.image_url || '';
-        const pictures = (picturesData && picturesData.data) || [];
-        chapters = [];
-        var pictureIndex = 0;
-
-        if (cover) {
-            chapters.push({
-                id: 'cover',
-                attributes: { chapter: 'Cover', title: 'Official Cover' }
-            });
-        }
-        pictures.forEach(function(pic) {
-            const picJpg = (pic && pic.jpg) || {};
-            const url = picJpg.large_image_url || picJpg.image_url || '';
-            if (url) {
-                chapters.push({
-                    id: 'pic' + pictureIndex,
-                    pageUrl: url,
-                    attributes: { chapter: 'Image ' + (pictureIndex + 1), title: 'Official Art' }
-                });
-                pictureIndex++;
-            }
-        });
-
-        if (chapters.length === 0) throw new Error('No images available for this manga');
-
-        displayChapters();
-        const first = chapterId || chapters[0].id;
-        await loadChapter(first);
-    } catch (error) {
-        console.error('Error loading manga (Jikan):', error);
-        showError('Failed to load manga: ' + error.message);
-    }
-}
-
 // Load xkcd: one issue, plus previous/next issues as "chapters".
 async function loadXkcd(comicId, chapterId) {
     try {
@@ -508,8 +454,10 @@ async function loadXkcd(comicId, chapterId) {
 }
 
 function ruleAbsoluteUrl(value, base) {
+    var raw = String(value || '').trim();
+    if (!raw) return '';
     try {
-        var u = new URL(String(value || ''), base || undefined);
+        var u = new URL(raw, base || undefined);
         return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
     } catch (error) {
         return '';
@@ -672,37 +620,6 @@ async function loadRuleManga(ruleId, mangaId, chapterId) {
     }
 }
 
-// Update Manga Info (Jikan full entry)
-function updateMangaInfo() {
-    if (!mangaInfo) return;
-
-    const title = mangaInfo.title_english || mangaInfo.title || 'Unknown Title';
-    document.getElementById('mangaTitle').textContent = title;
-    document.getElementById('mangaInfoTitle').textContent = title;
-
-    const jpg = (mangaInfo.images && mangaInfo.images.jpg) || {};
-    const coverUrl = jpg.large_image_url || jpg.image_url || '';
-    if (coverUrl) document.getElementById('mangaCover').src = coverUrl;
-
-    const tags = (mangaInfo.genres || []).map(function(g) { return g.name; })
-        .concat((mangaInfo.themes || []).map(function(g) { return g.name; }))
-        .slice(0, 5);
-    document.getElementById('mangaTags').innerHTML = tags.length
-        ? tags.map(function(t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('')
-        : '<span class="tag">Jikan</span>';
-
-    const parts = [mangaInfo.synopsis || 'No description available.'];
-    if (mangaInfo.status) parts.push('Status: ' + mangaInfo.status);
-    if (mangaInfo.chapters) parts.push('Chapters: ' + mangaInfo.chapters);
-    if (mangaInfo.score) parts.push('Score: ' + mangaInfo.score);
-    let html = parts.map(function(p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('');
-    if (mangaInfo.url) {
-        html += '<p><a href="' + escapeHtml(mangaInfo.url) + '" target="_blank" rel="noopener">View on MyAnimeList</a></p>';
-    }
-    document.getElementById('mangaInfoContent').innerHTML = html;
-    document.title = title + ' - Manga Reader';
-}
-
 // Display Chapters
 function displayChapters() {
     if (chapters.length === 0) {
@@ -744,7 +661,7 @@ function displayChapters() {
     });
 }
 
-// Load Chapter (one official Jikan image or one xkcd issue)
+// Load Chapter (one xkcd issue, or a chapter from a rule/local source)
 async function loadChapter(chapterId) {
     try {
         currentChapter = chapterId;
@@ -814,17 +731,6 @@ async function loadChapter(chapterId) {
             currentPages = [comic.img];
             currentPageIndex = 0;
             document.getElementById('currentChapter').textContent = '#' + comic.num + ' ' + (comic.safe_title || comic.title);
-        } else if (src === 'jikan') {
-            const chapter = chapters.find(c => c.id === chapterId);
-            if (!chapter) throw new Error('Chapter not found');
-            if (chapterId === 'cover') {
-                const jpg = (mangaInfo.images && mangaInfo.images.jpg) || {};
-                currentPages = [jpg.large_image_url || jpg.image_url].filter(Boolean);
-            } else {
-                currentPages = [chapter.pageUrl].filter(Boolean);
-            }
-            currentPageIndex = 0;
-            document.getElementById('currentChapter').textContent = 'Ch. ' + chapter.attributes.chapter + ': ' + chapter.attributes.title;
         } else if (src === 'rule') {
             if (!currentRule || typeof RuleEngine === 'undefined') {
                 throw new Error('Rule source is unavailable');
@@ -848,14 +754,38 @@ async function loadChapter(chapterId) {
                     'https://v2.apikk.top/api/v2/chapter/getinfo?m=' + mid + '&c=' + cs);
                 currentPages = decodeBaozimhImages(payload);
             } else {
-                const items = await RuleEngine.content(currentRule, {
-                    idCode: chapter.rule.idCode || currentRuleMangaId,
-                    cidCode: chapter.rule.cidCode,
-                    page: 1
-                });
-                currentPages = items.map(function(item) {
-                    return ruleAbsoluteUrl(item.url || item.image || item.src || item.href, currentRule.baseUrl);
-                }).filter(Boolean);
+                // Content templates with {page:1} paginate the chapter: keep
+                // reading pages until a fetch fails or nothing new shows up
+                // (sites repeat the last page past the end). A failed first
+                // page still fails the load; later failures keep what we have.
+                let contentPage = 1;
+                const seen = {};
+                const collected = [];
+                const template = ((currentRule.pages.content || {}).url) || '';
+                const paginated = template.indexOf('{page:1}') !== -1;
+                while (true) {
+                    let urls = [];
+                    try {
+                        const items = await RuleEngine.content(currentRule, {
+                            idCode: chapter.rule.idCode || currentRuleMangaId,
+                            cidCode: chapter.rule.cidCode,
+                            page: contentPage
+                        });
+                        urls = items.map(function(item) {
+                            return ruleAbsoluteUrl(item.url || item.image || item.src || item.href || item.cover, currentRule.baseUrl);
+                        }).filter(Boolean);
+                    } catch (err) {
+                        if (contentPage === 1) throw err;
+                        break;
+                    }
+                    let fresh = 0;
+                    urls.forEach(function(u) {
+                        if (!seen[u]) { seen[u] = true; collected.push(u); fresh++; }
+                    });
+                    if (!paginated || fresh === 0 || contentPage >= 60) break;
+                    contentPage++;
+                }
+                currentPages = collected;
             }
             currentPageIndex = 0;
             document.getElementById('currentChapter').textContent =

@@ -54,6 +54,16 @@ const LABEL_KEYS = new Set([
 ]);
 const TRAILING_MARK = /[.!?。！？؟۔।॥។៕።]$/;
 
+// Failure messages interpolate the real test/HTTP error. Google rewrites
+// {msg} into a localized brace token in many languages; these keys are pinned
+// back to the literal runtime token by the --repair pass.
+const AI_RULE_MSG_KEYS = new Set([
+    'settings_ai_rule_fail_fetch_failed', 'settings_ai_rule_fail_http_error',
+    'settings_ai_rule_fail_cors_blocked', 'settings_ai_rule_fail_no_items',
+    'settings_ai_rule_fail_partial_steps', 'settings_ai_rule_fail_unsupported_site',
+    'settings_ai_rule_fail_ai_timeout', 'settings_ai_rule_fail_generation_failed'
+]);
+
 function repairSource(source) {
     let changed = 0;
     const out = source.replace(/^(\s{4})([A-Za-z0-9_]+): (".*")(,?)$/gm, (line, indent, key, json, comma) => {
@@ -70,6 +80,17 @@ function repairSource(source) {
             // The shortcut keys themselves ("1-7", "?") name physical keys, so
             // they must stay ASCII instead of the local question mark.
             value = value.replace(/[？؟]/g, '?');
+        }
+        // The AI status messages interpolate the model name and the API error.
+        // A translator can rewrite {model}/{msg} into the target language, which
+        // would leave a literal brace token in the UI and break the parity check.
+        const aiToken = { settings_ai_test_ok: 'model', settings_ai_test_fail: 'msg' }[key] ||
+            (AI_RULE_MSG_KEYS.has(key) ? 'msg' : null);
+        if (aiToken) {
+            const token = '{' + aiToken + '}';
+            if (value.indexOf(token) === -1) {
+                value = (value.replace(/\{[^}]*\}/g, '').replace(/\s+/g, ' ').trim() + ' ' + token).trim();
+            }
         }
         if (LABEL_KEYS.has(key) && !/\.\.\.$/.test(value) && TRAILING_MARK.test(value)) {
             value = value.replace(TRAILING_MARK, '').trim();
@@ -226,17 +247,58 @@ const KEYS = [
     'rule_invalid_json', 'rule_test_ok', 'rule_test_fail', 'rule_saved',
     'rule_delete_title', 'rule_delete_msg', 'rule_all_items',
     'settings_history_label', 'settings_history_desc', 'settings_history_btn',
+    'settings_ai_title', 'settings_ai_desc', 'settings_ai_enable',
+    'settings_ai_provider', 'settings_ai_base_url', 'settings_ai_api_key',
+    'settings_ai_model', 'settings_ai_test', 'settings_ai_testing',
+    'settings_ai_test_ok', 'settings_ai_test_fail', 'settings_ai_saved',
+    'settings_ai_invalid', 'settings_ai_security_note', 'settings_ai_cors_note',
+    'settings_ai_save', 'settings_ai_missing',
+    'settings_ai_provider_openai_compatible', 'settings_ai_provider_openai_responses',
+    'settings_ai_provider_anthropic', 'settings_ai_base_url_placeholder',
+    'settings_ai_model_placeholder', 'settings_ai_err_url', 'settings_ai_err_save',
+    'settings_ai_rule_title', 'settings_ai_rule_desc', 'settings_ai_rule_url',
+    'settings_ai_rule_url_placeholder', 'settings_ai_rule_kind',
+    'settings_ai_rule_kind_comic',
+    'settings_ai_rule_kind_novel', 'settings_ai_rule_kind_video',
+    'settings_ai_rule_generate', 'settings_ai_rule_generating', 'settings_ai_rule_success',
+    'settings_ai_rule_fail_ai_not_configured', 'settings_ai_rule_fail_invalid_url',
+    'settings_ai_rule_fail_fetch_failed', 'settings_ai_rule_fail_http_error',
+    'settings_ai_rule_fail_empty_page', 'settings_ai_rule_fail_cors_blocked',
+    'settings_ai_rule_fail_invalid_json', 'settings_ai_rule_fail_invalid_rule',
+    'settings_ai_rule_fail_no_items', 'settings_ai_rule_fail_partial_steps',
+    'settings_ai_rule_fail_unsupported_site', 'settings_ai_rule_fail_ai_timeout',
+    'settings_ai_rule_fail_generation_failed', 'settings_ai_rule_fail_cancelled',
     ...MODULE_KEYS
 ];
 
 // Locales whose values are hand-written: never machine translate them.
 const HAND_WRITTEN = new Set(['zh-CN', 'zh-TW']);
 
+// These are protocol/brand names and literal example values, not prose. Google
+// turned "Anthropic Messages" into "人間的なメッセージ" in ja and would mangle
+// the model id `gpt-4o-mini`. Keep the en value everywhere; the keys still flow
+// through data-i18n so a native speaker can refine them later.
+const UNTRANSLATED = new Set([
+    'settings_ai_provider_openai_compatible',
+    'settings_ai_provider_openai_responses',
+    'settings_ai_provider_anthropic',
+    'settings_ai_base_url_placeholder',
+    'settings_ai_model_placeholder',
+    'settings_ai_rule_url_placeholder'
+]);
+
 // Individual keys reviewed by hand where the machine channels either echo
 // English or return a half-English hybrid (ku "Music", fy "Age Ferifikaasje",
 // Latin "Oneratisque..."). These are pinned: --force rewrites the key with this
 // value instead of the machine output, so a later backfill cannot undo them.
 const HAND_OVERRIDES = {
+    // The AI title was echoed back in English by the machine channel even
+    // though the rest of each locale is translated. These are reviewed forms.
+    bs: { settings_ai_title: 'AI pomoćnik' },
+    fi: { settings_ai_title: 'AI-avustaja' },
+    // Reviewed: "AI Assistant" is the common Taglish product term in the
+    // Philippines. Pin it so a future backfill cannot drift to another form.
+    fil: { settings_ai_title: 'AI Assistant' },
     ku: {
         age_title: 'Piştrastkirina Temen',
         shortcuts_music: 'Muzîk',
@@ -253,6 +315,7 @@ const HAND_OVERRIDES = {
         game_cat_board_games: 'Lîstikên maseyê',
     },
     fy: {
+        settings_ai_title: 'AI-assistint',
         age_title: 'Leeftydsferifikaasje',
         loading_text: 'Lade...',
         shortcuts_tv: 'TV-kanalen',
@@ -333,6 +396,7 @@ const HAND_OVERRIDES = {
         music_discover_add: 'Aghjunghje'
     },
     la: {
+        settings_ai_title: 'AI adiutor',
         music_page_title: 'Musica et podcast',
         music_add: 'Adde',
         music_loading: 'Oneratur...',
@@ -659,9 +723,11 @@ function appendKeys(source, pairs) {
         const overrides = HAND_OVERRIDES[code] || {};
         const missing = force ? KEYSET.slice() : KEYSET.filter((k) => !have.has(k));
         if (missing.length === 0) continue;
-        // Pinned keys go in as reviewed; only the rest is sent to a machine.
-        const pinned = missing.filter((k) => k in overrides).map((k) => [k, overrides[k]]);
-        const todo = missing.filter((k) => !(k in overrides));
+        // Pinned keys go in as reviewed or verbatim (brand names / example
+        // values); only the rest is sent to a machine.
+        const pinned = missing.filter((k) => k in overrides || UNTRANSLATED.has(k))
+            .map((k) => [k, k in overrides ? overrides[k] : en[k]]);
+        const todo = missing.filter((k) => !(k in overrides) && !UNTRANSLATED.has(k));
         if (force) {
             // Drop the old values first so appendKeys() rewrites them.
             source = source.split('\n').filter((line) => {
