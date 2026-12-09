@@ -136,6 +136,12 @@ const RuleSettingsUI = {
                     this.escape(this.t('settings_ai_rule_generate', 'Generate rule')) + '</button>' +
             '</div>' +
             '<div id="rule-ai-status" class="rule-status" role="status" aria-live="polite"></div>' +
+            '<details id="rule-ai-log" class="rule-ai-log" hidden>' +
+                '<summary id="rule-ai-log-summary"></summary>' +
+                '<div id="rule-ai-log-body" class="rule-ai-log-body"></div>' +
+                '<button type="button" class="settings-btn rule-ai-log-copy" data-act="copy-ai-log">' +
+                    this.escape(this.t('settings_ai_rule_log_copy', 'Copy log')) + '</button>' +
+            '</details>' +
         '</section>';
         html += '<section class="rule-panel rule-panel-list">';
         html += '<div class="rule-panel-head">' +
@@ -179,6 +185,7 @@ const RuleSettingsUI = {
         html += '<div id="rule-source-message" class="rule-status" role="alert"></div>';
         html += '</section>';
         container.innerHTML = html;
+        this.renderAiLog();
         if (!aiReady) {
             var aiHint = document.getElementById('rule-ai-status');
             if (aiHint) aiHint.textContent = this.t('settings_ai_rule_fail_ai_not_configured', 'Configure AI Assistant first.');
@@ -201,19 +208,181 @@ const RuleSettingsUI = {
         el.classList.toggle('ok', !!ok);
     },
 
+    // Generation progress is kept outside the status line: it is diagnostic
+    // data, shown collapsed by default and expanded automatically on failure.
+    aiLogClear: function() {
+        this._aiLog = [];
+        this.renderAiLog();
+    },
+
+    aiLog: function(entry) {
+        if (!this._aiLog) this._aiLog = [];
+        this._aiLog.push({
+            step: String((entry && entry.step) || 'log'),
+            key: String((entry && entry.key) || ''),
+            params: (entry && entry.params) || {},
+            fallback: String((entry && entry.text) || '')
+        });
+        if (this._aiLog.length > 200) this._aiLog.splice(0, this._aiLog.length - 200);
+        this.renderAiLog();
+    },
+
+    formatSteps: function(steps) {
+        var self = this;
+        return (steps || []).map(function(s) {
+            var name = self.t('rule_step_' + s.name, s.name);
+            return name + (s.ok ? ' ' + s.count : ' !' + self.formatDiagnostic(s.error));
+        }).join(', ');
+    },
+
+    // Validator / rule-test errors are technical strings. Translate the known
+    // ones and leave model diagnostics and browser errors as they are: the
+    // model is already asked to answer in the user's language.
+    DIAGNOSTIC_RULES: [
+        { re: /^must be an object$/, key: 'settings_ai_diag_object', en: '{label}: must be an object' },
+        { re: /^selector or path is required$/, key: 'settings_ai_diag_selector_path', en: '{label}: selector or path is required' },
+        { re: /^unsupported function "(.+)"$/, key: 'settings_ai_diag_unsupported_fn', en: '{label}: unsupported function "{v}"' },
+        { re: /^attr requires param$/, key: 'settings_ai_diag_attr_param', en: '{label}: attr requires param' },
+        { re: /^regex must be a non-empty string$/, key: 'settings_ai_diag_regex_string', en: '{label}: regex must be a non-empty string' },
+        { re: /^invalid regex$/, key: 'settings_ai_diag_invalid_regex', en: '{label}: invalid regex' },
+        { re: /^must be an absolute http\(s\) URL$/, key: 'settings_ai_diag_absolute_url', en: '{label}: must be an absolute http(s) URL' },
+        { re: /^selector is required$/, key: 'settings_ai_diag_selector', en: '{label}: selector is required' },
+        { re: /^path is required$/, key: 'settings_ai_diag_path', en: '{label}: path is required' },
+        { re: /^name is required$/, key: 'settings_ai_diag_name', en: 'name is required' },
+        { re: /^kind must be one of: (.+)$/, key: 'settings_ai_diag_kind', en: 'kind must be one of: {v}' },
+        { re: /^pages is required$/, key: 'settings_ai_diag_pages', en: 'pages is required' },
+        { re: /^pages must define at least one page$/, key: 'settings_ai_diag_pages_empty', en: 'pages must define at least one page' },
+        { re: /^pages\.list is required for browsing$/, key: 'settings_ai_diag_pages_list', en: 'pages.list is required for browsing' },
+        { re: /^unknown page "(.+)"$/, key: 'settings_ai_diag_unknown_page', en: 'unknown page "{v}"' },
+        { re: /^categories must be a non-empty array when provided$/, key: 'settings_ai_diag_categories', en: 'categories must be a non-empty array when provided' },
+        { re: /^id, name and absolute http\(s\) url are required$/, key: 'settings_ai_diag_category_fields', en: 'id, name and absolute http(s) url are required' },
+        { re: /^request must be an object$/, key: 'settings_ai_diag_request_object', en: 'request must be an object' },
+        { re: /^request\.method only supports GET$/, key: 'settings_ai_diag_get_only', en: 'request.method only supports GET' },
+        { re: /^request\.headers must be an object$/, key: 'settings_ai_diag_headers_object', en: 'request.headers must be an object' },
+        { re: /^header names and string values are required$/, key: 'settings_ai_diag_header_fields', en: 'header names and string values are required' },
+        { re: /^rule must be an object$/, key: 'settings_ai_diag_rule_object', en: 'rule must be an object' },
+        { re: /^rule failed schema validation$/, key: 'settings_ai_diag_schema', en: 'rule failed schema validation' },
+        { re: /^storage unavailable$/, key: 'settings_ai_diag_storage', en: 'storage unavailable' },
+        { re: /^unknown rule id$/, key: 'settings_ai_diag_unknown_id', en: 'unknown rule id' },
+        { re: /^invalid JSON$/, key: 'settings_ai_diag_invalid_json', en: 'invalid JSON' },
+        { re: /^no items$/, key: 'settings_ai_diag_no_items', en: 'no items' },
+        { re: /^empty page$/, key: 'settings_ai_diag_empty_page', en: 'empty page' },
+        { re: /^fetch failed$/, key: 'settings_ai_diag_fetch_failed', en: 'fetch failed' },
+        { re: /^HTTP (\d+)$/, key: 'settings_ai_diag_http', en: 'HTTP {v}' }
+    ],
+
+    codeLabel: function(code) {
+        var text = this.t('settings_ai_rule_fail_' + code, code);
+        return String(text).replace(/\s*\{msg\}\s*$/, '').replace(/\{msg\}/g, '')
+            .replace(/[。.!]+$/, '').trim();
+    },
+
+    formatDiagnosticLine: function(line) {
+        var raw = String(line == null ? '' : line).trim();
+        if (!raw) return '';
+        var label = '';
+        var msg = raw;
+        var parts = /^(.+?): (.+)$/.exec(raw);
+        if (parts) { label = parts[1]; msg = parts[2]; }
+        if (label === 'rule test') {
+            return this.t('settings_ai_diag_rule_test', 'rule test: {msg}')
+                .replace('{msg}', this.formatDiagnostic(msg));
+        }
+        var codes = (typeof AIRuleGenerator !== 'undefined' && AIRuleGenerator.CODES) || [];
+        if (codes.indexOf(label) !== -1) {
+            return this.codeLabel(label) + ': ' + this.formatDiagnostic(msg);
+        }
+        for (var i = 0; i < this.DIAGNOSTIC_RULES.length; i++) {
+            var rule = this.DIAGNOSTIC_RULES[i];
+            var m = rule.re.exec(msg);
+            if (!m) continue;
+            return this.t(rule.key, rule.en)
+                .replace('{label}', label)
+                .replace('{v}', m[1] || '');
+        }
+        return raw;
+    },
+
+    formatDiagnostic: function(text) {
+        var self = this;
+        return String(text == null ? '' : text).split('; ').map(function(line) {
+            return self.formatDiagnosticLine(line);
+        }).filter(function(line) { return !!line; }).join('; ');
+    },
+
+    aiLogText: function() {
+        var self = this;
+        return (this._aiLog || []).map(function(e, i) {
+            var step = self.t('settings_ai_rule_log_step_' + e.step, e.step);
+            var msg = self.t('settings_ai_rule_log_' + e.key, e.fallback || e.key);
+            var params = e.params || {};
+            Object.keys(params).forEach(function(k) {
+                var v = params[k];
+                if (k === 'steps') v = self.formatSteps(v);
+                else if (k === 'errors' || k === 'error' || k === 'detail') v = self.formatDiagnostic(v);
+                else if (k === 'code') v = self.codeLabel(v);
+                msg = msg.split('{' + k + '}').join(String(v));
+            });
+            return ('0' + (i + 1)).slice(-2) + ' ' + step + ' · ' + msg;
+        }).join('\n');
+    },
+
+    renderAiLog: function() {
+        var details = document.getElementById('rule-ai-log');
+        var summary = document.getElementById('rule-ai-log-summary');
+        var body = document.getElementById('rule-ai-log-body');
+        if (!details || !summary || !body) return;
+        var entries = this._aiLog || [];
+        var title = this.t('settings_ai_rule_log_title', 'Generation log ({n} steps)');
+        summary.textContent = title.replace('{n}', entries.length);
+        body.textContent = this.aiLogText();
+        details.hidden = !entries.length;
+        if (!entries.length) details.open = false;
+    },
+
+    aiLogOpen: function() {
+        var details = document.getElementById('rule-ai-log');
+        if (details) details.open = true;
+    },
+
+    copyAiLog: function() {
+        var text = this.aiLogText();
+        if (!text) return;
+        var self = this;
+        var copied = this.t('settings_ai_rule_log_copied', 'Log copied');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function() { self.aiStatus(copied, true); },
+                function() { self.aiStatus(text.slice(0, 240), false); });
+            return;
+        }
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); self.aiStatus(copied, true); }
+        catch (e) { self.aiStatus(text.slice(0, 240), false); }
+        document.body.removeChild(ta);
+    },
+
     aiStatusKey: function(key, detail, ok) {
         var msg = this.t(key, key);
         var d = String(detail == null ? '' : detail).slice(0, 240);
-        if (d) msg = /\{msg\}/.test(msg) ? msg.replace('{msg}', d) : msg + ' (' + d + ')';
+        var localized = this.formatDiagnostic(d);
+        if (d) msg = /\{msg\}/.test(msg) ? msg.replace('{msg}', localized) : msg + ' (' + localized + ')';
         this._aiMessage = { key: key, detail: d, ok: !!ok };
         this.aiStatus(msg, ok);
     },
 
     aiFailure: function(code, detail) {
         this.aiStatusKey('settings_ai_rule_fail_' + code, detail, false);
+        if (this._aiLog && this._aiLog.length) this.aiLogOpen();
     },
 
     retranslateMessage: function() {
+        this.renderAiLog();
         if (!this._aiMessage) return;
         var m = this._aiMessage;
         this.aiStatusKey(m.key, m.detail, m.ok);
@@ -225,6 +394,7 @@ const RuleSettingsUI = {
         var kindEl = document.getElementById('rule-ai-kind');
         var url = String((input && input.value) || '').trim();
         var kind = (kindEl && kindEl.value) || 'comic';
+        this.aiLogClear();
         var cfg = (typeof AIConfig !== 'undefined') ? AIConfig.get() : null;
         if (!cfg || !cfg.enabled || !AIConfig.isConfigured()) {
             this.aiFailure('ai_not_configured', '');
@@ -235,13 +405,14 @@ const RuleSettingsUI = {
             return;
         }
         if (typeof AIRuleGenerator === 'undefined') {
-            this.aiFailure('generation_failed', 'generator unavailable');
+            this.aiFailure('generation_failed',
+                this.t('settings_ai_rule_generator_unavailable', 'generator unavailable'));
             return;
         }
         if (btn) btn.disabled = true;
         this.aiStatus(this.t('settings_ai_rule_generating', 'Generating rule...'), false);
         var lang = (typeof getCurrentLanguage === 'function') ? getCurrentLanguage() : 'en';
-        AIRuleGenerator.generate(url, kind, lang).then(function(result) {
+        AIRuleGenerator.generate(url, kind, lang, function(entry) { self.aiLog(entry); }).then(function(result) {
             if (btn) btn.disabled = false;
             if (result && result.ok && result.rule) {
                 self.aiStatusKey('settings_ai_rule_success', '', true);
@@ -262,12 +433,13 @@ const RuleSettingsUI = {
     formatTestResult: function(result) {
         var base = result.ok
             ? this.t('rule_test_ok', 'OK: {n} items').replace('{n}', result.count)
-            : this.t('rule_test_fail', 'Test failed') + ': ' + result.error;
+            : this.t('rule_test_fail', 'Test failed') + ': ' + this.formatDiagnostic(result.error);
         var details = (result.steps || [])
             .filter(function(step) { return step.name !== 'list'; })
             .map(function(step) {
-                return step.name + (step.ok ? ' ' + step.count : ' !' + step.error);
-            });
+                return this.t('rule_step_' + step.name, step.name) +
+                    (step.ok ? ' ' + step.count : ' !' + this.formatDiagnostic(step.error));
+            }, this);
         return details.length ? base + ' · ' + details.join(' · ') : base;
     },
 
@@ -276,6 +448,7 @@ const RuleSettingsUI = {
         if (!btn || !container.contains(btn)) return;
         var act = btn.getAttribute('data-act');
         if (act === 'ai-generate') { this.generate(container, btn); return; }
+        if (act === 'copy-ai-log') { this.copyAiLog(); return; }
         var row = btn.closest('.rule-source-item');
         var id = row && row.getAttribute('data-id');
         if (act === 'add') { this.openEditor(null); return; }
@@ -310,7 +483,9 @@ const RuleSettingsUI = {
                 }
             }).catch(function(error) {
                 btn.disabled = false;
-                self2.message('Test failed: ' + (error && error.message ? error.message : String(error)), false);
+                self2.message(self2.t('settings_ai_test_failed', 'Test failed: {msg}')
+                    .replace('{msg}', self2.formatDiagnostic(
+                        error && error.message ? error.message : String(error))), false);
             });
         }
     },

@@ -6,14 +6,13 @@
 [![Forks](https://img.shields.io/github/forks/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/network/members)
 [![Stars](https://img.shields.io/github/stars/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/stargazers)
 [![License](https://img.shields.io/github/license/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-8.6.8-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
+[![Version](https://img.shields.io/badge/version-8.6.9-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
 
 An all-in-one web entertainment platform to watch TV, movies, series, anime, shows, listen to music and radio, read novels and manga, and play games - all in one place.
 
 ## 📋 Table of Contents
 
 - [Demo](#-demo)
-- [What's New](#-whats-new-v868)
 - [Features](#-features)
 - [Screenshots](#-screenshots)
 - [Tech Stack](#-tech-stack)
@@ -23,19 +22,6 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - [Sponsor](#-sponsor)
 - [Thanks](#-thanks)
 - [License](#-license)
-
-## ✨ What's New v8.6.8
-
-- Added a MangaTown rule source (disabled by default) with paginated categories, search, chapter lists and page images; manga and novel readers now follow paginated rule content safely.
-- Improved AI rule generation with real-page refinement for broken detail/content steps, longer direct timeouts and a complete JSON rule template with an English writing guide.
-- Removed the unreachable Jikan manga source and merged the duplicate `gallery` rule kind into `comic`; previously saved gallery rules are migrated automatically.
-
-
-## ✨ What's New v8.6.7
-
-- Added beta Rule Sources: JSON/HTML rules with request headers, category and search browsing in Manga/Theater/Novel, generic JSON decoding and per-step testing in Settings.
-- Added shared viewing/listening history with an Open/Remove/Clear panel, and smart Back navigation that restores source, category, search and scroll position from player pages.
-- Fixed edited built-in rule toggles, duplicate TV/radio history entries, stale rule listings after fast source/search changes, and ikunzy episode titles that exposed raw stream URLs.
 
 ## 🎬 Demo
 

@@ -162,6 +162,10 @@ if (AIConfig) {
         const g4 = AIConfig.buildGenerationRequest('openai-compatible', base, '', 'm', msgs);
         check(g4.headers.Authorization === undefined && g4.body.max_tokens === 2048,
             'generation must omit empty auth headers and use a bounded default token cap');
+        const g5 = AIConfig.buildGenerationRequest('openai-compatible', base, 'k', 'm', msgs,
+            { maxTokens: 8192, reasoning: { effort: 'low' } });
+        check(g5.body.max_tokens === 8192 && g5.body.reasoning.effort === 'low',
+            'generation must pass an optional low-reasoning hint to reasoning models');
         check(g1.method === 'POST' && g2.method === 'POST' && g3.method === 'POST',
             'all generation requests must use POST: browsers reject GET with a body');
     }

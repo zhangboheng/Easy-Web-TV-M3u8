@@ -96,6 +96,35 @@ const wrapped = (rule) => '```json\n' + JSON.stringify({ ok: true, rule: rule, d
 async function run() {
     if (!G) { console.log('generator module unavailable'); process.exit(1); }
 
+    // Reasoning models can exhaust their token budget and return a transport
+    // envelope with content:null. That envelope must never become a "rule".
+    const emptyEnvelope = JSON.stringify({ choices: [{ message: { content: null } }],
+        usage: { completion_tokens: 4096 } });
+    check(G.responseText('openai-compatible', emptyEnvelope) === '',
+        'empty chat-completion content must not fall back to the raw envelope');
+    check(G.extractJSON(emptyEnvelope) === null,
+        'a provider envelope must never be parsed as a generated rule');
+    check(G.extractJSON(JSON.stringify({ ok: true, rule: goodRule })) !== null,
+        'a normal wrapped rule must still parse');
+    const missingBrace = '{"ok":true,"rule":{"name":"X","pages":{"list":{"url":"https://e.com","item":".a"}}},"diagnostic":"d"}';
+    check(G.extractJSON(missingBrace) && G.extractJSON(missingBrace).rule.name === 'X',
+        'a rule with one missing closing brace must be repaired before validation');
+    const wrappedText = JSON.stringify({ ok: true, rule: goodRule, diagnostic: 'd' });
+    check(G.extractJSON('Here:\n' + wrappedText + '\nNote: {done}') !== null,
+        'prose after the JSON must not be swallowed by first-{/last-} parsing');
+    check(G.extractJSON(JSON.stringify(wrappedText)) !== null,
+        'a JSON object returned as a quoted string must still parse');
+    check(G.extractJSON(wrappedText.replace(/\}{3}$/, '')) !== null,
+        'a rule truncated by several closing braces must be recovered');
+    check(G.normalizeCandidate(JSON.stringify(goodRule), 'https://example.com').name === 'Demo',
+        'a stringified rule candidate must be parsed before validation');
+    const genSource = read('js/ai-rule-generator.js');
+    check(/maxTokens: 8192/.test(genSource) && /reasoning: opts\.lowReasoning/.test(genSource),
+        'generation must raise the token cap and retry reasoning models with low effort');
+    check(/A rule with only pages\.list is a valid success/.test(genSource) &&
+          /Missing detail, content or search/.test(genSource),
+        'the prompt must allow list-only rules instead of rejecting partial samples');
+
     // Wiring: the module must be loaded, precached, registered in CI and have
     // a localized entry point in the Rule Sources page.
     const html = read('index.html');
@@ -113,6 +142,15 @@ async function run() {
     check(ui.indexOf('data-act="ai-generate"') !== -1 &&
           ui.indexOf('settings_ai_rule_fail_') !== -1,
         'Rule Sources UI must offer generation and localized failures');
+    check(ui.indexOf('rule-ai-log') !== -1 && ui.indexOf('data-act="copy-ai-log"') !== -1 &&
+          ui.indexOf('aiLogOpen()') !== -1 &&
+          ui.indexOf('if (!entries.length) details.open = false;') !== -1 &&
+          en.indexOf('settings_ai_rule_log_title:') !== -1 &&
+          read('js/locales/zh-CN.js').indexOf('settings_ai_rule_log_title:') !== -1,
+        'Rule Sources UI must expose a collapsible, localized generation log');
+    check(ui.indexOf('this.aiLogClear();') !== -1 &&
+          ui.indexOf('this.aiLogClear();') < ui.indexOf('if (!cfg || !cfg.enabled'),
+        'a new generation must clear the previous log before any early exit');
     check(en.indexOf('settings_ai_rule_generate:') !== -1,
         'English source dictionary must define the new UI keys');
     const zh = read('js/locales/zh-CN.js');
@@ -133,6 +171,16 @@ async function run() {
         'the generator must fetch the user-supplied page sample');
     check(c.ai.length === 1 && c.test.length === 1,
         'generation must call the AI once and the rule test once');
+    const logEntries = [];
+    c = setup({ aiText: wrapped(goodRule) });
+    r = await G.generate('https://example.com/list', 'comic', lang,
+        function(entry) { logEntries.push(entry); });
+    const logSteps = logEntries.map(function(e) { return e.step; });
+    check(['page', 'ai', 'parse', 'validate', 'test', 'done'].every(function(s) {
+        return logSteps.indexOf(s) !== -1;
+    }), 'generation must emit page/AI/parse/validate/test/done progress entries');
+    check(logEntries.every(function(e) { return e.text.indexOf('sk-secret-do-not-leak') === -1; }),
+        'progress logs must never include the configured API key');
     const prompt = JSON.stringify(c.ai[0].body);
     check(/zh-CN/.test(prompt) && /\{page:1\}/.test(prompt) && /item/.test(prompt),
         'prompt must carry the UI language, placeholders and rule schema');
@@ -141,19 +189,28 @@ async function run() {
         'the API key must never appear in the prompt or the generated rule');
 
     // 2. Page fetch / empty page failures must short-circuit before calling AI.
+    const failLogs = [];
     c = setup({ fetchError: 'Failed to fetch' });
-    r = await G.generate('https://example.com', 'comic', lang);
+    r = await G.generate('https://example.com', 'comic', lang,
+        function(entry) { failLogs.push(entry); });
     check(!r.ok && r.code === 'fetch_failed' && c.ai.length === 0,
         'a blocked page fetch must return fetch_failed without calling AI');
+    check(failLogs.some(function(e) { return e.step === 'fail'; }),
+        'a page fetch failure must appear in the progress log');
     c = setup({ html: '   ' });
     r = await G.generate('https://example.com', 'comic', lang);
     check(!r.ok && r.code === 'empty_page' && c.ai.length === 0,
         'an empty page must fail before calling AI');
 
     // 3. Malformed AI output and invalid rules are rejected locally.
+    const badLogs = [];
     c = setup({ aiText: 'not json' });
-    r = await G.generate('https://example.com', 'comic', lang);
+    r = await G.generate('https://example.com', 'comic', lang,
+        function(entry) { badLogs.push(entry); });
     check(!r.ok && r.code === 'invalid_json', 'malformed AI output must be invalid_json');
+    check(badLogs.some(function(e) { return e.step === 'parse' && /invalid JSON/.test(e.text); }) &&
+          badLogs.some(function(e) { return e.step === 'fail'; }),
+        'malformed AI output must be visible as parse and fail entries in the log');
     c = setup({ aiText: JSON.stringify({ ok: true, rule: {} }) });
     r = await G.generate('https://example.com', 'comic', lang);
     check(!r.ok && r.code === 'invalid_rule' && c.test.length === 0 &&
@@ -194,6 +251,14 @@ async function run() {
     r = await G.generate('https://example.com', 'comic', lang);
     check(!r.ok && r.code === 'unsupported_site' && /需要登录/.test(r.diagnostic),
         'an AI-declared failure must keep its code and language-specific diagnostic');
+    c = setup({ aiText: function(n) {
+        return n === 1
+            ? JSON.stringify({ ok: false, code: 'invalid_rule', diagnostic: '样本缺少详情页' })
+            : wrapped(goodRule);
+    } });
+    r = await G.generate('https://example.com', 'novel', lang);
+    check(r.ok && c.ai.length === 2,
+        'a model refusal over an incomplete sample must get one corrected retry');
     r = await G.generate('javascript:alert(1)', 'comic', lang);
     check(!r.ok && r.code === 'invalid_url', 'non-http URLs must be rejected before any fetch');
 
@@ -288,6 +353,22 @@ async function run() {
     check(r.diagnostic === 'detail pages refined from a real page read',
         'a refined rule must be marked as refined');
 
+    // 12b. A list-only novel rule is upgraded from a real detail-page sample.
+    const novelRefined = Object.assign({}, refinedRule, { kind: 'novel' });
+    c = setup({
+        aiText: function(n) { return wrapped(n === 1 ? goodRule : novelRefined); },
+        testResults: [
+            { ok: true, count: 3, steps: [{ name: 'list', ok: true, count: 3 }],
+                items: [{ id: 'https://example.com/d/x' }] },
+            { ok: true, count: 3, steps: [{ name: 'list', ok: true, count: 3 },
+                { name: 'detail', ok: true, count: 1 }, { name: 'content', ok: true, count: 6 }] }
+        ],
+        htmlBy: { 'https://example.com/d/x': detailPageHtml }
+    });
+    r = await G.generate('https://example.com/', 'novel', lang);
+    check(r.ok && r.rule.pages.detail && r.rule.pages.content && c.ai.length === 2,
+        'a list-only novel rule must refine detail/content from the first item page');
+
     // 13. When the detail sample cannot be read, the verified list rule is kept.
     c = setup({
         aiText: function(n) { return wrapped(n === 1 ? firstAttempt : refinedRule); },
@@ -309,6 +390,65 @@ async function run() {
     r = await G.generate('https://example.com/', 'comic', lang);
     check(r.ok && c.ai.length === 1 && c.test.length === 1,
         'passing detail/content steps must not trigger refinement');
+
+    // 15. The generation log and technical diagnostics must be localized, not
+    //     hardcoded English in the UI.
+    const logKeys = ['page_fetch', 'page_sample', 'ai_request', 'parse_invalid',
+        'validate_failed', 'test_ok', 'refine_detail_read', 'done_fail'];
+    logKeys.forEach(function(k) {
+        const full = 'settings_ai_rule_log_' + k;
+        check(en.indexOf(full + ':') !== -1 && zh.indexOf(full + ':') !== -1,
+            full + ' must exist in en and zh-CN');
+    });
+    (en.match(/^\s{8}[A-Za-z0-9_]+:/gm) || []).map(function(line) {
+        return line.trim().replace(/:$/, '');
+    }).filter(function(key) {
+        return /^settings_ai_(rule_log_|diag_|test_failed|rule_generator)|^rule_step_/.test(key);
+    }).forEach(function(key) {
+        if (key === 'settings_ai_rule_log_title' || key === 'settings_ai_rule_log_copy' ||
+            key === 'settings_ai_rule_log_copied') return;
+        check(tool.indexOf("'" + key + "'") !== -1,
+            key + ' must be registered in the translation tool');
+    });
+    ['settings_ai_rule_log_step_page', 'settings_ai_rule_log_step_done',
+        'settings_ai_diag_name', 'settings_ai_diag_pages_list',
+        'settings_ai_diag_rule_test', 'rule_step_detail', 'settings_ai_test_failed',
+        'settings_ai_rule_generator_unavailable'].forEach(function(key) {
+        check(en.indexOf(key + ':') !== -1 && zh.indexOf(key + ':') !== -1,
+            key + ' must exist in en and zh-CN');
+    });
+    check(/self\.log\(onLog, 'page', 'page_fetch'/.test(genSource) &&
+          /self\.log\(onLog, 'test', res && res\.ok \? 'test_ok'/.test(genSource),
+        'generation progress must emit stable localization keys');
+    check(ui.indexOf("self.t('settings_ai_rule_log_step_'") !== -1 &&
+          ui.indexOf("self.t('settings_ai_rule_log_'") !== -1 &&
+          ui.indexOf('formatDiagnostic(') !== -1 && ui.indexOf('codeLabel(') !== -1 &&
+          ui.indexOf("self2.message('Test failed: '") === -1,
+        'Rule Sources UI must translate log steps, messages and diagnostics');
+    const uiSandbox = { console: console, document: { getElementById: () => null },
+        navigator: {}, module: { exports: {} } };
+    vm.createContext(uiSandbox);
+    vm.runInContext(read('js/rule-settings-ui.js'), uiSandbox);
+    vm.runInContext('globalThis.__UI = RuleSettingsUI;', uiSandbox);
+    const u = uiSandbox.__UI;
+    const zhMap = {};
+    zh.replace(/([\w]+): ("(?:[^"\\]|\\.)*")/g, function(m, k, v) {
+        zhMap[k] = JSON.parse(v);
+    });
+    u.t = function(key, fallback) { return zhMap[key] || fallback; };
+    u._aiLog = [
+        { step: 'page', key: 'page_fetch', params: { url: 'https://example.com' }, fallback: 'fetching' },
+        { step: 'validate', key: 'validate_failed',
+            params: { errors: 'name is required; pages is required' }, fallback: 'failed' },
+        { step: 'test', key: 'test_ok',
+            params: { count: 3, steps: [{ name: 'detail', ok: false, error: 'no items' }] }, fallback: 'read' }
+    ];
+    const localizedLog = u.aiLogText();
+    check(/正在抓取 https:\/\/example\.com/.test(localizedLog) &&
+          /缺少 name/.test(localizedLog) && /缺少 pages/.test(localizedLog) &&
+          /详情 !未读取到条目/.test(localizedLog) &&
+          !/fetching|name is required|no items/.test(localizedLog),
+        'a zh-CN user must see localized log messages, steps and diagnostics');
 
     if (failed) { console.log(failed + ' AI rule generator check(s) FAILED'); process.exit(1); }
     console.log('AI rule generator checks: ALL OK');

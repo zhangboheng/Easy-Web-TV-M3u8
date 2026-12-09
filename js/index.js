@@ -1,10 +1,10 @@
 /**
  * Easy Web TV - Main Application
  * Native JavaScript (No jQuery)
- * @version 8.6.8
+ * @version 8.6.9
  */
 
-// Keep the visible version badge in sync with js/version.js (v8.6.8).
+// Keep the visible version badge in sync with js/version.js (v8.6.9).
 document.addEventListener('DOMContentLoaded', function () {
     var el = document.getElementById('app-version');
     if (el && window.EWTV_VERSION) el.textContent = window.EWTV_VERSION;
@@ -2669,7 +2669,7 @@ const SettingsModal = {
             try {
                 var payload = {
                     app: 'easy-web-tv',
-                    version: (window.EWTV_VERSION || '8.6.8'),
+                    version: (window.EWTV_VERSION || '8.6.9'),
                     exportedAt: new Date().toISOString(),
                     data: data,
                     localMedia: localMedia

@@ -247,11 +247,15 @@ const AIConfig = {
         }
         var ch = { 'Content-Type': 'application/json' };
         if (key) ch.Authorization = 'Bearer ' + key;
+        var body = { model: name, max_tokens: max, messages: arr };
+        // Optional reasoning hint (e.g. OpenRouter's low-effort mode) keeps a
+        // reasoning model from spending the whole budget before emitting text.
+        if (opts.reasoning) body.reasoning = opts.reasoning;
         return {
             method: 'POST',
             url: this.withPath(root, 'chat/completions'),
             headers: ch,
-            body: { model: name, max_tokens: max, messages: arr }
+            body: body
         };
     },
 

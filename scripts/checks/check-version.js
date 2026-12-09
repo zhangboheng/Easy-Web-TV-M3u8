@@ -1,4 +1,4 @@
-// Verify the application version is consistent everywhere (v8.6.8).
+// Verify the application version is consistent everywhere (v8.6.9).
 // Usage: node scripts/checks/check-version.js
 const fs = require('fs');
 const path = require('path');
@@ -32,13 +32,6 @@ expect('js/index.js backup fallback', (read('js/index.js').match(/window\.EWTV_V
 // describe the repository that is actually being shipped. These are derived from
 // js/version.js so the next bump never needs edits here.
 const readmeSource = read('README.md');
-const whatsNewAnchor = '#-whats-new-v' + version.replace(/\./g, '');
-if (!readmeSource.includes("[What's New](" + whatsNewAnchor + ')')) {
-    failures.push('README What\'s New TOC entry does not match ' + whatsNewAnchor);
-}
-if (!readmeSource.includes("## ✨ What's New v" + version)) {
-    failures.push('README has no What\'s New v' + version + ' section');
-}
 if (!/\(34 catalogue files\)/.test(readmeSource)) {
     failures.push('README catalogue-file counter is stale (expected 34)');
 }

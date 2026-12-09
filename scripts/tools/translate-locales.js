@@ -64,13 +64,56 @@ const AI_RULE_MSG_KEYS = new Set([
     'settings_ai_rule_fail_ai_timeout', 'settings_ai_rule_fail_generation_failed'
 ]);
 
+// Keys for the rule-source generation log, diagnostics and step names. Machine
+// translation must preserve every runtime placeholder they carry ({url}, {count},
+// {label}, {v}, ...), so repairSource() restores any token the translator drops.
+const RULE_I18N_KEYS = new Set([
+    'settings_ai_rule_log_step_page', 'settings_ai_rule_log_step_ai',
+    'settings_ai_rule_log_step_parse', 'settings_ai_rule_log_step_validate',
+    'settings_ai_rule_log_step_test', 'settings_ai_rule_log_step_refine',
+    'settings_ai_rule_log_step_done', 'settings_ai_rule_log_step_fail',
+    'settings_ai_rule_log_page_fetch', 'settings_ai_rule_log_page_sample',
+    'settings_ai_rule_log_page_http', 'settings_ai_rule_log_page_error',
+    'settings_ai_rule_log_page_empty', 'settings_ai_rule_log_ai_request',
+    'settings_ai_rule_log_ai_retry', 'settings_ai_rule_log_ai_response',
+    'settings_ai_rule_log_ai_refine_request', 'settings_ai_rule_log_parse_invalid',
+    'settings_ai_rule_log_parse_rule', 'settings_ai_rule_log_parse_model_failure',
+    'settings_ai_rule_log_parse_refine', 'settings_ai_rule_log_parse_no_refine',
+    'settings_ai_rule_log_validate_failed', 'settings_ai_rule_log_validate_ok',
+    'settings_ai_rule_log_validate_refine_failed', 'settings_ai_rule_log_validate_refine_ok',
+    'settings_ai_rule_log_test_ok', 'settings_ai_rule_log_test_failed',
+    'settings_ai_rule_log_test_refine', 'settings_ai_rule_log_refine_detail_read',
+    'settings_ai_rule_log_refine_done', 'settings_ai_rule_log_refine_kept',
+    'settings_ai_rule_log_refine_unreadable', 'settings_ai_rule_log_fail_rule_test',
+    'settings_ai_rule_log_fail_stage', 'settings_ai_rule_log_done_ok',
+    'settings_ai_rule_log_done_fail',
+    'settings_ai_diag_object', 'settings_ai_diag_selector_path',
+    'settings_ai_diag_unsupported_fn', 'settings_ai_diag_attr_param',
+    'settings_ai_diag_regex_string', 'settings_ai_diag_invalid_regex',
+    'settings_ai_diag_absolute_url', 'settings_ai_diag_selector',
+    'settings_ai_diag_path', 'settings_ai_diag_name', 'settings_ai_diag_kind',
+    'settings_ai_diag_pages', 'settings_ai_diag_pages_empty',
+    'settings_ai_diag_pages_list', 'settings_ai_diag_unknown_page',
+    'settings_ai_diag_categories', 'settings_ai_diag_category_fields',
+    'settings_ai_diag_request_object', 'settings_ai_diag_get_only',
+    'settings_ai_diag_headers_object', 'settings_ai_diag_header_fields',
+    'settings_ai_diag_rule_object', 'settings_ai_diag_schema',
+    'settings_ai_diag_storage', 'settings_ai_diag_unknown_id',
+    'settings_ai_diag_invalid_json', 'settings_ai_diag_no_items',
+    'settings_ai_diag_empty_page', 'settings_ai_diag_fetch_failed',
+    'settings_ai_diag_http', 'settings_ai_diag_rule_test',
+    'settings_ai_rule_generator_unavailable', 'settings_ai_test_failed',
+    'rule_step_list', 'rule_step_detail', 'rule_step_content',
+    'rule_step_search', 'rule_step_category'
+]);
+
 function repairSource(source) {
     let changed = 0;
     const out = source.replace(/^(\s{4})([A-Za-z0-9_]+): (".*")(,?)$/gm, (line, indent, key, json, comma) => {
         let value;
         try { value = JSON.parse(json); } catch (e) { return line; }
         const before = value;
-        if (key === 'settings_proxy_builtin_n') {
+        if (key === 'settings_proxy_builtin_n' || key === 'settings_ai_rule_log_title') {
             // Keep the number placeholder, whatever the translator did with it.
             if (!/\{n\}/.test(value)) {
                 value = (value.replace(/\{[^}]*\}/g, '').replace(/\s+/g, ' ').trim() + ' {n}').trim();
@@ -90,6 +133,25 @@ function repairSource(source) {
             const token = '{' + aiToken + '}';
             if (value.indexOf(token) === -1) {
                 value = (value.replace(/\{[^}]*\}/g, '').replace(/\s+/g, ' ').trim() + ' ' + token).trim();
+            }
+        }
+        if (RULE_I18N_KEYS.has(key) && en[key]) {
+            const expected = en[key].match(/\{[a-z]+\}/g) || [];
+            const remaining = expected.slice();
+            if (remaining.length) {
+                // Machine translators rename tokens ({error} -> {fout}) or drop
+                // them. Keep exact tokens, then fill unknown ones in order and
+                // append any tokens the translator left out entirely.
+                value = value.replace(/\{[^}]*\}/g, function(token) {
+                    const exact = remaining.indexOf(token);
+                    if (exact !== -1) return remaining.splice(exact, 1)[0];
+                    return remaining.length ? remaining.shift() : '';
+                });
+                if (remaining.length) {
+                    value = (value.replace(/\s+/g, ' ').trim() + ' ' + remaining.join(' ')).trim();
+                }
+            } else {
+                value = value.replace(/\{[^}]*\}/g, '').replace(/\s+/g, ' ').trim();
             }
         }
         if (LABEL_KEYS.has(key) && !/\.\.\.$/.test(value) && TRAILING_MARK.test(value)) {
@@ -268,11 +330,16 @@ const KEYS = [
     'settings_ai_rule_fail_no_items', 'settings_ai_rule_fail_partial_steps',
     'settings_ai_rule_fail_unsupported_site', 'settings_ai_rule_fail_ai_timeout',
     'settings_ai_rule_fail_generation_failed', 'settings_ai_rule_fail_cancelled',
+    ...RULE_I18N_KEYS,
     ...MODULE_KEYS
 ];
 
 // Locales whose values are hand-written: never machine translate them.
 const HAND_WRITTEN = new Set(['zh-CN', 'zh-TW']);
+// Explicit opt-in for refreshing hand-written locales with machine output.
+// Normal runs keep them untouched; use --handwritten --only=zh-TW when a
+// backfilled key accidentally inherited zh-CN text and needs a zh-TW pass.
+const includeHandwritten = process.argv.includes('--handwritten');
 
 // These are protocol/brand names and literal example values, not prose. Google
 // turned "Anthropic Messages" into "人間的なメッセージ" in ja and would mangle
@@ -691,7 +758,8 @@ function appendKeys(source, pairs) {
 (async () => {
     const files = fs.readdirSync(localesDir).filter((f) => f.endsWith('.js'))
         .map((f) => f.replace(/\.js$/, '')).sort();
-    const targets = files.filter((c) => !HAND_WRITTEN.has(c) && (!only || only.includes(c)));
+    const targets = files.filter((c) => (includeHandwritten || !HAND_WRITTEN.has(c)) &&
+        (!only || only.includes(c)));
 
     if (repair) {
         let touched = 0;

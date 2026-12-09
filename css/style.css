@@ -3189,6 +3189,58 @@ button.stylebtn:active {
     color: #b6f4bd;
 }
 
+.rule-ai-log {
+    margin-top: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    line-height: 1.5;
+}
+.rule-ai-log[hidden] { display: none; }
+.rule-ai-log summary {
+    padding: 8px 12px;
+    cursor: pointer;
+    color: #ff9aa5;
+    font-weight: 600;
+}
+.rule-ai-log summary:focus-visible {
+    outline: 2px solid rgba(255, 107, 122, 0.7);
+    outline-offset: -2px;
+}
+.rule-ai-log-body {
+    max-height: 22vh;
+    overflow: auto;
+    margin: 0 12px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.28);
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.8);
+}
+.rule-ai-log-copy {
+    display: inline-block;
+    margin: 8px 12px 10px;
+    padding: 5px 11px;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.86);
+}
+.rule-ai-log-copy:hover {
+    background: rgba(163, 0, 27, 0.55);
+    border-color: rgba(255, 60, 90, 0.5);
+    color: #fff;
+}
+
 .rule-source-meta { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-family: inherit; }
 .rule-kind-badge {
     padding: 2px 8px;
