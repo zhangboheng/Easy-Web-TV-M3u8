@@ -91,7 +91,12 @@
         actions.className = 'history-item-actions';
         if (item.href) {
             actions.appendChild(makeButton(t('history_open_item', 'Open'), 'history-action', function () {
-                global.location.href = item.href;
+                // list() already normalises stored hrefs, but older backups and
+                // hand-edited storage can still contain relative paths. Resolve
+                // again at click time so Open is never relative to index.html.
+                var href = global.MediaHistory.absoluteHref
+                    ? global.MediaHistory.absoluteHref(item.href) : item.href;
+                if (href) global.location.href = href;
             }));
         }
         actions.appendChild(makeButton(t('history_delete', 'Remove'), 'history-action history-action-danger', function () {

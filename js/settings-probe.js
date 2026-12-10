@@ -52,17 +52,28 @@ var SettingsProbe = (function () {
     // Source endpoints are Apple CMS vod APIs or YouTube RSS. Try direct first
     // (many allow CORS), then fall back through the proxy pool. A valid result
     // has either a JSON `list` array or an Atom <feed> root.
-    function testSource(type, url) {
+    function testSource(type, url, mode) {
         var isYt = type === 'youtube';
-        var target = isYt ? url : (url + (url.indexOf('?') === -1 ? '?' : '&') + 'ac=videolist&pg=1');
+        var isTv = type === 'tv';
+        var isGeneric = mode === 'generic';
+        var target = (isYt || isTv || isGeneric) ? url : (url + (url.indexOf('?') === -1 ? '?' : '&') + 'ac=videolist&pg=1');
         var started = Date.now();
         function valid(text) {
+            // Built-in catalogue URLs use many shapes (JSON APIs, RSS, HTML
+            // directory pages, M3U). For those, prove reachability and a
+            // non-empty response instead of assuming an Apple CMS payload.
+            if (isGeneric) return !!text && text.trim().length > 0;
             if (isYt) return /<feed[\s>]/.test(text) && /<entry[\s>]/.test(text);
+            if (isTv) return /#EXTM3U/.test(text) && /#EXTINF/.test(text) &&
+                /^https?:\/\/\S+/m.test(text);
             try { var j = JSON.parse(text); return !!j && Array.isArray(j.list); }
             catch (e) { return false; }
         }
         return fetchWithTimeout(target, TIMEOUT_MS)
-            .then(function (r) { return r.text(); })
+            .then(function (r) {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.text();
+            })
             .then(function (t) {
                 if (valid(t)) return { ok: true, ms: Date.now() - started };
                 throw new Error('invalid payload');
@@ -72,7 +83,10 @@ var SettingsProbe = (function () {
                 function attempt(i) {
                     if (i >= pool.length) return Promise.resolve({ ok: false, ms: Date.now() - started });
                     return fetchWithTimeout(proxyUrl(pool[i], target), TIMEOUT_MS)
-                        .then(function (r) { return r.text(); })
+                        .then(function (r) {
+                            if (!r.ok) throw new Error('HTTP ' + r.status);
+                            return r.text();
+                        })
                         .then(function (t) {
                             if (!valid(t)) throw new Error('invalid payload');
                             if (typeof ProxyConfig !== 'undefined') ProxyConfig.reportSuccess(pool[i]);

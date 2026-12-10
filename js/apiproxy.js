@@ -100,6 +100,16 @@ function tryProxies(url, consume, options) {
             var target = (entry && entry.raw) ? url : encodeURIComponent(url);
             return { fetchUrl: prefix + target, isDirect: false };
         });
+        // Some rules need a proxy that forwards POST bodies. corsmirror answers
+        // 200 but silently drops them, so a rule can request a known prefix.
+        if (options && options.proxy) {
+            var preferred = attempts.filter(function (a) {
+                return !a.isDirect && a.fetchUrl.indexOf(options.proxy) === 0;
+            });
+            attempts = preferred.concat(attempts.filter(function (a) {
+                return preferred.indexOf(a) === -1;
+            }));
+        }
         if (isDirectFetchable(url)) {
             attempts.unshift({ fetchUrl: url, isDirect: true });
         }
@@ -110,11 +120,17 @@ function tryProxies(url, consume, options) {
                 return;
             }
             var current = attempts[i++];
+            var fetchUrl = current.fetchUrl;
+            if (options && options.cacheBust && !current.isDirect && fetchUrl.indexOf('?') !== -1) {
+                fetchUrl += '&_nc=' + encodeURIComponent(String(options.cacheBust));
+            }
             var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
             var timeout = current.isDirect ? REQUEST_TIMEOUT_MS : PROXY_TIMEOUT_MS;
             var timer = controller ? setTimeout(function() { controller.abort(); }, timeout) : null;
             var fetchOptions = controller ? { signal: controller.signal } : {};
             if (options && options.headers) fetchOptions.headers = options.headers;
+            if (options && options.method) fetchOptions.method = options.method;
+            if (options && options.body !== undefined && options.body !== null) fetchOptions.body = options.body;
             // Jina Reader returns a text/markdown summary by default. The HTML
             // mode header is required for rule generation (CSS selectors need
             // the original class names); it is preflight-approved by Jina.
@@ -133,7 +149,7 @@ function tryProxies(url, consume, options) {
             if (current.isDirect && wantsCredentials(url)) {
                 fetchOptions.credentials = 'include';
             }
-            fetch(current.fetchUrl, fetchOptions)
+            fetch(fetchUrl, fetchOptions)
                 .then(function (response) {
                     if (!response.ok) throw new Error('HTTP ' + response.status);
                     return consume(response);
@@ -154,8 +170,17 @@ function tryProxies(url, consume, options) {
 // Generic: fetch any URL through the proxy pool and resolve with its TEXT.
 // (Works for JSON or XML APIs; the caller parses as needed.)
 //   fetchWithProxy(url).then(function(text){ ... }).catch(function(){ ... });
-function fetchWithProxy(url, options) {
-    return tryProxies(url, function (response) { return response.text(); }, options);
+function fetchWithProxy(url, options, validator) {
+    return tryProxies(url, function (response) {
+        return response.text().then(function (text) {
+            // A proxy can answer 200 with an error page or a stale payload.
+            // Rule pages may declare a cheap JSON check so failover continues.
+            if (typeof validator === 'function' && !validator(text)) {
+                throw new Error('unusable proxy response');
+            }
+            return text;
+        });
+    }, options);
 }
 
 // Generic: fetch any URL through the proxy pool and resolve with parsed JSON.

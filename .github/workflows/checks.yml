@@ -66,6 +66,8 @@ jobs:
         run: node scripts/checks/check-background-manager.js
       - name: TV player (M3U parse / proxy / cache / failover)
         run: node scripts/checks/check-tvplay.js
+      - name: TV Source Control
+        run: node scripts/checks/check-tv-sources.js
       - name: Language selector
         run: node scripts/checks/check-language-selector.js
       - name: Module i18n uses shared dictionary

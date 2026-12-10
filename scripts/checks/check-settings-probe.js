@@ -25,7 +25,13 @@ check(/\/js\/settings-probe\.js/.test(fs.readFileSync(path.join(root, 'sw.js'), 
 (function () {
     const urls = [];
     const ctx = {
-        fetch: function (u) { urls.push(u); return Promise.resolve({ ok: true, text: function () { return Promise.resolve('ok'); } }); },
+        fetch: function (u) {
+            urls.push(u);
+            var body = String(u).indexOf('playlist.m3u8') !== -1
+                ? '#EXTM3U\n#EXTINF:-1,Test\nhttps://stream.example/live.m3u8\n'
+                : 'ok';
+            return Promise.resolve({ ok: true, text: function () { return Promise.resolve(body); } });
+        },
         AbortController: function () { this.signal = {}; this.abort = function () {}; },
         setTimeout: setTimeout, clearTimeout: clearTimeout, Date: Date, Promise: Promise,
         ProxyConfig: {
@@ -38,6 +44,35 @@ check(/\/js\/settings-probe\.js/.test(fs.readFileSync(path.join(root, 'sw.js'), 
     return ctx.SettingsProbe.testProxy('https://my-custom.example/?url=').then(function () {
         check(urls.length === 1 && urls[0].indexOf('my-custom.example') !== -1,
               'testProxy(url) must fetch through the passed proxy, not the shared pool');
+        check(/type === 'tv'/.test(src) && /#EXTM3U/.test(src) && /#EXTINF/.test(src),
+              'testSource must validate M3U playlists for custom TV sources');
+        return ctx.SettingsProbe.testSource('tv', 'https://example.com/playlist.m3u8');
+    }).then(function (res) {
+        check(res.ok === true, 'testSource(tv) must accept a valid M3U playlist');
+        check(/mode === 'generic'/.test(src) && /isGeneric/.test(src),
+              'testSource must support a generic reachability mode for built-in sources');
+        return ctx.SettingsProbe.testSource('movie', 'https://example.com/builtin', 'generic');
+    }).then(function (res) {
+        check(res.ok === true, 'testSource(generic) must accept any non-empty response');
+
+        // A non-OK HTTP response must never be treated as a reachable source,
+        // even when the proxy returns a non-empty error page.
+        const ctx2 = {
+            fetch: function () {
+                return Promise.resolve({
+                    ok: false, status: 404,
+                    text: function () { return Promise.resolve('<html>not found</html>'); }
+                });
+            },
+            AbortController: function () { this.signal = {}; this.abort = function () {}; },
+            setTimeout: setTimeout, clearTimeout: clearTimeout, Date: Date, Promise: Promise,
+            ProxyConfig: { getProxies: function () { return []; } }
+        };
+        require('vm').createContext(ctx2);
+        require('vm').runInContext(src, ctx2);
+        return ctx2.SettingsProbe.testSource('movie', 'https://example.com/404', 'generic');
+    }).then(function (res) {
+        check(res.ok === false, 'testSource must reject a non-OK HTTP response');
     });
 })().then(function () {
     console.log('settings probe check: ' + (ok ? 'ALL OK' : 'FAIL'));

@@ -43,6 +43,10 @@ let result = RuleSources.validate(good);
 check(result.ok, 'valid rule config should pass: ' + result.errors.join('; '));
 check(RuleEngine.fill(good.pages.list.url, { page: 3 }) === 'https://example.com/list/3',
     'page placeholder must be resolved');
+check(RuleEngine.fill('/detail/{pageOffset:200}', { page: 1 }) === '/detail/0' &&
+      RuleEngine.fill('/detail/{pageOffset:200}', { page: 2 }) === '/detail/200' &&
+      RuleEngine.fill('/detail/{pageOffset:200}', { page: 3 }) === '/detail/400',
+    'pageOffset placeholder must convert page numbers into item offsets');
 check(RuleEngine.fill('https://example.com/comic/{idCode:}/{cidCode}/{keyword:}',
     { idCode: 'a/b', cidCode: '12', keyword: 'one two' }) ===
     'https://example.com/comic/a%2Fb/12/one%20two',
@@ -129,6 +133,134 @@ check(['list', 'detail', 'content', 'search'].every(function(name) {
     'shipped MangaTown rule must define paginated list/detail/content/search and categories');
 check(RuleSources.getEnabled('comic').every(function(r) { return r.id !== 'mangatown'; }),
     'shipped MangaTown rule must stay hidden until enabled');
+const fasyRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'fasynovel'; });
+check(fasyRule && fasyRule.enabled === false && fasyRule.adult === false && fasyRule.kind === 'novel',
+    'shipped FasyNovel rule must be a general novel source that is disabled by default');
+const fasyValidated = RuleSources.validate(fasyRule);
+check(fasyValidated.ok, 'shipped FasyNovel rule must validate: ' + fasyValidated.errors.join('; '));
+check(fasyRule.pages.search && fasyRule.pages.search.url.indexOf('{keyword}') !== -1 &&
+      ['list', 'detail', 'content', 'search'].every(function(name) {
+          return fasyRule.pages[name] && fasyRule.pages[name].fields;
+      }) && Array.isArray(fasyRule.categories) && fasyRule.categories.length >= 8,
+    'shipped FasyNovel rule must define list/detail/content/search, keyword search and categories');
+check(fasyRule.pages.list.decode === 'json' && fasyRule.pages.list.request &&
+      fasyRule.pages.list.request.body.indexOf('id={idCodeNum}') !== -1 &&
+      fasyRule.pages.list.request.proxy === 'https://proxy.corsfix.com/?url=' &&
+      fasyRule.pages.list.fields.id.template.indexOf('{@catename:slug}') !== -1,
+    'shipped FasyNovel rule must use the paginated category API and build book ids from JSON fields');
+check(fasyRule.pages.detail.decode === 'json' && fasyRule.pages.detail.item === 'list' &&
+      fasyRule.pages.detail.jsonCheck && fasyRule.pages.detail.jsonCheck.path === 'status' &&
+      fasyRule.pages.detail.request && fasyRule.pages.detail.request.method === 'POST' &&
+      fasyRule.pages.detail.request.body.indexOf('bid={idCodeNum}') !== -1,
+    'shipped FasyNovel rule must read chapters from its POST JSON endpoint');
+check(fasyRule.pages.content.url.indexOf('{idCodeRaw}') !== -1 &&
+      fasyRule.pages.content.url.indexOf('{cidCode}') !== -1,
+    'shipped FasyNovel rule must build chapter URLs from the composite book id');
+check(RuleEngine.fill('{idCodeNum}|{idCodeRaw}', { idCode: '26/Slug' }) === '26|26/Slug' &&
+      RuleEngine.fill('bid={idCodeNum}', { idCode: '26/Slug' }) === 'bid=26',
+    'rule placeholders must expose numeric and raw forms of composite ids');
+check(/options && options.method/.test(fs.readFileSync(path.join(root, 'js', 'apiproxy.js'), 'utf8')) &&
+      /options && options.body/.test(fs.readFileSync(path.join(root, 'js', 'apiproxy.js'), 'utf8')),
+    'the proxy pool must forward rule POST methods and bodies');
+
+const ytbRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'yuetingba'; });
+check(ytbRule && ytbRule.enabled === false && ytbRule.adult === false && ytbRule.kind === 'music',
+    'shipped yuetingba rule must be a general music source that is disabled by default');
+const ytbValidated = RuleSources.validate(ytbRule);
+check(ytbValidated.ok, 'shipped yuetingba rule must validate: ' + ytbValidated.errors.join('; '));
+check(['list', 'detail', 'content', 'search'].every(function(name) {
+      return ytbRule.pages[name] && ytbRule.pages[name].fields;
+    }) && ytbRule.pages.list.url.indexOf('{page:1}') !== -1 &&
+    ytbRule.pages.search.url.indexOf('{keyword}') !== -1 &&
+    ytbRule.pages.detail.url.indexOf('{idCode}') !== -1 &&
+    ytbRule.pages.detail.url.indexOf('{pageOffset:200}') !== -1 &&
+    ytbRule.pages.content.url.indexOf('{cidCode}') !== -1,
+    'shipped yuetingba rule must define paginated list/search, chapter detail and audio content');
+check(ytbRule.pages.content.fields.playableUrl.replacement === '$1' &&
+      ytbRule.pages.content.fields.playableUrl.regex.indexOf('[^\\s"<>]+') !== -1 &&
+      Array.isArray(ytbRule.categories) && ytbRule.categories.length >= 10 &&
+      ytbRule.categories.every(function(cat) { return cat.url.indexOf('{page:1}') !== -1; }),
+    'shipped yuetingba rule must extract a clean HTTP audio URL and expose paginated categories');
+check(RuleSources.getEnabled('music').every(function(r) { return r.id !== 'yuetingba'; }),
+    'shipped yuetingba rule must stay hidden in the music source dropdown until enabled');
+
+const loyalRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'loyalbooks'; });
+check(loyalRule && loyalRule.enabled === false && loyalRule.adult === false && loyalRule.kind === 'music',
+    'shipped loyalbooks rule must be a general music source that is disabled by default');
+const loyalValidated = RuleSources.validate(loyalRule);
+check(loyalValidated.ok, 'shipped loyalbooks rule must validate: ' + loyalValidated.errors.join('; '));
+check(loyalRule.pages.list.url.indexOf('{page:1}') !== -1 &&
+      loyalRule.pages.detail.url.indexOf('{idCode}') !== -1 &&
+      loyalRule.pages.detail.decode === 'playlist-js' &&
+      !loyalRule.pages.search && !loyalRule.pages.content &&
+      Array.isArray(loyalRule.categories) && loyalRule.categories.length >= 20 &&
+      loyalRule.categories.every(function(cat) { return cat.url.indexOf('{page:1}') !== -1; }),
+    'shipped loyalbooks rule must define paginated categories and JS-playlist chapter decoding');
+check(typeof RuleEngine.parsePlaylistJs === 'function' &&
+      typeof RuleEngine.decoders['playlist-js'] === 'function',
+    'RuleEngine must register the playlist-js decoder');
+const loyalSample =
+    '<h1><span>Sample Book</span></h1>' +
+    '<img class="cover" src="/cover.jpg">' +
+    'var audioPlaylist = new Playlist("1", [' +
+    '{name:"1 - One", free:true, mp3:"http://archive.org/a.mp3"},' +
+    '{name:"2 - Locked", free:false, mp3:"http://archive.org/b.mp3"},' +
+    '{name:"3 - Two", free:true, mp3:"http://archive.org/c.mp3"}]);';
+const loyalItems = RuleEngine.parsePlaylistJs(loyalSample, loyalRule.pages.detail, loyalRule);
+check(loyalItems.length === 2 &&
+      loyalItems[0].title === '1 - One' &&
+      loyalItems[0].artistName === 'Sample Book' &&
+      loyalItems[0].cover === 'https://www.loyalbooks.com/cover.jpg' &&
+      loyalItems[0].playableUrl === 'https://archive.org/a.mp3' &&
+      loyalItems[1].title === '3 - Two',
+    'playlist-js decoder must keep free entries, skip locked entries and rewrite HTTP audio to HTTPS');
+check(RuleSources.getEnabled('music').every(function(r) { return r.id !== 'loyalbooks'; }),
+    'shipped loyalbooks rule must stay hidden in the music source dropdown until enabled');
+
+const abfRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'audiobooksfree'; });
+check(abfRule && abfRule.enabled === false && abfRule.adult === false && abfRule.kind === 'music',
+    'shipped audiobooksfree rule must be a general music source that is disabled by default');
+const abfValidated = RuleSources.validate(abfRule);
+check(abfValidated.ok, 'shipped audiobooksfree rule must validate: ' + abfValidated.errors.join('; '));
+check(abfRule.pages.list.url.indexOf('{page:1}') !== -1 &&
+      abfRule.pages.search.url.indexOf('{keyword}') !== -1 &&
+      abfRule.pages.search.url.indexOf('{page:1}') !== -1 &&
+      abfRule.pages.detail.url.indexOf('{idCode}') !== -1 &&
+      !abfRule.pages.content &&
+      Array.isArray(abfRule.categories) && abfRule.categories.length >= 40 &&
+      abfRule.categories.every(function(cat) { return cat.url.indexOf('{page:1}') !== -1; }),
+    'shipped audiobooksfree rule must define paginated list/search, author categories and direct chapter detail');
+check(abfRule.pages.detail.item === 'li.sr-playlist-item' &&
+      abfRule.pages.detail.fields.playableUrl.param === 'data-audiopath' &&
+      abfRule.pages.detail.fields.title.param === 'data-trackTitle' &&
+      abfRule.pages.detail.fields.artistName.param === 'data-albumTitle' &&
+      abfRule.pages.detail.fields.cover.param === 'data-albumArt',
+    'audiobooksfree detail must read static chapter audio attributes from the DOM');
+const abfNode = {
+    textContent: '', innerHTML: '',
+    getAttribute: function(name) {
+        const attrs = {
+            'data-audiopath': 'https://mp3.audiobooks.free/dracula/chapter-01.mp3',
+            'data-trackTitle': 'CHAPTER I. Jonathan Harker’s Journal',
+            'data-albumTitle': 'Dracula',
+            'data-albumArt': '/covers/dracula.webp'
+        };
+        return attrs[name] || '';
+    },
+    querySelector: function() { return null; }
+};
+check(RuleEngine.extract(abfNode, abfRule.pages.detail.fields.id, abfRule) ===
+      'https://mp3.audiobooks.free/dracula/chapter-01.mp3' &&
+      RuleEngine.extract(abfNode, abfRule.pages.detail.fields.playableUrl, abfRule) ===
+      'https://mp3.audiobooks.free/dracula/chapter-01.mp3' &&
+      RuleEngine.extract(abfNode, abfRule.pages.detail.fields.title, abfRule) ===
+      'CHAPTER I. Jonathan Harker’s Journal' &&
+      RuleEngine.extract(abfNode, abfRule.pages.detail.fields.cover, abfRule) ===
+      'https://audiobooks.free/covers/dracula.webp',
+    'audiobooksfree chapter extractors must return the direct HTTPS stream and book metadata');
+check(RuleSources.getEnabled('music').every(function(r) { return r.id !== 'audiobooksfree'; }),
+    'shipped audiobooksfree rule must stay hidden in the music source dropdown until enabled');
+
 check(baozimhRule.pages.search && baozimhRule.pages.search.url.indexOf('{keyword}') !== -1 &&
       baozimhRule.pages.search.url.indexOf('{page:1}') !== -1,
     'shipped baozimh rule must define a paginated search page');
@@ -220,6 +352,8 @@ const ruleEngineSrc = fs.readFileSync(path.join(root, 'js', 'rule-engine.js'), '
 check(/page:\s*function/.test(ruleEngineSrc) && /detail:\s*function/.test(ruleEngineSrc) &&
       /content:\s*function/.test(ruleEngineSrc) && /ctx\.sourceUrl/.test(ruleEngineSrc),
     'RuleEngine must expose generic page/detail/content consumers and category URL override');
+check(/var body = method === 'GET' \? '' : \(request\.body \? this\.fill\(request\.body, ctx\) : ''\);/.test(ruleEngineSrc),
+      'a page overriding a rule-wide POST method to GET must not inherit the POST body');
 check(/mangaplay\.html\?/.test(toManga) && /'src=rule'/.test(toManga) && /mangaId=/.test(toManga),
     'rule source cards must open this app’s manga reader with a manga id');
 const mangaReaderJs = fs.readFileSync(path.join(root, 'js', 'manga.js'), 'utf8');
@@ -256,6 +390,8 @@ check(/loadRuleNovel/.test(novelReaderJs) && /RuleEngine\.content/.test(novelRea
     'novel reader must support rule detail chapters, content text and encrypted chapter decode');
 check(RuleSources.KINDS.indexOf('video') !== -1,
     'rule sources must accept kind=video');
+check(RuleSources.KINDS.indexOf('music') !== -1,
+    'rule sources must accept kind=music');
 const comprehensiveRoute = fs.readFileSync(path.join(root, 'routes', 'comprehensive.html'), 'utf8');
 const toComprehensive = fs.readFileSync(path.join(root, 'js', 'tocomprehensive.js'), 'utf8');
 const comprehensiveReader = fs.readFileSync(path.join(root, 'js', 'comprehensive.js'), 'utf8');
@@ -282,6 +418,34 @@ check(/loadRuleVideo/.test(comprehensiveReader) && /isRuleVideoSource/.test(comp
       /RuleEngine\.content/.test(comprehensiveReader) && /rewriteRuleHls/.test(comprehensiveReader) &&
       /createObjectURL/.test(comprehensiveReader),
     'video player must resolve rule episodes through an HLS proxy rewrite');
+const musicProvidersJs = fs.readFileSync(path.join(root, 'js', 'music-providers.js'), 'utf8');
+const musicRoute = fs.readFileSync(path.join(root, 'routes', 'music.html'), 'utf8');
+const musicPlayerHtml = fs.readFileSync(path.join(root, 'catalogues', 'musicplay.html'), 'utf8');
+const toMusic = fs.readFileSync(path.join(root, 'js', 'tomusic.js'), 'utf8');
+const musicReaderJs = fs.readFileSync(path.join(root, 'js', 'music.js'), 'utf8');
+check(/ruleProviderIds/.test(musicProvidersJs) && /RuleEngine\.page/.test(musicProvidersJs) &&
+      /resolvePlayableUrl/.test(musicProvidersJs) && /getProvider/.test(musicProvidersJs),
+    'music providers must dispatch enabled music rules through the rule engine');
+check(/js\/rule-sources\.js/.test(musicRoute) && /js\/rule-engine\.js/.test(musicRoute) &&
+      /js\/rule-sources\.js/.test(musicPlayerHtml) && /js\/rule-engine\.js/.test(musicPlayerHtml) &&
+      musicPlayerHtml.indexOf('js/rule-engine.js') < musicPlayerHtml.indexOf('js/music.js'),
+    'music pages must load the rule engine before music providers and player');
+check(/MusicProviders\.isRuleProvider/.test(toMusic) && /rule\.name \+ ' \(Rule\)'/.test(toMusic) &&
+      /musicplay\.html\?/.test(toMusic) && /provider=/.test(toMusic),
+    'music source dropdown and cards must carry rule provider ids');
+check(/currentMusicRule/.test(toMusic) && /rule\.categories/.test(toMusic) &&
+      /categoryItemHtml\('rule'/.test(toMusic) && /opts\.filter/.test(musicProvidersJs) &&
+      /ctx\.sourceUrl = categoryUrl/.test(musicProvidersJs),
+    'music rules must render configured categories and use their category URLs');
+check(/sourceKind/.test(musicProvidersJs) && !/item\.audio \|\| item\.url/.test(musicProvidersJs),
+    'music rule page URLs must not be mistaken for direct audio streams');
+check(/ProxyConfig\.getCustom/.test(musicProvidersJs) && /proxy\.corsfix\.com/.test(musicProvidersJs),
+    'HTTPS rule audio must prefer a custom proxy and fall back to corsfix');
+check(/setAttribute\('crossorigin', 'anonymous'\)/.test(musicReaderJs) &&
+      /proxy\\.corsfix\\.com/.test(musicReaderJs) && /removeAttribute\('crossorigin'\)/.test(musicReaderJs),
+    'music player must send a browser Origin only to proxies that require it');
+check(/MusicProviders\.isKnownProvider/.test(musicReaderJs),
+    'music favorites must recognise rule provider ids');
 // Genericity: no dead kinds, novel search/pagination, generic JSON pages,
 // request headers and full-chain test coverage.
 check(RuleSources.KINDS.indexOf('audio') === -1,
@@ -293,7 +457,11 @@ check(legacyValidated.ok && legacyValidated.rule.kind === 'comic',
     'legacy gallery rules must be migrated to comic on validation');
 check(/pages\.search/.test(toNovel) && /hasMoreNovels = items\.length/.test(toNovel),
     'novel rules must use their search page and support pagination');
-check(/rule\.request\.headers/.test(fs.readFileSync(path.join(root, 'js', 'rule-engine.js'), 'utf8')) &&
+const ruleUi = fs.readFileSync(path.join(root, 'js', 'rule-settings-ui.js'), 'utf8');
+check(/KIND_FILTERS:\s*\['all', 'comic', 'video', 'novel', 'music'\]/.test(ruleUi) &&
+      /data-rule-kind/.test(ruleUi),
+    'rule settings UI must expose all/comic/video/novel/music filters');
+check(/request\.headers/.test(fs.readFileSync(path.join(root, 'js', 'rule-engine.js'), 'utf8')) &&
       /function tryProxies\(url, consume, options\)/.test(
           fs.readFileSync(path.join(root, 'js', 'apiproxy.js'), 'utf8')),
     'rule request headers must be forwarded through the proxy pool');
@@ -348,7 +516,7 @@ check(templateRule.pages.search.decode === 'json' &&
 const guideMatch = /<details id="rule-editor-guide"[\s\S]*?<\/details>/.exec(html);
 check(!!guideMatch && !/data-i18n/.test(guideMatch[0]) &&
       /Rule writing guide/.test(guideMatch[0]) && /\{page:1\}/.test(guideMatch[0]) &&
-      /decode: "json"/.test(guideMatch[0]),
+      /\{pageOffset:200\}/.test(guideMatch[0]) && /decode: "json"/.test(guideMatch[0]),
     'rule editor must ship a static English writing guide, not translated strings');
 ['js/manga.js', 'js/tomanga.js', 'js/source-config.js', 'js/apiproxy.js'].forEach(function(file) {
     const source = fs.readFileSync(path.join(root, file), 'utf8');
@@ -397,9 +565,144 @@ window.localStorage.removeItem('ewtv-rule-sources');
 
 check(/check-rule-sources\.js/.test(workflow), 'CI must run check-rule-sources.js');
 
-if (failed) {
-    console.log('rule sources: ' + failed + ' FAILED');
+// Exercise the music adapter with a stubbed rule engine: category URLs,
+// chapter playback and search-result → first-chapter playback.
+const originalRulePage = RuleEngine.page;
+const rulePageCalls = [];
+RuleEngine.page = function (rule, name, ctx) {
+    rulePageCalls.push({ name: name, ruleId: rule && rule.id, ctx: ctx || {} });
+    if (name === 'list' || name === 'search') {
+        return Promise.resolve([{
+            id: 'book-1', title: 'Audiobook',
+            url: 'http://www.yuetingba.cn/book/detail/book-1',
+            cover: 'http://www.yuetingba.cn/cover.jpg'
+        }]);
+    }
+    if (name === 'detail') {
+        if (rule.id === 'audiobooksfree') {
+            return Promise.resolve([{
+                id: 'https://mp3.audiobooks.free/dracula/chapter-01.mp3',
+                title: 'Chapter 1',
+                playableUrl: 'https://mp3.audiobooks.free/dracula/chapter-01.mp3'
+            }]);
+        }
+        return Promise.resolve([{
+            id: 'chapter-1', title: 'Chapter 1',
+            url: 'http://www.yuetingba.cn/book/ting/chapter-1'
+        }]);
+    }
+    if (name === 'content') {
+        return Promise.resolve([{ playableUrl: 'http://example.com/a.mp3' }]);
+    }
+    return Promise.resolve([]);
+};
+let customProxies = [];
+global.ProxyConfig = {
+    getCustom: function () { return customProxies; },
+    buildUrl: function (prefix, target) { return prefix + encodeURIComponent(target); }
+};
+window.location = { protocol: 'https:' };
+eval(fs.readFileSync(path.join(root, 'js', 'music-providers.js'), 'utf8'));
+RuleSources.setEnabled('yuetingba', true);
+RuleSources.setEnabled('audiobooksfree', true);
+const musicProviderId = 'rule:yuetingba';
+const abfMusicProviderId = 'rule:audiobooksfree';
+const expectedAudio = 'https://proxy.corsfix.com/?url=http%3A%2F%2Fexample.com%2Fa.mp3';
+const expectedAbfAudio = 'https://mp3.audiobooks.free/dracula/chapter-01.mp3';
+const musicChecks = [
+    window.MusicProviders.listArtists({
+        provider: musicProviderId, filter: { type: 'rule', value: '1' }, page: 3
+    }).then(function (list) {
+        const categoryCall = rulePageCalls.filter(function (call) {
+            return call.name === 'list' && call.ctx.sourceUrl;
+        }).pop();
+        check(list.length === 1 && list[0].id === 'book-1',
+            'music rule category list must normalize rule items');
+        check(!!categoryCall && categoryCall.ctx.sourceUrl === ytbRule.categories[2].url &&
+              categoryCall.ctx.page === 3,
+            'music rule categories must override the list URL with their configured URL');
+    }),
+    window.MusicProviders.listTracks({ provider: musicProviderId, artistId: 'book-1', page: 2 })
+        .then(function (tracks) {
+            check(tracks.length === 1 && tracks[0].playableUrl === '' &&
+                  tracks[0].sourceKind === 'chapter',
+                'music rule chapter pages must not be treated as direct audio URLs');
+            check(rulePageCalls.some(function (call) {
+                return call.name === 'detail' && call.ctx.page === 2;
+            }), 'music rule chapter lists must pass the requested page to the detail rule');
+            return window.MusicProviders.resolvePlayableUrl(tracks[0]).then(function (url) {
+                const contentCall = rulePageCalls.filter(function (call) {
+                    return call.name === 'content';
+                }).pop();
+                check(url === expectedAudio, 'music rule chapter must resolve through its content page');
+                check(!!contentCall && contentCall.ctx.idCode === 'book-1' &&
+                      contentCall.ctx.cidCode === 'chapter-1',
+                    'music rule content request must carry the book and chapter ids');
+            });
+        }),
+    window.MusicProviders.searchTracks({ provider: musicProviderId, query: 'test' })
+        .then(function (tracks) {
+            check(tracks.length === 1 && tracks[0].playableUrl === '' &&
+                  tracks[0].sourceKind === 'book',
+                'music rule search results must be marked as books, not audio');
+            return window.MusicProviders.resolvePlayableUrl(tracks[0]).then(function (url) {
+                const detailCall = rulePageCalls.filter(function (call) {
+                    return call.name === 'detail';
+                }).pop();
+                check(url === expectedAudio,
+                    'music rule search result must play through its first chapter');
+                check(!!detailCall && detailCall.ctx.idCode === 'book-1',
+                    'music rule search playback must load the book detail page');
+            });
+        }),
+    window.MusicProviders.searchTracks({ provider: abfMusicProviderId, query: 'dracula' })
+        .then(function (tracks) {
+            check(tracks.length === 1 && tracks[0].sourceKind === 'book' &&
+                  tracks[0].playableUrl === '',
+                'audiobooksfree search results must be treated as books');
+            const contentCallsBefore = rulePageCalls.filter(function (call) {
+                return call.name === 'content' && call.ruleId === 'audiobooksfree';
+            }).length;
+            return window.MusicProviders.resolvePlayableUrl(tracks[0]).then(function (url) {
+                const contentCalls = rulePageCalls.filter(function (call) {
+                    return call.name === 'content' && call.ruleId === 'audiobooksfree';
+                });
+                check(url === expectedAbfAudio,
+                    'audiobooksfree search playback must use the chapter direct HTTPS audio');
+                check(contentCalls.length === contentCallsBefore,
+                    'audiobooksfree search playback must not request a content page');
+            });
+        })
+];
+
+Promise.all(musicChecks).then(function () {
+    customProxies = [
+        { enabled: false, url: 'https://disabled.example/?url=' },
+        { enabled: true, url: 'https://proxy.example/?url=' }
+    ];
+    return window.MusicProviders.resolvePlayableUrl({
+        provider: musicProviderId,
+        playableUrl: 'http://example.com/b.mp3'
+    }).then(function (url) {
+        check(url === 'https://proxy.example/?url=http%3A%2F%2Fexample.com%2Fb.mp3',
+            'HTTPS music playback must prefer an enabled custom proxy over the fallback');
+    });
+}).then(function () {
+    RuleSources.setEnabled('yuetingba', false);
+    RuleSources.setEnabled('audiobooksfree', false);
+    RuleEngine.page = originalRulePage;
+    delete global.ProxyConfig;
+    if (failed) {
+        console.log('rule sources: ' + failed + ' FAILED');
+        process.exit(1);
+    }
+    console.log('rule sources: ALL OK');
+}, function (error) {
+    RuleSources.setEnabled('yuetingba', false);
+    RuleSources.setEnabled('audiobooksfree', false);
+    RuleEngine.page = originalRulePage;
+    delete global.ProxyConfig;
+    console.log('rule sources: FAILED with ' + (error && error.stack || error));
     process.exit(1);
-}
-console.log('rule sources: ALL OK');
+});
 

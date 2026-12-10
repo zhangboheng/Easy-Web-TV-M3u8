@@ -55,11 +55,12 @@
     }
 
     function safeHref(value) {
-        var href = text(value, MAX_HREF);
+        var href = absoluteHref(value);
         if (!href) return '';
         if (/^(javascript|data|blob|file):/i.test(href)) return '';
-        if (/^https?:\/\//i.test(href)) return stripSecrets(href);
-        if (/^[a-z][a-z0-9+.-]*:\/\//i.test(href)) return '';
+        // Only http(s) survives resolution above; reject any other scheme that
+        // a DOM adapter might pass through (e.g. foo:// in a custom harness).
+        if (/^[a-z][a-z0-9+.-]*:\/\//i.test(href) && !/^https?:\/\//i.test(href)) return '';
         // Relative in-app routes and plain http(s) links are both safe to reopen.
         // External stream URLs are never passed here; query values carrying a
         // full external URL (web=...) are kept so the in-app player can reopen
@@ -70,6 +71,44 @@
 
     function decodeSafe(value) {
         try { return decodeURIComponent(value); } catch (e) { return String(value); }
+    }
+
+    function appRootHref() {
+        try {
+            var location = global.location;
+            if (!location || !location.href) return '';
+            var path = String(location.pathname || '');
+            // List/player pages live one level below the app root; index.html
+            // lives at the root itself.
+            if (/\/catalogues\/|\/routes\//.test(path)) return new URL('../', location.href).href;
+            return new URL('./', location.href).href;
+        } catch (e) {
+            return '';
+        }
+    }
+
+    // Catalogue cards use relative hrefs such as ../catalogues/mangaplay.html.
+    // Keeping them verbatim breaks History > Open from index.html: ../catalogues
+    // then resolves outside the app's deployment subpath. Resolve against the
+    // catalogue directory of the app root, not against whichever page happens
+    // to be showing the history panel.
+    function absoluteHref(value) {
+        var href = text(value, MAX_HREF);
+        if (!href) return '';
+        if (/^(javascript|data|blob|file):/i.test(href)) return '';
+        try {
+            if (global.document && global.document.createElement) {
+                var anchor = global.document.createElement('a');
+                var root = appRootHref();
+                var relative = !/^[a-z][a-z0-9+.-]*:/i.test(href) && !/^\/\//.test(href);
+                var resolved = relative && root
+                    ? new URL(href, new URL('catalogues/', root).href).href
+                    : href;
+                anchor.href = resolved;
+                if (anchor.href) return anchor.href;
+            }
+        } catch (e) { /* fall through for DOM-less callers */ }
+        return /^https?:\/\//i.test(href) ? href : '';
     }
 
     function stripSecrets(href) {
@@ -323,6 +362,7 @@
         clear: clear,
         hash: hash,
         recordFromHref: recordFromHref,
+        absoluteHref: absoluteHref,
         adultVisible: adultVisible
     };
 })(window);

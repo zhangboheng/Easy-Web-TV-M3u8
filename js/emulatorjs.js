@@ -333,6 +333,8 @@ function clearUrlError() {
 
 // Current search source
 var currentSearchSource = "archive.org";
+// ROM searches from a switched-away source must not render over a newer search.
+var romSearchSeq = 0;
 
 // Search ROMs
 function searchRom(query) {
@@ -341,6 +343,7 @@ function searchRom(query) {
         return;
     }
     
+    var seq = ++romSearchSeq;
     var resultsDiv = document.getElementById('searchResults');
     resultsDiv.innerHTML = '<div class=\"search-loading\">' + t('game_emulatorjs_search_loading') + '</div>';
     
@@ -351,10 +354,12 @@ function searchRom(query) {
     if (source === 'github') {
         searchGitHub(query)
             .then(function(data) {
+                if (seq !== romSearchSeq) return;
                 searchBtn.disabled = false;
                 renderSearchResults(data, 'github');
             })
             .catch(function(err) {
+                if (seq !== romSearchSeq) return;
                 searchBtn.disabled = false;
                 console.error('GitHub search failed:', err);
                 resultsDiv.innerHTML = '<div class=\"search-error\">' + t('game_emulatorjs_search_failed') + '</div>';
@@ -362,10 +367,12 @@ function searchRom(query) {
     } else {
         searchArchiveOrg(query)
             .then(function(data) {
+                if (seq !== romSearchSeq) return;
                 searchBtn.disabled = false;
                 renderSearchResults(data, 'archive.org');
             })
             .catch(function(err) {
+                if (seq !== romSearchSeq) return;
                 searchBtn.disabled = false;
                 console.error('Archive.org search failed:', err);
                 resultsDiv.innerHTML = '<div class=\"search-error\">' + t('game_emulatorjs_search_failed') + '</div>';
@@ -1375,6 +1382,11 @@ document.addEventListener('DOMContentLoaded', function() {
     // Source selector
     document.getElementById('searchSource').addEventListener('change', function() {
         currentSearchSource = this.value;
+        romSearchSeq++;
+        // A stale search will skip its own cleanup; reset the UI here.
+        var results = document.getElementById('searchResults');
+        if (results) results.innerHTML = '';
+        document.getElementById('romSearchBtn').disabled = false;
     });
     
     // Search input Enter key

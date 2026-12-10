@@ -75,9 +75,14 @@ var hasMoreNovels = true;
 var lastFirstNovelUrl = '';
 var searchKeyword = '';
 var isLoading = false;
-// Source switches can leave an old fetch in flight. Only the newest request may
-// render results or clear the loading flag.
+// Source/category switches can leave an old fetch in flight. Only the newest
+// request may render results or clear the loading flag.
 var novelRequestSeq = 0;
+
+function clearNovelGrid() {
+    var grid = document.getElementById('contentGrid');
+    if (grid) grid.innerHTML = '';
+}
 
 // Toast notification
 function showToast(message, type = 'info') {
@@ -212,6 +217,7 @@ function renderCategories(categories) {
             currentCategory = this.dataset.id;
             novelRequestSeq++;
             isLoading = false;
+            clearNovelGrid();
             currentListUrl = '';
             searchKeyword = '';
             pnum = 1;
@@ -351,7 +357,12 @@ function loadRuleList(append) {
     var listUrl = (searchKeyword && rule.pages.search)
         ? rule.pages.search.url
         : ((category && category.url) || pageRule.url);
-    RuleEngine.list(rule, { page: page, keyword: searchKeyword, sourceUrl: listUrl }).then(function(items) {
+    RuleEngine.list(rule, {
+        page: page,
+        keyword: searchKeyword,
+        sourceUrl: listUrl,
+        idCode: category ? category.id : '0'
+    }).then(function(items) {
         if (seq !== novelRequestSeq) return;
         renderNovels(items.map(function(item) { return ruleItemToNovel(item, rule); }), append);
         hasMoreNovels = items.length >= 20;
@@ -431,6 +442,8 @@ function loadCategories() {
             ? rule.categories
             : [{ id: 'all', name: (typeof ProxySettings !== 'undefined' && ProxySettings.t)
                 ? ProxySettings.t('rule_all_items', 'All items') : 'All items' }];
+        currentCategory = categories[0].id;
+        clearNovelGrid();
         renderCategories(categories);
         loadNovels('', false);
         return;
@@ -455,6 +468,7 @@ function searchNovels(keyword) {
     if (!keyword) return;
     novelRequestSeq++;
     isLoading = false;
+    clearNovelGrid();
     searchKeyword = keyword;
     currentListUrl = '';
     pnum = 1;
@@ -558,6 +572,7 @@ document.addEventListener('DOMContentLoaded', function() {
             novelRequestSeq++;
             pnum = 1;
             isLoading = false;
+            clearNovelGrid();
             loadCategories();
         });
     }

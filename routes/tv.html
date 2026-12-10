@@ -62,7 +62,7 @@
             padding: 0 20px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-start;
             gap: 20px;
             border-bottom: 2px solid rgba(163,0,27,0.5);
             flex-wrap: wrap;
@@ -120,6 +120,84 @@
             color: rgba(255,255,255,0.5);
         }
         
+        /* Keep search + source dropdown together on the right, like Music. */
+        .tv-header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: auto;
+        }
+
+        /* Source picker (Theater/music style) */
+        .source-select {
+            padding: 10px 15px;
+            border: 2px solid rgba(163,0,27,0.3);
+            border-radius: 8px;
+            background: rgba(0,0,0,0.75);
+            color: #fff;
+            font-size: 14px;
+            max-width: 220px;
+            flex-shrink: 0;
+        }
+
+        .source-select:focus { border-color: #a3001b; }
+        .source-select option { background: rgba(0,0,0,0.9); color: #fff; }
+
+        .source-group-strip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 10px 0 15px;
+            min-width: 0;
+        }
+
+        .source-group-nav {
+            display: flex;
+            gap: 8px;
+            flex: 1;
+            min-width: 0;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .source-group-nav::-webkit-scrollbar { display: none; }
+
+        .source-group-arrow {
+            flex: 0 0 auto;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border: 1px solid rgba(163,0,27,0.35);
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .source-group-arrow[hidden] { display: none; }
+
+        .source-group-btn {
+            flex: 0 0 auto;
+            white-space: nowrap;
+            padding: 6px 12px;
+            border: 1px solid rgba(163,0,27,0.35);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .source-group-btn.active {
+            background: linear-gradient(135deg, #a3001b 0%, #8a0016 100%);
+            border-color: #a3001b;
+        }
+
         .search-container i {
             position: absolute;
             left: 15px;
@@ -431,18 +509,31 @@
                 order: 1;
             }
             
+            .tv-header-right {
+                width: 100%;
+                margin-left: 0;
+                order: 2;
+            }
+
             .search-container {
                 width: 100%;
                 max-width: 100%;
-                order: 2;
+                flex: 1;
             }
+
             /* iOS Safari force-zooms the page when focusing inputs with
                font-size < 16px, which visually displaces the box while typing
                ("text never appears in the field"). 16px keeps the layout put. */
             .search-container input {
                 font-size: 16px;
             }
-            
+
+            .source-select {
+                width: auto;
+                max-width: 45%;
+                flex-shrink: 0;
+            }
+
             .tab-nav {
                 width: 100%;
                 justify-content: center;
@@ -549,6 +640,8 @@
         }
     </style>
     <script src="../js/proxy-config.js"></script>
+    <script src="../js/source-config.js?tv-fix=2"></script>
+    <script src="../js/tv-playlist.js?tv-fix=2"></script>
     <!-- Shared 96-locale dictionary: the header follows the UI language like
          index.html does. translator.js waits for the locale file, and skips the
          index-only hooks (proxy list, settings panel) that are not on this page. -->
@@ -557,7 +650,7 @@
     <script src="../js/header-height.js"></script>
     <script src="../js/apiproxy.js"></script>
     <script src="../js/media-history.js"></script>
-    <script src="../js/tv.js"></script>
+    <script src="../js/tv.js?tv-fix=2"></script>
     <script src="../js/return-nav.js"></script>
     <script src="../js/background-manager.js"></script>
 </head>
@@ -589,9 +682,14 @@
                     <span data-i18n="filter_category">Category</span>
                 </div>
             </nav>
-            <div class="search-container">
-                <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="Search channels..." data-i18n-placeholder="tv_search_placeholder">
+            <div class="tv-header-right">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search channels..." data-i18n-placeholder="tv_search_placeholder">
+                </div>
+                <select class="source-select" id="tvSourceSelect" aria-label="TV source" title="TV source">
+                    <!-- Populated from Source Control's enabled TV sources -->
+                </select>
             </div>
         </header>
         
@@ -616,4 +714,18 @@
                 <div class="items-grid" id="category-grid">
                     <div class="loading-spinner"><i class="fas fa-spinner"></i></div>
                 </div>
+            </div>
+
+            <!-- Configured M3U source (group tabs generated at runtime) -->
+            <div class="tab-content" id="source">
+                <div class="source-group-strip">
+                    <button type="button" class="source-group-arrow" id="sourceGroupPrev" title="Previous groups" aria-label="Previous groups" hidden>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <nav class="source-group-nav" id="sourceTabs"></nav>
+                    <button type="button" class="source-group-arrow" id="sourceGroupNext" title="Next groups" aria-label="Next groups" hidden>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="items-grid" id="source-grid"></div>
             </div>

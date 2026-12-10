@@ -107,6 +107,7 @@ const translations = {
         source_type_music: "🎵 Music",
         source_type_porn: "🔞 Porn",
         source_type_youtube: "📺 YouTube",
+        source_type_tv: "📡 TV",
         settings_rule_sources: "Rule Sources",
         settings_rule_desc_title: "Configuration-based sources",
         settings_rule_desc: "Describe a website with page URLs and selectors. Rules are stored in this browser and are separate from built-in sources.",
@@ -255,6 +256,7 @@ const translations = {
         filter_languages: "Languages",
         filter_category: "Category",
         tv_search_placeholder: "Search channels...",
+        tv_source_all: "All channels",
         radio_search_placeholder: "Search stations...",
         // Overlay/dialog shell text that used to be hardcoded English in
         // index.html: the loading overlay, the About box, the confirm title

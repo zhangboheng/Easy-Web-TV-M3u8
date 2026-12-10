@@ -30,6 +30,11 @@ var hasMoreManga = true;
 // slow old response cannot render over the new selection.
 var mangaRequestSeq = 0;
 
+function clearMangaGrid() {
+    var grid = document.getElementById('contentGrid');
+    if (grid) grid.innerHTML = '';
+}
+
 // Toast notification
 function showToast(message, type) {
     type = type || 'info';
@@ -238,6 +243,7 @@ function renderCategories(categories) {
             currentCategory = this.getAttribute('data-id');
             mangaRequestSeq++;
             isLoading = false;
+            clearMangaGrid();
             pnum = 1;
             searchKeyword = '';
             hasMoreManga = true;
@@ -331,9 +337,11 @@ function xkcdNumbers(page) {
 
 // xkcd list: fetch the latest issue once, then N issues in parallel
 function loadXkcdList(append) {
+    var seq = mangaRequestSeq;
     fetchJSONWithProxy(XKCD_API + '/info.0.json')
         .catch(function() { return null; })
         .then(function(latest) {
+            if (seq !== mangaRequestSeq) return null;
             if (latest && latest.num) xkcdNumbers.latest = latest.num;
             var numbers = xkcdNumbers(append ? pnum : 1);
 
@@ -356,6 +364,7 @@ function loadXkcdList(append) {
             }));
         })
         .then(function(comics) {
+            if (seq !== mangaRequestSeq) return;
             if (!comics) return;
             var cards = comics.filter(Boolean).map(xkcdToCard);
             renderMangas(cards, append);
@@ -366,6 +375,7 @@ function loadXkcdList(append) {
             checkAutoLoadManga();
         })
         .catch(function(error) {
+            if (seq !== mangaRequestSeq) return;
             console.error('Error loading manga (xkcd):', error);
             if (!append) {
                 document.getElementById('contentGrid').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Failed to load comics</p></div>';
@@ -380,6 +390,7 @@ function loadXkcdList(append) {
 function searchMangas(keyword) {
     mangaRequestSeq++;
     isLoading = false;
+    clearMangaGrid();
     if (!keyword) {
         searchKeyword = '';
         pnum = 1;
@@ -486,6 +497,7 @@ document.addEventListener('DOMContentLoaded', function() {
             currentSource = this.value;
             mangaRequestSeq++;
             isLoading = false;
+            clearMangaGrid();
             var builtin = MANGA_SOURCES[currentSource];
             currentCategory = currentRuleSource()
                 ? 'all'

@@ -11,7 +11,7 @@
  */
 const RuleSources = {
     KEY: 'ewtv-rule-sources',
-    KINDS: ['comic', 'novel', 'video'],
+    KINDS: ['comic', 'novel', 'video', 'music'],
     VERSION: 1,
     // Shipped rules. They show up in Settings → Rule Sources but stay disabled
     // until the user enables one, so nothing is fetched or scraped by default.
@@ -222,7 +222,305 @@ const RuleSources = {
                 { id: 'hot', name: 'Hot', url: 'https://www.mangatown.com/hot/{page:1}.html' },
                 { id: 'completed', name: 'Completed', url: 'https://www.mangatown.com/completed/{page:1}.html' }
             ]
+        },
+        {
+            version: 1,
+            id: 'fasynovel',
+            name: 'FasyNovel',
+            kind: 'novel',
+            baseUrl: 'https://www.fasynovel.com/',
+            adult: false,
+            enabled: false,
+            pages: {
+                list: {
+                    // The homepage cards are not paginated; the genre API is.
+                    url: 'https://www.fasynovel.com/getthirdinfobysecondid.do',
+                    item: 'data',
+                    decode: 'json',
+                    jsonCheck: { path: 'status', equals: 1 },
+                    request: {
+                        method: 'POST',
+                        body: 'pagenum={page:1}&pagesize=20&id={idCodeNum}&is_lz=0&order=host',
+                        proxy: 'https://proxy.corsfix.com/?url=',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    },
+                    fields: {
+                        id: { template: '{@bid}/{@catename:slug}' },
+                        title: { path: 'catename', trim: true },
+                        url: { template: 'https://www.fasynovel.com/books/{@bid}/{@catename:slug}/' },
+                        cover: { path: 'cover.small' },
+                        author: { path: 'author', trim: true }
+                    }
+                },
+                detail: {
+                    // The chapter index is returned by a POST JSON endpoint; the
+                    // HTML chapters page only contains an empty JS template.
+                    url: 'https://www.fasynovel.com/getchapters.do',
+                    item: 'list',
+                    decode: 'json',
+                    // corsmirror may return a cached "not found" body with 200;
+                    // checking status lets apiproxy fail over to the next proxy.
+                    jsonCheck: { path: 'status', equals: 1 },
+                    request: {
+                        method: 'POST',
+                        body: 'bid={idCodeNum}&pagenum={page:1}&pagesize=200&sortby=ASC',
+                        proxy: 'https://proxy.corsfix.com/?url=',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    },
+                    fields: {
+                        id: { path: 'chapterid' },
+                        title: { path: 'title', trim: true },
+                        url: { path: 'chapterid', regex: '^(.*)$', replacement: 'chapters/$1.html', absoluteUrl: true }
+                    }
+                },
+                content: {
+                    url: 'https://www.fasynovel.com/books/{idCodeRaw}/chapters/{cidCode}.html',
+                    item: '.read',
+                    fields: {
+                        payload: { selector: 'this', function: 'html' }
+                    }
+                },
+                search: {
+                    url: 'https://www.fasynovel.com/search.html?keyword={keyword}',
+                    item: 'a.tuijian_05_book',
+                    fields: {
+                        id: { selector: 'this', function: 'attr', param: 'href', regex: '^/books/([^/]+/[^/]+)/$', replacement: '$1' },
+                        title: { selector: 'this', function: 'text', trim: true },
+                        url: { selector: 'this', function: 'attr', param: 'href', absoluteUrl: true },
+                        cover: { selector: 'img', function: 'attr', param: 'data-src,src', absoluteUrl: true }
+                    }
+                }
+            },
+            categories: [
+                { id: '0', name: 'All Books', url: 'https://www.fasynovel.com/getthirdinfobysecondid.do' },
+                { id: '6', name: 'Contemporary Romance', url: 'https://www.fasynovel.com/getthirdinfobysecondid.do' },
+                { id: '7', name: 'Historical Romance', url: 'https://www.fasynovel.com/getthirdinfobysecondid.do' },
+                { id: '8', name: 'Fantasy Romance', url: 'https://www.fasynovel.com/getthirdinfobysecondid.do' },
+                { id: '9', name: 'Xuanhuan', url: 'https://www.fasynovel.com/getthirdinfobysecondid.do' },
+                { id: '10', name: 'LGBT', url: 'https://www.fasynovel.com/getthirdinfobysecondid.do' },
+                { id: '23', name: 'Werewolf & Vampire', url: 'https://www.fasynovel.com/getthirdinfobysecondid.do' },
+                { id: '24', name: 'Others', url: 'https://www.fasynovel.com/getthirdinfobysecondid.do' },
+                { id: '25', name: 'Original', url: 'https://www.fasynovel.com/getthirdinfobysecondid.do' },
+                { id: '26', name: 'Werewolf', url: 'https://www.fasynovel.com/getthirdinfobysecondid.do' }
+            ]
+        },
+        {
+            version: 1,
+            id: 'yuetingba',
+            name: '悦听吧有声小说',
+            kind: 'music',
+            baseUrl: 'http://www.yuetingba.cn/',
+            adult: false,
+            enabled: false,
+            pages: {
+                list: {
+                    url: 'http://www.yuetingba.cn/top/latest/{page:1}',
+                    item: '.section-box-list-item',
+                    fields: {
+                        id: { selector: '.box-list-item-img a', function: 'attr', param: 'href', regex: '/book/detail/([0-9a-f-]+)/', replacement: '$1' },
+                        title: { selector: '.box-list-item-text-title a', function: 'text', trim: true },
+                        url: { selector: '.box-list-item-img a', function: 'attr', param: 'href', absoluteUrl: true },
+                        cover: { selector: 'img', function: 'attr', param: 'src', absoluteUrl: true }
+                    }
+                },
+                detail: {
+                    url: 'http://www.yuetingba.cn/book/detail/{idCode}/{pageOffset:200}',
+                    item: '.ting-list-content-item',
+                    fields: {
+                        id: { selector: 'a[href*="/book/ting/"]', function: 'attr', param: 'href', regex: '/([0-9a-f-]{36})/', replacement: '$1' },
+                        title: { selector: '.col-md-10 a', function: 'text', trim: true },
+                        url: { selector: 'a[href*="/book/ting/"]', function: 'attr', param: 'href', absoluteUrl: true }
+                    }
+                },
+                search: {
+                    // Search returns books, not chapters. Open a result to pick
+                    // a chapter; only chapter ids resolve through content below.
+                    url: 'http://www.yuetingba.cn/Search?type=1&name={keyword}&pageIndex={page:1}',
+                    item: '.section-box-list-item',
+                    fields: {
+                        id: { selector: '.box-list-item-img a', function: 'attr', param: 'href', regex: '/book/detail/([0-9a-f-]+)/', replacement: '$1' },
+                        title: { selector: '.box-list-item-text-title a', function: 'text', trim: true },
+                        url: { selector: '.box-list-item-img a', function: 'attr', param: 'href', absoluteUrl: true },
+                        cover: { selector: 'img', function: 'attr', param: 'src', absoluteUrl: true }
+                    }
+                },
+                content: {
+                    // Plain-text audio URL. HTTP-only media is wrapped by the
+                    // music provider (custom proxy first, corsfix fallback) so
+                    // HTTPS pages do not get mixed-content blocked.
+                    url: 'http://www.yuetingba.cn/api/app/docs-listen/{cidCode}/audio-url',
+                    item: 'body',
+                    fields: {
+                        playableUrl: { selector: 'this', function: 'text', regex: '/(https?:\\/\\/[^\\s"<>]+)/', replacement: '$1' }
+                    }
+                }
+            },
+            categories: [
+                { id: 'latest', name: '最新', url: 'http://www.yuetingba.cn/top/latest/{page:1}' },
+                { id: 'recommend', name: '推荐', url: 'http://www.yuetingba.cn/top/recommend/{page:1}' },
+                { id: '1', name: '玄幻', url: 'http://www.yuetingba.cn/book/1/{page:1}' },
+                { id: '4', name: '都市', url: 'http://www.yuetingba.cn/book/4/{page:1}' },
+                { id: '2', name: '历史', url: 'http://www.yuetingba.cn/book/2/{page:1}' },
+                { id: '6', name: '名著', url: 'http://www.yuetingba.cn/book/6/{page:1}' },
+                { id: '7', name: '女频', url: 'http://www.yuetingba.cn/book/7/{page:1}' },
+                { id: '5', name: '科幻', url: 'http://www.yuetingba.cn/book/5/{page:1}' },
+                { id: '3', name: '武侠', url: 'http://www.yuetingba.cn/book/3/{page:1}' },
+                { id: 'a', name: '评书', url: 'http://www.yuetingba.cn/book/a/{page:1}' },
+                { id: '8', name: '社科', url: 'http://www.yuetingba.cn/book/8/{page:1}' }
+            ]
+        },
+        {
+            version: 1,
+            id: 'loyalbooks',
+            name: 'Loyal Books',
+            kind: 'music',
+            baseUrl: 'https://www.loyalbooks.com/',
+            adult: false,
+            enabled: false,
+            pages: {
+                list: {
+                    url: 'https://www.loyalbooks.com/Top_100?page={page:1}',
+                    item: 'td[width="25%"]',
+                    fields: {
+                        id: { selector: 'a[href^="/book/"]', function: 'attr', param: 'href', regex: '/^\\/book\\/([^"?]+)$/', replacement: '$1' },
+                        title: { selector: 'b', function: 'text', trim: true },
+                        url: { selector: 'a[href^="/book/"]', function: 'attr', param: 'href', absoluteUrl: true },
+                        cover: { selector: 'img', function: 'attr', param: 'src', absoluteUrl: true }
+                    }
+                },
+                detail: {
+                    // The full chapter playlist is a JavaScript object array in
+                    // the page; the playlist-js decoder splits it into tracks.
+                    url: 'https://www.loyalbooks.com/book/{idCode}',
+                    item: 'body',
+                    decode: 'playlist-js',
+                    fields: {
+                        id: { path: 'mp3' },
+                        title: { path: 'name', trim: true },
+                        artistName: { path: 'bookTitle', trim: true },
+                        cover: { path: 'bookCover', absoluteUrl: true },
+                        playableUrl: { path: 'mp3', regex: '/^http:\\/\\/(.+)$/', replacement: 'https://$1' }
+                    }
+                }
+            },
+            categories: [
+                { id: 'top', name: 'Top 100', url: 'https://www.loyalbooks.com/Top_100?page={page:1}' },
+                { id: 'adventure', name: 'Adventure', url: 'https://www.loyalbooks.com/genre/Adventure?page={page:1}' },
+                { id: 'children', name: 'Children', url: 'https://www.loyalbooks.com/genre/Children?page={page:1}' },
+                { id: 'comedy', name: 'Comedy', url: 'https://www.loyalbooks.com/genre/Comedy?page={page:1}' },
+                { id: 'fairy-tales', name: 'Fairy Tales', url: 'https://www.loyalbooks.com/genre/Fairy_tales?page={page:1}' },
+                { id: 'fantasy', name: 'Fantasy', url: 'https://www.loyalbooks.com/genre/Fantasy?page={page:1}' },
+                { id: 'fiction', name: 'Fiction', url: 'https://www.loyalbooks.com/genre/Fiction?page={page:1}' },
+                { id: 'historical-fiction', name: 'Historical Fiction', url: 'https://www.loyalbooks.com/genre/Historical_Fiction?page={page:1}' },
+                { id: 'history', name: 'History', url: 'https://www.loyalbooks.com/genre/History?page={page:1}' },
+                { id: 'humor', name: 'Humor', url: 'https://www.loyalbooks.com/genre/Humor?page={page:1}' },
+                { id: 'literature', name: 'Literature', url: 'https://www.loyalbooks.com/genre/Literature?page={page:1}' },
+                { id: 'mystery', name: 'Mystery', url: 'https://www.loyalbooks.com/genre/Mystery?page={page:1}' },
+                { id: 'non-fiction', name: 'Non-fiction', url: 'https://www.loyalbooks.com/genre/Non-fiction?page={page:1}' },
+                { id: 'philosophy', name: 'Philosophy', url: 'https://www.loyalbooks.com/genre/Philosophy?page={page:1}' },
+                { id: 'poetry', name: 'Poetry', url: 'https://www.loyalbooks.com/genre/Poetry?page={page:1}' },
+                { id: 'religion', name: 'Religion', url: 'https://www.loyalbooks.com/genre/Religion?page={page:1}' },
+                { id: 'romance', name: 'Romance', url: 'https://www.loyalbooks.com/genre/Romance?page={page:1}' },
+                { id: 'science-fiction', name: 'Science Fiction', url: 'https://www.loyalbooks.com/genre/Science_fiction?page={page:1}' },
+                { id: 'short-stories', name: 'Short Stories', url: 'https://www.loyalbooks.com/genre/Short_stories?page={page:1}' },
+                { id: 'teen', name: 'Teen / Young Adult', url: 'https://www.loyalbooks.com/genre/Teen_Young_adult?page={page:1}' },
+                { id: 'chinese', name: 'Chinese', url: 'https://www.loyalbooks.com/language/Chinese?page={page:1}' },
+                { id: 'french', name: 'French', url: 'https://www.loyalbooks.com/language/French?page={page:1}' },
+                { id: 'german', name: 'German', url: 'https://www.loyalbooks.com/language/German?page={page:1}' },
+                { id: 'italian', name: 'Italian', url: 'https://www.loyalbooks.com/language/Italian?page={page:1}' },
+                { id: 'japanese', name: 'Japanese', url: 'https://www.loyalbooks.com/language/Japanese?page={page:1}' },
+                { id: 'spanish', name: 'Spanish', url: 'https://www.loyalbooks.com/language/Spanish?page={page:1}' }
+            ]
+        },
+        {
+            version: 1,
+            id: 'audiobooksfree',
+            name: 'Audiobooks.free',
+            kind: 'music',
+            baseUrl: 'https://audiobooks.free/',
+            adult: false,
+            enabled: false,
+            pages: {
+                list: {
+                    url: 'https://audiobooks.free/library/?library_page={page:1}',
+                    item: 'article.ab-card',
+                    fields: {
+                        id: { selector: 'a.ab-cover', function: 'attr', param: 'href', regex: '/^https?:\\/\\/audiobooks\\.free\\/([^\\/?#]+)\\/?$/', replacement: '$1' },
+                        title: { selector: 'h3 a', function: 'text', trim: true },
+                        artistName: { selector: '.ab-author a', function: 'text', trim: true },
+                        cover: { selector: 'img', function: 'attr', param: 'src', absoluteUrl: true },
+                        url: { selector: 'a.ab-cover', function: 'attr', param: 'href', absoluteUrl: true }
+                    }
+                },
+                search: {
+                    url: 'https://audiobooks.free/library/?library_search={keyword}&library_page={page:1}',
+                    item: 'article.ab-card',
+                    fields: {
+                        id: { selector: 'a.ab-cover', function: 'attr', param: 'href', regex: '/^https?:\\/\\/audiobooks\\.free\\/([^\\/?#]+)\\/?$/', replacement: '$1' },
+                        title: { selector: 'h3 a', function: 'text', trim: true },
+                        artistName: { selector: '.ab-author a', function: 'text', trim: true },
+                        cover: { selector: 'img', function: 'attr', param: 'src', absoluteUrl: true },
+                        url: { selector: 'a.ab-cover', function: 'attr', param: 'href', absoluteUrl: true }
+                    }
+                },
+                detail: {
+                    // Each chapter is a static <li> with a direct HTTPS MP3 URL.
+                    url: 'https://audiobooks.free/{idCode}',
+                    item: 'li.sr-playlist-item',
+                    fields: {
+                        id: { selector: 'this', function: 'attr', param: 'data-audiopath' },
+                        title: { selector: 'this', function: 'attr', param: 'data-trackTitle', trim: true },
+                        artistName: { selector: 'this', function: 'attr', param: 'data-albumTitle', trim: true },
+                        cover: { selector: 'this', function: 'attr', param: 'data-albumArt', absoluteUrl: true },
+                        playableUrl: { selector: 'this', function: 'attr', param: 'data-audiopath' }
+                    }
+                }
+            },
+            categories: [
+                { id: 'all', name: 'All Audiobooks', url: 'https://audiobooks.free/library/?library_page={page:1}' },
+                { id: 'author-abbie-farwell-brown', name: 'Abbie Farwell Brown', url: 'https://audiobooks.free/library/?library_author=Abbie%20Farwell%20Brown&library_page={page:1}' },
+                { id: 'author-algernon-blackwood', name: 'Algernon Blackwood', url: 'https://audiobooks.free/library/?library_author=Algernon%20Blackwood&library_page={page:1}' },
+                { id: 'author-anthony-trollope', name: 'Anthony Trollope', url: 'https://audiobooks.free/library/?library_author=Anthony%20Trollope&library_page={page:1}' },
+                { id: 'author-arthur-conan-doyle', name: 'Arthur Conan Doyle', url: 'https://audiobooks.free/library/?library_author=Arthur%20Conan%20Doyle&library_page={page:1}' },
+                { id: 'author-arthur-machen', name: 'Arthur Machen', url: 'https://audiobooks.free/library/?library_author=Arthur%20Machen&library_page={page:1}' },
+                { id: 'author-bram-stoker', name: 'Bram Stoker', url: 'https://audiobooks.free/library/?library_author=Bram%20Stoker&library_page={page:1}' },
+                { id: 'author-charles-dickens', name: 'Charles Dickens', url: 'https://audiobooks.free/library/?library_author=Charles%20Dickens&library_page={page:1}' },
+                { id: 'author-d-h-lawrence', name: 'D. H. Lawrence', url: 'https://audiobooks.free/library/?library_author=D.%20H.%20Lawrence&library_page={page:1}' },
+                { id: 'author-edgar-wallace', name: 'Edgar Wallace', url: 'https://audiobooks.free/library/?library_author=Edgar%20Wallace&library_page={page:1}' },
+                { id: 'author-edith-wharton', name: 'Edith Wharton', url: 'https://audiobooks.free/library/?library_author=Edith%20Wharton&library_page={page:1}' },
+                { id: 'author-edwin-abbott-abbott', name: 'Edwin Abbott Abbott', url: 'https://audiobooks.free/library/?library_author=Edwin%20Abbott%20Abbott&library_page={page:1}' },
+                { id: 'author-elizabeth-gaskell', name: 'Elizabeth Gaskell', url: 'https://audiobooks.free/library/?library_author=Elizabeth%20Gaskell&library_page={page:1}' },
+                { id: 'author-f-scott-fitzgerald', name: 'F. Scott Fitzgerald', url: 'https://audiobooks.free/library/?library_author=F.%20Scott%20Fitzgerald&library_page={page:1}' },
+                { id: 'author-fitz-james-o-brien', name: 'Fitz-James O’Brien', url: 'https://audiobooks.free/library/?library_author=Fitz-James%20O%E2%80%99Brien&library_page={page:1}' },
+                { id: 'author-g-k-chesterton', name: 'G. K. Chesterton', url: 'https://audiobooks.free/library/?library_author=G.%20K.%20Chesterton&library_page={page:1}' },
+                { id: 'author-george-macdonald', name: 'George MacDonald', url: 'https://audiobooks.free/library/?library_author=George%20MacDonald&library_page={page:1}' },
+                { id: 'author-h-g-wells', name: 'H. G. Wells', url: 'https://audiobooks.free/library/?library_author=H.%20G.%20Wells&library_page={page:1}' },
+                { id: 'author-h-p-lovecraft', name: 'H. P. Lovecraft', url: 'https://audiobooks.free/library/?library_author=H.%20P.%20Lovecraft&library_page={page:1}' },
+                { id: 'author-henry-james', name: 'Henry James', url: 'https://audiobooks.free/library/?library_author=Henry%20James&library_page={page:1}' },
+                { id: 'author-hesba-stretton', name: 'Hesba Stretton', url: 'https://audiobooks.free/library/?library_author=Hesba%20Stretton&library_page={page:1}' },
+                { id: 'author-horace-walpole', name: 'Horace Walpole', url: 'https://audiobooks.free/library/?library_author=Horace%20Walpole&library_page={page:1}' },
+                { id: 'author-jack-london', name: 'Jack London', url: 'https://audiobooks.free/library/?library_author=Jack%20London&library_page={page:1}' },
+                { id: 'author-jane-austen', name: 'Jane Austen', url: 'https://audiobooks.free/library/?library_author=Jane%20Austen&library_page={page:1}' },
+                { id: 'author-john-buchan', name: 'John Buchan', url: 'https://audiobooks.free/library/?library_author=John%20Buchan&library_page={page:1}' },
+                { id: 'author-joseph-conrad', name: 'Joseph Conrad', url: 'https://audiobooks.free/library/?library_author=Joseph%20Conrad&library_page={page:1}' },
+                { id: 'author-joseph-sheridan-le-fanu', name: 'Joseph Sheridan Le Fanu', url: 'https://audiobooks.free/library/?library_author=Joseph%20Sheridan%20Le%20Fanu&library_page={page:1}' },
+                { id: 'author-katherine-mansfield', name: 'Katherine Mansfield', url: 'https://audiobooks.free/library/?library_author=Katherine%20Mansfield&library_page={page:1}' },
+                { id: 'author-l-frank-baum', name: 'L. Frank Baum', url: 'https://audiobooks.free/library/?library_author=L.%20Frank%20Baum&library_page={page:1}' },
+                { id: 'author-lewis-carroll', name: 'Lewis Carroll', url: 'https://audiobooks.free/library/?library_author=Lewis%20Carroll&library_page={page:1}' },
+                { id: 'author-m-e-braddon', name: 'M. E. Braddon', url: 'https://audiobooks.free/library/?library_author=M.%20E.%20Braddon&library_page={page:1}' },
+                { id: 'author-mark-twain', name: 'Mark Twain', url: 'https://audiobooks.free/library/?library_author=Mark%20Twain&library_page={page:1}' },
+                { id: 'author-oscar-wilde', name: 'Oscar Wilde', url: 'https://audiobooks.free/library/?library_author=Oscar%20Wilde&library_page={page:1}' },
+                { id: 'author-rafael-sabatini', name: 'Rafael Sabatini', url: 'https://audiobooks.free/library/?library_author=Rafael%20Sabatini&library_page={page:1}' },
+                { id: 'author-robert-e-howard', name: 'Robert E. Howard', url: 'https://audiobooks.free/library/?library_author=Robert%20E.%20Howard&library_page={page:1}' },
+                { id: 'author-robert-w-chambers', name: 'Robert W. Chambers', url: 'https://audiobooks.free/library/?library_author=Robert%20W.%20Chambers&library_page={page:1}' },
+                { id: 'author-virginia-woolf', name: 'Virginia Woolf', url: 'https://audiobooks.free/library/?library_author=Virginia%20Woolf&library_page={page:1}' },
+                { id: 'author-voltaire', name: 'Voltaire', url: 'https://audiobooks.free/library/?library_author=Voltaire&library_page={page:1}' },
+                { id: 'author-wilkie-collins', name: 'Wilkie Collins', url: 'https://audiobooks.free/library/?library_author=Wilkie%20Collins&library_page={page:1}' },
+                { id: 'author-willa-cather', name: 'Willa Cather', url: 'https://audiobooks.free/library/?library_author=Willa%20Cather&library_page={page:1}' },
+                { id: 'author-william-makepeace-thackeray', name: 'William Makepeace Thackeray', url: 'https://audiobooks.free/library/?library_author=William%20Makepeace%20Thackeray&library_page={page:1}' }
+            ]
         }
+
     ],
     BUILTIN_DELETED_KEY: 'ewtv-rule-builtin-deleted',
     BUILTIN_ENABLED_KEY: 'ewtv-rule-builtin-enabled',
@@ -334,7 +632,8 @@ const RuleSources = {
             return;
         }
         var path = String(field.path || '').trim();
-        if (!this.isValidSelector(field.selector) && !path) {
+        var template = String(field.template || '').trim();
+        if (!this.isValidSelector(field.selector) && !path && !template) {
             errors.push(label + ': selector or path is required');
         }
         var fn = field.function || 'text';
@@ -377,6 +676,44 @@ const RuleSources = {
             }
             this.validateExtractor(fields[key], 'pages.' + name + '.fields.' + key, errors);
         }, this);
+        if (page.jsonCheck !== undefined) {
+            if (!page.jsonCheck || typeof page.jsonCheck !== 'object' || Array.isArray(page.jsonCheck) ||
+                !this.isValidSelector(page.jsonCheck.path)) {
+                errors.push('pages.' + name + '.jsonCheck: object with a path is required');
+            }
+        }
+        if (page.request !== undefined) {
+            if (!page.request || typeof page.request !== 'object' || Array.isArray(page.request)) {
+                errors.push('pages.' + name + '.request: must be an object');
+            } else {
+                var method = String(page.request.method || 'GET').toUpperCase();
+                if (['GET', 'POST'].indexOf(method) === -1) {
+                    errors.push('pages.' + name + '.request.method must be GET or POST');
+                }
+                if (page.request.body !== undefined && typeof page.request.body !== 'string') {
+                    errors.push('pages.' + name + '.request.body must be a string');
+                }
+                if (page.request.contentType !== undefined && typeof page.request.contentType !== 'string') {
+                    errors.push('pages.' + name + '.request.contentType must be a string');
+                }
+                if (page.request.proxy !== undefined && typeof page.request.proxy !== 'string') {
+                    errors.push('pages.' + name + '.request.proxy must be a string');
+                }
+                if (page.request.headers !== undefined) {
+                    var headers = page.request.headers;
+                    if (!headers || typeof headers !== 'object' || Array.isArray(headers)) {
+                        errors.push('pages.' + name + '.request.headers must be an object');
+                    } else {
+                        Object.keys(headers).forEach(function(key) {
+                            if (!/^[A-Za-z0-9-]+$/.test(key) || typeof headers[key] !== 'string') {
+                                errors.push('pages.' + name + '.request.headers.' + key +
+                                    ': header names and string values are required');
+                            }
+                        });
+                    }
+                }
+            }
+        }
     },
 
     validate: function(input) {
@@ -431,8 +768,18 @@ const RuleSources = {
             if (!rule.request || typeof rule.request !== 'object' || Array.isArray(rule.request)) {
                 errors.push('request must be an object');
             } else {
-                if (rule.request.method && rule.request.method !== 'GET') {
-                    errors.push('request.method only supports GET');
+                var method = String(rule.request.method || 'GET').toUpperCase();
+                if (['GET', 'POST'].indexOf(method) === -1) {
+                    errors.push('request.method must be GET or POST');
+                }
+                if (rule.request.body !== undefined && typeof rule.request.body !== 'string') {
+                    errors.push('request.body must be a string');
+                }
+                if (rule.request.contentType !== undefined && typeof rule.request.contentType !== 'string') {
+                    errors.push('request.contentType must be a string');
+                }
+                if (rule.request.proxy !== undefined && typeof rule.request.proxy !== 'string') {
+                    errors.push('request.proxy must be a string');
                 }
                 if (rule.request.headers !== undefined) {
                     var headers = rule.request.headers;

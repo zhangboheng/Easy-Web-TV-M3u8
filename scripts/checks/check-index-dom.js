@@ -55,8 +55,8 @@ check(html.indexOf('js/media-history.js') < html.indexOf('js/media-history-ui.js
     'media-history core must load before its UI module');
 
 // Rule sources: core/engine load before index.js; renderer loads after it.
-check(/<script src="js\/rule-sources\.js"><\/script>/.test(html) &&
-      /<script src="js\/rule-engine\.js"><\/script>/.test(html),
+check(/<script src="js\/rule-sources\.js(?:\?[^"]*)?"><\/script>/.test(html) &&
+      /<script src="js\/rule-engine\.js(?:\?[^"]*)?"><\/script>/.test(html),
     'index.html must load the rule source core and engine');
 check(/<script src="js\/rule-settings-ui\.js"><\/script>/.test(html),
     'index.html must load the rule source settings UI');
@@ -75,8 +75,8 @@ check(!/id="selectform"/.test(html), 'index.html still uses id="selectform"');
 check(!/id="selectform"/.test(js), 'js/index.js still emits id="selectform" in a template');
 check(!/class="[^"]*\bselectform\b/.test(html), 'index.html still uses the removed class="selectform"');
 check(!/\.selectform\s*\{/m.test(css), 'css/style.css still carries the orphaned .selectform rule');
-check((html.match(/<div class="source-options" data-source-type="movie">/g) || []).length === 1,
-    'index.html must declare exactly one movie source-options container');
+check((html.match(/<div class="source-options" data-source-type="tv">/g) || []).length === 1,
+    'index.html must declare exactly one active TV source-options container');
 
 // 4) label[for] must resolve, otherwise clicking the text does nothing.
 const forTargets = [];
@@ -182,6 +182,15 @@ check(/getMusicApiBase/.test(apiproxySrc) && /builtins\[i\]\.id === 'netease'/.t
     'js/apiproxy.js must resolve the NetEase API base even after provider reordering');
 check(/SourceSettings\.render\(\)/.test(js) && /SourceSettings\.bindEvents\(\)/.test(js),
     'js/index.js must render and bind SourceSettings in initSourceControl');
+// Source rows expose the same compact actions everywhere: built-ins get test
+// + enable/pause, custom sources get test + enable/pause + edit + delete.
+check(/data-act="builtin-test"/.test(js) && /data-act="builtin-toggle"/.test(js) &&
+      /testSource\(type, builtin\.url, 'generic'\)/.test(js) &&
+      /testSource\(type, builtin\.url, 'generic'\)[\s\S]{0,500}SettingsModal\.loadSavedSources\(\)/.test(js),
+    'built-in source rows must offer reachability test and enable/pause without losing saved state');
+check(/data-act="edit"/.test(js) && /data-mode/.test(js) &&
+      /SourceConfig\.update\(type, editId/.test(js),
+    'custom source rows must offer edit via the shared add/save form');
 
 // YouTube Source Control tab: custom channel RSS feeds power Theater's
 // unified "YouTube" source, whose channels appear as sidebar categories.
@@ -216,6 +225,35 @@ check(/podcast: \[/.test(srcConf) && /id: 'apple'/.test(srcConf),
 check((allTranslations.match(/source_type_podcast/g) || []).length >= 90,
     'source_type_podcast is missing from the translated languages');
 
+// TV Source Control tab: built-in IPTV-org plus user-added M3U/M3U8 playlists.
+check((html.match(/<button class="source-type-btn[^"]*" data-source-type="tv"/g) || []).length === 1,
+    'Source Control must have exactly one TV tab button');
+check((html.match(/<div class="source-options" data-source-type="tv"><\/div>/g) || []).length === 1,
+    'index.html must declare exactly one TV source-options container');
+check(/tv: \[/.test(srcConf) && /id: 'iptv_org'/.test(srcConf),
+    'source-config.js must declare the built-in IPTV-org TV source');
+check(/getActiveTvSources/.test(srcConf) && /TYPES: \[[^\]]*'tv'/.test(srcConf),
+    'source-config.js must expose TV sources as a configurable source type');
+check((allTranslations.match(/source_type_tv/g) || []).length >= 90,
+    'source_type_tv is missing from the translated languages');
+
+// Source Control tabs follow the homepage module order for the modules that
+// have a source tab (TV, Movies, Novels, Manga, Music); non-homepage tabs keep
+// their existing relative order afterwards.
+const sourceTabOrder = ['tv', 'movie', 'novel', 'manga', 'music', 'podcast', 'youtube', 'porn'];
+function sourceTypesFrom(pattern) {
+    const out = [];
+    let match;
+    while ((match = pattern.exec(html)) !== null) out.push(match[1]);
+    return out;
+}
+check(JSON.stringify(sourceTypesFrom(/<button class="source-type-btn[^"]*" data-source-type="([^"]+)"/g)) ===
+      JSON.stringify(sourceTabOrder),
+    'Source Control tab buttons must follow the homepage module order');
+check(JSON.stringify(sourceTypesFrom(/<div class="source-options(?: hidden)?" data-source-type="([^"]+)"><\/div>/g)) ===
+      JSON.stringify(sourceTabOrder),
+    'Source Control source-options containers must follow the tab order');
+
 // The documented M shortcut must open the real menu (Settings); it used to
 // toggle the removed #mySidenav element and did nothing on the home page.
 check(!/id=\"mySidenav\"/.test(html), 'index.html reintroduced the removed #mySidenav');
@@ -229,7 +267,7 @@ check(/e\.key === 'm' \|\| e\.key === 'M'/.test(js),
 // Online music providers must be loaded on the Music page and consumed through
 // the normalized adapter instead of NetEase response shapes.
 const musicPage = fs.readFileSync(path.join(root, 'routes', 'music.html'), 'utf8');
-check(/<script src="\.\.\/js\/music-providers\.js\?music-fix=3"><\/script>/.test(musicPage),
+check(/<script src="\.\.\/js\/music-providers\.js\?music-fix=5"><\/script>/.test(musicPage),
     'routes/music.html must load js/music-providers.js');
 const toMusicSrc = fs.readFileSync(path.join(root, 'js', 'tomusic.js'), 'utf8');
 check(/MusicProviders\.listArtists/.test(toMusicSrc) && /MusicProviders\.searchTracks/.test(toMusicSrc) &&
@@ -258,8 +296,8 @@ check(/js\/apiproxy\.js\?music-promise=1/.test(musicPage) &&
       /js\/apiproxy\.js\?music-promise=1/.test(musicplayHtml),
     'music pages must cache-bust apiproxy.js after the fetchMusicJSON promise fix');
 check(/<script src="\.\.\/js\/source-config\.js"><\/script>/.test(musicplayHtml) &&
-      /<script src="\.\.\/js\/music-providers\.js\?music-fix=3"><\/script>/.test(musicplayHtml) &&
-      /<script src="\.\.\/js\/music\.js\?music-fix=3"><\/script>/.test(musicplayHtml),
+      /<script src="\.\.\/js\/music-providers\.js\?music-fix=5"><\/script>/.test(musicplayHtml) &&
+      /<script src="\.\.\/js\/music\.js\?music-fix=4"><\/script>/.test(musicplayHtml),
     'musicplay.html must load source-config.js and cache-busted music scripts');
 const musicSrc = fs.readFileSync(path.join(root, 'js', 'music.js'), 'utf8');
 check(/MusicProviders\.listTracks/.test(musicSrc) && /MusicProviders\.resolvePlayableUrl/.test(musicSrc),

@@ -3,6 +3,7 @@
 var channels = [];
 var player;
 var currentChannelIndex = -1;  // Track current playing channel index
+var currentTvFilter = {};      // Optional group/channel filter for configured M3U sources
 
 // Favorite prefix for localStorage - ensures only this app's favorites are shown
 var FAV_PREFIX = 'fav_tvplay_';
@@ -10,6 +11,15 @@ var FAV_PREFIX = 'fav_tvplay_';
 // Cache TTL for parsed playlists and the currently loaded playlist URL.
 var TV_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24h
 var currentApiUrl = '';
+
+function configuredTvSourceUrl(id) {
+    if (!id || typeof SourceConfig === 'undefined') return '';
+    var custom = (typeof SourceConfig.get === 'function' ? SourceConfig.get('tv') : []).filter(function(src) {
+        return src && src.enabled && src.url && String(src.id) === String(id);
+    })[0];
+    if (custom) return String(custom.url);
+    return '';
+}
 
 function tvCacheGet(key) {
     try {
@@ -25,68 +35,12 @@ function tvCacheSet(key, data) {
     catch (e) { /* storage full - caching is best-effort */ }
 }
 
-// Standard M3U8 playlist parser. Line-based: EXTINF carries the channel
-// metadata (tvg-id / tvg-logo / group-title) after the comma; URL lines follow.
-// Handles #EXTVLCOPT, de-duplicates (tvg-id + url), and drops non-http URLs
-// so the sidebar and failover only see playable entries.
+// M3U parsing lives in the shared tv-playlist.js module so the TV catalogue
+// and the TV player see identical channel names, groups and URLs.
 function parseM3U(text) {
-    var out = [];
-    var seen = {};
-    var lines = String(text || '').split(/\r?\n/);
-    var cur = null;
-    for (var i = 0; i < lines.length; i++) {
-        var line = lines[i].trim();
-        if (!line) continue;
-        if (line.indexOf('#EXTM3U') === 0) continue;
-        if (line.indexOf('#EXTINF:') === 0) {
-            var attrText = line.substring(line.indexOf(':') + 1);
-            var comma = attrText.indexOf(',');
-            var attrPart = comma === -1 ? '' : attrText.substring(0, comma);
-            var name = comma === -1 ? '' : attrText.substring(comma + 1).trim();
-            var attrs = {};
-            var re = /([a-zA-Z0-9_-]+)="([^"]*)"/g;
-            var m;
-            while ((m = re.exec(attrPart)) !== null) {
-                // Convert hyphenated keys (tvg-id) to camelCase (tvgId) so
-                // lookups below can use dot notation.
-                var key = m[1].toLowerCase().replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); });
-                attrs[key] = m[2];
-            }
-            cur = {
-                name: name || attrs.tvgName || attrs.tvgId || pt('play_unknown_channel'),
-                tvgId: attrs.tvgId || '',
-                logo: attrs.tvgLogo || '',
-                group: attrs.groupTitle || '',
-                opts: []
-            };
-            continue;
-        }
-        if (line.indexOf('#EXTVLCOPT') === 0) {
-            if (cur) cur.opts.push(line.substring(line.indexOf(':') + 1).trim());
-            continue;
-        }
-        if (line.charAt(0) === '#') continue; // other directives (#KODIPROP, ...)
-        var url = line;
-        // Skip non-playable schemes (rtmp/rtsp/udp/mms appear in some iptv-org
-        // lists) but KEEP cur alive so a following http(s) URL under the same
-        // EXTINF still carries the channel's name / tvg-id / group.
-        if (!/^https?:\/\//i.test(url)) { continue; }
-        var key = (cur ? cur.tvgId : '') + '|' + url;
-        if (seen[key]) { continue; }
-        seen[key] = true;
-        out.push({
-            name: cur ? cur.name : pt('play_unknown_channel'),
-            tvgId: cur ? cur.tvgId : '',
-            logo: cur ? cur.logo : '',
-            group: cur ? cur.group : '',
-            opts: cur ? cur.opts : [],
-            url: url
-        });
-        // Keep cur alive (do NOT null it): a #EXTVLCOPT may follow the URL and
-        // accumulate into cur.opts, which is shared by reference with every
-        // channel pushed from this EXTINF. The next EXTINF reassigns cur.
-    }
-    return out;
+    return (typeof TvPlaylist !== 'undefined' && TvPlaylist.parseM3U)
+        ? TvPlaylist.parseM3U(text)
+        : [];
 }
 
 // ============================== Stream diagnostics ==============================
@@ -197,11 +151,26 @@ document.addEventListener('DOMContentLoaded', function() {
     document.title = decodeURIComponent(title) + ' - TV Player';
     $('#categoryTitle').textContent = decodeURIComponent(title);
 
-    // Build API URL based on type
-    var apiUrl = 'https://iptv-org.github.io/iptv/' + type + '/' + key + ".m3u";
+    // Build API URL based on type. `source` means a configured M3U source;
+    // the original iptv-org type/key paths stay unchanged.
+    var sourceId = urlParams.get('key') || '';
+    var tvFilter = {
+        group: urlParams.get('group') || '',
+        channel: urlParams.get('channel') || ''
+    };
+    var apiUrl = '';
+    if (type === 'source') {
+        apiUrl = configuredTvSourceUrl(sourceId);
+        if (!apiUrl) {
+            $('#channelList').innerHTML = '<div class="no-channels"><i class="fas fa-exclamation-triangle"></i>' +
+                '<p>Unknown or disabled TV source</p></div>';
+        }
+    } else {
+        apiUrl = 'https://iptv-org.github.io/iptv/' + type + '/' + key + '.m3u';
+    }
 
-    // Get iptv-org m3u list and show contents
-    loadChannels(apiUrl);
+    // Get the M3U playlist and show contents
+    if (apiUrl) loadChannels(apiUrl, tvFilter);
     
     // Load favorites
     loadFavorites();
@@ -384,8 +353,9 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Load channels from API
-function loadChannels(apiUrl) {
+function loadChannels(apiUrl, filter) {
     currentApiUrl = apiUrl;
+    currentTvFilter = filter || {};
     var cacheKey = 'tvplay_cache_' + apiUrl;
     // fetchWithProxy (from apiproxy.js) routes through the unified proxy pool
     // with its health cache + per-attempt timeout; fall back to raw fetch.
@@ -393,21 +363,31 @@ function loadChannels(apiUrl) {
         ? function (u) { return fetchWithProxy(u); }
         : function (u) { return fetch(u).then(function (r) { return r.text(); }); };
 
+    function visible(parsed) {
+        var group = String(currentTvFilter.group || '');
+        var channelUrl = String(currentTvFilter.channel || '');
+        if (group) parsed = parsed.filter(function(c) { return String(c.group || '') === group; });
+        if (channelUrl) parsed = parsed.filter(function(c) { return String(c.url || '') === channelUrl; });
+        return parsed;
+    }
+    function render(parsed) {
+        var list = visible(parsed);
+        channels = list;
+        renderChannelList(list);
+    }
     function renderAndCache(parsed) {
         tvCacheSet(cacheKey, parsed);
-        channels = parsed;
-        renderChannelList(parsed);
+        render(parsed);
     }
     function onError() {
         var cached = tvCacheGet(cacheKey);
-        if (cached) { channels = cached.data; renderChannelList(cached.data); }
-        else { renderLoadError(); }
+        if (cached) render(cached.data);
+        else renderLoadError();
     }
 
     var cached = tvCacheGet(cacheKey);
     if (cached && (Date.now() - cached.at) < TV_CACHE_TTL_MS) {
-        channels = cached.data;
-        renderChannelList(cached.data);
+        render(cached.data);
         // refresh in the background; only update the cache so the user's
         // current channel isn't interrupted by a re-render + auto-play.
         fetchText(apiUrl).then(function (message) {
@@ -426,7 +406,7 @@ function renderLoadError() {
         '<p style="font-size:12px;margin-top:10px;" data-pt="play_check_connection">Please check your internet connection</p>' +
         '<button type="button" id="tvRetryBtn" class="play-link-btn" data-pt="play_retry">Retry</button></div>';
     var btn = document.getElementById('tvRetryBtn');
-    if (btn) btn.addEventListener('click', function () { loadChannels(currentApiUrl); });
+    if (btn) btn.addEventListener('click', function () { loadChannels(currentApiUrl, currentTvFilter); });
 }
 
 // Render channel list

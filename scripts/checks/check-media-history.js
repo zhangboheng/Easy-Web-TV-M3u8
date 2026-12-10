@@ -6,6 +6,7 @@
 // contracts visible without needing a browser.
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
 
 const root = path.resolve(__dirname, '..', '..');
 const failures = [];
@@ -40,6 +41,65 @@ check(/function recordFromHref/.test(core) && /bindDelegatedRecorder/.test(core)
     'history core must provide both explicit and delegated recording');
 check(/case 'manga':[\s\S]{0,400}p\.get\('mangaId'\) \|\| tab/.test(core),
     'rule-source manga history must key on mangaId, not the rule id');
+
+// A relative catalogue href recorded on a list page must not be stored as-is:
+// Open is clicked from index.html, where ../catalogues would resolve outside
+// the app's subpath. Exercise the real module with a tiny DOM anchor shim.
+function makeHistoryWindow(base) {
+    const store = {};
+    const win = {
+        location: { href: base, pathname: new URL(base).pathname },
+        document: {
+            addEventListener: function () {},
+            createElement: function () {
+                let parsed = null;
+                return {
+                    set href(value) {
+                        try { parsed = new URL(String(value), base); } catch (e) { parsed = null; }
+                    },
+                    get href() { return parsed ? parsed.href : ''; },
+                    get pathname() { return parsed ? parsed.pathname : ''; },
+                    get search() { return parsed ? parsed.search : ''; }
+                };
+            }
+        },
+        localStorage: {
+            getItem: function (key) { return Object.prototype.hasOwnProperty.call(store, key) ? store[key] : null; },
+            setItem: function (key, value) { store[key] = String(value); },
+            removeItem: function (key) { delete store[key]; }
+        },
+        URL: URL,
+        URLSearchParams: URLSearchParams
+    };
+    win.window = win;
+    vm.runInNewContext(core, win);
+    return { win: win, store: store };
+}
+
+const historyBase = 'https://example.github.io/App/';
+const mangaHref = '../catalogues/mangaplay.html?src=rule&id=baozimh&mangaId=abc&title=Test';
+const mangaAbsolute = new URL(mangaHref, new URL('catalogues/', historyBase).href).href;
+const historyHarness = makeHistoryWindow(historyBase);
+const history = historyHarness.win.MediaHistory;
+history.recordFromHref(mangaHref, 'Test');
+const recorded = JSON.parse(historyHarness.store[history.KEY]);
+check(recorded.length === 1 && recorded[0].href === mangaAbsolute,
+    'history must store catalogue hrefs resolved to absolute app URLs');
+
+historyHarness.store[history.KEY] = JSON.stringify([{
+    module: 'manga', id: 'manga:src:legacy', title: 'Legacy',
+    href: mangaHref, ts: 1
+}]);
+const legacyList = history.list();
+check(legacyList.length === 1 && legacyList[0].href === mangaAbsolute,
+    'reading legacy history must normalise relative hrefs without clearing them');
+check(/MediaHistory\.absoluteHref/.test(ui) && /global\.location\.href = href/.test(ui),
+    'history Open must resolve hrefs again as a fallback for old entries');
+check(history.absoluteHref('complay.html?web=x') === new URL('catalogues/complay.html?web=x', historyBase).href,
+    'bare player hrefs must also resolve under the app catalogue directory');
+const listHarness = makeHistoryWindow('https://example.github.io/App/catalogues/tomanga.html');
+check(listHarness.win.MediaHistory.absoluteHref(mangaHref) === mangaAbsolute,
+    'recording from a catalogue page must resolve to the same app URL as from home');
 
 // Every page that records or displays history must load the core.
 const pages = [

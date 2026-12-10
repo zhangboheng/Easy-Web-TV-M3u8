@@ -1,8 +1,10 @@
-// Version history for the About dialog and the version-history modal (v8.6.9).
+// Version history for the About dialog and the version-history modal (v8.7.0).
 // One "[YYYY-MM-DD] <text>" string per release, newest first. Rendered by
 // js/index.js and validated by scripts/checks/check-settings-p2.js, so the list
 // cannot drift from js/version.js or grow duplicate releases.
 window.EWTV_CHANGELOG = [
+    "[2026-12-10] V8.7.0 Add rule-driven music and audiobooks, TV Source Control with custom M3U playlists, single-line custom-source group navigation, and harden rule, search and TV settings state fixes",
+
     "[2026-12-09] V8.6.9 Harden AI rule generation, add a localized generation log, complete rule-source translations and finish Traditional Chinese copy",
 
     "[2026-12-08] V8.6.8 Add a MangaTown rule source and paginated manga/novel reading, improve AI rules and the JSON editor guide, remove Jikan and duplicate gallery rules",

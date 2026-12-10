@@ -7,6 +7,7 @@ const vm = require('vm');
 
 const root = path.resolve(__dirname, '..', '..');
 const src = fs.readFileSync(path.join(root, 'js', 'tvplay.js'), 'utf8');
+const playlistSrc = fs.readFileSync(path.join(root, 'js', 'tv-playlist.js'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'catalogues', 'tvplay.html'), 'utf8');
 let ok = true;
 function check(cond, msg) { if (!cond) { console.log('FAIL: ' + msg); ok = false; } }
@@ -18,6 +19,11 @@ check(/tryNextChannel/.test(src), 'tvplay.js must expose tryNextChannel() failov
 check(/markChannelFailed/.test(src), 'tvplay.js must expose markChannelFailed()');
 check(/proxy-config\.js/.test(html) && /apiproxy\.js/.test(html),
       'tvplay.html must load proxy-config.js and apiproxy.js before tvplay.js');
+check(/source-config\.js/.test(html) && /tv-playlist\.js/.test(html),
+      'tvplay.html must load source-config.js and tv-playlist.js before tvplay.js');
+check(/type === 'source'/.test(src) && /configuredTvSourceUrl\(/.test(src) &&
+      /currentTvFilter\.group/.test(src) && /currentTvFilter\.channel/.test(src),
+      'tvplay.js must resolve configured TV sources and apply group/channel filters');
 
 // --- Sandbox: minimal document / videojs / localStorage stubs --------------
 const store = {};
@@ -66,10 +72,12 @@ const sandbox = {
 };
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
+vm.runInContext(playlistSrc, sandbox);
 vm.runInContext(src + '\n;globalThis.__parse=parseM3U; globalThis.__load=loadChannels;' +
                 ' globalThis.__cacheGet=tvCacheGet; globalThis.__cacheSet=tvCacheSet;' +
                 ' globalThis.__tryNext=tryNextChannel; globalThis.__markFailed=markChannelFailed;' +
                 ' globalThis.__setChannels=function(a){ channels = a; };' +
+                ' globalThis.__getChannels=function(){ return channels; };' +
                 ' globalThis.__setIndex=function(i){ currentChannelIndex = i; };' +
                 ' globalThis.__getIndex=function(){ return currentChannelIndex; };', sandbox);
 const parseM3U = sandbox.__parse;
@@ -128,6 +136,14 @@ sandbox.__load(apiUrl)
         check(calls[0] === apiUrl, 'loadChannels calls fetchWithProxy with the api url');
         check(store['tvplay_cache_' + apiUrl] !== undefined, 'parsed channels cached in localStorage');
 
+        const filteredUrl = 'https://example.com/custom.m3u8';
+        return sandbox.__load(filteredUrl, { group: 'News' }).then(function () {
+            const filtered = sandbox.__getChannels();
+            check(filtered.length === 1 && filtered[0].group === 'News',
+                  'configured source group filter must keep only matching channels');
+        });
+    })
+    .then(function () {
         // --- 4. failover: advances past failed, skips mixed-content ---------
         sandbox.__setChannels([
             { url: 'https://a/x.m3u8', name: 'A', failed: false },

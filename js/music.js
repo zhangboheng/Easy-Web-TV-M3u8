@@ -49,7 +49,10 @@ function favoriteFromKey(key) {
     var raw = String(key).replace(FAV_PREFIX, '');
     var parts = raw.split('_');
     var known = (window.MusicProviders && MusicProviders.IDS) || ['netease', 'jamendo', 'audius'];
-    var provider = known.indexOf(parts[0]) !== -1 ? parts.shift() : 'netease';
+    var isKnown = typeof MusicProviders !== 'undefined' && MusicProviders.isKnownProvider
+        ? MusicProviders.isKnownProvider
+        : function (id) { return known.indexOf(id) !== -1; };
+    var provider = isKnown(parts[0]) ? parts.shift() : 'netease';
     var stored = localStorage.getItem(key) || '';
     var meta = { name: stored };
     try {
@@ -381,6 +384,18 @@ function playSong(songId, songName, songProvider, fallback) {
         songList.scrollTo({ top: scrollPosition, behavior: 'smooth' });
     }
     
+    function isMusicProxyUrl(url) {
+        if (/^https?:\/\/proxy\.corsfix\.com\//i.test(url)) return true;
+        if (typeof ProxyConfig !== 'undefined' && typeof ProxyConfig.getCustom === 'function') {
+            var custom = ProxyConfig.getCustom() || [];
+            for (var i = 0; i < custom.length; i++) {
+                var prefix = String((custom[i] && custom[i].enabled ? custom[i].url : '') || '');
+                if (prefix && String(url).indexOf(prefix) === 0) return true;
+            }
+        }
+        return false;
+    }
+
     // Get playable URL and play (removed redundant /check/music pre-flight)
     MusicProviders.resolvePlayableUrl(track).then(function (url) {
         if (!url) {
@@ -388,6 +403,17 @@ function playSong(songId, songName, songProvider, fallback) {
             return;
         }
         var player = videojs(document.querySelector('#video1'));
+        // Proxies such as corsfix refuse requests without a browser Origin
+        // header. Enable CORS media fetch only for proxy URLs; direct streams
+        // keep the original no-cors behavior so existing providers still work.
+        var videoEl = document.querySelector('#video1');
+        if (videoEl) {
+            if (isMusicProxyUrl(url)) {
+                videoEl.setAttribute('crossorigin', 'anonymous');
+            } else {
+                videoEl.removeAttribute('crossorigin');
+            }
+        }
         player.src({
             src: url,
             type: "audio/mp3"

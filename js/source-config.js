@@ -57,13 +57,16 @@ const BUILTIN_SOURCES = {
     youtube: [
         { id: 'blender', name: 'Blender', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCSMOQeBJ2RAnuFungnQOxLg' },
         { id: 'blender_studio', name: 'Blender Studio', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCz75RVbH8q2jdBJ4SnwuZZQ' }
+    ],
+    tv: [
+        { id: 'iptv_org', name: 'IPTV-org', url: 'https://iptv-org.github.io/iptv/' }
     ]
 };
 
 const SourceConfig = {
     KEY: 'ewtv-custom-sources',
     BUILTIN_ORDER_KEY: 'ewtv-builtin-source-order',
-    TYPES: ['movie', 'porn', 'youtube'],
+    TYPES: ['movie', 'porn', 'youtube', 'tv'],
 
     // Built-in sources keep their ids but their order follows the user's
     // saved preference, so a Settings drag changes the source dropdown order
@@ -81,6 +84,21 @@ const SourceConfig = {
             if (ordered.indexOf(src) === -1) ordered.push(src);
         });
         return ordered;
+    },
+
+    // TV sources shown in the TV page dropdown: enabled built-ins first in
+    // their saved order, then enabled custom M3U playlists.
+    getActiveTvSources: function() {
+        var saved = null;
+        try { saved = window.localStorage.getItem('tv'); } catch (e) { /* default below */ }
+        var enabled = saved === null ? ['iptv_org'] : String(saved).split(',').filter(Boolean);
+        var builtins = this.getBuiltins('tv').filter(function(src) {
+            return enabled.indexOf(src.id) !== -1;
+        });
+        var custom = this.getEnabled('tv').map(function(src) {
+            return { id: src.id, name: src.name, url: src.url, custom: true };
+        });
+        return builtins.concat(custom);
     },
 
     _readBuiltinOrder: function(type) {
@@ -217,3 +235,5 @@ const SourceConfig = {
         }
     }
 };
+
+if (typeof module !== 'undefined' && module.exports) module.exports = SourceConfig;

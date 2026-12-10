@@ -3126,6 +3126,9 @@ button.stylebtn:active {
     text-align: center;
 }
 
+.rule-kind-selector { margin: 0 0 14px; }
+.rule-kind-selector .source-type-btn { padding: 6px 12px; font-size: 12px; }
+
 .rule-ai-row {
     display: flex;
     align-items: flex-end;

@@ -7,6 +7,7 @@ const vm = require('vm');
 const root = path.resolve(__dirname, '..', '..');
 const src = fs.readFileSync(path.join(root, 'js', 'music-providers.js'), 'utf8');
 const apiProxySrc = fs.readFileSync(path.join(root, 'js', 'apiproxy.js'), 'utf8');
+const toMusicSrc = fs.readFileSync(path.join(root, 'js', 'tomusic.js'), 'utf8');
 const failures = [];
 const check = (ok, msg) => { if (!ok) failures.push(msg); };
 
@@ -15,6 +16,8 @@ const check = (ok, msg) => { if (!ok) failures.push(msg); };
 // Tolerate CRLF checkouts: on Windows the closing brace follows `return promise;` via \r\n.
 check(/function fetchMusicJSON[\s\S]*?\n\s*return promise;\s*\}/.test(apiProxySrc),
     'fetchMusicJSON must return its promise for MusicProviders');
+check(/if \(!query\) \{[\s\S]{0,300}isLoading = false;[\s\S]{0,200}artistRequestSeq\+\+;[\s\S]{0,200}loadArtists\(\);/.test(toMusicSrc),
+    'clearing a search while a request is in flight must reset isLoading before reloading artists');
 check(/typeof onDone === 'function'/.test(apiProxySrc) &&
       /onDone\(data\)/.test(apiProxySrc) && /onFail\(err\)/.test(apiProxySrc),
     'fetchMusicJSON must keep its legacy callback contract');

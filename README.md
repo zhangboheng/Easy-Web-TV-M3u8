@@ -6,7 +6,7 @@
 [![Forks](https://img.shields.io/github/forks/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/network/members)
 [![Stars](https://img.shields.io/github/stars/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/stargazers)
 [![License](https://img.shields.io/github/license/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-8.6.9-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
+[![Version](https://img.shields.io/badge/version-8.7.0-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
 
 An all-in-one web entertainment platform to watch TV, movies, series, anime, shows, listen to music and radio, read novels and manga, and play games - all in one place.
 
@@ -33,6 +33,9 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - Watch 6000+ TV channels from around the world
 - Filter by country, language, and category
 - Support for M3U8 video links
+- **Source Control → 📡 TV** lists the built-in IPTV-org playlist (enabled by default) plus any M3U/M3U8 URL you add; sources can be tested, enabled/disabled and reordered in Settings
+- The TV page has a source dropdown beside search: IPTV-org keeps Countries / Languages / Category tabs, while custom playlists show tabs from their `group-title` attributes and open channels in the TV player
+- Custom sources must return an `#EXTM3U` playlist with `#EXTINF` rows and HTTP(S) stream URLs. HTTP streams inside an M3U may be blocked by browser mixed-content rules when this app is served over HTTPS; prefer HTTPS streams or a same-origin proxy
 - Favorite channels for quick access
 
 ### 🎬 Movies & Series
@@ -273,24 +276,29 @@ All 43 EmulatorJS-based emulators + 10 standalone/hot-linked engines and their c
 
 ### Rule Sources (user configuration)
 
-Settings → **Rule Sources** lets you add JSON configurations that describe how to browse a website: page URL templates, an item selector, and a small set of extractors (`text`, `html`, `attr`, optional `regex`/`replacement`, `trim`, `absoluteUrl`). Supported placeholders are `{page:1}`, `{idCode}`/`{idCode:}`, `{cidCode}`/`{cidCode:}` and `{keyword}`/`{keyword:}`. Each rule has a `kind` (`comic`, `novel`, `video`), an enabled flag and an adult flag. Adult rules stay hidden unless Sensitive Content is open and the country is not banned. `request.headers` (e.g. `Referer`, `User-Agent`, `Cookie`) can be supplied for sites that check request headers.
+Settings → **Rule Sources** lets you add JSON configurations that describe how to browse a website: page URL templates, an item selector, and a small set of extractors (`text`, `html`, `attr`, optional `regex`/`replacement`, `trim`, `absoluteUrl`). Supported placeholders are `{page:1}`, `{idCode}`/`{idCode:}`, `{cidCode}`/`{cidCode:}` and `{keyword}`/`{keyword:}`. Each rule has a `kind` (`comic`, `novel`, `video`, `music`), an enabled flag and an adult flag. Adult rules stay hidden unless Sensitive Content is open and the country is not banned. `request.headers` (e.g. `Referer`, `User-Agent`, `Cookie`) can be supplied for sites that check request headers.
 
 For JSON APIs that do not follow Apple CMS field names, a page can set `decode: 'json'`: `item` is a dot path to the array (e.g. `data.results`) and each field is either a dot path string or an object with `path`, `regex`, `replacement`, `trim` and `absoluteUrl`. `decode: 'applecms-vod'` remains available for Apple CMS `list` endpoints (`vod_id`/`vod_name`/`vod_pic`). Both decoders share one registry in the engine.
 
 The ⚡ test button now reports each configured step (list, search, category, detail, content) instead of only the first list page, so a broken detail/content rule is visible before you open a player.
 
-Enabled `comic` rules appear in the Manga page source dropdown, and `novel` rules appear in the Novel page dropdown. A rule can define `list`, `detail` and `content` pages: the list page renders the browse grid, `detail` supplies chapters and `content` supplies page images, so configured sites can be read inside the app's manga reader. Novel rules can use `content` to read full text in the novel reader. Rule sources are stored under `ewtv-rule-sources`, survive “Clear History & Favorites”, are included in backup export, and are removed by “Reset Everything”. The app does not bundle third-party site rules.
+Enabled `comic` rules appear in the Manga page source dropdown, `novel` rules appear in the Novel page dropdown, and `music` rules appear in the Music page source dropdown (shown as `<rule name> (Rule)`). A rule can define `list`, `detail` and `content` pages: the list page renders the browse grid, `detail` supplies chapters and `content` supplies page images, so configured sites can be read inside the app's manga reader. Novel rules can use `content` to read full text in the novel reader. Rule sources are stored under `ewtv-rule-sources`, survive “Clear History & Favorites”, are included in backup export, and are removed by “Reset Everything”. No third-party site rule is enabled by default.
 
 ### Built-in rule sources (shipped, disabled by default)
 
-Four rules ship inside the app and show up in Settings → Rule Sources, but stay **disabled** until you enable them, so nothing is fetched or scraped by default:
+Eight rules ship inside the app and show up in Settings → Rule Sources, but stay **disabled** until you enable them, so nothing is fetched or scraped by default:
 
 - **ikun资源站** (`ikunzy`, kind `video`) - video episodes playable in the Theater player, with sidebar categories (剧情片/国产剧/欧美剧/日本剧/泰国剧/大陆综艺/日韩综艺/国产动漫/日本动漫) and keyword search. Its list/category/search pages use the site's Apple CMS JSON API (`decode: 'applecms-vod'`), so every card carries a real cover image; detail/episode pages are still scraped from the site's HTML.
 - **包子漫画** (`baozimh`, kind `comic`) - comics readable in the manga reader, with sidebar categories (国漫/日漫/韩漫) and keyword search; chapter lists and the obfuscated per-chapter image payload are decoded by the app's reader (manga.js).
 - **177pica** (`pica177`, kind `comic`, adult) - adult picture comics with paginated categories and keyword search; stays hidden until Sensitive Content is unlocked.
 - **MangaTown** (`mangatown`, kind `comic`) - English manga readable in the manga reader, with paginated Latest/Hot/Completed categories and keyword search; chapter lists and page images come from the site's static HTML.
+- **FasyNovel** (`fasynovel`, kind `novel`) - English novels readable in the novel reader, with sidebar categories (All/Contemporary Romance/Historical Romance/Fantasy Romance/Xuanhuan/LGBT/Werewolf & Vampire/Others/Original/Werewolf) and keyword search. Its paginated book list and chapter list are POST JSON endpoints; chapter text is read from the site's static HTML.
+- **悦听吧有声小说** (`yuetingba`, kind `music`) - Chinese audiobooks playable in the Music player: paginated latest books, keyword search and all chapter pages loaded 200 at a time (the site uses offsets `/0`, `/200`, `/400`...). The chapter audio API returns a plain-text MP3 URL; HTTP pages play it directly, while HTTPS pages use the first enabled custom proxy in **Proxy Settings** (or fall back to `proxy.corsfix.com`) to avoid mixed-content blocking. If a proxy rejects your deployed domain, add a working custom proxy there. Search results are books; opening one loads its chapters, and playing a result uses its first chapter.
+- **Loyal Books** (`loyalbooks`, kind `music`) - public-domain English audiobooks from LibriVox/archive.org, browsable through Top 100, genre and language categories. Each book's chapter list is decoded from the page's JavaScript playlist; chapters stream directly over HTTPS from archive.org without a proxy. Search is intentionally omitted: the site uses a Google CSE widget and disallows `/search/` in `robots.txt`.
+- **Audiobooks.free** (`audiobooksfree`, kind `music`) - public-domain English audiobooks browsable through 40 author categories, paginated library lists and keyword search. Book pages expose every chapter as static HTML with a direct HTTPS MP3 URL, so playback needs no proxy; search results are books and opening one loads its chapters.
 
-A rule can expose a sidebar category list (`categories` with paginated `url` templates) and a `pages.search` page (`{keyword}` + `{page:1}` placeholders); the Manga, Theater and Novel pages render those categories in the left menu and switch to the search URL while a keyword is set.
+
+A rule can expose a sidebar category list (`categories` with paginated `url` templates) and a `pages.search` page (`{keyword}` + `{page:1}` placeholders); the Manga, Theater, Novel and Music pages render those categories in the left menu and switch to the search URL while a keyword is set.
 
 Enabling, disabling and deleting a built-in rule is persisted separately (`ewtv-rule-builtin-enabled` / `ewtv-rule-builtin-deleted`), so deleted rules do not come back after an app update.
 

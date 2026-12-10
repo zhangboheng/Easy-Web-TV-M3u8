@@ -15,7 +15,13 @@ const RuleEngine = {
             .replace(/\{page(?::(\d+))?\}/g, function(_, num) {
                 return encodeURIComponent(String(c.page || num || 1));
             })
+            .replace(/\{pageOffset:(\d+)\}/g, function(_, step) {
+                var n = Number(step) || 1;
+                return encodeURIComponent(String((Math.max(1, Number(c.page) || 1) - 1) * n));
+            })
             .replace(/\{idCode:?\}/g, encodeURIComponent(String(c.idCode || '')))
+            .replace(/\{idCodeRaw\}/g, String(c.idCode || ''))
+            .replace(/\{idCodeNum\}/g, encodeURIComponent(String(c.idCode || '').split('/')[0]))
             .replace(/\{cidCode:?\}/g, encodeURIComponent(String(c.cidCode || '')))
             .replace(/\{keyword:?\}/g, encodeURIComponent(String(c.keyword || '')));
     },
@@ -117,11 +123,58 @@ const RuleEngine = {
     fetchPage: function(rule, pageName, ctx) {
         var pageRule = rule.pages && rule.pages[pageName];
         if (!pageRule || !pageRule.url) return Promise.reject(new Error('missing page: ' + pageName));
-        var template = (ctx && ctx.sourceUrl) ? ctx.sourceUrl : pageRule.url;
-        var url = this.fill(template, ctx);
-        var headers = rule && rule.request && rule.request.headers;
-        var options = headers ? { headers: headers } : undefined;
-        if (typeof fetchWithProxy === 'function') return fetchWithProxy(url, options);
+        // Category links supply a replacement LIST url. Detail/content pages
+        // must keep their configured url (e.g. a JSON endpoint) and may carry
+        // sourceUrl only as a base for absoluteUrl extraction.
+        var configuredUrl = this.fill(pageRule.url, ctx);
+        var filledSource = (ctx && ctx.sourceUrl) ? this.fill(ctx.sourceUrl, ctx) : '';
+        var usesSourceOverride = (pageName === 'list' || pageName === 'search') &&
+            !!filledSource && filledSource !== configuredUrl;
+        var url = this.fill(usesSourceOverride ? filledSource : configuredUrl, ctx);
+        // Rule-wide request settings can be overridden per page. A JSON chapter
+        // index, for example, needs a POST body while list/content stay GET.
+        // A sourceUrl override for search must not inherit the list page body.
+        var request = usesSourceOverride ? {} :
+            Object.assign({}, (rule && rule.request) || {}, pageRule.request || {});
+        var options = request.headers ? { headers: Object.assign({}, request.headers) } : undefined;
+        if (request.proxy) {
+            options = options || {};
+            options.proxy = String(request.proxy);
+        }
+        var method = String(request.method || 'GET').toUpperCase();
+        // A GET page must not inherit a rule-wide POST body: fetch() rejects a
+        // GET request with a body, which would make the page-level override fail.
+        var body = method === 'GET' ? '' : (request.body ? this.fill(request.body, ctx) : '');
+        if (method !== 'GET' || body) {
+            options = options || {};
+            if (method !== 'GET') options.method = method;
+        }
+        if (body) {
+            var headers = Object.assign({}, options.headers || {});
+            var hasContentType = Object.keys(headers).some(function(key) {
+                return key.toLowerCase() === 'content-type';
+            });
+            if (!hasContentType) headers['Content-Type'] = request.contentType || 'application/x-www-form-urlencoded';
+            options.headers = headers;
+            options.body = body;
+            // Free CORS proxies often cache by target URL only and ignore POST
+            // bodies. Vary the outer proxy URL so category/page requests cannot
+            // reuse another request's cached payload.
+            options.cacheBust = body;
+        }
+        var validator = null;
+        if (pageRule.jsonCheck && typeof pageRule.jsonCheck.path === 'string') {
+            validator = function(text) {
+                try {
+                    var obj = JSON.parse(String(text || ''));
+                    String(pageRule.jsonCheck.path).split('.').forEach(function(key) {
+                        if (key) obj = (obj && typeof obj === 'object') ? obj[key] : undefined;
+                    });
+                    return obj === pageRule.jsonCheck.equals;
+                } catch (e) { return false; }
+            };
+        }
+        if (typeof fetchWithProxy === 'function') return fetchWithProxy(url, options, validator);
         if (typeof fetch !== 'function') return Promise.reject(new Error('fetch is unavailable'));
         return fetch(url, options).then(function(r) {
             if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -164,7 +217,7 @@ const RuleEngine = {
     // Generic JSON array decoder. `item` is a dot path to the array (e.g.
     // "data.results"), and each field is either a dot path string or an
     // extractor object with {path, regex, replacement, trim, absoluteUrl}.
-    parseJson: function(text, pageRule, rule) {
+    parseJson: function(text, pageRule, rule, ctx) {
         var data;
         try { data = JSON.parse(String(text || '')); }
         catch (e) { throw new Error('invalid JSON response'); }
@@ -183,13 +236,25 @@ const RuleEngine = {
                 var spec = typeof fields[name] === 'string' ? { path: fields[name] } : fields[name];
                 if (!spec || typeof spec !== 'object') return;
                 var value = entry;
-                String(spec.path || '').split('.').forEach(function(key) {
-                    if (key) value = (value && typeof value === 'object') ? value[key] : undefined;
-                });
-                value = (value === null || value === undefined) ? '' : value;
-                value = self.applyRegex(String(value), spec);
-                if (spec.trim) value = String(value).trim();
-                if (spec.absoluteUrl) value = self.absolute(value, rule && rule.baseUrl);
+                if (typeof spec.template === 'string') {
+                    value = String(spec.template).replace(/\{@([^{}]+)\}/g, function(_, token) {
+                        var parts = token.split(':');
+                        var fieldValue = entry[parts[0]];
+                        fieldValue = (fieldValue === null || fieldValue === undefined) ? '' : String(fieldValue);
+                        if (parts[1] === 'slug') {
+                            fieldValue = fieldValue.replace(/[^a-zA-Z0-9]+/g, '_').replace(/_+$/g, '');
+                        }
+                        return fieldValue;
+                    });
+                } else {
+                    String(spec.path || '').split('.').forEach(function(key) {
+                        if (key) value = (value && typeof value === 'object') ? value[key] : undefined;
+                    });
+                    value = (value === null || value === undefined) ? '' : value;
+                    value = self.applyRegex(String(value), spec);
+                    if (spec.trim) value = String(value).trim();
+                }
+                if (spec.absoluteUrl) value = self.absolute(value, (ctx && ctx.sourceUrl) || (rule && rule.baseUrl));
                 item[name] = String(value || '');
             });
             if (!item.title && item.name) item.title = item.name;
@@ -202,6 +267,76 @@ const RuleEngine = {
             item.title = item.title || item.id;
             items.push(item);
         });
+        return items;
+    },
+
+    parsePlaylistJs: function(text, pageRule, rule, ctx) {
+        // Some legacy sites keep their whole audio playlist in a script array
+        // instead of static DOM nodes. Decode `{name, free, mp3}` entries into
+        // the same item shape the HTML/JSON decoders produce.
+        var source = String(text || '');
+        var titleMatch = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(source);
+        var coverMatch = /<img[^>]*class="cover"[^>]*src="([^"]+)"/i.exec(source) ||
+            /<img[^>]*src="([^"]+)"[^>]*class="cover"/i.exec(source);
+        var plain = function(raw) {
+            return String(raw || '')
+                .replace(/<[^>]+>/g, '')
+                .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+                .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+                .replace(/&#(\d+);/g, function(_, code) { return String.fromCharCode(Number(code)); })
+                .replace(/\s+/g, ' ').trim();
+        };
+        var jsString = function(raw) {
+            try { return JSON.parse('"' + String(raw) + '"'); }
+            catch (e) {
+                return String(raw).replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+            }
+        };
+        var bookTitle = titleMatch ? plain(titleMatch[1]) : '';
+        var bookCover = coverMatch ? coverMatch[1] : '';
+        var objectRe = /\{\s*name\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*free\s*:\s*(true|false)\s*,\s*mp3\s*:\s*"((?:\\.|[^"\\])*)"\s*\}/g;
+        var fields = pageRule.fields || {};
+        var self = this;
+        var items = [];
+        var seen = {};
+        var match;
+        while ((match = objectRe.exec(source)) !== null) {
+            if (match[2] !== 'true') continue;
+            var entry = {
+                name: jsString(match[1]), free: true, mp3: jsString(match[3]),
+                bookTitle: bookTitle, bookCover: bookCover
+            };
+            var item = {};
+            Object.keys(fields).forEach(function(name) {
+                var spec = typeof fields[name] === 'string' ? { path: fields[name] } : fields[name];
+                if (!spec || typeof spec !== 'object') return;
+                var value = entry;
+                if (typeof spec.template === 'string') {
+                    value = String(spec.template).replace(/\{@([^{}]+)\}/g, function(_, token) {
+                        return entry[token] || '';
+                    });
+                } else {
+                    String(spec.path || '').split('.').forEach(function(key) {
+                        if (key) value = (value && typeof value === 'object') ? value[key] : undefined;
+                    });
+                    value = (value === null || value === undefined) ? '' : value;
+                    value = self.applyRegex(String(value), spec);
+                    if (spec.trim) value = String(value).trim();
+                }
+                if (spec.absoluteUrl) {
+                    value = self.absolute(value, (ctx && ctx.sourceUrl) || (rule && rule.baseUrl));
+                }
+                item[name] = String(value || '');
+            }, self);
+            if (!item.title && item.name) item.title = item.name;
+            if (!item.url && item.mp3) item.url = item.mp3;
+            var key = item.id || item.url || item.title || ('track-' + items.length);
+            if (seen[key]) continue;
+            seen[key] = true;
+            item.id = key;
+            item.title = item.title || item.id;
+            items.push(item);
+        }
         return items;
     },
 
@@ -287,6 +422,9 @@ RuleEngine.decoders['applecms-vod'] = function(text) {
 };
 RuleEngine.decoders['json'] = function(text, pageRule, rule) {
     return this.parseJson(text, pageRule, rule);
+};
+RuleEngine.decoders['playlist-js'] = function(text, pageRule, rule, ctx) {
+    return this.parsePlaylistJs(text, pageRule, rule, ctx);
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = RuleEngine;

@@ -11,6 +11,14 @@ var currentProvider = '';
 var searchQuery = '';
 var isLoading = false;
 var hasMore = true;
+// Artist-list requests are async; dropping stale responses keeps the grid in
+// sync with the selected music source/filter.
+var artistRequestSeq = 0;
+
+function clearArtistGrid() {
+    var grid = $('#artistGrid');
+    if (grid) grid.innerHTML = '';
+}
 var isSearchMode = false;
 
 function musicUnavailableText() {
@@ -64,6 +72,11 @@ function $$(selector) {
 function localT(key) { return ewtvT(key); }
 
 function musicProviderLabel(id) {
+    if (typeof MusicProviders !== 'undefined' && MusicProviders.isRuleProvider(id) &&
+        typeof RuleSources !== 'undefined') {
+        var rule = RuleSources.get(String(id).slice(5));
+        if (rule) return rule.name + ' (Rule)';
+    }
     if (typeof SourceConfig !== 'undefined' && SourceConfig.getBuiltins) {
         var builtins = SourceConfig.getBuiltins('music');
         for (var i = 0; i < builtins.length; i++) {
@@ -109,8 +122,16 @@ function categoryItemHtml(type, value, label, icon, active) {
         '<i class="fas ' + escapeHtml(icon) + '"></i><span>' + escapeHtml(label) + '</span></div>';
 }
 
+function currentMusicRule() {
+    if (typeof MusicProviders === 'undefined' ||
+        !MusicProviders.isRuleProvider(currentProvider) ||
+        typeof RuleSources === 'undefined') return null;
+    return RuleSources.get(String(currentProvider).slice(5));
+}
+
 // NetEase area/type filters are provider-specific. Jamendo and Audius only
-// support an "All Artists" view, so their sidebar is intentionally shorter.
+// support an "All Artists" view. Music rules may define their own category
+// URLs, which are passed to RuleEngine via sourceUrl.
 function renderCategoryList() {
     var list = $('#categoryList');
     if (!list) return;
@@ -120,6 +141,16 @@ function renderCategoryList() {
 
     var html = categoryItemHtml('all', '-1', 'All Artists', 'fa-globe',
         currentFilter.type === 'all');
+
+    var rule = currentMusicRule();
+    if (rule && Array.isArray(rule.categories) && rule.categories.length) {
+        rule.categories.forEach(function (cat) {
+            html += categoryItemHtml('rule', cat.id, cat.name, 'fa-list',
+                currentFilter.type === 'rule' && currentFilter.value === cat.id);
+        });
+        list.innerHTML = html;
+        return;
+    }
 
     if (currentProvider === 'netease') {
         html += categoryItemHtml('area', '7', 'Chinese', 'fa-flag',
@@ -496,6 +527,9 @@ document.addEventListener('DOMContentLoaded', function () {
             pageNum = 1;
             hasMore = true;
             artists = [];
+            isLoading = false;
+            artistRequestSeq++;
+            clearArtistGrid();
             renderCategoryList();
             loadArtists();
         });
@@ -526,6 +560,8 @@ document.addEventListener('DOMContentLoaded', function () {
         pageNum = 1;
         hasMore = true;
         artists = [];
+        artistRequestSeq++;
+        clearArtistGrid();
         
         // Load artists with new filter
         loadArtists();
@@ -1543,6 +1579,7 @@ function getSongUrl(song, callback) {
 function loadArtists() {
     if (isLoading) return;
     isLoading = true;
+    var seq = ++artistRequestSeq;
 
     showLoading();
 
@@ -1551,6 +1588,7 @@ function loadArtists() {
         filter: currentFilter,
         page: pageNum
     }).then(function (list) {
+        if (seq !== artistRequestSeq) return;
         hideLoading();
         isLoading = false;
         if (list.length > 0) {
@@ -1560,6 +1598,7 @@ function loadArtists() {
             showNoResults();
         }
     }).catch(function () {
+        if (seq !== artistRequestSeq) return;
         hideLoading();
         isLoading = false;
         showError(musicUnavailableText());
@@ -1569,6 +1608,7 @@ function loadArtists() {
 function loadMoreArtists() {
     if (isLoading || !hasMore) return;
     isLoading = true;
+    var seq = artistRequestSeq;
 
     $('#loadMore').style.display = '';
     pageNum++;
@@ -1578,6 +1618,7 @@ function loadMoreArtists() {
         filter: currentFilter,
         page: pageNum
     }).then(function (list) {
+        if (seq !== artistRequestSeq) return;
         $('#loadMore').style.display = 'none';
         isLoading = false;
         var existingIds = artists.map(function (a) { return a.provider + ':' + a.id; });
@@ -1590,6 +1631,7 @@ function loadMoreArtists() {
         }
         if (list.length < 50) hasMore = false;
     }).catch(function () {
+        if (seq !== artistRequestSeq) return;
         $('#loadMore').style.display = 'none';
         isLoading = false;
         pageNum--;
@@ -1641,22 +1683,28 @@ function performSearch() {
         pageNum = 1;
         hasMore = true;
         artists = [];
+        isLoading = false;
+        artistRequestSeq++;
+        clearArtistGrid();
         loadArtists();
         return;
     }
     
     searchQuery = query;
     isSearchMode = true;
+    clearArtistGrid();
     searchSongs(query);
 }
 
 function searchSongs(query) {
     showLoading();
     isLoading = true;
+    var seq = ++artistRequestSeq;
 
     hasMore = false;
 
     MusicProviders.searchTracks({ query: query, provider: currentProvider || undefined }).then(function (list) {
+        if (seq !== artistRequestSeq) return;
         hideLoading();
         isLoading = false;
         if (!list.length) {
@@ -1670,6 +1718,7 @@ function searchSongs(query) {
                 '<div class="search-info" style="grid-column: 1 / -1; text-align: center; padding: 20px; color: rgba(255,255,255,0.5); font-size: 12px;"><i class="fas fa-info-circle"></i> Showing top 50 results.</div>');
         }
     }).catch(function () {
+        if (seq !== artistRequestSeq) return;
         hideLoading();
         isLoading = false;
         showError(musicUnavailableText());

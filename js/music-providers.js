@@ -10,6 +10,23 @@ window.MusicProviders = (function () {
     var JAMENDO_BASE = 'https://api.jamendo.com/v3.0';
     var PAGE_SIZE = 50;
 
+    function isRuleProvider(id) {
+        return String(id || '').indexOf('rule:') === 0;
+    }
+
+    function ruleFromProvider(id) {
+        if (!isRuleProvider(id) || typeof RuleSources === 'undefined') return null;
+        var rule = RuleSources.get(String(id).slice(5));
+        return (rule && rule.kind === 'music' && rule.enabled) ? rule : null;
+    }
+
+    function ruleProviderIds() {
+        if (typeof RuleSources === 'undefined') return [];
+        return RuleSources.getEnabled('music').map(function(rule) {
+            return 'rule:' + rule.id;
+        });
+    }
+
     function qs(params) {
         return Object.keys(params || {}).map(function (key) {
             return encodeURIComponent(key) + '=' + encodeURIComponent(params[key]);
@@ -22,13 +39,16 @@ window.MusicProviders = (function () {
             : SourceConfig.getBuiltins('music');
         var all = builtins.map(function (item) { return item.id; })
             .filter(function (id) { return IDS.indexOf(id) !== -1; });
+        var rules = ruleProviderIds();
+        all = all.concat(rules.filter(function (id) { return all.indexOf(id) === -1; }));
         var saved = window.localStorage.getItem('music');
         if (saved === null) return all;
         var enabled = saved.split(',');
-        var selected = all.filter(function (id) { return enabled.indexOf(id) !== -1; });
-        // Old profiles may still store removed ids such as wymusic. Treat an
-        // entirely unknown selection as "no saved preference" instead of
-        // silently disabling every online provider.
+        // Rule sources are controlled in Settings > Rule Sources, not by the
+        // built-in checkbox list, so they stay visible when explicitly enabled.
+        var selected = all.filter(function (id) {
+            return rules.indexOf(id) !== -1 || enabled.indexOf(id) !== -1;
+        });
         return selected.length ? selected : all;
     }
 
@@ -188,6 +208,160 @@ window.MusicProviders = (function () {
         return next();
     }
 
+    function normalizeRuleArtist(item, provider) {
+        return {
+            id: String(item.id || item.url || item.title || item.name || ''),
+            name: String(item.title || item.name || item.id || ''),
+            image: String(item.cover || item.image || '../images/noimage.jpeg'),
+            provider: provider
+        };
+    }
+
+    function normalizeRuleTrack(item, provider, artistId, sourceKind) {
+        // A rule's `url` field points at the source page, not necessarily an
+        // audio file. Chapters/books must be resolved through the content page;
+        // only explicit audio fields may be used as direct streams.
+        var direct = item.playableUrl || item.payload || item.audioUrl || item.audio || '';
+        return {
+            id: String(item.id || item.url || item.title || ''),
+            name: String(item.title || item.name || ''),
+            artistName: String(item.artistName || item.author || ''),
+            cover: String(item.cover || item.image || '../images/noimage.jpeg'),
+            provider: provider,
+            playableUrl: /^https?:\/\//i.test(String(direct)) ? String(direct) : '',
+            artistId: String(artistId || ''),
+            sourceKind: sourceKind || 'chapter',
+            license: String(item.license || '')
+        };
+    }
+
+    function ruleCategoryUrl(provider, filter) {
+        if (!filter || filter.type !== 'rule' || !filter.value) return '';
+        var rule = ruleFromProvider(provider);
+        var cats = (rule && Array.isArray(rule.categories)) ? rule.categories : [];
+        for (var i = 0; i < cats.length; i++) {
+            if (String(cats[i].id) === String(filter.value)) return String(cats[i].url || '');
+        }
+        return '';
+    }
+
+    function ruleStreamUrl(items) {
+        var first = (items || [])[0] || {};
+        var raw = first.playableUrl || first.payload || first.url ||
+            first.href || first.text || first.content || first.id || '';
+        var match = String(raw).match(/https?:\/\/[^\s"'<>]+/);
+        return match ? match[0] : String(raw || '');
+    }
+
+    function ruleAudioUrl(raw) {
+        var value = String(raw || '').trim();
+        if (!/^http:\/\//i.test(value)) return value;
+        // A plain HTTP page can load the HTTP media stream directly.
+        if (typeof window !== 'undefined' && window.location &&
+            window.location.protocol === 'http:') return value;
+        // HTTPS pages need a proxy. Prefer a user-enabled custom proxy from
+        // Proxy Settings; Jina returns text wrappers and corsmirror mangles
+        // binary bodies, so neither can carry an MP3 stream.
+        var prefix = '';
+        if (typeof ProxyConfig !== 'undefined' &&
+            typeof ProxyConfig.getCustom === 'function') {
+            var custom = ProxyConfig.getCustom() || [];
+            for (var i = 0; i < custom.length; i++) {
+                var candidate = String((custom[i] && custom[i].enabled ? custom[i].url : '') || '');
+                if (!candidate || /r\.jina\.ai|corsmirror\.onrender\.com/i.test(candidate)) continue;
+                prefix = candidate;
+                break;
+            }
+        }
+        if (!prefix) prefix = 'https://proxy.corsfix.com/?url=';
+        if (typeof ProxyConfig !== 'undefined' && typeof ProxyConfig.buildUrl === 'function') {
+            return ProxyConfig.buildUrl(prefix, value);
+        }
+        return prefix + encodeURIComponent(value);
+    }
+
+    function ruleContentUrl(provider, idCode, cidCode) {
+        return rulePage('content', provider, {
+            idCode: String(idCode || ''),
+            cidCode: String(cidCode || ''),
+            page: 1
+        }).then(function (items) {
+            return ruleAudioUrl(ruleStreamUrl(items));
+        });
+    }
+
+    function rulePage(name, provider, ctx) {
+        var rule = ruleFromProvider(provider);
+        if (!rule || typeof RuleEngine === 'undefined') {
+            return Promise.reject(new Error('Music rule source is unavailable'));
+        }
+        if (!rule.pages || !rule.pages[name]) {
+            return Promise.reject(new Error('Music rule has no ' + name + ' page'));
+        }
+        return RuleEngine.page(rule, name, ctx);
+    }
+
+    function ruleProvider(provider) {
+        return {
+            listArtists: function (opts) {
+                var ctx = { page: opts.page || 1 };
+                var categoryUrl = ruleCategoryUrl(provider, opts.filter);
+                if (categoryUrl) ctx.sourceUrl = categoryUrl;
+                return rulePage('list', provider, ctx).then(function (items) {
+                    return (items || []).map(function (item) { return normalizeRuleArtist(item, provider); });
+                });
+            },
+            searchTracks: function (opts) {
+                return rulePage('search', provider, {
+                    page: opts.page || 1,
+                    keyword: opts.query || ''
+                }).then(function (items) {
+                    return (items || []).map(function (item) {
+                        return normalizeRuleTrack(item, provider, item.id, 'book');
+                    });
+                });
+            },
+            listTracks: function (opts) {
+                return rulePage('detail', provider, {
+                    page: opts.page || 1,
+                    idCode: opts.artistId || ''
+                }).then(function (items) {
+                    return (items || []).map(function (item) {
+                        return normalizeRuleTrack(item, provider, opts.artistId, 'chapter');
+                    });
+                });
+            },
+            resolvePlayableUrl: function (track) {
+                var direct = String(track && track.playableUrl || '');
+                if (/^https?:\/\//i.test(direct)) return Promise.resolve(ruleAudioUrl(direct));
+                var bookId = String((track && (track.artistId || track.id)) || '');
+                if (track && track.sourceKind === 'book') {
+                    var rule = ruleFromProvider(provider);
+                    if (!rule || !rule.pages || !rule.pages.detail || !bookId) {
+                        return Promise.resolve('');
+                    }
+                    return rulePage('detail', provider, { idCode: bookId, page: 1 })
+                        .then(function (chapters) {
+                            var first = (chapters || [])[0];
+                            if (!first) return '';
+                            // A book may expose the audio stream directly on its
+                            // chapter rows (e.g. static HTML with data-audiopath).
+                            // Use it before falling back to a content page, which
+                            // not every rule needs or defines.
+                            var chapterAudio = String(first.playableUrl || first.payload ||
+                                first.audioUrl || first.audio || '');
+                            if (/^https?:\/\//i.test(chapterAudio)) return ruleAudioUrl(chapterAudio);
+                            return ruleContentUrl(provider, bookId,
+                                first.cidCode || first.id || '');
+                        });
+                }
+                return ruleContentUrl(provider,
+                    String(track && track.artistId || ''),
+                    String(track && track.id || ''));
+            }
+        };
+    }
+
     var providers = {
         netease: {
             listArtists: function (opts) {
@@ -306,12 +480,16 @@ window.MusicProviders = (function () {
         }
     };
 
+    function getProvider(id) {
+        return isRuleProvider(id) ? ruleProvider(id) : providers[id];
+    }
+
     function first(ids, fn) {
         var list = ids && ids.length ? ids : activeIds();
         var index = 0;
         function next() {
             if (index >= list.length) return Promise.reject(new Error('No enabled music provider'));
-            var provider = providers[list[index++]];
+            var provider = getProvider(list[index++]);
             if (!provider) return next();
             return Promise.resolve().then(function () { return fn(provider); }).catch(next);
         }
@@ -320,6 +498,10 @@ window.MusicProviders = (function () {
 
     return {
         IDS: IDS,
+        isRuleProvider: isRuleProvider,
+        isKnownProvider: function (id) {
+            return IDS.indexOf(id) !== -1 || (isRuleProvider(id) && !!ruleFromProvider(id));
+        },
         activeIds: activeIds,
         jamendoConfigured: jamendoConfigured,
         unavailableReason: unavailableReason,
@@ -333,7 +515,7 @@ window.MusicProviders = (function () {
             return first(opts.provider ? [opts.provider] : null, function (p) { return p.listTracks(opts); });
         },
         resolvePlayableUrl: function (track) {
-            var provider = providers[track && track.provider];
+            var provider = getProvider(track && track.provider);
             if (!provider) return Promise.reject(new Error('Unknown music provider'));
             return provider.resolvePlayableUrl(track);
         }

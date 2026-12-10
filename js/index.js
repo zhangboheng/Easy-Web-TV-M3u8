@@ -1,10 +1,10 @@
 /**
  * Easy Web TV - Main Application
  * Native JavaScript (No jQuery)
- * @version 8.6.9
+ * @version 8.7.0
  */
 
-// Keep the visible version badge in sync with js/version.js (v8.6.9).
+// Keep the visible version badge in sync with js/version.js (v8.7.0).
 document.addEventListener('DOMContentLoaded', function () {
     var el = document.getElementById('app-version');
     if (el && window.EWTV_VERSION) el.textContent = window.EWTV_VERSION;
@@ -1245,7 +1245,7 @@ const SourceSettings = {
         var ytUrlPh = 'https://www.youtube.com/feeds/videos.xml?channel_id=UC...';
 
         var self = SourceSettings;
-        ['movie', 'novel', 'manga', 'music', 'podcast', 'youtube', 'porn'].forEach(function(type) {
+        ['tv', 'movie', 'novel', 'manga', 'music', 'podcast', 'youtube', 'porn'].forEach(function(type) {
             var container = DOM.$('.source-options[data-source-type="' + type + '"]');
             if (!container) return;
 
@@ -1253,15 +1253,23 @@ const SourceSettings = {
             html += '<div class="proxy-list" data-builtin-list="' + type + '">';
             var builtinDragHint = self.escape(ProxySettings.t('settings_drag_hint', 'Drag to reorder'));
             var builtinHandleTitle = self.escape(ProxySettings.t('settings_drag_handle', 'Drag handle'));
+            var testTitle = self.escape(ProxySettings.t('settings_proxy_test', 'Test'));
+            var builtinResults = self._testResults[type] || {};
             SourceConfig.getBuiltins(type).forEach(function(src) {
                 var urlRow = src.url ? '<div class="proxy-item-url">' + self.escape(src.url) + '</div>' : '';
+                var builtinBadge = builtinResults['builtin:' + src.id]
+                    ? self.testBadge(builtinResults['builtin:' + src.id]) : '';
                 html += '<label class="proxy-item source-item-builtin proxy-item-draggable" data-id="' + self.escape(src.id) + '" draggable="true" title="' + builtinDragHint + '">' +
                     '<span class="proxy-drag-handle" title="' + builtinHandleTitle + '">⠿</span>' +
                     '<input type="checkbox" name="settings-' + type + '" value="' + self.escape(src.id) + '" checked>' +
                     '<div class="proxy-item-body">' +
-                        '<div class="proxy-item-name">' + self.escape(src.name) +
+                        '<div class="proxy-item-name">' + self.escape(src.name) + builtinBadge +
                             ' <span class="proxy-lock" title="' + self.escape(lockTitle) + '">🔒</span></div>' +
                         urlRow +
+                    '</div>' +
+                    '<div class="proxy-item-actions">' +
+                        '<button type="button" class="proxy-mini-btn" data-act="builtin-test" title="' + testTitle + '">⚡</button>' +
+                        '<button type="button" class="proxy-mini-btn" data-act="builtin-toggle" title="' + self.escape(ProxySettings.t('settings_proxy_disable', 'Disable')) + '">⏸</button>' +
                     '</div>' +
                 '</label>';
             });
@@ -1326,16 +1334,7 @@ const SourceSettings = {
                             ? ProxySettings.t('settings_proxy_disable', 'Disable')
                             : ProxySettings.t('settings_proxy_enable', 'Enable');
                         var results = self._testResults[type] || {};
-                        var result = results[item.id];
-                        var testBadge = '';
-                        if (result) {
-                            var cls = result.ok ? 'ok' : 'fail';
-                            var label = result.ok
-                                ? ProxySettings.t('settings_proxy_test_ok', 'OK')
-                                : ProxySettings.t('settings_proxy_test_fail', 'Failed');
-                            testBadge = '<span class="proxy-test-badge ' + cls + '">' +
-                                (result.ok ? '✓ ' : '✗ ') + self.escape(label) + ' · ' + result.ms + 'ms</span>';
-                        }
+                        var testBadge = self.testBadge(results[item.id]);
                         var dragHint = self.escape(ProxySettings.t('settings_drag_hint', 'Drag to reorder'));
                         html += '<div class="proxy-item proxy-item-draggable" data-id="' + self.escape(item.id) + '" draggable="true" title="' + dragHint + '">' +
                             '<span class="proxy-drag-handle" title="' + self.escape(ProxySettings.t('settings_drag_handle', 'Drag handle')) + '">⠿</span>' +
@@ -1346,6 +1345,7 @@ const SourceSettings = {
                             '<div class="proxy-item-actions">' +
                                 '<button type="button" class="proxy-mini-btn" data-act="test" title="' + self.escape(ProxySettings.t('settings_proxy_test', 'Test')) + '">⚡</button>' +
                                 '<button type="button" class="proxy-mini-btn" data-act="toggle" title="' + self.escape(toggleLabel) + '">' + (item.enabled ? '⏸' : '▶') + '</button>' +
+                                '<button type="button" class="proxy-mini-btn" data-act="edit" title="' + self.escape(ProxySettings.t('settings_proxy_edit', 'Edit')) + '">✎</button>' +
                                 '<button type="button" class="proxy-mini-btn danger" data-act="delete" title="' + self.escape(deleteTitle) + '">✕</button>' +
                             '</div>' +
                         '</div>';
@@ -1357,7 +1357,7 @@ const SourceSettings = {
                 html += '<div class="proxy-form">' +
                     '<div class="proxy-form-row">' +
                         '<input type="text" id="custom-source-name-' + type + '" class="settings-input" placeholder="' + self.escape(namePh) + '" maxlength="40">' +
-                        '<input type="url" id="custom-source-url-' + type + '" class="settings-input" placeholder="' + self.escape(type === 'youtube' ? ytUrlPh : 'https://host/api.php/provide/vod/at/json') + '" spellcheck="false">' +
+                        '<input type="url" id="custom-source-url-' + type + '" class="settings-input" placeholder="' + self.escape(type === 'youtube' ? ytUrlPh : (type === 'tv' ? 'https://example.com/playlist.m3u8' : 'https://host/api.php/provide/vod/at/json')) + '" spellcheck="false">' +
                     '</div>' +
                     '<div class="proxy-form-actions">' +
                         '<button type="button" class="settings-btn" id="custom-source-add-' + type + '">' + self.escape(ProxySettings.t('source_custom_add', 'Add source')) + '</button>' +
@@ -1373,6 +1373,19 @@ const SourceSettings = {
         return ProxySettings.escapeHtml(text);
     },
 
+    // One badge renderer for built-in and custom sources so every row reports
+    // reachability + latency in exactly the same way.
+    testBadge: function(result) {
+        if (!result) return '';
+        var cls = result.ok ? 'ok' : 'fail';
+        var label = result.ok
+            ? ProxySettings.t('settings_proxy_test_ok', 'OK')
+            : ProxySettings.t('settings_proxy_test_fail', 'Failed');
+        var title = result.via ? ' title="' + this.escape(result.via) + '"' : '';
+        return '<span class="proxy-test-badge ' + cls + '"' + title + '>' +
+            (result.ok ? '✓ ' : '✗ ') + this.escape(label) + ' · ' + result.ms + 'ms</span>';
+    },
+
     clearError: function(type) {
         var el = DOM.$('#custom-source-error-' + type);
         if (el) el.textContent = '';
@@ -1383,10 +1396,10 @@ const SourceSettings = {
         // Delegate on the static .source-options containers: render() replaces
         // their innerHTML (and every button inside), so per-element listeners
         // would die on the first re-render.
-        // Render() builds built-in rows (now draggable) for ALL seven tabs; bind
-        // on each static container so novel/manga/music/podcast built-ins are
+        // Render() builds built-in rows (now draggable) for ALL eight tabs; bind
+        // on each static container so novel/manga/music/podcast/tv built-ins are
         // sortable too. Custom-source form/button logic only exists for SourceConfig.TYPES.
-        ['movie', 'novel', 'manga', 'music', 'podcast', 'youtube', 'porn'].forEach(function(type) {
+        ['tv', 'movie', 'novel', 'manga', 'music', 'podcast', 'youtube', 'porn'].forEach(function(type) {
             var container = DOM.$('.source-options[data-source-type="' + type + '"]');
             if (!container) return;
             container.addEventListener('click', function(e) {
@@ -1409,9 +1422,19 @@ const SourceSettings = {
                         if (errEl) errEl.textContent = msg;
                         return;
                     }
-                    SourceConfig.add(type, nameEl && nameEl.value || '', url);
+                    var mode = addBtn.getAttribute('data-mode');
+                    var editId = addBtn.getAttribute('data-id');
+                    if (mode === 'edit' && editId) {
+                        SourceConfig.update(type, editId, { name: nameEl && nameEl.value || '', url: url });
+                        if (self._testResults[type]) delete self._testResults[type][editId];
+                    } else {
+                        SourceConfig.add(type, nameEl && nameEl.value || '', url);
+                    }
                     if (nameEl) nameEl.value = '';
                     if (urlEl) urlEl.value = '';
+                    addBtn.removeAttribute('data-mode');
+                    addBtn.removeAttribute('data-id');
+                    addBtn.textContent = ProxySettings.t('source_custom_add', 'Add source');
                     self.clearError(type);
                     self.render();
                     SettingsModal.loadSavedSources();
@@ -1423,6 +1446,64 @@ const SourceSettings = {
                 var id = itemEl && itemEl.getAttribute('data-id');
                 var act = btn.getAttribute('data-act');
                 if (!id || !act) return;
+                if (e.target.closest('.source-item-builtin')) {
+                    // Buttons inside the <label> must not toggle the checkbox.
+                    e.preventDefault();
+                    var builtin = SourceConfig.getBuiltins(type).filter(function(x) { return x.id === id; })[0];
+                    if (!builtin || !builtin.url) return;
+                    if (act === 'builtin-toggle') {
+                        var cb = itemEl.querySelector('input[type="checkbox"]');
+                        if (!cb) return;
+                        cb.checked = !cb.checked;
+                        var toggleBtn = itemEl.querySelector('[data-act="builtin-toggle"]');
+                        if (toggleBtn) {
+                            toggleBtn.textContent = cb.checked ? '⏸' : '▶';
+                            toggleBtn.title = cb.checked
+                                ? ProxySettings.t('settings_proxy_disable', 'Disable')
+                                : ProxySettings.t('settings_proxy_enable', 'Enable');
+                        }
+                        var checkedIds = [].map.call(
+                            document.querySelectorAll('input[name="settings-' + type + '"]:checked'),
+                            function(el) { return el.value; }
+                        );
+                        try { window.localStorage.setItem(type, checkedIds.join(',')); } catch (err) { /* best effort */ }
+                        return;
+                    }
+                    if (act !== 'builtin-test') return;
+                    btn.disabled = true;
+                    var builtinNameEl = itemEl.querySelector('.proxy-item-name');
+                    if (builtinNameEl) {
+                        var buildingBadge = document.createElement('span');
+                        buildingBadge.className = 'proxy-test-badge testing';
+                        buildingBadge.textContent = ProxySettings.t('settings_proxy_testing', 'Testing...');
+                        builtinNameEl.appendChild(buildingBadge);
+                    }
+                    if (typeof SettingsProbe === 'undefined') { btn.disabled = false; return; }
+                    SettingsProbe.testSource(type, builtin.url, 'generic').then(function(res) {
+                        self._testResults[type] = self._testResults[type] || {};
+                        self._testResults[type]['builtin:' + id] = res;
+                        self.render();
+                        SettingsModal.loadSavedSources();
+                    });
+                    return;
+                }
+                if (act === 'edit') {
+                    var current = SourceConfig.get(type).filter(function(x) { return x.id === id; })[0];
+                    if (!current) return;
+                    var nameElForEdit = DOM.$('#custom-source-name-' + type);
+                    var urlElForEdit = DOM.$('#custom-source-url-' + type);
+                    if (nameElForEdit) nameElForEdit.value = current.name;
+                    if (urlElForEdit) urlElForEdit.value = current.url;
+                    var addBtnForEdit = DOM.$('#custom-source-add-' + type);
+                    if (addBtnForEdit) {
+                        addBtnForEdit.textContent = ProxySettings.t('settings_proxy_save', 'Save changes');
+                        addBtnForEdit.setAttribute('data-mode', 'edit');
+                        addBtnForEdit.setAttribute('data-id', id);
+                    }
+                    self.clearError(type);
+                    if (nameElForEdit) nameElForEdit.focus();
+                    return;
+                }
                 if (act === 'test') {
                     var source = SourceConfig.get(type).filter(function(x) { return x.id === id; })[0];
                     if (!source) return;
@@ -1445,6 +1526,7 @@ const SourceSettings = {
                 }
                 if (act === 'delete') {
                     SourceConfig.remove(type, id);
+                    if (self._testResults[type]) delete self._testResults[type][id];
                 } else if (act === 'toggle') {
                     var item = SourceConfig.get(type).filter(function(x) { return x.id === id; })[0];
                     if (item) SourceConfig.update(type, id, { enabled: !item.enabled });
@@ -1832,13 +1914,13 @@ const SettingsModal = {
         }
         if (pornPanel) {
             pornPanel.style.display = adultEnabled ? '' : 'none';
-            // If adult is disabled and porn panel was active, switch back to movie
+            // If adult is disabled and porn panel was active, switch back to the default TV tab
             if (!adultEnabled && pornPanel.classList.contains('hidden') === false) {
                 DOM.addClass(pornPanel, 'hidden');
-                var movieBtn = DOM.$('.source-type-btn[data-source-type="movie"]');
-                var moviePanel = DOM.$('.source-options[data-source-type="movie"]');
-                if (movieBtn) { DOM.$$('.source-type-btn').forEach(function(b) { DOM.removeClass(b, 'active'); }); DOM.addClass(movieBtn, 'active'); }
-                if (moviePanel) DOM.removeClass(moviePanel, 'hidden');
+                var tvBtn = DOM.$('.source-type-btn[data-source-type="tv"]');
+                var tvPanel = DOM.$('.source-options[data-source-type="tv"]');
+                if (tvBtn) { DOM.$$('.source-type-btn').forEach(function(b) { DOM.removeClass(b, 'active'); }); DOM.addClass(tvBtn, 'active'); }
+                if (tvPanel) DOM.removeClass(tvPanel, 'hidden');
             }
         }
         // Row visibility can change with this toggle (porn rows live on the Source
@@ -2140,16 +2222,24 @@ const SettingsModal = {
     },
     
     loadSavedSources: function() {
-        var sourceTypes = ['movie', 'novel', 'manga', 'music', 'podcast', 'youtube', 'porn'];
+        var sourceTypes = ['tv', 'movie', 'novel', 'manga', 'music', 'podcast', 'youtube', 'porn'];
         sourceTypes.forEach(function(type) {
             var saved = window.localStorage.getItem(type);
-            if (saved || type === 'podcast') {
+            if (saved !== null || type === 'podcast' || type === 'tv') {
                 var savedArr = saved !== null
                     ? saved.split(',')
-                    : (type === 'podcast' ? ['apple'] : []);
+                    : (type === 'podcast' ? ['apple'] : (type === 'tv' ? ['iptv_org'] : []));
                 var checkboxes = document.querySelectorAll('input[name="settings-' + type + '"]');
                 checkboxes.forEach(function(cb) {
                     cb.checked = savedArr.includes(cb.value);
+                    var row = cb.closest('.proxy-item');
+                    var toggleBtn = row && row.querySelector('[data-act="builtin-toggle"]');
+                    if (toggleBtn) {
+                        toggleBtn.textContent = cb.checked ? '⏸' : '▶';
+                        toggleBtn.title = cb.checked
+                            ? ProxySettings.t('settings_proxy_disable', 'Disable')
+                            : ProxySettings.t('settings_proxy_enable', 'Enable');
+                    }
                 });
                 if (type === 'podcast') {
                     var countryEl = DOM.$('#podcast-country-select');
@@ -2166,14 +2256,14 @@ const SettingsModal = {
     },
     
     saveSources: function() {
-        var sourceTypes = ['movie', 'novel', 'manga', 'music', 'podcast', 'youtube', 'porn'];
+        var sourceTypes = ['tv', 'movie', 'novel', 'manga', 'music', 'podcast', 'youtube', 'porn'];
         var hasError = false;
         
         sourceTypes.forEach(function(type) {
             // YouTube built-ins are informational (Theater always exposes
-            // them); podcast discovery may be deliberately turned off because
-            // local RSS/OPML subscriptions still work. Other tabs need a source.
-            var allowEmpty = (type === 'youtube' || type === 'podcast');
+            // them); podcast discovery and TV sources may be deliberately
+            // turned off because local/preset browsing still works.
+            var allowEmpty = (type === 'youtube' || type === 'podcast' || type === 'tv');
             var checked = [];
             document.querySelectorAll('input[name="settings-' + type + '"]:checked').forEach(function(cb) {
                 checked.push(cb.value);
@@ -2181,7 +2271,9 @@ const SettingsModal = {
             
             if (checked.length === 0 && !allowEmpty) {
                 hasError = true;
-            } else if (checked.length > 0 || type === 'podcast') {
+            } else if (checked.length > 0 || type === 'podcast' || type === 'tv') {
+                // Podcast discovery and TV built-ins can be deliberately empty;
+                // persist the empty string so the previous selection is not restored.
                 window.localStorage.setItem(type, checked.join(','));
             }
         });
@@ -2669,7 +2761,7 @@ const SettingsModal = {
             try {
                 var payload = {
                     app: 'easy-web-tv',
-                    version: (window.EWTV_VERSION || '8.6.9'),
+                    version: (window.EWTV_VERSION || '8.7.0'),
                     exportedAt: new Date().toISOString(),
                     data: data,
                     localMedia: localMedia

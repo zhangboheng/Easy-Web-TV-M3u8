@@ -40,8 +40,8 @@
     <script src="js/apiproxy.js"></script>
     <script src="js/version.js"></script>
     <script src="js/source-config.js"></script>
-    <script src="js/rule-sources.js"></script>
-    <script src="js/rule-engine.js"></script>
+    <script src="js/rule-sources.js?rule-fix=3"></script>
+    <script src="js/rule-engine.js?rule-fix=3"></script>
     <script src="js/ai-rule-generator.js"></script>
     <script src="js/settings-probe.js"></script>
     <script src="js/local-media-core.js"></script>
@@ -404,7 +404,8 @@
                     <div class="source-control-section">
                         <h4 class="source-section-title" data-i18n="settings_source_title">Select Content Type</h4>
                         <div class="source-type-selector">
-                            <button class="source-type-btn active" data-source-type="movie" data-i18n="source_type_movie">🎬 Movie</button>
+                            <button class="source-type-btn active" data-source-type="tv" data-i18n="source_type_tv">📡 TV</button>
+                            <button class="source-type-btn" data-source-type="movie" data-i18n="source_type_movie">🎬 Movie</button>
                             <button class="source-type-btn" data-source-type="novel" data-i18n="source_type_novel">📖 Novel</button>
                             <button class="source-type-btn" data-source-type="manga" data-i18n="source_type_manga">📚 Manga</button>
                             <button class="source-type-btn" data-source-type="music" data-i18n="source_type_music">🎵 Music</button>
@@ -417,7 +418,8 @@
                              an enable checkbox) and, for movie/porn, the custom-source
                              list and add form. -->
                         <div class="source-options-container">
-                            <div class="source-options" data-source-type="movie"></div>
+                            <div class="source-options" data-source-type="tv"></div>
+                            <div class="source-options hidden" data-source-type="movie"></div>
                             <div class="source-options hidden" data-source-type="novel"></div>
                             <div class="source-options hidden" data-source-type="manga"></div>
                             <div class="source-options hidden" data-source-type="music"></div>
@@ -471,7 +473,7 @@
                         </div>
                         <div class="item-control">
                             <button type="button" id="version-history-btn" class="settings-version version-history-btn" aria-haspopup="dialog" title="View version history">
-                                <span id="app-version">8.6.9</span>
+                                <span id="app-version">8.7.0</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </button>
                         </div>
@@ -729,12 +731,12 @@
                 <div class="rule-editor-guide-body">
                     <p>Start from the generated template: fill in <code>name</code> and <code>id</code>, then remove pages and fields you do not need. Click <strong>Test</strong> before saving.</p>
                     <ul>
-                        <li><code>kind</code> is <code>comic</code>, <code>novel</code> or <code>video</code>. <code>adult</code> rules stay hidden until Sensitive Content is unlocked.</li>
+                        <li><code>kind</code> is <code>comic</code>, <code>novel</code>, <code>video</code> or <code>music</code>. <code>adult</code> rules stay hidden until Sensitive Content is unlocked.</li>
                         <li><code>pages.list</code> is required. Add <code>detail</code> for chapter lists, <code>content</code> for comic images or full novel text, and <code>search</code> for keyword search.</li>
                         <li>Every page has a URL template, an <code>item</code> CSS selector matching one card, chapter or image, and <code>fields</code>: <code>id</code>, <code>title</code>, <code>url</code>, optional <code>cover</code>.</li>
                         <li>Field extractors use <code>function: "text" | "html" | "attr"</code>; <code>attr</code> needs <code>param</code> (for example <code>"href"</code> or <code>"src,data-src"</code>). <code>regex</code> with <code>replacement</code> rewrites the value, <code>trim: true</code> strips whitespace and <code>absoluteUrl: true</code> resolves relative links against the page URL.</li>
-                        <li>URL placeholders: <code>{page:1}</code>, <code>{idCode}</code>, <code>{cidCode}</code>, <code>{keyword}</code>. <code>idCode</code> comes from a list item's <code>id</code>, <code>cidCode</code> from a detail item's <code>id</code>.</li>
-                        <li>With <code>decode: "json"</code>, <code>item</code> is a dot path to an array (for example <code>data.results</code>) and fields are dot path strings or objects with <code>path</code>, <code>regex</code>, <code>replacement</code>, <code>trim</code> and <code>absoluteUrl</code>. <code>decode: "applecms-vod"</code> works with Apple CMS list APIs.</li>
+                        <li>URL placeholders: <code>{page:1}</code>, <code>{pageOffset:200}</code>, <code>{idCode}</code>, <code>{cidCode}</code>, <code>{keyword}</code>. <code>{pageOffset:200}</code> becomes 0, 200, 400... for pages 1, 2, 3...; <code>idCode</code> comes from a list item's <code>id</code>, <code>cidCode</code> from a detail item's <code>id</code>.</li>
+                        <li>With <code>decode: "json"</code>, <code>item</code> is a dot path to an array (for example <code>data.results</code>) and fields are dot path strings or objects with <code>path</code>, <code>regex</code>, <code>replacement</code>, <code>trim</code> and <code>absoluteUrl</code>. <code>decode: "applecms-vod"</code> works with Apple CMS list APIs. <code>decode: "playlist-js"</code> reads legacy <code>{name, free, mp3}</code> script playlists; field paths are <code>name</code>, <code>mp3</code>, <code>bookTitle</code> and <code>bookCover</code>.</li>
                         <li><code>categories</code> is an array of <code>{ id, name, url }</code> with paginated URL templates. <code>request.headers</code> can set <code>Referer</code>, <code>User-Agent</code> and <code>Cookie</code> (GET only).</li>
                         <li><strong>Test</strong> checks list, search, category, detail and content separately; a failed step names the page that needs fixing.</li>
                     </ul>

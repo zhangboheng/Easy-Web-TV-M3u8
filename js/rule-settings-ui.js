@@ -6,6 +6,9 @@
  * {id,name,url} model.
  */
 const RuleSettingsUI = {
+    KIND_FILTERS: ['all', 'comic', 'video', 'novel', 'music'],
+    _kindFilter: 'all',
+
     t: function(key, fallback) {
         return (typeof ProxySettings !== 'undefined' && ProxySettings.t)
             ? ProxySettings.t(key, fallback)
@@ -19,6 +22,16 @@ const RuleSettingsUI = {
         return String(text === null || text === undefined ? '' : text)
             .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    },
+
+    // Rule sources use plain category names like the other rule kinds. The
+    // source_type_music translation is shared with Source Control, where the
+    // leading emoji is intentional, so strip it only for this panel.
+    kindLabel: function(kind) {
+        if (kind === 'music') {
+            return String(this.t('source_type_music', 'Music')).replace(/^\S+\s+/, '');
+        }
+        return this.t('settings_ai_rule_kind_' + kind, kind);
     },
 
     template: function() {
@@ -92,6 +105,10 @@ const RuleSettingsUI = {
         if (!container || typeof RuleSources === 'undefined') return;
         var self = this;
         var rules = RuleSources.list();
+        var kindFilter = this.KIND_FILTERS.indexOf(this._kindFilter) !== -1 ? this._kindFilter : 'all';
+        var shown = kindFilter === 'all'
+            ? rules
+            : rules.filter(function(rule) { return String(rule.kind || '') === kindFilter; });
         var add = this.t('rule_add', 'Add rule source');
         var empty = this.t('rule_empty', 'No rule sources yet.');
         var test = this.t('settings_proxy_test', 'Test');
@@ -101,8 +118,8 @@ const RuleSettingsUI = {
         var disable = this.t('settings_proxy_disable', 'Disable');
         var aiCfg = (typeof AIConfig !== 'undefined') ? AIConfig.get() : null;
         var aiReady = !!(aiCfg && aiCfg.enabled && AIConfig.isConfigured());
-        var kinds = ['comic', 'novel', 'video'].map(function(kind) {
-            var label = self.t('settings_ai_rule_kind_' + kind, kind);
+        var kinds = ['comic', 'novel', 'video', 'music'].map(function(kind) {
+            var label = self.kindLabel(kind);
             return '<option value="' + kind + '"' + (kind === 'comic' ? ' selected' : '') + '>' +
                 self.escape(label) + '</option>';
         }).join('');
@@ -150,11 +167,23 @@ const RuleSettingsUI = {
                 '<div class="rule-panel-title">' +
                     this.escape(this.t('rule_title', 'My rule sources')) + '</div>' +
             '</div>' +
-            '<span class="rule-count" aria-label="' + rules.length + '">' + rules.length + '</span>' +
+            '<span class="rule-count" aria-label="' + shown.length + '">' + shown.length + '</span>' +
         '</div>';
+        html += '<div class="source-type-selector rule-kind-selector" role="tablist" aria-label="' +
+            this.escape(this.t('settings_ai_rule_kind', 'Rule type')) + '">';
+        this.KIND_FILTERS.forEach(function(kind) {
+            var label = kind === 'all'
+                ? self.t('rule_all_items', 'All items')
+                : self.kindLabel(kind);
+            var active = kind === kindFilter;
+            html += '<button type="button" class="source-type-btn' + (active ? ' active' : '') +
+                '" data-rule-kind="' + kind + '" role="tab" aria-selected="' + active + '">' +
+                self.escape(label) + '</button>';
+        });
+        html += '</div>';
         html += '<div class="proxy-list" id="rule-source-list">';
-        if (rules.length) {
-            rules.forEach(function(rule) {
+        if (shown.length) {
+            shown.forEach(function(rule) {
                 var badge = rule.enabled ? '' : ' <span class="rule-disabled">' +
                     this.escape(this.t('rule_disabled', 'Disabled')) + '</span>';
                 var adult = rule.adult ? ' <span class="rule-adult">🔞</span>' : '';
@@ -176,7 +205,10 @@ const RuleSettingsUI = {
                 '</div>';
             }, this);
         } else {
-            html += '<div class="proxy-empty">' + this.escape(empty) + '</div>';
+            var emptyText = rules.length
+                ? this.t('tc_no_results', 'No results found')
+                : empty;
+            html += '<div class="proxy-empty">' + this.escape(emptyText) + '</div>';
         }
         html += '</div>';
         html += '<div class="rule-actions">' +
@@ -444,6 +476,12 @@ const RuleSettingsUI = {
     },
 
     handleClick: function(e, container) {
+        var kindBtn = e.target.closest('[data-rule-kind]');
+        if (kindBtn && container.contains(kindBtn)) {
+            this._kindFilter = kindBtn.getAttribute('data-rule-kind') || 'all';
+            this.render(container);
+            return;
+        }
         var btn = e.target.closest('[data-act]');
         if (!btn || !container.contains(btn)) return;
         var act = btn.getAttribute('data-act');
@@ -555,6 +593,8 @@ const RuleSettingsUI = {
                 if (msg) msg.textContent = result.errors.join('\n');
                 return;
             }
+            // Make the saved rule visible even when another kind tab is active.
+            self._kindFilter = self.KIND_FILTERS.indexOf(rule.kind) !== -1 ? rule.kind : 'all';
             self.closeEditor();
             var container = document.getElementById('rule-sources-container');
             self.render(container);

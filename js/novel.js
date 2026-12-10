@@ -22,6 +22,9 @@ var prevChapterUrl = '';
 var nextChapterUrl = '';
 var readerSource = '';
 var readerInitLink = '';
+// Chapter fetches can finish out of order when the reader is switched quickly.
+// Only the latest requested chapter may update the DOM or hide the loader.
+var chapterRequestSeq = 0;
 // Rule-source novel state: content text is cached under one key and split into
 // virtual chapters, the same way Gutendex full texts are handled.
 var currentRule = null;
@@ -508,6 +511,7 @@ function chapterCacheKey(source, textUrl, index) {
 // Load chapter content from the public API source
 function loadChapter(url, chapterName) {
     showLoading(true);
+    var seq = ++chapterRequestSeq;
     var source = readerSource;
     var request;
 
@@ -588,7 +592,8 @@ function loadChapter(url, chapterName) {
                     request = fetchRuleContentPages(currentRule, {
                         idCode: chapter.rule.idCode,
                         cidCode: chapter.rule.cidCode,
-                        page: 1
+                        page: 1,
+                        sourceUrl: chapter.sourceUrl || ''
                     }).then(function(payload) {
                         var decode = (currentRule.pages.content || {}).decode;
                         var ready = decode === 'aes-xbiquge'
@@ -611,6 +616,7 @@ function loadChapter(url, chapterName) {
     }
 
     request.then(function(result) {
+        if (seq !== chapterRequestSeq) return;
         var displayTitle = result.title || chapterName || 'Chapter';
         document.getElementById('chapterTitle').textContent = displayTitle;
         var titleDisplay = document.getElementById('chapterTitleDisplay');
@@ -641,6 +647,7 @@ function loadChapter(url, chapterName) {
         document.getElementById('chapterCount').textContent = chapters.length;
     })
     .catch(function(error) {
+        if (seq !== chapterRequestSeq) return;
         console.error('Failed to load chapter:', error);
         // Surface the actionable reason (e.g. "not valid UTF-8 or GB18030")
         // instead of a generic message that hides it.
@@ -650,6 +657,7 @@ function loadChapter(url, chapterName) {
             escapeText(reason || 'Unable to load chapter content. Please try another chapter.') + '</p>';
     })
     .finally(function() {
+        if (seq !== chapterRequestSeq) return;
         showLoading(false);
     });
 }
@@ -711,7 +719,14 @@ function loadRuleNovel(ruleId, bookId) {
 
     // Detail-style rules describe a book page whose chapters are fetched on demand.
     if (rule.pages && rule.pages.detail) {
-        RuleEngine.detail(rule, { idCode: bookId, page: 1, keyword: title }).then(function(items) {
+        // Composite ids like "26/Slug" give the reader a real book URL for
+        // JSON APIs that build chapter links from the detail page address.
+        var detailCtx = { idCode: bookId, page: 1, keyword: title };
+        if (String(bookId).indexOf('/') !== -1 && rule.baseUrl) {
+            try { detailCtx.sourceUrl = new URL('books/' + bookId + '/', rule.baseUrl).href; }
+            catch (e) { /* fall back to the rule's own baseUrl */ }
+        }
+        RuleEngine.detail(rule, detailCtx).then(function(items) {
             chapters = (items || []).map(function(item, i) {
                 var virtualId = 'rulechapter-' + i;
                 return {
