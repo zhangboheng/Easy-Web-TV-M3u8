@@ -181,6 +181,21 @@ check(ytbRule.pages.content.fields.playableUrl.replacement === '$1' &&
       Array.isArray(ytbRule.categories) && ytbRule.categories.length >= 10 &&
       ytbRule.categories.every(function(cat) { return cat.url.indexOf('{page:1}') !== -1; }),
     'shipped yuetingba rule must extract a clean HTTP audio URL and expose paginated categories');
+check(ytbRule.baseUrl.indexOf('https://') === 0 &&
+      ['list', 'detail', 'search', 'content'].every(function(name) {
+          return ytbRule.pages[name].url.indexOf('https://') === 0;
+      }) && ytbRule.categories.every(function(cat) { return cat.url.indexOf('https://') === 0; }),
+    'yuetingba catalogue/API URLs must use HTTPS on static HTTPS deployments');
+const legacyYtb = JSON.parse(JSON.stringify(ytbRule));
+legacyYtb.baseUrl = legacyYtb.baseUrl.replace(/^https:/, 'http:');
+['list', 'detail', 'search', 'content'].forEach(function(name) {
+    legacyYtb.pages[name].url = legacyYtb.pages[name].url.replace(/^https:/, 'http:');
+});
+legacyYtb.categories.forEach(function(cat) { cat.url = cat.url.replace(/^https:/, 'http:'); });
+const migratedYtb = RuleSources.validate(legacyYtb).rule;
+check(migratedYtb.pages.content.url.indexOf('https://www.yuetingba.cn/') === 0 &&
+      migratedYtb.categories.every(function(cat) { return cat.url.indexOf('https://') === 0; }),
+    'saved legacy yuetingba rules must be upgraded to HTTPS');
 check(RuleSources.getEnabled('music').every(function(r) { return r.id !== 'yuetingba'; }),
     'shipped yuetingba rule must stay hidden in the music source dropdown until enabled');
 
@@ -366,6 +381,16 @@ check(/decodeBaozimhChapters/.test(mangaReaderJs) && /decodeBaozimhImages/.test(
 check(/js\/rule-sources\.js/.test(mangaPlayHtml) && /js\/rule-engine\.js/.test(mangaPlayHtml) &&
       mangaPlayHtml.indexOf('js/rule-engine.js') < mangaPlayHtml.indexOf('js/manga.js'),
     'mangaplay.html must load the rule engine before manga.js');
+check(/id="favoriteBtn"/.test(mangaPlayHtml) && /id="favoritePanel"/.test(mangaPlayHtml) &&
+      /chapter-item \.favorite-btn/.test(mangaPlayHtml) &&
+      /MANGA_FAV_PREFIX/.test(mangaReaderJs) && /function loadMangaFavorites/.test(mangaReaderJs) &&
+      /function toggleMangaFavorite/.test(mangaReaderJs) &&
+      /favorite-btn/.test(mangaReaderJs),
+    'manga reader must ship chapter favorites with its own storage prefix');
+check(/reader-focus/.test(mangaPlayHtml) && /100dvh/.test(mangaPlayHtml) &&
+      /needsImmersiveReaderFallback/.test(mangaReaderJs) &&
+      /webkitRequestFullscreen/.test(mangaReaderJs) && /iPhone/.test(mangaReaderJs),
+    'manga fullscreen must fall back to an immersive reader on iPhone browsers');
 check(RuleSources.KINDS.indexOf('novel') !== -1,
     'rule sources must accept kind=novel');
 const novelRoute = fs.readFileSync(path.join(root, 'routes', 'novel.html'), 'utf8');
@@ -458,9 +483,9 @@ check(legacyValidated.ok && legacyValidated.rule.kind === 'comic',
 check(/pages\.search/.test(toNovel) && /hasMoreNovels = items\.length/.test(toNovel),
     'novel rules must use their search page and support pagination');
 const ruleUi = fs.readFileSync(path.join(root, 'js', 'rule-settings-ui.js'), 'utf8');
-check(/KIND_FILTERS:\s*\['all', 'comic', 'video', 'novel', 'music'\]/.test(ruleUi) &&
+check(/KIND_FILTERS:\s*\['all', 'comic', 'video', 'novel', 'music', 'adult'\]/.test(ruleUi) &&
       /data-rule-kind/.test(ruleUi),
-    'rule settings UI must expose all/comic/video/novel/music filters');
+    'rule settings UI must expose all/comic/video/novel/music/adult filters');
 check(/request\.headers/.test(fs.readFileSync(path.join(root, 'js', 'rule-engine.js'), 'utf8')) &&
       /function tryProxies\(url, consume, options\)/.test(
           fs.readFileSync(path.join(root, 'js', 'apiproxy.js'), 'utf8')),
@@ -498,6 +523,14 @@ check(/self\.step\('search'/.test(fs.readFileSync(path.join(root, 'js', 'rule-en
       /name: 'detail'/.test(fs.readFileSync(path.join(root, 'js', 'rule-engine.js'), 'utf8')) &&
       /self\.step\('content'/.test(fs.readFileSync(path.join(root, 'js', 'rule-engine.js'), 'utf8')),
     'rule test button must exercise search, detail and content pages');
+check(typeof RuleEngine.search === 'function',
+    'RuleEngine must expose a search page runner');
+const toAdultSrc = fs.readFileSync(path.join(root, 'js', 'toadult.js'), 'utf8');
+check(/RuleEngine\.search\(/.test(toAdultSrc) && /RuleEngine\.search\(/.test(toComprehensive),
+    'adult and theatre rule search must use pages.search, not a list URL override');
+check(/sourceUrl:\s*ruleSourceUrl\(rule, category\)/.test(toAdultSrc) &&
+      /sourceUrl:\s*ruleSourceUrl\(rule, category\)/.test(toComprehensive),
+    'adult and theatre rule categories must override ctx.sourceUrl, not an ignored ctx.url');
 check(/formatTestResult/.test(fs.readFileSync(path.join(root, 'js', 'rule-settings-ui.js'), 'utf8')),
     'settings UI must display per-step test results');
 const ruleUiSrc = fs.readFileSync(path.join(root, 'js', 'rule-settings-ui.js'), 'utf8');

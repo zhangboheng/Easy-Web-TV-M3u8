@@ -40,14 +40,14 @@ const AIRuleGenerator = {
 
     systemPrompt: function() {
         return [
-            'You generate rules for Easy Web TV, a browser extension that reads manga, comic, novel, video and music catalogs.',
+            'You generate rules for Easy Web TV, a browser extension that reads manga, comic, novel, video, adult-video and music catalogs.',
             'Return ONE JSON object only. No Markdown fences, no commentary outside the JSON.',
             'Success: {"ok":true,"rule":{...},"diagnostic":"optional short note"}',
             'Failure: {"ok":false,"code":"<stable code>","diagnostic":"short note in the user language"}',
             'Stable failure codes: ai_not_configured, invalid_url, fetch_failed, http_error, empty_page, cors_blocked, invalid_json, invalid_rule, no_items, partial_steps, unsupported_site, ai_timeout, generation_failed, cancelled.',
             'Rule schema (only these keys are accepted):',
             'The rule object must contain a name and a pages object with a list page; never return an empty rule object.',
-            '{"name":"string","kind":"comic|novel|video|music","baseUrl":"https://...","adult":false,',
+            '{"name":"string","kind":"comic|novel|video|music|adult","baseUrl":"https://...","adult":false,',
             '"pages":{"list":{"url":"absolute URL","item":"CSS selector","fields":{...}},',
             '"detail":{"url":"...","fields":{...}},"content":{"url":"...","fields":{...}},',
             '"search":{"url":"...","item":"CSS selector","fields":{...}}},',
@@ -59,6 +59,7 @@ const AIRuleGenerator = {
             'Rules must use absolute http(s) URLs and real CSS selectors observed in the page sample.',
             'For kind=music, map pages.list to artists (id,title,cover), pages.detail/search to tracks',
             '(id,title,artistName,cover,playableUrl) and pages.content to a playable audio URL (playableUrl).',
+            'For kind=adult, treat as an adult video source: pages.list/search list videos (id,title,url,cover), pages.detail lists episodes/parts, pages.content returns a playable .m3u8/.mp4 URL; set adult=true and the rule will appear in the Adult/Porn module.',
             'Never use relative paths for baseUrl, page urls or category urls.',
             'A rule with only pages.list is a valid success. Missing detail, content or search',
             'samples is NOT a failure: never return ok:false just because those samples are absent.',

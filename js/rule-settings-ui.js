@@ -6,7 +6,7 @@
  * {id,name,url} model.
  */
 const RuleSettingsUI = {
-    KIND_FILTERS: ['all', 'comic', 'video', 'novel', 'music'],
+    KIND_FILTERS: ['all', 'comic', 'video', 'novel', 'music', 'adult'],
     _kindFilter: 'all',
 
     t: function(key, fallback) {
@@ -118,7 +118,7 @@ const RuleSettingsUI = {
         var disable = this.t('settings_proxy_disable', 'Disable');
         var aiCfg = (typeof AIConfig !== 'undefined') ? AIConfig.get() : null;
         var aiReady = !!(aiCfg && aiCfg.enabled && AIConfig.isConfigured());
-        var kinds = ['comic', 'novel', 'video', 'music'].map(function(kind) {
+        var kinds = ['comic', 'novel', 'video', 'music', 'adult'].map(function(kind) {
             var label = self.kindLabel(kind);
             return '<option value="' + kind + '"' + (kind === 'comic' ? ' selected' : '') + '>' +
                 self.escape(label) + '</option>';

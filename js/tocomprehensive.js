@@ -165,19 +165,24 @@ function loadRuleVideos(rule, category, page, seq) {
     }
     // Search overrides categories; categories override the plain list page.
     var keyword = document.getElementById('searchInput').value || '';
-    var sourceUrl;
+    var request;
     if (keyword && rule.pages.search) {
-        sourceUrl = rule.pages.search.url;
+        // Use the search page rule itself instead of overriding the list URL;
+        // otherwise its fields/headers are silently ignored.
+        request = RuleEngine.search(rule, {
+            page: page || 1,
+            keyword: keyword,
+            idCode: category || ''
+        });
     } else {
-        sourceUrl = ruleSourceUrl(rule, category);
+        // With decode: 'applecms-vod' the engine returns {id,title,cover}
+        // items from the JSON API; ctx.sourceUrl switches category URLs.
+        request = RuleEngine.list(rule, {
+            page: page || 1,
+            sourceUrl: ruleSourceUrl(rule, category)
+        });
     }
-    // With decode: 'applecms-vod' the engine returns {id,title,cover} items
-    // from the JSON API; ctx.sourceUrl switches list/search/category URLs.
-    RuleEngine.list(rule, {
-        page: page || 1,
-        keyword: keyword,
-        sourceUrl: sourceUrl
-    }).then(function(items) {
+    request.then(function(items) {
         if (seq !== videoRequestSeq) return;
         if (!items.length) {
             // Only show the empty state on page 1; an exhausted pagination

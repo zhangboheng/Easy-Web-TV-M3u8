@@ -81,7 +81,10 @@ var novelRequestSeq = 0;
 
 function clearNovelGrid() {
     var grid = document.getElementById('contentGrid');
-    if (grid) grid.innerHTML = '';
+    if (grid) {
+        grid.innerHTML = '';
+        grid.classList.remove('has-results');
+    }
 }
 
 // Toast notification
@@ -136,11 +139,18 @@ function showToast(message, type = 'info') {
     }, 3000);
 }
 
-// Show/Hide loading
+// Show/Hide loading. A fresh list needs a visible spinner in the content area;
+// the bottom indicator is only useful while appending another page.
 function showLoading(show = true) {
     var indicator = document.getElementById('loadMoreIndicator');
+    var grid = document.getElementById('contentGrid');
+    var showGridLoading = show && grid && grid.children.length === 0;
+
     if (indicator) {
-        indicator.style.display = show ? '' : 'none';
+        indicator.style.display = show && !showGridLoading ? '' : 'none';
+    }
+    if (showGridLoading) {
+        grid.innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><span>Loading novels...</span></div>';
     }
 }
 

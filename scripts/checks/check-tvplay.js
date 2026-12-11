@@ -25,6 +25,18 @@ check(/type === 'source'/.test(src) && /configuredTvSourceUrl\(/.test(src) &&
       /currentTvFilter\.group/.test(src) && /currentTvFilter\.channel/.test(src),
       'tvplay.js must resolve configured TV sources and apply group/channel filters');
 
+const translationsSrc = fs.readFileSync(path.join(root, 'js', 'translations.js'), 'utf8');
+const radioSrc = fs.readFileSync(path.join(root, 'js', 'radio.js'), 'utf8');
+check(/play_stream_mixed_content:/.test(translationsSrc) && /play_stream_failed:/.test(translationsSrc),
+      'stream failure copy must have baseline translation keys');
+check(!/function isZhUser/.test(src) && /pt\(msgKey\)/.test(src) &&
+      /setAttribute\('data-pt', msgKey\)/.test(src) &&
+      /play_stream_mixed_content/.test(src) && /play_stream_failed/.test(src),
+      'TV stream notices must follow the selected UI language');
+check(/pt\(msgKey\)/.test(radioSrc) && /setAttribute\('data-pt', msgKey\)/.test(radioSrc) &&
+      /play_stream_mixed_content/.test(radioSrc) && /play_stream_failed/.test(radioSrc),
+      'radio stream notices must follow the selected UI language');
+
 // --- Sandbox: minimal document / videojs / localStorage stubs --------------
 const store = {};
 function fakeEl() {

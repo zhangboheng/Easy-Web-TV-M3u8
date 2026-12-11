@@ -1,0 +1,30 @@
+/* Shared mobile sidebar toggle geometry. Several route and player pages had
+ * inconsistent mobile values (edge offset, vertical position, chevron direction).
+ * This sheet loads after each page's inline <style> so the position and arrow
+ * state match the desktop behaviour while the original button styling stays.
+ */
+@media screen and (max-width: 768px) {
+    /* Preserve the original handle exactly: flush with the edge, vertically
+       centred, same size/colours. Only guarantee it stays above page content
+       and make the chevron point toward the action (right when closed, left
+       when open) as on desktop. */
+    .toggle-sidebar {
+        position: fixed !important;
+        left: 0 !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        z-index: 320 !important;
+    }
+
+    .sidebar.show-mobile .toggle-sidebar {
+        left: 250px !important;
+    }
+
+    .sidebar:not(.show-mobile) .toggle-sidebar i {
+        transform: rotate(180deg) !important;
+    }
+
+    .sidebar.show-mobile .toggle-sidebar i {
+        transform: rotate(0) !important;
+    }
+}

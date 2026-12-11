@@ -90,6 +90,16 @@ function initSourceSelect() {
             sourceSelect.appendChild(option);
         });
     }
+
+    // Rule-driven adult sources (Settings → Rule Sources, kind=adult).
+    if (typeof RuleSources !== 'undefined' && RuleSources.getEnabled) {
+        RuleSources.getEnabled('adult').forEach(function(rule) {
+            var option = document.createElement('option');
+            option.value = 'rule:' + rule.id;
+            option.textContent = (rule.name || rule.id) + ' (Rule)';
+            sourceSelect.appendChild(option);
+        });
+    }
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -150,11 +160,21 @@ document.addEventListener('DOMContentLoaded', function() {
                     mainContent.insertBefore(loadingDiv, mainContent.firstChild);
                 }
                 var token = beginContext();
-                searchVideos(currentLink, searchTerm, 1, token);
+                var rule = currentRuleSource();
+                if (rule) {
+                    loadRuleVideos(rule, '', 1, token);
+                } else {
+                    searchVideos(currentLink, searchTerm, 1, token);
+                }
             } else {
                 isSearchMode = false;
                 var token = beginContext();
-                loadVideos(currentLink, currentCategory, 1, token);
+                var rule2 = currentRuleSource();
+                if (rule2) {
+                    loadRuleVideos(rule2, currentCategory, 1, token);
+                } else {
+                    loadVideos(currentLink, currentCategory, 1, token);
+                }
             }
         }
     });
@@ -167,7 +187,10 @@ document.addEventListener('DOMContentLoaded', function() {
         
         if (scrollTop + clientHeight >= scrollHeight - 100 && !isLoading && !noMoreData) {
             pageNum++;
-            if (isSearchMode) {
+            var rule = currentRuleSource();
+            if (rule) {
+                loadRuleVideos(rule, currentCategory, pageNum, reqToken);
+            } else if (isSearchMode) {
                 var searchTerm = document.getElementById('searchInput').value.trim();
                 if (searchTerm) {
                     searchVideos(currentLink, searchTerm, pageNum, reqToken);
@@ -237,6 +260,171 @@ function buildApiUrl(link, action, params) {
     return url;
 }
 
+// Rule source helpers: `rule:<id>` entries are config-driven HTML sources.
+function currentRuleSource() {
+    if (!currentLink || currentLink.indexOf('rule:') !== 0 || typeof RuleSources === 'undefined') return null;
+    return RuleSources.get(currentLink.slice(5));
+}
+
+function ruleSourceUrl(rule, category) {
+    var found = (rule.categories || []).find(function(item) { return item.id === category; });
+    return (found && found.url) || (rule.pages && rule.pages.list && rule.pages.list.url) || '';
+}
+
+function renderRuleCategories(rule, token) {
+    var categoryList = document.getElementById('categoryList');
+    categoryList.innerHTML = '';
+
+    var cats = Array.isArray(rule.categories) && rule.categories.length
+        ? rule.categories
+        : [{ id: '', name: at('tc_latest') || 'Latest' }];
+
+    cats.forEach(function(cat, index) {
+        var catItem = document.createElement('div');
+        catItem.className = 'category-item' + (index === 0 ? ' active' : '');
+        catItem.dataset.id = cat.id || '';
+        catItem.innerHTML = '<i class="fas ' + (index === 0 ? 'fa-clock' : 'fa-folder') + '"></i><span>' + escapeHtml(String(cat.name || cat.id || '')) + '</span>';
+        categoryList.appendChild(catItem);
+    });
+
+    document.querySelectorAll('.category-item').forEach(function(item) {
+        item.addEventListener('click', function() {
+            document.querySelectorAll('.category-item').forEach(function(el) { el.classList.remove('active'); });
+            this.classList.add('active');
+            var t = beginContext();
+            currentCategory = this.dataset.id || '';
+            pageNum = 1;
+            isSearchMode = false;
+            document.getElementById('searchInput').value = '';
+            loadRuleVideos(rule, currentCategory, 1, t);
+        });
+    });
+}
+
+function loadRuleCategories(rule, token) {
+    if (token !== reqToken) return;
+    renderRuleCategories(rule, token);
+}
+
+function loadRuleVideos(rule, category, page, token) {
+    if (isLoading) return;
+    isLoading = true;
+    if ((page || 1) === 1) noMoreData = false;
+
+    if (page > 1) {
+        document.getElementById('loadMoreIndicator').style.display = '';
+    }
+
+    if (page === 1) {
+        document.getElementById('contentGrid').innerHTML = `
+            <div class="loading-state">
+                <i class="fas fa-spinner"></i>
+                <span data-i18n="tc_loading_videos">${at('tc_loading_videos')}</span>
+            </div>
+        `;
+        document.getElementById('contentGrid').style.display = '';
+    }
+
+    if (typeof RuleEngine === 'undefined') {
+        document.getElementById('contentGrid').innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>Rule engine unavailable</p>
+            </div>
+        `;
+        document.getElementById('loadMoreIndicator').style.display = 'none';
+        isLoading = false;
+        return;
+    }
+
+    var keyword = document.getElementById('searchInput').value || '';
+    var request;
+    if (keyword && rule.pages && rule.pages.search) {
+        // Search is its own page rule: keep its url, fields and request headers.
+        request = RuleEngine.search(rule, {
+            page: page || 1,
+            keyword: keyword,
+            idCode: category || ''
+        });
+    } else {
+        request = RuleEngine.list(rule, {
+            sourceUrl: ruleSourceUrl(rule, category),
+            page: page || 1,
+            idCode: category || ''
+        });
+    }
+
+    request.then(function(items) {
+        if (token !== reqToken) return;
+        if (page === 1) {
+            document.getElementById('contentGrid').innerHTML = '';
+        }
+
+        if (!items || items.length === 0) {
+            noMoreData = true;
+        }
+
+        if ((!items || items.length === 0) && page === 1) {
+            document.getElementById('contentGrid').innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-video-slash"></i>
+                    <p data-i18n="tc_no_videos">${at('tc_no_videos')}</p>
+                </div>
+            `;
+        } else {
+            renderRuleVideos(rule, items || [], page === 1);
+        }
+
+        document.getElementById('loadMoreIndicator').style.display = 'none';
+        isLoading = false;
+        checkAutoLoad();
+    }).catch(function(err) {
+        if (token !== reqToken) return;
+        if (page === 1) {
+            document.getElementById('contentGrid').innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p data-i18n="tc_fail_videos">${at('tc_fail_videos')}</p>
+                </div>
+            `;
+        }
+        document.getElementById('loadMoreIndicator').style.display = 'none';
+        isLoading = false;
+        console.error('[RuleSources] adult list failed', err);
+    });
+}
+
+function renderRuleVideos(rule, videos, clear) {
+    var contentGrid = document.getElementById('contentGrid');
+    for (var i = 0; i < videos.length; i++) {
+        var video = videos[i];
+        var videoId = String(video.id || video.url || video.title || '');
+        var videoName = video.title || video.name || videoId || 'Untitled';
+        var videoPic = video.cover || video.image || '../images/noimage.jpeg';
+        var videoType = rule.name || '';
+
+        var playUrl = '../catalogues/adultplay.html?src=rule&id=' + encodeURIComponent(rule.id) +
+            '&web=' + encodeURIComponent(videoId) +
+            '&title=' + encodeURIComponent(videoName) +
+            '&cover=' + encodeURIComponent(videoPic);
+
+        var cardHtml = `
+            <a href="${playUrl}" class="card-item">
+                <img class="card-image" src="${escapeHtml(videoPic)}" alt="${escapeHtml(videoName)}" onerror="this.src='../images/noimage.jpeg'">
+                <div class="card-overlay"></div>
+                <div class="card-play-icon">
+                    <i class="fas fa-play"></i>
+                </div>
+                <div class="card-info">
+                    ${videoType ? `<span class="card-type">${escapeHtml(videoType)}</span>` : ''}
+                    <h4 class="card-title">${escapeHtml(videoName)}</h4>
+                </div>
+            </a>
+        `;
+        contentGrid.insertAdjacentHTML('beforeend', cardHtml);
+    }
+}
+
 // Begin a new UI context (source switch / category click / search):
 // invalidate any in-flight requests and unblock the isLoading guard.
 // The returned token must be threaded into loadCategories/loadVideos/searchVideos.
@@ -259,6 +447,13 @@ function selectSource(link) {
     // Reset category list to a loading state so stale categories don't linger.
     document.getElementById('categoryList').innerHTML =
         '<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p data-i18n="loading_text">' + at('loading_text') + '</p></div>';
+
+    var rule = currentRuleSource();
+    if (rule) {
+        loadRuleCategories(rule, token);
+        loadRuleVideos(rule, '', 1, token);
+        return;
+    }
 
     loadCategories(currentLink, token);
     loadVideos(currentLink, '', 1, token);

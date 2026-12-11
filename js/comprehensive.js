@@ -105,12 +105,27 @@ function releaseRuleBlobs() {
 }
 
 function resolveRuleStream(streamUrl) {
-    return rewriteRuleHls(streamUrl, 0).then(function(playlist) {
-        releaseRuleBlobs();
-        var blob = new Blob([playlist], { type: 'application/vnd.apple.mpegurl' });
-        var objectUrl = URL.createObjectURL(blob);
-        ruleHlsBlobs.push(objectUrl);
-        return objectUrl;
+    // Non-HLS streams (mp4/webm/...) are playable directly. The HLS rewriter
+    // fetches the URL as text and would corrupt binary media files.
+    if (!/\.m3u8(?:[?#]|$)/i.test(String(streamUrl || ''))) {
+        return Promise.resolve(streamUrl);
+    }
+    // Prefer direct HLS when the CDN allows browser CORS. This avoids proxy
+    // failures and binary-segment corruption for signed cross-origin streams.
+    return fetch(streamUrl, { method: 'GET' }).then(function(response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.text();
+    }).then(function(text) {
+        if (String(text || '').indexOf('#EXTM3U') !== -1) return streamUrl;
+        throw new Error('not an m3u8 playlist');
+    }).catch(function() {
+        return rewriteRuleHls(streamUrl, 0).then(function(playlist) {
+            releaseRuleBlobs();
+            var blob = new Blob([playlist], { type: 'application/vnd.apple.mpegurl' });
+            var objectUrl = URL.createObjectURL(blob);
+            ruleHlsBlobs.push(objectUrl);
+            return objectUrl;
+        });
     });
 }
 

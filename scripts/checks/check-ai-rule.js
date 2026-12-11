@@ -17,6 +17,10 @@ const files = ['js/ai-config.js', 'js/rule-sources.js', 'js/rule-engine.js', 'js
 files.forEach((f) => check(exists(f), f + ' is missing'));
 check(/req\.timeoutMs = 120000/.test(read('js/ai-rule-generator.js')),
     'generation requests must use a 120s direct timeout for slow models');
+check(/comic\|novel\|video\|music\|adult/.test(read('js/ai-rule-generator.js')) &&
+      /For kind=adult/.test(read('js/ai-rule-generator.js')) &&
+      /KINDS: \['comic', 'novel', 'video', 'music', 'adult'\]/.test(read('js/rule-sources.js')),
+    'AI rule generation must offer and describe the adult-video rule kind');
 
 const store = {
     'ewtv-ai-config': JSON.stringify({ enabled: true, provider: 'openai-compatible',

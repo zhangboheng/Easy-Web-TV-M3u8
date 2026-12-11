@@ -64,18 +64,20 @@ function showStreamNotice(url) {
     var old = document.getElementById('streamNotice');
     if (old) old.remove();
 
-    var msg = null, kind = 'warn';
+    var msg = null, msgKey = null, kind = 'warn';
     if (url && isMixedContent(url)) {
-        msg = isZhUser()
-            ? '此频道使用不安全的 HTTP 流。桌面浏览器会在 HTTPS 页面上阻止它（混合内容策略），但在部分手机 / TV 应用中可能正常。可复制链接用 VLC 等 IPTV 播放器打开。'
-            : 'This channel uses an insecure HTTP stream. Desktop browsers block it on HTTPS pages (mixed content), though it may still play in some mobile/TV apps. Copy the link into VLC or another IPTV player instead.';
+        msgKey = 'play_stream_mixed_content';
+        kind = 'warn';
     } else if (player && player.error()) {
-        msg = isZhUser()
-            ? '频道加载失败——源可能已失效、有地域限制，或使用了本浏览器不支持的编码（如 HEVC/H.265，桌面 Chrome 常不支持而手机/TV 支持）。'
-            : 'Channel failed to load - the source may be offline, geo-blocked, or encoded with a codec this browser lacks (e.g. HEVC/H.265, which desktop Chrome often cannot decode but phones/TVs can).';
+        msgKey = 'play_stream_failed';
         kind = 'err';
     }
-    if (!msg) return;
+    if (!msgKey) return;
+    msg = typeof pt === 'function'
+        ? pt(msgKey)
+        : (msgKey === 'play_stream_failed'
+            ? 'Stream failed to load - source offline, geo-blocked, or a codec this browser cannot play (e.g. HEVC/H.265).'
+            : 'Insecure HTTP stream; desktop browsers block it on HTTPS pages. Try VLC or another player.');
 
     var box = document.createElement('div');
     box.id = 'streamNotice';
@@ -87,6 +89,7 @@ function showStreamNotice(url) {
     icon.style.cssText = 'margin-top:2px;color:' + (kind === 'err' ? '#ff5566' : '#ffb84d') + ';';
     var txt = document.createElement('span');
     txt.textContent = msg;
+    txt.setAttribute('data-pt', msgKey);
     var close = document.createElement('i');
     close.className = 'fas fa-times';
     close.style.cssText = 'cursor:pointer;color:rgba(255,255,255,0.6);margin-top:2px;';
@@ -96,9 +99,6 @@ function showStreamNotice(url) {
     wrapper.appendChild(box);
 }
 
-function isZhUser() {
-    return (navigator.language || '').toLowerCase().indexOf('zh') === 0;
-}
 
 
 // Helper functions

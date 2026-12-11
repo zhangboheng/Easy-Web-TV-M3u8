@@ -344,6 +344,10 @@ const RuleEngine = {
         return this.page(rule, 'list', ctx);
     },
 
+    search: function(rule, ctx) {
+        return this.page(rule, 'search', ctx);
+    },
+
     detail: function(rule, ctx) {
         return this.page(rule, 'detail', ctx);
     },

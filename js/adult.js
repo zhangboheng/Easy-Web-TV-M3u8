@@ -14,6 +14,103 @@ var player = null;
 var favorites = [];
 var playItems = [];
 var currentPlayIndex = -1;
+// Rule-source video state
+var currentVideoRule = null;
+var currentVideoRuleId = '';
+var videoRuleEpisodes = [];
+var ruleHlsBlobs = [];
+
+function ruleProxyPrefix() {
+    try {
+        var proxies = (typeof ProxyConfig !== 'undefined' && ProxyConfig.getProxies)
+            ? ProxyConfig.getProxies() : [];
+        for (var i = 0; i < proxies.length; i++) {
+            var prefix = typeof proxies[i] === 'string' ? proxies[i] : (proxies[i] && proxies[i].prefix);
+            if (prefix && prefix.indexOf('?') !== -1) return prefix;
+        }
+    } catch (e) { /* fall through to direct URL */ }
+    return '';
+}
+
+function ruleProxiedUrl(url) {
+    var prefix = ruleProxyPrefix();
+    return prefix ? prefix + encodeURIComponent(url) : url;
+}
+
+function releaseRuleBlobs() {
+    ruleHlsBlobs.forEach(function(url) {
+        try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ }
+    });
+    ruleHlsBlobs = [];
+}
+
+function rewriteRuleHls(url, depth) {
+    if (!fetchWithProxy) return Promise.reject(new Error('fetchWithProxy is unavailable'));
+    if ((depth || 0) > 3) return Promise.reject(new Error('Too many HLS variants'));
+    return fetchWithProxy(url).then(function(text) {
+        var lines = String(text || '').split(/\r?\n/);
+        var variantUrl = '';
+        var streamInfo = false;
+        for (var i = 0; i < lines.length; i++) {
+            var trimmed = lines[i].trim();
+            if (trimmed.indexOf('#EXT-X-STREAM-INF') === 0) { streamInfo = true; continue; }
+            if (trimmed && trimmed.charAt(0) !== '#') {
+                if (streamInfo) {
+                    variantUrl = new URL(trimmed, url).href;
+                    break;
+                }
+                streamInfo = false;
+            }
+        }
+        if (variantUrl) return rewriteRuleHls(variantUrl, (depth || 0) + 1);
+
+        return lines.map(function(line) {
+            var trimmed = line.trim();
+            if (!trimmed || trimmed.charAt(0) === '#') {
+                return line.replace(/(URI=\")([^\"]+)(\")/g, function(match, left, uri, right) {
+                    try {
+                        var resolvedUri = new URL(uri, url).href;
+                        if (new URL(resolvedUri).origin === new URL(url).origin) return left + resolvedUri + right;
+                        return left + ruleProxiedUrl(resolvedUri) + right;
+                    }
+                    catch (e) { return match; }
+                });
+            }
+            try {
+                var resolved = new URL(trimmed, url).href;
+                if (new URL(resolved).origin === new URL(url).origin) return resolved;
+                return ruleProxiedUrl(resolved);
+            }
+            catch (e) { return line; }
+        }).join('\n');
+    });
+}
+
+function resolveRuleStream(streamUrl) {
+    if (!/\.m3u8(?:[?#]|$)/i.test(String(streamUrl || ''))) {
+        return Promise.resolve(streamUrl);
+    }
+    return fetch(streamUrl, { method: 'GET' }).then(function(response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.text();
+    }).then(function(text) {
+        if (String(text || '').indexOf('#EXTM3U') !== -1) return streamUrl;
+        throw new Error('not an m3u8 playlist');
+    }).catch(function() {
+        return rewriteRuleHls(streamUrl, 0).then(function(playlist) {
+            releaseRuleBlobs();
+            var blob = new Blob([playlist], { type: 'application/vnd.apple.mpegurl' });
+            var objectUrl = URL.createObjectURL(blob);
+            ruleHlsBlobs.push(objectUrl);
+            return objectUrl;
+        });
+    });
+}
+
+function isRuleVideoSource() {
+    var params = new URLSearchParams(window.location.search);
+    return params.get('src') === 'rule' && !!currentVideoRule;
+}
 
 // Helper functions
 function $(selector) {
@@ -69,18 +166,25 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Parse URL parameters
     var urlParams = new URLSearchParams(window.location.search);
+    var src = urlParams.get('src') || '';
+    var ruleId = urlParams.get('id') || '';
     currentApiUrl = urlParams.get('web') || '';
     currentVideoId = urlParams.get('tab') || '';
     
     console.log('URL Parameters:');
-    console.log('  - web (API URL):', currentApiUrl);
+    console.log('  - src:', src);
+    console.log('  - id:', ruleId);
+    console.log('  - web (API URL / rule video id):', currentApiUrl);
     console.log('  - tab (Video ID):', currentVideoId);
     
     // Load favorites
     loadFavorites();
     
     // Load video detail
-    if (currentApiUrl && currentVideoId) {
+    if (src === 'rule' && ruleId && currentApiUrl) {
+        console.log('Loading rule video detail...');
+        loadRuleVideo(ruleId, currentApiUrl);
+    } else if (currentApiUrl && currentVideoId) {
         console.log('Loading video detail...');
         loadVideoDetail(currentApiUrl, currentVideoId);
     } else if (currentApiUrl) {
@@ -184,6 +288,54 @@ function parseApiResponse(data) {
         console.error('Failed to parse response:', e);
         return null;
     }
+}
+
+// Rule-source video: detail supplies episodes; content resolves stream lazily.
+function loadRuleVideo(ruleId, videoId) {
+    if (!videoId || typeof RuleSources === 'undefined' || typeof RuleEngine === 'undefined') {
+        $('#channelList').innerHTML = '<div class="no-channels"><i class="fas fa-exclamation-triangle"></i><span>Rule source is unavailable</span></div>';
+        return;
+    }
+    var rule = RuleSources.get(ruleId);
+    if (!rule || !rule.pages || !rule.pages.detail || !rule.pages.content) {
+        $('#channelList').innerHTML = '<div class="no-channels"><i class="fas fa-exclamation-triangle"></i><span>Rule source has no detail/content page</span></div>';
+        return;
+    }
+
+    currentVideoRule = rule;
+    currentVideoRuleId = videoId;
+    var params = new URLSearchParams(window.location.search);
+    currentVideoName = params.get('title') || videoId;
+
+    $('#currentChannel').textContent = currentVideoName;
+    $('#videoTitle').textContent = 'Playlist';
+    document.title = currentVideoName + ' - Adult Player';
+    $('#detailContent').innerHTML = '<h4 style="color: #ff004c; margin-bottom: 10px;">' + escapeHtml(currentVideoName) + '</h4><p>Loaded from a configured rule source.</p>';
+    $('#channelList').innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><span>Loading playlist...</span></div>';
+
+    RuleEngine.detail(rule, { idCode: videoId, page: 1 }).then(function(items) {
+        if (!items || !items.length) throw new Error('No episodes available from this rule');
+        videoRuleEpisodes = items.map(function(item, i) {
+            return { cid: String(item.id || (i + 1)), resolved: false };
+        });
+        var playlist = items.map(function(item, i) {
+            var meta = videoRuleEpisodes[i];
+            return {
+                name: item.title || item.name || ('Episode ' + (i + 1)),
+                url: '',
+                meta: meta
+            };
+        });
+        $('#channelCount').textContent = playlist.length;
+        renderPlaylist(playlist);
+        if (playlist[0]) {
+            playVideo(playlist[0].url, playlist[0].name, playlist[0].meta);
+            $$('.channel-item')[0].classList.add('active');
+        }
+    }).catch(function(error) {
+        console.error('Rule video load failed:', error);
+        $('#channelList').innerHTML = '<div class="no-channels"><i class="fas fa-exclamation-triangle"></i><span>' + escapeHtml((error && error.message) || 'Failed to load') + '</span></div>';
+    });
 }
 
 // Load video detail
@@ -308,24 +460,25 @@ function renderPlaylist(items) {
     
     items.forEach(function(item, i) {
         var displayName = currentVideoName + ' - ' + item.name;
-        var isFav = checkFavorite(item.url, displayName);
+        var favUrl = item.url || (item.meta ? ('rule:' + currentVideoRuleId + ':' + item.meta.cid) : '');
+        var isFav = checkFavorite(favUrl, displayName);
         
         var div = document.createElement('div');
         div.className = 'channel-item';
-        div.dataset.url = item.url;
+        div.dataset.url = item.url || '';
         div.dataset.name = item.name;
         div.innerHTML = '<div class="channel-icon"><i class="fas fa-play"></i></div><span class="channel-name">' + escapeHtml(item.name) + '</span><i class="fas fa-heart favorite-btn ' + (isFav ? 'active' : '') + '"></i>';
         
         div.addEventListener('click', function() {
             $$('.channel-item').forEach(function(el) { el.classList.remove('active'); });
             div.classList.add('active');
-            playVideo(item.url, item.name);
+            playVideo(item.url, item.name, item.meta || null);
         });
         
         var favBtn = div.querySelector('.favorite-btn');
         favBtn.addEventListener('click', function(e) {
             e.stopPropagation();
-            toggleFavorite(item.url, displayName, favBtn);
+            toggleFavorite(favUrl, displayName, favBtn);
         });
         
         $('#channelList').appendChild(div);
@@ -333,10 +486,39 @@ function renderPlaylist(items) {
 }
 
 // Play video
-function playVideo(url, name) {
+function playVideo(url, name, meta) {
     console.log('=== Playing Video ===');
     console.log('URL:', url);
     console.log('Name:', name);
+
+    // Rule sources resolve the real stream URL lazily (detail/content pages).
+    if (isRuleVideoSource() && currentVideoRule && meta && !meta.resolved) {
+        RuleEngine.content(currentVideoRule, {
+            idCode: currentVideoRuleId,
+            cidCode: meta.cid,
+            page: 1
+        }).then(function(items) {
+            var stream = (items || []).map(function(item) {
+                return item.url || item.href || item.link || '';
+            }).find(function(value) { return /(?:\.m3u8|\.mp4)(?:[?#]|$)/i.test(value); });
+            if (!stream) throw new Error('No playable stream found');
+            var streamType = /\.m3u8(?:[?#]|$)/i.test(stream) ? 'application/x-mpegURL' : 'video/mp4';
+            return resolveRuleStream(stream).then(function(playable) {
+                meta.stream = playable;
+                meta.type = streamType;
+                meta.resolved = true;
+                // update playItems reference for favorites/current index
+                playItems.forEach(function(it) {
+                    if (it.meta === meta) { it.url = playable; it.type = streamType; }
+                });
+                playVideo(playable, name, meta);
+            });
+        }).catch(function(error) {
+            console.error('Failed to resolve rule stream:', error);
+            $('#currentChannel').textContent = 'Failed to load episode';
+        });
+        return;
+    }
     
     currentPlayUrl = url;
 
@@ -352,13 +534,15 @@ function playVideo(url, name) {
     
     // Update current play index
     playItems.forEach(function(item, i) {
-        if (item.url === url) currentPlayIndex = i;
+        if (item.url === url || (meta && item.meta === meta)) currentPlayIndex = i;
     });
     
     $('#currentChannel').textContent = name || currentVideoName;
+
+    var type = (meta && meta.type) || (/\.m3u8(?:[?#]|$)/i.test(String(url || '')) ? 'application/x-mpegURL' : 'video/mp4');
     
     try {
-        player.src({ src: url, type: 'application/x-mpegURL' });
+        player.src({ src: url, type: type });
         player.play();
         console.log('Video source set successfully');
     } catch (e) {

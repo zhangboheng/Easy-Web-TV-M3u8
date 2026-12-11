@@ -7,6 +7,7 @@
  */
 
 const XKCD_API = 'https://xkcd.com';
+const MANGA_FAV_PREFIX = 'fav_manga_';
 
 // State
 let currentManga = null;
@@ -310,12 +311,112 @@ function toggleSidebar() {
     }
 }
 
+// ---- Fullscreen / immersive reader ---------------------------------------
+function readerFullscreenActive() {
+    const container = document.querySelector('.reader-container');
+    return !!(document.fullscreenElement || document.webkitFullscreenElement ||
+        (container && container.classList.contains('reader-focus')));
+}
+
+function syncReaderFullscreenIcon() {
+    const btn = document.getElementById('fullscreenBtn');
+    if (!btn) return;
+    const icon = btn.querySelector('i');
+    const active = readerFullscreenActive();
+    if (icon) {
+        icon.classList.toggle('fa-compress', active);
+        icon.classList.toggle('fa-expand', !active);
+    }
+}
+
+function needsImmersiveReaderFallback() {
+    // Chrome for iOS is WebKit under the hood and has no element fullscreen.
+    // Safari on iPhone has the same restriction; only <video> can go native.
+    const ua = navigator.userAgent || '';
+    const platform = navigator.platform || '';
+    if (/iPhone|iPod/i.test(platform) || (/iPhone|iPod/i.test(ua) && !/iPad/i.test(ua))) return true;
+    const el = document.documentElement;
+    return !(el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen);
+}
+
+function enterImmersiveReader() {
+    const container = document.querySelector('.reader-container');
+    if (container) container.classList.add('reader-focus');
+    syncReaderFullscreenIcon();
+}
+
+function exitImmersiveReader() {
+    const container = document.querySelector('.reader-container');
+    if (container) container.classList.remove('reader-focus');
+    syncReaderFullscreenIcon();
+}
+
+function enterReaderFullscreen() {
+    if (needsImmersiveReaderFallback()) {
+        enterImmersiveReader();
+        return;
+    }
+    const el = document.documentElement;
+    const request = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (!request) {
+        enterImmersiveReader();
+        return;
+    }
+    try {
+        const result = request.call(el);
+        // A rejected promise means the browser refused fullscreen (policy,
+        // inline frame, iOS WebKit exposing a prefix but rejecting it).
+        if (result && typeof result.catch === 'function') {
+            result.catch(function () { enterImmersiveReader(); });
+        }
+    } catch (error) {
+        enterImmersiveReader();
+    }
+}
+
+function setupFullscreenButton() {
+    const btn = document.getElementById('fullscreenBtn');
+    if (!btn) return;
+
+    btn.addEventListener('click', function() {
+        const container = document.querySelector('.reader-container');
+        if (container && container.classList.contains('reader-focus')) {
+            exitImmersiveReader();
+            return;
+        }
+        if (readerFullscreenActive()) {
+            const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+            if (exit) {
+                const result = exit.call(document);
+                if (result && typeof result.catch === 'function') result.catch(function () {});
+            }
+            return;
+        }
+        enterReaderFullscreen();
+    });
+
+    ['fullscreenchange', 'webkitfullscreenchange', 'msfullscreenchange'].forEach(function(eventName) {
+        document.addEventListener(eventName, syncReaderFullscreenIcon);
+    });
+}
+
 // Setup Event Listeners
 function setupEventListeners() {
     // Toggle sidebar button
     document.getElementById('toggleSidebar').addEventListener('click', function() {
         toggleSidebar();
     });
+
+    // Favorites panel
+    const favoriteBtn = document.getElementById('favoriteBtn');
+    if (favoriteBtn) {
+        favoriteBtn.addEventListener('click', function() {
+            const panel = document.getElementById('favoritePanel');
+            panel.classList.toggle('show');
+            document.getElementById('mangaInfoPanel').classList.remove('show');
+            loadMangaFavorites();
+        });
+    }
     
     // Back button
     document.getElementById('backBtn').addEventListener('click', function() {
@@ -371,29 +472,38 @@ function setupEventListeners() {
     // Info panel
     document.getElementById('infoBtn').addEventListener('click', function() {
         document.getElementById('mangaInfoPanel').classList.toggle('show');
+        document.getElementById('favoritePanel').classList.remove('show');
     });
     
-    // Fullscreen
-    document.getElementById('fullscreenBtn').addEventListener('click', function() {
-        const icon = this.querySelector('i');
-        if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen();
-            icon.classList.remove('fa-expand');
-            icon.classList.add('fa-compress');
-        } else {
-            document.exitFullscreen();
-            icon.classList.remove('fa-compress');
-            icon.classList.add('fa-expand');
-        }
-    });
+    // Fullscreen. iPhone browsers (including Chrome for iOS/WebKit) do not
+    // support Fullscreen API for non-video elements, so use an in-page
+    // immersive reader there; other browsers use the real Fullscreen API.
+    setupFullscreenButton();
     
     // GitHub
     document.getElementById('githubBtn').addEventListener('click', function() {
         window.open('https://github.com/zhangboheng/Easy-Web-TV-M3u8', '_blank');
     });
     
+    // Close favorites when clicking outside the panel/button
+    document.addEventListener('click', function(e) {
+        const panel = document.getElementById('favoritePanel');
+        const btn = document.getElementById('favoriteBtn');
+        if (panel && btn && !panel.contains(e.target) && !btn.contains(e.target)) {
+            panel.classList.remove('show');
+        }
+    });
+
     // Keyboard navigation
     document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.getElementById('favoritePanel').classList.remove('show');
+            const container = document.querySelector('.reader-container');
+            if (container && container.classList.contains('reader-focus')) {
+                exitImmersiveReader();
+            }
+            return;
+        }
         if (e.key === 'ArrowLeft') {
             document.getElementById('prevPageBtn').click();
         } else if (e.key === 'ArrowRight') {
@@ -620,6 +730,118 @@ async function loadRuleManga(ruleId, mangaId, chapterId) {
     }
 }
 
+// ---- Chapter favorites ---------------------------------------------------
+// Local manga cannot be restored after a reload (file handles live in
+// sessionStorage), so only online/rule chapters get a favorite heart.
+function canFavoriteMangaChapter() {
+    const src = getReaderParams().src;
+    return !!src && src !== 'local';
+}
+
+function mangaFavoriteUrl(chapterId) {
+    const p = getReaderParams();
+    if (!p.src || p.src === 'local' || !chapterId) return '';
+    const query = new URLSearchParams();
+    query.set('src', p.src);
+    if (p.src === 'rule') {
+        if (p.id) query.set('id', p.id);
+        if (p.mangaId) query.set('mangaId', p.mangaId);
+        if (p.title) query.set('title', p.title);
+        if (p.cover) query.set('cover', p.cover);
+    } else if (p.id) {
+        query.set('id', p.id);
+    }
+    query.set('chapter', chapterId);
+    return 'mangaplay.html?' + query.toString();
+}
+
+function mangaFavoriteName(chapter) {
+    const p = getReaderParams();
+    const title = (mangaInfo && (mangaInfo.safe_title || mangaInfo.title)) ||
+        (currentManga && (currentManga.safe_title || currentManga.title)) ||
+        p.title || document.getElementById('mangaTitle').textContent || 'Manga';
+    const chapterTitle = chapter.attributes.title || ('Chapter ' + chapter.attributes.chapter);
+    return title + ' - Ch. ' + chapter.attributes.chapter + ': ' + chapterTitle;
+}
+
+function toggleMangaFavorite(url, name, btn) {
+    if (!url || !window.localStorage) return;
+    const key = MANGA_FAV_PREFIX + url;
+    const wasFavorite = window.localStorage.getItem(key) === name;
+    if (wasFavorite) {
+        window.localStorage.removeItem(key);
+    } else {
+        window.localStorage.setItem(key, name);
+    }
+    if (btn) btn.classList.toggle('active', !wasFavorite);
+    loadMangaFavorites();
+}
+
+function refreshMangaFavoriteButtons() {
+    document.querySelectorAll('.chapter-item .favorite-btn').forEach(function(btn) {
+        const key = MANGA_FAV_PREFIX + btn.getAttribute('data-url');
+        btn.classList.toggle('active', window.localStorage.getItem(key) === btn.getAttribute('data-name'));
+    });
+}
+
+function loadMangaFavorites() {
+    const content = document.getElementById('favoriteContent');
+    const count = document.getElementById('favCount');
+    if (!content || !window.localStorage) return;
+
+    const favorites = [];
+    try {
+        Object.keys(window.localStorage).forEach(function(key) {
+            if (key.indexOf(MANGA_FAV_PREFIX) === 0) {
+                favorites.push({ url: key.slice(MANGA_FAV_PREFIX.length), name: window.localStorage.getItem(key) || '' });
+            }
+        });
+    } catch (error) {
+        favorites.length = 0;
+    }
+    if (count) count.textContent = favorites.length;
+
+    if (!favorites.length) {
+        content.innerHTML =
+            '<div class="no-chapters" style="padding: 20px; height: auto;">' +
+                '<i class="fas fa-heart-broken" style="font-size: 24px; margin-bottom: 10px;"></i>' +
+                '<span data-pt="play_no_favorites">' +
+                    (typeof pt === 'function' ? pt('play_no_favorites') : 'No favorites yet') +
+                '</span>' +
+            '</div>';
+        return;
+    }
+
+    content.innerHTML = '';
+    favorites.forEach(function(fav) {
+        const item = document.createElement('div');
+        item.className = 'favorite-item';
+        item.setAttribute('data-url', fav.url);
+        item.innerHTML =
+            '<i class="fas fa-book-open"></i>' +
+            '<span>' + escapeHtml(fav.name) + '</span>' +
+            '<i class="fas fa-times remove-fav" title="Remove"></i>';
+        content.appendChild(item);
+    });
+
+    content.querySelectorAll('.favorite-item').forEach(function(item) {
+        item.addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-fav')) return;
+            window.location.href = this.getAttribute('data-url');
+        });
+    });
+    content.querySelectorAll('.remove-fav').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const item = this.closest('.favorite-item');
+            if (!item) return;
+            window.localStorage.removeItem(MANGA_FAV_PREFIX + item.getAttribute('data-url'));
+            loadMangaFavorites();
+            refreshMangaFavoriteButtons();
+        });
+    });
+}
+
 // Display Chapters
 function displayChapters() {
     if (chapters.length === 0) {
@@ -635,10 +857,18 @@ function displayChapters() {
     document.getElementById('chapterCount').textContent = chapters.length;
     
     let html = '';
+    const favTitle = typeof pt === 'function' ? pt('play_add_favorite') : 'Add to favorites';
     chapters.forEach((chapter, index) => {
         const chapterNum = chapter.attributes.chapter || '?';
         const title = chapter.attributes.title || `Chapter ${chapterNum}`;
         const isCurrent = chapter.id === currentChapter;
+        const favUrl = canFavoriteMangaChapter() ? mangaFavoriteUrl(chapter.id) : '';
+        const favName = favUrl ? mangaFavoriteName(chapter) : '';
+        const isFav = favUrl && window.localStorage &&
+            window.localStorage.getItem(MANGA_FAV_PREFIX + favUrl) === favName;
+        const favHtml = favUrl
+            ? `<i class="fas fa-heart favorite-btn ${isFav ? 'active' : ''}" data-url="${escapeHtml(favUrl)}" data-name="${escapeHtml(favName)}" title="${escapeHtml(favTitle)}" data-pt-title="play_add_favorite"></i>`
+            : '';
         
         html += `
             <div class="chapter-item ${isCurrent ? 'active' : ''}" data-id="${escapeHtml(chapter.id)}">
@@ -646,6 +876,7 @@ function displayChapters() {
                     <i class="fas fa-book-open"></i>
                 </div>
                 <span class="chapter-name">Ch. ${escapeHtml(String(chapterNum))}: ${escapeHtml(title)}</span>
+                ${favHtml}
             </div>
         `;
     });
@@ -654,7 +885,13 @@ function displayChapters() {
     
     // Click handler
     document.querySelectorAll('.chapter-item').forEach(function(item) {
-        item.addEventListener('click', function() {
+        item.addEventListener('click', function(e) {
+            const favBtn = e.target.closest ? e.target.closest('.favorite-btn') : null;
+            if (favBtn) {
+                e.stopPropagation();
+                toggleMangaFavorite(favBtn.getAttribute('data-url'), favBtn.getAttribute('data-name'), favBtn);
+                return;
+            }
             const id = this.dataset.id;
             loadChapter(id);
         });

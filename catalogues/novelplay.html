@@ -39,21 +39,21 @@
         
         /* Sidebar - Chapter List */
         .sidebar {
-            width: 300px;
+            width: 280px;
             height: 100vh;
-            background: rgba(26, 26, 46, 0.98);
+            background: rgba(0,0,0,0.85);
             border-right: 2px solid rgba(163,0,27,0.5);
             display: flex;
             flex-direction: column;
-            transition: width 0.3s ease, border 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
             position: relative;
             z-index: 100;
         }
         
         .sidebar.collapsed {
-            width: 0 !important;
-            border-right: none !important;
-            min-width: 0;
+            width: 0;
+            border-right: none;
         }
         
         .sidebar-content {
@@ -73,6 +73,9 @@
             padding: 15px 20px;
             background: linear-gradient(90deg, rgba(163,0,27,0.3) 0%, rgba(163,0,27,0.1) 100%);
             border-bottom: 1px solid rgba(163,0,27,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
         
         .sidebar-header h3 {
@@ -91,7 +94,7 @@
             color: #a3001b;
         }
         
-        .chapter-count {
+        .sidebar-header .chapter-count {
             background: rgba(163,0,27,0.2);
             padding: 4px 10px;
             border-radius: 12px;
@@ -255,6 +258,29 @@
             to { transform: rotate(360deg); }
         }
         
+        .reader-container {
+            --reader-nav-h: 0px;
+            --reader-bg: #16213e;
+            --reader-fg: #e0e0e0;
+            --reader-heading: #fff;
+            --reader-border: rgba(163,0,27,0.5);
+            --novel-paragraph-spacing: 1.5em;
+        }
+
+        .reader-container[data-reader-theme="sepia"] {
+            --reader-bg: #e8dcc4;
+            --reader-fg: #3b2f24;
+            --reader-heading: #2b2118;
+            --reader-border: rgba(120,80,40,0.4);
+        }
+
+        .reader-container[data-reader-theme="light"] {
+            --reader-bg: #f7f7f7;
+            --reader-fg: #222;
+            --reader-heading: #111;
+            --reader-border: rgba(0,0,0,0.2);
+        }
+
         /* Main Content - Reader */
         .main-content {
             flex: 1;
@@ -279,6 +305,43 @@
             padding-top: 0;
         }
         
+        /* iOS WebKit cannot fullscreen ordinary elements, so use an in-page
+           immersive reader, matching the manga reader behaviour. */
+        .reader-container.reader-focus .sidebar,
+        .reader-container.reader-focus .top-toolbar,
+        .reader-container.reader-focus .favorite-panel,
+        .reader-container.reader-focus .novel-info,
+        .reader-container.reader-focus .action-buttons .action-btn:not(#fullscreenBtn) {
+            display: none !important;
+        }
+
+        .reader-container.reader-focus .main-content {
+            margin-left: 0;
+            width: 100%;
+        }
+
+        .reader-container.reader-focus .reader-area {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            padding: 20px 0 calc(20px + var(--reader-nav-h));
+            background: var(--reader-bg);
+            z-index: 900;
+        }
+
+        .reader-container.reader-focus .reader-nav {
+            left: 0;
+            z-index: 950;
+        }
+
+        .reader-container.reader-focus .action-buttons {
+            top: 10px;
+            right: 10px;
+            z-index: 1000;
+        }
+
         /* Top Toolbar: same frosted-glass chrome as the other player pages
            (tvplay/complay/adultplay/...) instead of the one-off blue-black. */
         .top-toolbar {
@@ -298,9 +361,12 @@
             display: flex;
             align-items: center;
             gap: 15px;
+            flex: 1 1 auto;
+            min-width: 0;
         }
         
         .toolbar-btn {
+            flex: 0 0 auto;
             width: 40px;
             height: 40px;
             background: rgba(255,255,255,0.1);
@@ -336,20 +402,24 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            max-width: 400px;
+            min-width: 0;
+            flex: 1 1 auto;
         }
         
         .toolbar-title i {
+            flex: 0 0 auto;
             color: #a3001b;
         }
         
         .toolbar-title span {
+            min-width: 0;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
         
         .toolbar-right {
+            flex: 0 0 auto;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -359,8 +429,8 @@
         .reader-area {
             flex: 1;
             overflow-y: auto;
-            padding: 30px 0;
-            background: #16213e;
+            padding: 30px 0 calc(30px + var(--reader-nav-h));
+            background: var(--reader-bg);
         }
         
         .reader-area::-webkit-scrollbar {
@@ -384,17 +454,17 @@
         }
         
         .chapter-title {
-            color: #fff;
+            color: var(--reader-heading);
             font-size: 28px;
             font-weight: 600;
             margin-bottom: 30px;
             padding-bottom: 15px;
-            border-bottom: 2px solid rgba(163,0,27,0.5);
+            border-bottom: 2px solid var(--reader-border);
             text-align: center;
         }
         
         .reader-content {
-            color: #e0e0e0;
+            color: var(--reader-fg);
             font-size: 18px;
             line-height: 1.9;
             text-align: justify;
@@ -402,12 +472,12 @@
         }
         
         .reader-content p {
-            margin-bottom: 1.5em;
+            margin-bottom: var(--novel-paragraph-spacing);
             text-indent: 2em;
         }
         
         .reader-content h1, .reader-content h2, .reader-content h3 {
-            color: #fff;
+            color: var(--reader-heading);
             margin: 1.5em 0 1em;
         }
         
@@ -422,12 +492,13 @@
         .reader-nav {
             position: fixed;
             bottom: 0;
-            left: 300px;
+            left: 280px;
             right: 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 40px;
+            gap: 15px;
+            padding: 20px 40px calc(20px + env(safe-area-inset-bottom));
             background: rgba(26, 26, 46, 0.98);
             border-top: 1px solid rgba(163,0,27,0.3);
             z-index: 100;
@@ -438,6 +509,38 @@
             left: 0;
         }
         
+        .reader-progress {
+            flex: 1 1 auto;
+            min-width: 80px;
+            max-width: 420px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reading-progress-track {
+            flex: 1;
+            height: 4px;
+            background: rgba(255,255,255,0.16);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .reading-progress-fill {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #a3001b 0%, #ff4b6e 100%);
+            border-radius: 2px;
+            transition: width 0.15s linear;
+        }
+
+        #readingProgressText {
+            min-width: 36px;
+            color: rgba(255,255,255,0.85);
+            font-size: 12px;
+            text-align: right;
+        }
+
         .nav-btn {
             padding: 12px 30px;
             background: linear-gradient(135deg, #a3001b 0%, #8a0016 100%);
@@ -696,12 +799,12 @@
         /* Toggle Sidebar Button */
         .toggle-sidebar {
             position: absolute;
-            left: 300px;
+            left: 280px;
             top: 50%;
             transform: translateY(-50%);
             width: 30px;
             height: 60px;
-            background: rgba(26, 26, 46, 0.9);
+            background: rgba(0,0,0,0.8);
             border: 2px solid rgba(163,0,27,0.5);
             border-left: none;
             border-radius: 0 10px 10px 0;
@@ -943,6 +1046,10 @@
             .reader-content {
                 font-size: 16px;
             }
+
+            .reader-nav {
+                left: 250px;
+            }
         }
         
         @media screen and (max-width: 768px) {
@@ -952,7 +1059,7 @@
             }
             
             .sidebar.show-mobile {
-                width: 280px;
+                width: 250px;
                 border-right: 2px solid rgba(163,0,27,0.5);
                 position: absolute;
                 z-index: 200;
@@ -961,6 +1068,7 @@
             /* Mobile: reader-nav full width */
             .reader-nav {
                 left: 0;
+                padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
             }
             
             .toggle-sidebar {
@@ -968,7 +1076,7 @@
             }
             
             .sidebar.show-mobile .toggle-sidebar {
-                left: 280px;
+                left: 250px;
             }
             
             .sidebar.collapsed .sidebar-content,
@@ -977,6 +1085,19 @@
                 visibility: visible;
             }
             
+            .top-toolbar {
+                gap: 8px;
+                padding: 10px 12px;
+            }
+
+            .toolbar-left {
+                gap: 8px;
+            }
+
+            .toolbar-title i {
+                display: none;
+            }
+
             .toolbar-title {
                 font-size: 14px;
             }
@@ -1018,6 +1139,11 @@
                 width: 280px;
             }
             
+            .font-panel {
+                right: 10px;
+                width: min(220px, calc(100vw - 20px));
+            }
+
             .nav-btn {
                 padding: 10px 20px;
                 font-size: 13px;
@@ -1047,7 +1173,15 @@
             }
             
             .reader-nav {
-                padding: 15px 20px;
+                padding: 15px 20px calc(15px + env(safe-area-inset-bottom));
+            }
+
+            #readingProgressText {
+                display: none;
+            }
+
+            .reader-progress {
+                min-width: 50px;
             }
             
             .nav-btn {
@@ -1060,14 +1194,16 @@
         .font-panel {
             position: fixed;
             right: 80px;
-            top: 70px;
+            top: calc(var(--player-toolbar-h) + 10px);
             width: 220px;
             background: rgba(26, 26, 46, 0.98);
             border: 2px solid rgba(163,0,27,0.5);
             border-radius: 15px;
             display: none;
-            z-index: 70;
-            overflow: hidden;
+            z-index: 320;
+            overflow-y: auto;
+            max-height: calc(100vh - var(--player-toolbar-h) - 20px);
+            max-height: calc(100dvh - var(--player-toolbar-h) - 20px);
         }
         
         .font-panel.show {
@@ -1142,7 +1278,7 @@
             text-align: center;
         }
         
-        #fontFamily {
+        #fontFamily, #readerTheme, #lineSpacing, #paragraphSpacing {
             width: 100%;
             padding: 8px 12px;
             background: rgba(255,255,255,0.1);
@@ -1154,11 +1290,11 @@
             cursor: pointer;
         }
         
-        #fontFamily:focus {
+        #fontFamily:focus, #readerTheme:focus, #lineSpacing:focus, #paragraphSpacing:focus {
             border-color: #a3001b;
         }
         
-        #fontFamily option {
+        #fontFamily option, #readerTheme option, #lineSpacing option, #paragraphSpacing option {
             background: #1a1a2e;
             color: #fff;
         }
@@ -1170,6 +1306,7 @@
     </style>
     <link rel="stylesheet" href="../css/player-shell.css" />
     <script src="../js/background-manager.js"></script>
+    <link rel="stylesheet" href="../css/sidebar-toggle.css" />
 </head>
 
 <body>
@@ -1249,6 +1386,33 @@
                                     <option value="'Courier New', monospace">Courier New</option>
                                 </select>
                             </div>
+                            <div class="font-setting">
+                                <label data-i18n="play_theme">Theme</label>
+                                <select id="readerTheme">
+                                    <option value="dark" data-i18n="play_theme_dark">Dark</option>
+                                    <option value="sepia" data-i18n="play_theme_sepia">Sepia</option>
+                                    <option value="light" data-i18n="play_theme_light">Light</option>
+                                </select>
+                            </div>
+                            <div class="font-setting">
+                                <label data-i18n="play_line_spacing">Line spacing</label>
+                                <select id="lineSpacing">
+                                    <option value="1.5">1.5</option>
+                                    <option value="1.8">1.8</option>
+                                    <option value="2">2.0</option>
+                                    <option value="2.2">2.2</option>
+                                    <option value="2.5">2.5</option>
+                                </select>
+                            </div>
+                            <div class="font-setting">
+                                <label data-i18n="play_paragraph_spacing">Paragraph spacing</label>
+                                <select id="paragraphSpacing">
+                                    <option value="0.8em">0.8</option>
+                                    <option value="1.2em">1.2</option>
+                                    <option value="1.5em">1.5</option>
+                                    <option value="2em">2.0</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1270,6 +1434,12 @@
                     <i class="fas fa-chevron-left"></i>
                     Previous
                 </button>
+                <div class="reader-progress" id="readingProgress" title="">
+                    <div class="reading-progress-track">
+                        <div class="reading-progress-fill" id="readingProgressFill"></div>
+                    </div>
+                    <span id="readingProgressText">0%</span>
+                </div>
                 <button class="nav-btn" id="nextChapter" disabled>
                     Next
                     <i class="fas fa-chevron-right"></i>
@@ -1284,6 +1454,9 @@
             </div>
             <div class="action-btn" id="favBtn" title="Favorites" data-i18n-title="play_favorites">
                 <i class="fas fa-heart"></i>
+            </div>
+            <div class="action-btn" id="fullscreenBtn" title="Fullscreen" data-i18n-title="play_fullscreen">
+                <i class="fas fa-expand"></i>
             </div>
             <div class="action-btn" id="githubBtn" title="GitHub">
                 <i class="fab fa-github"></i>

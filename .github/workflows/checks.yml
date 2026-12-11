@@ -28,6 +28,12 @@ jobs:
         run: node scripts/checks/check-gameplay-shell.js
       - name: Player shell overlay
         run: node scripts/checks/check-player-shell.js
+      - name: Sidebar toggle styling
+        run: node scripts/checks/check-sidebar-toggle.js
+      - name: Fullscreen fallback
+        run: node scripts/checks/check-fullscreen-fallback.js
+      - name: Novel reading experience
+        run: node scripts/checks/check-novel-reading.js
       - name: Hot-link player helper
         run: node scripts/checks/check-hotlink-player.js
       - name: Podcast episode list

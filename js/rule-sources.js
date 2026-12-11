@@ -11,7 +11,7 @@
  */
 const RuleSources = {
     KEY: 'ewtv-rule-sources',
-    KINDS: ['comic', 'novel', 'video', 'music'],
+    KINDS: ['comic', 'novel', 'video', 'music', 'adult'],
     VERSION: 1,
     // Shipped rules. They show up in Settings → Rule Sources but stay disabled
     // until the user enables one, so nothing is fetched or scraped by default.
@@ -309,12 +309,12 @@ const RuleSources = {
             id: 'yuetingba',
             name: '悦听吧有声小说',
             kind: 'music',
-            baseUrl: 'http://www.yuetingba.cn/',
+            baseUrl: 'https://www.yuetingba.cn/',
             adult: false,
             enabled: false,
             pages: {
                 list: {
-                    url: 'http://www.yuetingba.cn/top/latest/{page:1}',
+                    url: 'https://www.yuetingba.cn/top/latest/{page:1}',
                     item: '.section-box-list-item',
                     fields: {
                         id: { selector: '.box-list-item-img a', function: 'attr', param: 'href', regex: '/book/detail/([0-9a-f-]+)/', replacement: '$1' },
@@ -324,7 +324,7 @@ const RuleSources = {
                     }
                 },
                 detail: {
-                    url: 'http://www.yuetingba.cn/book/detail/{idCode}/{pageOffset:200}',
+                    url: 'https://www.yuetingba.cn/book/detail/{idCode}/{pageOffset:200}',
                     item: '.ting-list-content-item',
                     fields: {
                         id: { selector: 'a[href*="/book/ting/"]', function: 'attr', param: 'href', regex: '/([0-9a-f-]{36})/', replacement: '$1' },
@@ -335,7 +335,7 @@ const RuleSources = {
                 search: {
                     // Search returns books, not chapters. Open a result to pick
                     // a chapter; only chapter ids resolve through content below.
-                    url: 'http://www.yuetingba.cn/Search?type=1&name={keyword}&pageIndex={page:1}',
+                    url: 'https://www.yuetingba.cn/Search?type=1&name={keyword}&pageIndex={page:1}',
                     item: '.section-box-list-item',
                     fields: {
                         id: { selector: '.box-list-item-img a', function: 'attr', param: 'href', regex: '/book/detail/([0-9a-f-]+)/', replacement: '$1' },
@@ -348,7 +348,7 @@ const RuleSources = {
                     // Plain-text audio URL. HTTP-only media is wrapped by the
                     // music provider (custom proxy first, corsfix fallback) so
                     // HTTPS pages do not get mixed-content blocked.
-                    url: 'http://www.yuetingba.cn/api/app/docs-listen/{cidCode}/audio-url',
+                    url: 'https://www.yuetingba.cn/api/app/docs-listen/{cidCode}/audio-url',
                     item: 'body',
                     fields: {
                         playableUrl: { selector: 'this', function: 'text', regex: '/(https?:\\/\\/[^\\s"<>]+)/', replacement: '$1' }
@@ -356,17 +356,17 @@ const RuleSources = {
                 }
             },
             categories: [
-                { id: 'latest', name: '最新', url: 'http://www.yuetingba.cn/top/latest/{page:1}' },
-                { id: 'recommend', name: '推荐', url: 'http://www.yuetingba.cn/top/recommend/{page:1}' },
-                { id: '1', name: '玄幻', url: 'http://www.yuetingba.cn/book/1/{page:1}' },
-                { id: '4', name: '都市', url: 'http://www.yuetingba.cn/book/4/{page:1}' },
-                { id: '2', name: '历史', url: 'http://www.yuetingba.cn/book/2/{page:1}' },
-                { id: '6', name: '名著', url: 'http://www.yuetingba.cn/book/6/{page:1}' },
-                { id: '7', name: '女频', url: 'http://www.yuetingba.cn/book/7/{page:1}' },
-                { id: '5', name: '科幻', url: 'http://www.yuetingba.cn/book/5/{page:1}' },
-                { id: '3', name: '武侠', url: 'http://www.yuetingba.cn/book/3/{page:1}' },
-                { id: 'a', name: '评书', url: 'http://www.yuetingba.cn/book/a/{page:1}' },
-                { id: '8', name: '社科', url: 'http://www.yuetingba.cn/book/8/{page:1}' }
+                { id: 'latest', name: '最新', url: 'https://www.yuetingba.cn/top/latest/{page:1}' },
+                { id: 'recommend', name: '推荐', url: 'https://www.yuetingba.cn/top/recommend/{page:1}' },
+                { id: '1', name: '玄幻', url: 'https://www.yuetingba.cn/book/1/{page:1}' },
+                { id: '4', name: '都市', url: 'https://www.yuetingba.cn/book/4/{page:1}' },
+                { id: '2', name: '历史', url: 'https://www.yuetingba.cn/book/2/{page:1}' },
+                { id: '6', name: '名著', url: 'https://www.yuetingba.cn/book/6/{page:1}' },
+                { id: '7', name: '女频', url: 'https://www.yuetingba.cn/book/7/{page:1}' },
+                { id: '5', name: '科幻', url: 'https://www.yuetingba.cn/book/5/{page:1}' },
+                { id: '3', name: '武侠', url: 'https://www.yuetingba.cn/book/3/{page:1}' },
+                { id: 'a', name: '评书', url: 'https://www.yuetingba.cn/book/a/{page:1}' },
+                { id: '8', name: '社科', url: 'https://www.yuetingba.cn/book/8/{page:1}' }
             ]
         },
         {
@@ -541,6 +541,8 @@ const RuleSources = {
             var rule = all[id];
             // Migrate local rules saved before gallery was merged into comic.
             if (rule && rule.kind === 'gallery') rule.kind = 'comic';
+            // Adult video rules belong to the Porn/Adult module, not Theater.
+            if (rule && rule.kind === 'video' && rule.adult === true) rule.kind = 'adult';
             return rule;
         });
     },
@@ -573,14 +575,36 @@ const RuleSources = {
             });
     },
 
+    // Saved copies of the shipped rule keep their old HTTP URLs forever. The
+    // site supports HTTPS, so upgrade them at read time and on validation to
+    // avoid mixed-content blocking on GitHub Pages/HTTPS deployments.
+    upgradeYuetingbaHttps: function(rule) {
+        if (!rule || rule.id !== 'yuetingba') return rule;
+        var upgrade = function(value) {
+            return typeof value === 'string'
+                ? value.replace(/^http:\/\/www\.yuetingba\.cn\//i, 'https://www.yuetingba.cn/')
+                : value;
+        };
+        rule.baseUrl = upgrade(rule.baseUrl);
+        Object.keys(rule.pages || {}).forEach(function(name) {
+            var page = rule.pages[name];
+            if (page && typeof page.url === 'string') page.url = upgrade(page.url);
+        });
+        (rule.categories || []).forEach(function(category) { category.url = upgrade(category.url); });
+        return rule;
+    },
+
     list: function() {
         var stored = {};
         this.storedList().forEach(function(rule) { if (rule && rule.id) stored[rule.id] = rule; });
         var merged = [];
         this.builtinList().forEach(function(rule) {
-            merged.push(stored[rule.id] || rule);
+            var source = stored[rule.id] || rule;
+            merged.push(source.id === 'yuetingba'
+                ? this.upgradeYuetingbaHttps(JSON.parse(JSON.stringify(source)))
+                : source);
             delete stored[rule.id];
-        });
+        }, this);
         var rest = Object.keys(stored).map(function(id) { return stored[id]; });
         return merged.concat(rest);
     },
@@ -722,6 +746,7 @@ const RuleSources = {
             return { ok: false, errors: ['rule must be an object'] };
         }
         var rule = JSON.parse(JSON.stringify(input));
+        if (rule.id === 'yuetingba') this.upgradeYuetingbaHttps(rule);
         rule.version = this.VERSION;
         rule.id = String(rule.id || this.uid()).trim();
         rule.name = String(rule.name || '').trim();
@@ -730,6 +755,8 @@ const RuleSources = {
         if (rule.kind === 'gallery') rule.kind = 'comic';
         rule.baseUrl = String(rule.baseUrl || '').trim();
         rule.adult = !!rule.adult;
+        // Adult video rules belong to the Porn/Adult module.
+        if (rule.kind === 'video' && rule.adult === true) rule.kind = 'adult';
         rule.enabled = rule.enabled !== false;
         if (!rule.name) errors.push('name is required');
         if (this.KINDS.indexOf(rule.kind) === -1) {

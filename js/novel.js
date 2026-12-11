@@ -11,6 +11,8 @@ var BIBLE_API = 'https://bible-api.com';
 
 // Favorite prefix for localStorage
 var FAV_PREFIX = 'fav_novel_';
+// Scroll position prefix for every novel source (local files use LocalMediaCore too).
+var PROGRESS_PREFIX = 'novelProgress_';
 
 // Global variables
 var chapters = [];
@@ -54,6 +56,40 @@ function textToHtml(text) {
     });
     flush();
     return html || '<p>No content available.</p>';
+}
+
+// Rule content fields are often innerHTML (`<p>...</p><p>...</p>`). Taking
+// textContent directly collapses those block boundaries into one long line, so
+// the reader renders a single paragraph. Convert block tags and <br> into
+// newlines before the shared paragraph splitter sees the text.
+function htmlPayloadToText(payload) {
+    var raw = String(payload || '');
+    if (!/<[a-z][\s\S]*>/i.test(raw)) return raw;
+    if (typeof DOMParser === 'undefined') {
+        return raw
+            .replace(/<script[\s\S]*?<\/script>/gi, '')
+            .replace(/<style[\s\S]*?<\/style>/gi, '')
+            .replace(/<br\s*\/?\s*>/gi, '\n')
+            .replace(/<\/(p|div|section|article|li|h[1-6]|blockquote|tr)>/gi, '\n\n')
+            .replace(/<[^>]+>/g, '')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+    }
+    var doc = new DOMParser().parseFromString(raw, 'text/html');
+    var skipped = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
+    var blocks = /^(P|DIV|SECTION|ARTICLE|LI|H[1-6]|BLOCKQUOTE|TR)$/;
+    function walk(node) {
+        if (node.nodeType === 3) return node.nodeValue;
+        if (node.nodeType !== 1 || skipped[node.tagName]) return '';
+        if (node.tagName === 'BR') return '\n';
+        var inner = Array.prototype.map.call(node.childNodes, walk).join('');
+        return blocks.test(node.tagName) ? '\n' + inner + '\n' : inner;
+    }
+    return walk(doc.body)
+        .replace(/[ \t]+/g, ' ')
+        .replace(/ *\n */g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
 }
 
 // Decode the AES-CBC payload used by xbiquge-style chapter pages. The payload
@@ -166,17 +202,17 @@ function toggleSidebar() {
     var sidebar = document.getElementById('sidebar');
     var toolbar = document.querySelector('.top-toolbar');
     var readerArea = document.getElementById('readerArea');
-    
-    // Toggle sidebar
+
     if (window.innerWidth <= 768) {
         sidebar.classList.toggle('show-mobile');
-    } else {
-        sidebar.classList.toggle('collapsed');
+        toolbar.classList.remove('hidden');
+        readerArea.classList.remove('expanded');
+        return;
     }
-    
-    // Show toolbar when sidebar is expanded, hide when collapsed
-    var isExpanded = (window.innerWidth <= 768) ? sidebar.classList.contains('show-mobile') : !sidebar.classList.contains('collapsed');
-    
+
+    sidebar.classList.toggle('collapsed');
+
+    var isExpanded = !sidebar.classList.contains('collapsed');
     if (isExpanded) {
         toolbar.classList.remove('hidden');
         readerArea.classList.remove('expanded');
@@ -184,6 +220,120 @@ function toggleSidebar() {
         toolbar.classList.add('hidden');
         readerArea.classList.add('expanded');
     }
+
+    syncReaderNavHeight();
+}
+
+function syncReaderNavHeight() {
+    var nav = document.getElementById('readerNav');
+    var container = document.querySelector('.reader-container');
+    if (!nav || !container) return;
+    var visible = window.getComputedStyle(nav).display !== 'none';
+    container.style.setProperty(
+        '--reader-nav-h',
+        visible ? Math.ceil(nav.getBoundingClientRect().height) + 'px' : '0px'
+    );
+}
+
+function setReaderNavVisible(visible) {
+    var nav = document.getElementById('readerNav');
+    if (!nav) return;
+    nav.style.display = visible ? 'flex' : 'none';
+    syncReaderNavHeight();
+    syncReadingProgress();
+}
+
+function closeMobileDrawer() {
+    if (window.innerWidth > 768) return;
+    var sidebar = document.getElementById('sidebar');
+    if (!sidebar || !sidebar.classList.contains('show-mobile')) return;
+    var btn = document.getElementById('toggleSidebar');
+    if (btn) btn.click();
+    else sidebar.classList.remove('show-mobile');
+}
+
+function readerFullscreenActive() {
+    var container = document.querySelector('.reader-container');
+    return !!(document.fullscreenElement || document.webkitFullscreenElement ||
+        (container && container.classList.contains('reader-focus')));
+}
+
+function syncReaderFullscreenIcon() {
+    var btn = document.getElementById('fullscreenBtn');
+    if (!btn) return;
+    var icon = btn.querySelector('i');
+    var active = readerFullscreenActive();
+    if (icon) {
+        icon.classList.toggle('fa-compress', active);
+        icon.classList.toggle('fa-expand', !active);
+    }
+}
+
+function needsImmersiveReaderFallback() {
+    var ua = navigator.userAgent || '';
+    var platform = navigator.platform || '';
+    if (/iPhone|iPod/i.test(platform) || (/iPhone|iPod/i.test(ua) && !/iPad/i.test(ua))) return true;
+    var el = document.documentElement;
+    return !(el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen);
+}
+
+function enterImmersiveReader() {
+    var container = document.querySelector('.reader-container');
+    if (container) container.classList.add('reader-focus');
+    syncReaderFullscreenIcon();
+}
+
+function exitImmersiveReader() {
+    var container = document.querySelector('.reader-container');
+    if (container) container.classList.remove('reader-focus');
+    syncReaderFullscreenIcon();
+}
+
+function enterReaderFullscreen() {
+    if (needsImmersiveReaderFallback()) {
+        enterImmersiveReader();
+        return;
+    }
+    var el = document.documentElement;
+    var request = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (!request) {
+        enterImmersiveReader();
+        return;
+    }
+    try {
+        var result = request.call(el);
+        if (result && typeof result.catch === 'function') {
+            result.catch(function () { enterImmersiveReader(); });
+        }
+    } catch (error) {
+        enterImmersiveReader();
+    }
+}
+
+function setupFullscreenButton() {
+    var btn = document.getElementById('fullscreenBtn');
+    if (!btn) return;
+
+    btn.addEventListener('click', function() {
+        var container = document.querySelector('.reader-container');
+        if (container && container.classList.contains('reader-focus')) {
+            exitImmersiveReader();
+            return;
+        }
+        if (readerFullscreenActive()) {
+            var exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+            if (exit) {
+                var result = exit.call(document);
+                if (result && typeof result.catch === 'function') result.catch(function () {});
+            }
+            return;
+        }
+        enterReaderFullscreen();
+    });
+
+    ['fullscreenchange', 'webkitfullscreenchange', 'msfullscreenchange'].forEach(function(eventName) {
+        document.addEventListener(eventName, syncReaderFullscreenIcon);
+    });
 }
 
 // Load favorites
@@ -413,6 +563,20 @@ function restoreLocalNovelPosition() {
         var index = progress ? parseInt(progress.chapterIndex, 10) : NaN;
         if (!isNaN(index) && index >= 0 && index < chapters.length
             && chapters[index].url === progress.chapterUrl) {
+            // One-time migration: the shared progress key is synchronous, so
+            // chapter loading need not wait on IndexedDB again.
+            try {
+                var key = getNovelProgressKey(chapters[index].url);
+                if (!localStorage.getItem(key) && typeof progress.scrollTop === 'number') {
+                    localStorage.setItem(key, JSON.stringify({
+                        chapterIndex: index,
+                        chapterUrl: chapters[index].url,
+                        scrollTop: progress.scrollTop || 0,
+                        ratio: typeof progress.ratio === 'number' ? progress.ratio : 0,
+                        updatedAt: progress.updatedAt || Date.now()
+                    }));
+                }
+            } catch (error) { /* storage may be unavailable; keep reading usable */ }
             turnPage(chapters[index].url);
             return;
         }
@@ -420,19 +584,85 @@ function restoreLocalNovelPosition() {
     });
 }
 
-// Last position in this book, so reopening resumes where the reader left off.
-function saveLocalNovelProgress() {
-    if (!readerSource || readerSource !== 'local' || currentChapterIndex < 0) return;
-    if (!window.LocalMediaCore) return;
+function getNovelBookKey() {
+    if (readerSource === 'rule') {
+        var ruleId = (currentRule && (currentRule.id || currentRule.idCode)) || '';
+        return 'rule:' + ruleId + ':' + (currentRuleBookId || '');
+    }
+    if (readerSource === 'local') {
+        return 'local:' + (currentNovelTitle || '');
+    }
+    return (readerSource || 'unknown') + ':' + (readerInitLink || currentNovelTitle || '');
+}
+
+function getNovelProgressKey(url) {
+    return PROGRESS_PREFIX + getNovelBookKey() + ':' + String(url || '');
+}
+
+function readNovelProgress(url) {
+    if (!url) return null;
+    try {
+        var raw = localStorage.getItem(getNovelProgressKey(url));
+        return raw ? JSON.parse(raw) : null;
+    } catch (error) {
+        return null;
+    }
+}
+
+function getReadingRatio() {
+    var area = document.getElementById('readerArea');
+    if (!area || currentChapterIndex < 0) return 0;
+    var max = area.scrollHeight - area.clientHeight;
+    if (max <= 0) return 1;
+    return Math.min(1, Math.max(0, area.scrollTop / max));
+}
+
+function syncReadingProgress() {
+    var fill = document.getElementById('readingProgressFill');
+    var text = document.getElementById('readingProgressText');
+    var bar = document.getElementById('readingProgress');
+    var ratio = getReadingRatio();
+    if (fill) fill.style.width = (ratio * 100).toFixed(1) + '%';
+    if (text) text.textContent = Math.round(ratio * 100) + '%';
+    if (bar && chapters.length) {
+        var label = typeof pt === 'function' ? pt('play_reading_progress') : 'Reading progress';
+        bar.title = label + ' · ' + (currentChapterIndex + 1) + '/' + chapters.length;
+    }
+}
+
+// Last scroll position in this book, for every source (not just local files).
+function saveNovelProgress() {
+    if (currentChapterIndex < 0) return;
     var entry = chapters[currentChapterIndex];
     if (!entry) return;
     var readerArea = document.getElementById('readerArea');
-    window.LocalMediaCore.saveProgress('localNovel:last', {
+    var progress = {
         chapterIndex: currentChapterIndex,
         chapterUrl: entry.url,
         scrollTop: readerArea ? readerArea.scrollTop : 0,
+        ratio: getReadingRatio(),
         updatedAt: Date.now()
-    });
+    };
+    try {
+        localStorage.setItem(getNovelProgressKey(entry.url), JSON.stringify(progress));
+    } catch (error) {
+        // Storage may be unavailable in private/file contexts; keep reading usable.
+    }
+    if (readerSource === 'local' && window.LocalMediaCore) {
+        window.LocalMediaCore.saveProgress('localNovel:last', progress);
+        window.LocalMediaCore.saveProgress(entry.url, {
+            chapterIndex: currentChapterIndex,
+            scrollTop: progress.scrollTop,
+            updatedAt: progress.updatedAt
+        });
+    }
+}
+
+function restoreChapterScroll(url) {
+    var readerArea = document.getElementById('readerArea');
+    if (!readerArea) return;
+    var saved = readNovelProgress(url);
+    readerArea.scrollTop = saved && typeof saved.scrollTop === 'number' ? saved.scrollTop : 0;
 }
 
 function findLocalNovelFile(id) {
@@ -488,18 +718,46 @@ function readLocalText(entry, id) {
     });
 }
 
-function saveLocalNovelProgress() {
-    if (!readerSource || readerSource !== 'local' || currentChapterIndex < 0) return;
-    var entry = chapters[currentChapterIndex];
-    if (!entry) return;
-    var readerArea = document.getElementById('readerArea');
-    window.LocalMediaCore.saveProgress(entry.url, {
-        chapterIndex: currentChapterIndex,
-        scrollTop: readerArea ? readerArea.scrollTop : 0,
-        updatedAt: Date.now()
-    });
+
+function scrollActiveChapterIntoView() {
+    var list = document.getElementById('chapterList');
+    var active = list ? list.querySelector('.chapter-item.active') : null;
+    if (!list || !active) return;
+    var listRect = list.getBoundingClientRect();
+    var itemRect = active.getBoundingClientRect();
+    if (itemRect.top < listRect.top || itemRect.bottom > listRect.bottom) {
+        list.scrollTop += itemRect.top - listRect.top - (list.clientHeight - itemRect.height) / 2;
+    }
 }
 
+function setupSwipeNavigation() {
+    var area = document.getElementById('readerArea');
+    if (!area) return;
+    var startX = 0;
+    var startY = 0;
+    var tracking = false;
+
+    area.addEventListener('touchstart', function (e) {
+        if (window.innerWidth > 768 || e.touches.length !== 1) {
+            tracking = false;
+            return;
+        }
+        tracking = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+    }, { passive: true });
+
+    area.addEventListener('touchend', function (e) {
+        if (!tracking) return;
+        tracking = false;
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        var dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        var target = dx < 0 ? document.getElementById('nextChapter') : document.getElementById('prevChapter');
+        if (target && !target.disabled) target.click();
+    }, { passive: true });
+}
 
 // In-memory cache for large Gutenberg texts. Chapter URLs are virtual keys;
 // loadChapter reads the cached chunk instead of refetching the whole book.
@@ -600,9 +858,9 @@ function loadChapter(url, chapterName) {
                             ? Promise.resolve().then(function() { return decodeXbiqugePayload(payload); })
                             : Promise.resolve(payload);
                         return ready.then(function(raw) {
-                            var doc = new DOMParser().parseFromString(String(raw || ''), 'text/html');
-                            var text = (doc.body && doc.body.textContent ? doc.body.textContent : String(raw || ''))
+                            var text = htmlPayloadToText(raw)
                                 .replace(/更多内容加载中[^\n]*/g, '')
+                                .replace(/\n{3,}/g, '\n\n')
                                 .trim();
                             chapterCache.data[detailKey] = text;
                             return { html: textToHtml(text || 'Chapter not available.'), title: chapterName };
@@ -618,7 +876,9 @@ function loadChapter(url, chapterName) {
     request.then(function(result) {
         if (seq !== chapterRequestSeq) return;
         var displayTitle = result.title || chapterName || 'Chapter';
-        document.getElementById('chapterTitle').textContent = displayTitle;
+        var chapterTitleEl = document.getElementById('chapterTitle');
+        chapterTitleEl.textContent = displayTitle;
+        chapterTitleEl.title = displayTitle;
         var titleDisplay = document.getElementById('chapterTitleDisplay');
         if (titleDisplay) titleDisplay.textContent = displayTitle;
         document.getElementById('readerContent').innerHTML = result.html || '<p>Unable to load content.</p>';
@@ -627,20 +887,11 @@ function loadChapter(url, chapterName) {
         document.getElementById('nextChapter').disabled = currentChapterIndex >= chapters.length - 1;
         prevChapterUrl = currentChapterIndex > 0 ? chapters[currentChapterIndex - 1].url : '';
         nextChapterUrl = currentChapterIndex < chapters.length - 1 ? chapters[currentChapterIndex + 1].url : '';
-        document.getElementById('readerNav').style.display = 'flex';
-        var readerArea = document.getElementById('readerArea');
-        readerArea.scrollTop = 0;
-        if (source === 'local' && window.LocalMediaCore) {
-            // Restore only the scroll offset of this chapter; chapter switching
-            // is handled once, when the book is opened (see restoreLocalNovelPosition).
-            window.LocalMediaCore.getProgress('localNovel:last').then(function (progress) {
-                if (!progress) return;
-                if (progress.chapterUrl && progress.chapterUrl === url) {
-                    readerArea.scrollTop = progress.scrollTop || 0;
-                }
-            });
-            saveLocalNovelProgress();
-        }
+        setReaderNavVisible(true);
+        restoreChapterScroll(url);
+        syncReadingProgress();
+        saveNovelProgress();
+        scrollActiveChapterIntoView();
         if (window.innerWidth <= 768) {
             document.getElementById('sidebar').classList.remove('show-mobile');
         }
@@ -649,6 +900,7 @@ function loadChapter(url, chapterName) {
     .catch(function(error) {
         if (seq !== chapterRequestSeq) return;
         console.error('Failed to load chapter:', error);
+        setReaderNavVisible(false);
         // Surface the actionable reason (e.g. "not valid UTF-8 or GB18030")
         // instead of a generic message that hides it.
         var reason = (error && error.message) ? error.message : '';
@@ -936,6 +1188,7 @@ function turnPage(url) {
     });
     var activeItem = document.querySelector('.chapter-item[data-url="' + url + '"]');
     if (activeItem) activeItem.classList.add('active');
+    scrollActiveChapterIntoView();
 }
 
 // Initialize
@@ -945,6 +1198,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // Load favorites
     loadFavorites();
     
+    setupFullscreenButton();
+    setupSwipeNavigation();
+    window.addEventListener('resize', function () {
+        syncReaderNavHeight();
+        syncReadingProgress();
+    });
+
     // Parse URL parameters
     var params = new URLSearchParams(window.location.search);
     var initlink = params.get('web') || '';
@@ -983,13 +1243,13 @@ document.addEventListener('DOMContentLoaded', function() {
         showLoading(false);
     }
     
-    var localScrollTimer = null;
+    var scrollSaveTimer = null;
     var localReaderArea = document.getElementById('readerArea');
     if (localReaderArea) {
         localReaderArea.addEventListener('scroll', function () {
-            if (readerSource !== 'local') return;
-            if (localScrollTimer) clearTimeout(localScrollTimer);
-            localScrollTimer = setTimeout(saveLocalNovelProgress, 250);
+            syncReadingProgress();
+            if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+            scrollSaveTimer = setTimeout(saveNovelProgress, 250);
         });
     }
 
@@ -1099,13 +1359,18 @@ document.addEventListener('DOMContentLoaded', function() {
     // Font settings functionality
     var currentFontSize = 18;
     var currentFontFamily = "Georgia, 'Times New Roman', serif";
+    var currentTheme = 'dark';
+    var currentLineHeight = '1.9';
+    var currentParagraphSpacing = '1.5em';
     
     // Toggle font panel
     var fontBtn = document.getElementById('fontBtn');
     if (fontBtn) {
         fontBtn.addEventListener('click', function(e) {
             e.stopPropagation();
-            document.getElementById('fontPanel').classList.toggle('show');
+            closeMobileDrawer();
+            var fontPanel = document.getElementById('fontPanel');
+            fontPanel.classList.toggle('show');
         });
     }
     
@@ -1149,6 +1414,30 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
+    var readerTheme = document.getElementById('readerTheme');
+    if (readerTheme) {
+        readerTheme.addEventListener('change', function() {
+            currentTheme = this.value;
+            updateReaderStyle();
+        });
+    }
+
+    var lineSpacing = document.getElementById('lineSpacing');
+    if (lineSpacing) {
+        lineSpacing.addEventListener('change', function() {
+            currentLineHeight = this.value;
+            updateReaderStyle();
+        });
+    }
+
+    var paragraphSpacing = document.getElementById('paragraphSpacing');
+    if (paragraphSpacing) {
+        paragraphSpacing.addEventListener('change', function() {
+            currentParagraphSpacing = this.value;
+            updateReaderStyle();
+        });
+    }
+
     function updateFontSize() {
         document.getElementById('currentFontSize').textContent = currentFontSize + 'px';
         document.getElementById('readerContent').style.fontSize = currentFontSize + 'px';
@@ -1162,6 +1451,33 @@ document.addEventListener('DOMContentLoaded', function() {
         localStorage.setItem('novelFontFamily', currentFontFamily);
     }
     
+    function updateReaderStyle() {
+        var container = document.querySelector('.reader-container');
+        var content = document.getElementById('readerContent');
+        if (container) container.setAttribute('data-reader-theme', currentTheme);
+        if (container) container.style.setProperty('--novel-paragraph-spacing', currentParagraphSpacing);
+        if (content) content.style.lineHeight = currentLineHeight;
+        localStorage.setItem('novelTheme', currentTheme);
+        localStorage.setItem('novelLineHeight', currentLineHeight);
+        localStorage.setItem('novelParagraphSpacing', currentParagraphSpacing);
+    }
+
+    function loadReaderStyleSettings() {
+        var savedTheme = localStorage.getItem('novelTheme');
+        var savedLineHeight = localStorage.getItem('novelLineHeight');
+        var savedParagraphSpacing = localStorage.getItem('novelParagraphSpacing');
+        if (savedTheme && ['dark', 'sepia', 'light'].indexOf(savedTheme) >= 0) currentTheme = savedTheme;
+        if (savedLineHeight) currentLineHeight = savedLineHeight;
+        if (savedParagraphSpacing) currentParagraphSpacing = savedParagraphSpacing;
+        var themeSelect = document.getElementById('readerTheme');
+        var lineSelect = document.getElementById('lineSpacing');
+        var paragraphSelect = document.getElementById('paragraphSpacing');
+        if (themeSelect) themeSelect.value = currentTheme;
+        if (lineSelect) lineSelect.value = currentLineHeight;
+        if (paragraphSelect) paragraphSelect.value = currentParagraphSpacing;
+        updateReaderStyle();
+    }
+
     // Load saved font settings
     function loadFontSettings() {
         var savedFontSize = localStorage.getItem('novelFontSize');
@@ -1183,4 +1499,6 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Initialize font settings on page load
     loadFontSettings();
+    loadReaderStyleSettings();
+    syncReadingProgress();
 });

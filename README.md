@@ -6,7 +6,7 @@
 [![Forks](https://img.shields.io/github/forks/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/network/members)
 [![Stars](https://img.shields.io/github/stars/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/stargazers)
 [![License](https://img.shields.io/github/license/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-8.7.0-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
+[![Version](https://img.shields.io/badge/version-8.7.1-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
 
 An all-in-one web entertainment platform to watch TV, movies, series, anime, shows, listen to music and radio, read novels and manga, and play games - all in one place.
 
@@ -17,6 +17,7 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - [Screenshots](#-screenshots)
 - [Tech Stack](#-tech-stack)
 - [Getting Started](#-getting-started)
+- [CORS / Proxy](#-cors--proxy)
 - [Project Structure](#-project-structure)
 - [Contributing](#-contributing)
 - [Sponsor](#-sponsor)
@@ -84,6 +85,9 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - 🕘 **Viewing & listening history**: online movies/TV, music, podcasts, radio, reading, games and adult entries (only while sensitive content is enabled) are listed in one place. Local files are never recorded; entries can be removed individually or cleared in Settings.
 - 💾 **Backup & Restore**: export all app data (favorites, viewing/listening history including adult entries, settings) as a JSON file and import it on any device
 
+<details>
+<summary>📸 Screenshots</summary>
+
 ## 📸 Screenshots
 
 ### Homepage
@@ -118,6 +122,8 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 
 ![Game](images/gamescreen.webp)
 
+</details>
+
 ## 🛠️ Tech Stack
 
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript (ES6+, no framework - jQuery was fully removed in v8.4.2)
@@ -127,6 +133,9 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - **APIs**:
   - [iptv-org](https://github.com/iptv-org/iptv) - TV channels
   - [Radiobrowser](https://github.com/segler-alex/radiobrowser-api-rust) - Radio stations
+
+<details>
+<summary>🎮 Emulator & ROM catalogue (77 platforms, click to expand)</summary>
 
 ## 🎮 Emulator Features
 
@@ -274,6 +283,11 @@ All 43 EmulatorJS-based emulators + 10 standalone/hot-linked engines and their c
 - **Error handling**: Comprehensive error handling with user-friendly messages
 - **Smart CORS strategy**: direct fetch first for CORS-enabled hosts (GitHub raw, archive.org APIs), then failover through one shared proxy pool with a persistent health cache - a proxy that just failed is demoted for 1-30 minutes, text-transcoding proxies that mangle binary bodies (U+FFFD) get a long cooldown and are skipped by the downloaders, the pool is re-read on every request, and each attempt has its own timeout so a hung proxy cannot freeze the page
 
+</details>
+
+<details>
+<summary>Rule sources (click to expand)</summary>
+
 ### Rule Sources (user configuration)
 
 Settings → **Rule Sources** lets you add JSON configurations that describe how to browse a website: page URL templates, an item selector, and a small set of extractors (`text`, `html`, `attr`, optional `regex`/`replacement`, `trim`, `absoluteUrl`). Supported placeholders are `{page:1}`, `{idCode}`/`{idCode:}`, `{cidCode}`/`{cidCode:}` and `{keyword}`/`{keyword:}`. Each rule has a `kind` (`comic`, `novel`, `video`, `music`), an enabled flag and an adult flag. Adult rules stay hidden unless Sensitive Content is open and the country is not banned. `request.headers` (e.g. `Referer`, `User-Agent`, `Cookie`) can be supplied for sites that check request headers.
@@ -293,7 +307,7 @@ Eight rules ship inside the app and show up in Settings → Rule Sources, but st
 - **177pica** (`pica177`, kind `comic`, adult) - adult picture comics with paginated categories and keyword search; stays hidden until Sensitive Content is unlocked.
 - **MangaTown** (`mangatown`, kind `comic`) - English manga readable in the manga reader, with paginated Latest/Hot/Completed categories and keyword search; chapter lists and page images come from the site's static HTML.
 - **FasyNovel** (`fasynovel`, kind `novel`) - English novels readable in the novel reader, with sidebar categories (All/Contemporary Romance/Historical Romance/Fantasy Romance/Xuanhuan/LGBT/Werewolf & Vampire/Others/Original/Werewolf) and keyword search. Its paginated book list and chapter list are POST JSON endpoints; chapter text is read from the site's static HTML.
-- **悦听吧有声小说** (`yuetingba`, kind `music`) - Chinese audiobooks playable in the Music player: paginated latest books, keyword search and all chapter pages loaded 200 at a time (the site uses offsets `/0`, `/200`, `/400`...). The chapter audio API returns a plain-text MP3 URL; HTTP pages play it directly, while HTTPS pages use the first enabled custom proxy in **Proxy Settings** (or fall back to `proxy.corsfix.com`) to avoid mixed-content blocking. If a proxy rejects your deployed domain, add a working custom proxy there. Search results are books; opening one loads its chapters, and playing a result uses its first chapter.
+- **悦听吧有声小说** (`yuetingba`, kind `music`) - Chinese audiobooks playable in the Music player: paginated latest books, keyword search and all chapter pages loaded 200 at a time (the site uses offsets `/0`, `/200`, `/400`...). Catalogue and API pages use the site's HTTPS endpoint, so they work on HTTPS deployments such as GitHub Pages. The chapter audio API still returns a plain-text `http://` MP3 URL from a separate host; HTTP pages play it directly, while HTTPS pages require a binary-safe custom HTTPS proxy configured in **Proxy Settings** (the built-in `corsfix` fallback may reject this IP/port stream). Search results are books; opening one loads its chapters, and playing a result uses its first chapter.
 - **Loyal Books** (`loyalbooks`, kind `music`) - public-domain English audiobooks from LibriVox/archive.org, browsable through Top 100, genre and language categories. Each book's chapter list is decoded from the page's JavaScript playlist; chapters stream directly over HTTPS from archive.org without a proxy. Search is intentionally omitted: the site uses a Google CSE widget and disallows `/search/` in `robots.txt`.
 - **Audiobooks.free** (`audiobooksfree`, kind `music`) - public-domain English audiobooks browsable through 40 author categories, paginated library lists and keyword search. Book pages expose every chapter as static HTML with a direct HTTPS MP3 URL, so playback needs no proxy; search results are books and opening one loads its chapters.
 
@@ -301,6 +315,8 @@ Eight rules ship inside the app and show up in Settings → Rule Sources, but st
 A rule can expose a sidebar category list (`categories` with paginated `url` templates) and a `pages.search` page (`{keyword}` + `{page:1}` placeholders); the Manga, Theater, Novel and Music pages render those categories in the left menu and switch to the search URL while a keyword is set.
 
 Enabling, disabling and deleting a built-in rule is persisted separately (`ewtv-rule-builtin-enabled` / `ewtv-rule-builtin-deleted`), so deleted rules do not come back after an app update.
+
+</details>
 
 ## 🚀 Getting Started
 
@@ -334,6 +350,77 @@ Enabling, disabling and deleting a built-in rule is persisted separately (`ewtv-
 
 > **Note**: Always use a local server (or the GitHub Pages demo) instead of opening `index.html` via `file://` - the emulator preset ROM lists and several APIs require HTTP for CORS.
 
+## 🔌 CORS / Proxy
+
+This is a **frontend-only static app**: there is no backend that can relay requests for you. If a target site does not send permissive CORS headers, the browser blocks the response even when the URL is public. On an HTTPS deployment (for example GitHub Pages), `http://` APIs or media are also blocked by Mixed Content rules.
+
+### How a request is fetched
+
+1. **Direct fetch first** for known CORS-enabled hosts: `api.github.com`, `archive.org`, `itunes.apple.com`, `api.jamendo.com`, `discoveryprovider.audius.co`, `poetrydb.org`, `bible-api.com`.
+2. If the direct fetch fails, the app retries through the shared pool in **Settings → Proxy Settings**.
+3. **Custom proxies are tried first**, then built-in public proxies. A failed proxy is cooled down automatically so it cannot stall every later request.
+
+### What to put in “Custom proxies”
+
+Enter a **prefix**, not the full target URL. The app appends `encodeURIComponent(targetUrl)`:
+
+```text
+https://your-worker.example/?url=
+```
+
+For example, a target of `https://example.com/api` becomes:
+
+```text
+https://your-worker.example/?url=https%3A%2F%2Fexample.com%2Fapi
+```
+
+A usable proxy must:
+
+- return `Access-Control-Allow-Origin: *` (or your site’s exact origin);
+- return JSON/HTML/text bodies unchanged — no Markdown conversion for API pages;
+- preserve bytes and HTTP status for MP3 / ROM / other binary files — never run the body through `response.text()`;
+- forward `Range`, `Accept-Ranges`, `Content-Range` and `206 Partial Content` so audio/video seeking works;
+- forward method, headers and body when a rule uses `POST` (some public proxies silently drop POST bodies).
+
+### Minimal Cloudflare Worker
+
+```js
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const target = url.searchParams.get('url');
+    if (!target || !/^https?:\/\//i.test(target)) {
+      return new Response('bad target', { status: 400 });
+    }
+
+    const headers = new Headers();
+    const range = request.headers.get('Range');
+    if (range) headers.set('Range', range);
+    const auth = request.headers.get('Authorization');
+    if (auth) headers.set('Authorization', auth);
+
+    const upstream = await fetch(target, {
+      method: request.method,
+      headers,
+      body: ['GET', 'HEAD'].includes(request.method) ? undefined : await request.arrayBuffer(),
+      redirect: 'follow'
+    });
+
+    const out = new Headers(upstream.headers);
+    out.set('Access-Control-Allow-Origin', '*');
+    out.set('Access-Control-Allow-Headers', 'Range, Authorization, Content-Type');
+    out.set('Access-Control-Expose-Headers', 'Content-Length, Content-Range, Accept-Ranges');
+    return new Response(upstream.body, { status: upstream.status, headers: out });
+  }
+};
+```
+
+For production, replace `*` with your exact deployment origin.
+
+### Known limitation
+
+Built-in public proxies are best-effort only. Some reject large binaries, IP:port streams, POST bodies or high request rates, so a source that works locally can still fail on HTTPS GitHub Pages. For the built-in `yuetingba` audiobook rule, the catalogue/API pages use HTTPS, but the audio URL is still `http://IP:port/*.mp3`; HTTPS deployments therefore need your own binary-safe HTTPS proxy with Range support.
+
 ## 📁 Project Structure
 
 The app is a static site. `index.html`, `manifest.json`, and `sw.js` are the main entry files; `routes/`, `js/`, and `css/` contain pages, modules, and styles.
@@ -359,6 +446,9 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 [![Buy Me A Coffee](images/buymecoffeesponsor.jpeg)](https://www.buymeacoffee.com/zhangboheng)
 
 If you like this project, consider buying me a coffee! ☕
+
+<details>
+<summary>🙏 Credits & licences</summary>
 
 ## 🙏 Thanks
 
@@ -408,6 +498,8 @@ This project uses the following open source projects:
 - [js-dos](https://js-dos.com/), [Ruffle](https://ruffle.rs/), [WASM-4](https://wasm4.org/), [v86](https://github.com/copy/v86) - Vendored game runtimes
 - [iptv-org/iptv](https://github.com/iptv-org/iptv), archive.org collections - Preset ROM/SWF sources
 - [Blender Foundation Open Movies](https://www.blender.org/about/projects/) - Big Buck Bunny, Sintel, Tears of Steel, Elephants Dream, Cosmos Laundromat, Agent 327 and Spring (CC-BY), played via YouTube's official embedded player from the official Blender / Blender Studio channels; no video is downloaded, proxied or stored by this app
+
+</details>
 
 ## Star History
 

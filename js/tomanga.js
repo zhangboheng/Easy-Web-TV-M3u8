@@ -32,7 +32,10 @@ var mangaRequestSeq = 0;
 
 function clearMangaGrid() {
     var grid = document.getElementById('contentGrid');
-    if (grid) grid.innerHTML = '';
+    if (grid) {
+        grid.innerHTML = '';
+        grid.classList.remove('has-results');
+    }
 }
 
 // Toast notification
@@ -63,18 +66,18 @@ function showToast(message, type) {
     }, 3000);
 }
 
-// Show/Hide loading
-function showLoading(show) {
+// Show/Hide loading. A fresh list needs a visible spinner in the content area;
+// the bottom indicator is only useful while appending another page.
+function showLoading(show = true) {
     var indicator = document.getElementById('loadMoreIndicator');
     var grid = document.getElementById('contentGrid');
-    
-    if (show) {
-        if (indicator) indicator.style.display = 'block';
-        if (grid && (grid.children.length === 0 || !grid.classList.contains('has-results'))) {
-            grid.innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><span>Loading manga...</span></div>';
-        }
-    } else {
-        if (indicator) indicator.style.display = 'none';
+    var showGridLoading = show && grid && grid.children.length === 0;
+
+    if (indicator) {
+        indicator.style.display = show && !showGridLoading ? '' : 'none';
+    }
+    if (showGridLoading) {
+        grid.innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><span>Loading manga...</span></div>';
     }
 }
 

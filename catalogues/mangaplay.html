@@ -209,6 +209,19 @@
         .chapter-item:hover .chapter-name {
             color: #a3001b;
         }
+
+        .chapter-item .favorite-btn {
+            color: rgba(255,255,255,0.35);
+            font-size: 13px;
+            padding: 4px;
+            flex-shrink: 0;
+            transition: color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .chapter-item:hover .favorite-btn,
+        .chapter-item .favorite-btn.active {
+            color: #a3001b;
+        }
         
         /* Loading State */
         .loading-state {
@@ -268,6 +281,44 @@
         /* Reader area expanded when toolbar hidden */
         .reader-wrapper.expanded {
             padding-top: 20px;
+        }
+
+        /* iOS browsers (including Chrome for iOS) do not expose the Fullscreen
+           API for ordinary elements. Use an in-page immersive reader instead. */
+        .reader-container.reader-focus .sidebar,
+        .reader-container.reader-focus .top-toolbar,
+        .reader-container.reader-focus .favorite-panel,
+        .reader-container.reader-focus .manga-info-panel,
+        .reader-container.reader-focus .action-buttons .action-btn:not(#fullscreenBtn) {
+            display: none !important;
+        }
+
+        .reader-container.reader-focus .main-content {
+            margin-left: 0;
+            width: 100%;
+        }
+
+        .reader-container.reader-focus .reader-wrapper {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            padding: 10px 0 80px;
+            background: #000;
+            z-index: 900;
+        }
+
+        .reader-container.reader-focus .manga-page {
+            max-height: calc(100vh - 90px);
+            max-height: calc(100dvh - 90px);
+            border-radius: 0;
+        }
+
+        .reader-container.reader-focus .action-buttons {
+            top: 10px;
+            right: 10px;
+            z-index: 1000;
         }
         
         
@@ -644,6 +695,108 @@
             margin-bottom: 20px;
         }
         
+        /* Favorite Panel */
+        .favorite-panel {
+            position: absolute;
+            right: 80px;
+            top: 80px;
+            width: 280px;
+            max-height: 400px;
+            background: rgba(0,0,0,0.92);
+            border: 2px solid rgba(163,0,27,0.5);
+            border-radius: 15px;
+            display: none;
+            z-index: 120;
+            overflow: hidden;
+        }
+
+        .favorite-panel.show {
+            display: block;
+            animation: favoriteSlideIn 0.3s ease;
+        }
+
+        @keyframes favoriteSlideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .favorite-panel-header {
+            padding: 15px;
+            background: linear-gradient(90deg, rgba(163,0,27,0.3) 0%, rgba(163,0,27,0.1) 100%);
+            border-bottom: 1px solid rgba(163,0,27,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .favorite-panel-header h4 {
+            color: #fff;
+            font-size: 14px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .favorite-panel-header h4 i {
+            color: #a3001b;
+        }
+
+        .favorite-panel-content {
+            max-height: 350px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .favorite-panel-content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .favorite-panel-content::-webkit-scrollbar-thumb {
+            background: #a3001b;
+            border-radius: 2px;
+        }
+
+        .favorite-item {
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .favorite-item:hover {
+            background: rgba(163,0,27,0.2);
+        }
+
+        .favorite-item > i:first-child {
+            color: #a3001b;
+            font-size: 14px;
+        }
+
+        .favorite-item span {
+            color: #fff;
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+
+        .favorite-item .remove-fav {
+            opacity: 0;
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+            transition: opacity 0.2s ease;
+        }
+
+        .favorite-item:hover .remove-fav {
+            opacity: 1;
+        }
+
         /* Empty State */
         .empty-state {
             display: flex;
@@ -735,7 +888,14 @@
             .action-btn i {
                 font-size: 14px;
             }
-            
+
+            .favorite-panel {
+                right: 10px;
+                top: 60px;
+                width: calc(100% - 20px);
+                max-width: 320px;
+            }
+
             .manga-info-panel {
                 left: 10px;
                 width: 250px;
@@ -765,6 +925,7 @@
     </style>
     <link rel="stylesheet" href="../css/player-shell.css" />
     <script src="../js/background-manager.js"></script>
+    <link rel="stylesheet" href="../css/sidebar-toggle.css" />
 </head>
 
 <body>
@@ -853,6 +1014,9 @@
                 <div class="action-btn" id="scrollModeBtn" title="Random Chapter" data-i18n-title="play_random_chapter">
                     <i class="fas fa-random"></i>
                 </div>
+                <div class="action-btn" id="favoriteBtn" title="Favorites" data-i18n-title="play_favorites">
+                    <i class="fas fa-heart"></i>
+                </div>
                 <div class="action-btn" id="infoBtn" title="Manga Info" data-i18n-title="play_manga_info">
                     <i class="fas fa-info-circle"></i>
                 </div>
@@ -864,6 +1028,22 @@
                 </div>
             </div>
             
+            <!-- Favorite Panel -->
+            <div class="favorite-panel" id="favoritePanel">
+                <div class="favorite-panel-header">
+                    <h4>
+                        <i class="fas fa-heart"></i> <span data-i18n="play_favorites">Favorites</span>
+                    </h4>
+                    <span style="color: rgba(255,255,255,0.5); font-size: 12px;" id="favCount">0</span>
+                </div>
+                <div class="favorite-panel-content" id="favoriteContent">
+                    <div class="no-chapters" style="padding: 20px; height: auto;">
+                        <i class="fas fa-heart-broken" style="font-size: 24px; margin-bottom: 10px;"></i>
+                        <span data-i18n="play_no_favorites">No favorites yet</span>
+                    </div>
+                </div>
+            </div>
+
             <!-- Manga Info Panel -->
             <div class="manga-info-panel" id="mangaInfoPanel">
                 <div class="manga-info-header">
