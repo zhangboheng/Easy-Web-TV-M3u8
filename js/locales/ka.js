@@ -605,6 +605,10 @@ registerLocale("ka", {
     settings_ai_rule_log_refine_done: "დეტალი/კონტენტი დამატებულია რეალური გვერდიდან",
     settings_ai_rule_log_refine_kept: "შეინარჩუნა მხოლოდ დამოწმებული სიის წესი",
     settings_ai_rule_log_refine_unreadable: "დეტალური გვერდი წაუკითხავია: {error}",
+    settings_ai_rule_log_refine_page_failed: "დეტალური გვერდი წაუკითხავია: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "წესის ტესტი: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "წესი მზად არის: {pages}",
@@ -646,5 +650,11 @@ registerLocale("ka", {
     rule_step_detail: "დეტალი",
     rule_step_content: "შინაარსი",
     rule_step_search: "ძებნა",
-    rule_step_category: "კატეგორია"
+    rule_step_category: "კატეგორია",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

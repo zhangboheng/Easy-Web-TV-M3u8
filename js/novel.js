@@ -252,10 +252,22 @@ function closeMobileDrawer() {
     else sidebar.classList.remove('show-mobile');
 }
 
-function readerFullscreenActive() {
-    var container = document.querySelector('.reader-container');
+var immersiveFallbackActive = false;
+
+function nativeFullscreenActive() {
     return !!(document.fullscreenElement || document.webkitFullscreenElement ||
-        (container && container.classList.contains('reader-focus')));
+        document.msFullscreenElement);
+}
+
+function setReaderImmersive(active) {
+    var container = document.querySelector('.reader-container');
+    if (container) container.classList.toggle('reader-focus', !!active);
+    syncReaderFullscreenIcon();
+}
+
+function readerFullscreenActive() {
+    return nativeFullscreenActive() ||
+        !!document.querySelector('.reader-container.reader-focus');
 }
 
 function syncReaderFullscreenIcon() {
@@ -269,6 +281,16 @@ function syncReaderFullscreenIcon() {
     }
 }
 
+function syncReaderFullscreenState() {
+    if (nativeFullscreenActive()) {
+        immersiveFallbackActive = false;
+        setReaderImmersive(true);
+        return;
+    }
+    if (!immersiveFallbackActive) setReaderImmersive(false);
+    else syncReaderFullscreenIcon();
+}
+
 function needsImmersiveReaderFallback() {
     var ua = navigator.userAgent || '';
     var platform = navigator.platform || '';
@@ -278,15 +300,13 @@ function needsImmersiveReaderFallback() {
 }
 
 function enterImmersiveReader() {
-    var container = document.querySelector('.reader-container');
-    if (container) container.classList.add('reader-focus');
-    syncReaderFullscreenIcon();
+    immersiveFallbackActive = true;
+    setReaderImmersive(true);
 }
 
 function exitImmersiveReader() {
-    var container = document.querySelector('.reader-container');
-    if (container) container.classList.remove('reader-focus');
-    syncReaderFullscreenIcon();
+    immersiveFallbackActive = false;
+    setReaderImmersive(false);
 }
 
 function enterReaderFullscreen() {
@@ -302,8 +322,16 @@ function enterReaderFullscreen() {
     }
     try {
         var result = request.call(el);
-        if (result && typeof result.catch === 'function') {
-            result.catch(function () { enterImmersiveReader(); });
+        if (result && typeof result.then === 'function') {
+            result.then(function () {
+                if (nativeFullscreenActive()) {
+                    immersiveFallbackActive = false;
+                    setReaderImmersive(true);
+                }
+            }, function () { enterImmersiveReader(); });
+        } else {
+            immersiveFallbackActive = false;
+            setReaderImmersive(true);
         }
     } catch (error) {
         enterImmersiveReader();
@@ -315,12 +343,9 @@ function setupFullscreenButton() {
     if (!btn) return;
 
     btn.addEventListener('click', function() {
-        var container = document.querySelector('.reader-container');
-        if (container && container.classList.contains('reader-focus')) {
-            exitImmersiveReader();
-            return;
-        }
-        if (readerFullscreenActive()) {
+        // Native fullscreen must exit through the Fullscreen API first.
+        // reader-focus is the in-page fallback (and the immersive UI state).
+        if (nativeFullscreenActive()) {
             var exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
             if (exit) {
                 var result = exit.call(document);
@@ -328,11 +353,16 @@ function setupFullscreenButton() {
             }
             return;
         }
+        var container = document.querySelector('.reader-container');
+        if (container && container.classList.contains('reader-focus')) {
+            exitImmersiveReader();
+            return;
+        }
         enterReaderFullscreen();
     });
 
     ['fullscreenchange', 'webkitfullscreenchange', 'msfullscreenchange'].forEach(function(eventName) {
-        document.addEventListener(eventName, syncReaderFullscreenIcon);
+        document.addEventListener(eventName, syncReaderFullscreenState);
     });
 }
 
@@ -1010,7 +1040,11 @@ function loadRuleNovel(ruleId, bookId) {
         return;
     }
     fetchRuleContentPages(rule, { idCode: bookId, page: 1 }).then(function(raw) {
-        var chunks = splitGutenbergText(raw).slice(0, 80);
+        var text = htmlPayloadToText(raw)
+            .replace(/更多内容加载中[^\n]*/g, '')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+        var chunks = splitGutenbergText(text).slice(0, 80);
         if (!chunks.length) throw new Error('No text available from this rule');
         var cacheKey = ruleId + ':' + bookId;
         chapterCache.data[cacheKey] = chunks;

@@ -917,12 +917,13 @@
         }
     </style>
     <link rel="stylesheet" href="../css/player-shell.css" />
+    <link rel="stylesheet" href="../css/player-immersive.css" />
     <script src="../js/background-manager.js"></script>
     <link rel="stylesheet" href="../css/sidebar-toggle.css" />
 </head>
 
 <body>
-    <div class="player-container">
+    <div class="player-container" data-player-module="comprehensive" data-player-kind="video" data-player-seekable="true">
         <!-- Sidebar - Episode List -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-content">
@@ -997,6 +998,9 @@
             
             <!-- Right Side Action Buttons -->
             <div class="action-buttons">
+                <div class="action-btn ewtv-focus-btn" id="focusModeBtn" role="button" tabindex="0" data-pt-title="play_focus_mode" title="Focus mode">
+                    <i class="fas fa-expand-arrows-alt" aria-hidden="true"></i>
+                </div>
                 <div class="action-btn" id="shuffleBtn" title="Random Play" data-i18n-title="play_random">
                     <i class="fas fa-random"></i>
                 </div>
@@ -1046,6 +1050,7 @@
     <script src="../js/translations.js"></script>
     <script src="../js/translator.js"></script>
     <script src="../js/player-i18n.js"></script>
+    <script src="../js/player-immersive.js"></script>
     <script src="../js/local-media-core.js"></script>
     <script src="../js/local-video.js"></script>
     <script src="../js/media-history.js"></script>

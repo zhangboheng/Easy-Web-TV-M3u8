@@ -605,6 +605,10 @@ registerLocale("cy", {
     settings_ai_rule_log_refine_done: "manylion/cynnwys wedi'u hychwanegu o'r dudalen go iawn",
     settings_ai_rule_log_refine_kept: "cadw'r rheol rhestr yn unig wedi'i dilysu",
     settings_ai_rule_log_refine_unreadable: "tudalen fanylion annarllenadwy: {error}",
+    settings_ai_rule_log_refine_page_failed: "tudalen fanylion annarllenadwy: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "prawf rheol: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "rheol yn barod: {pages}",
@@ -646,5 +650,11 @@ registerLocale("cy", {
     rule_step_detail: "manylder",
     rule_step_content: "cynnwys",
     rule_step_search: "chwilio",
-    rule_step_category: "categori"
+    rule_step_category: "categori",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

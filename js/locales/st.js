@@ -605,6 +605,10 @@ registerLocale("st", {
     settings_ai_rule_log_refine_done: "lintlha/litaba tse kentsoeng leqepheng la 'nete",
     settings_ai_rule_log_refine_kept: "boloka molao o netefalitsoeng oa lenane feela",
     settings_ai_rule_log_refine_unreadable: "leqephe la lintlha ha le baloe: {error}",
+    settings_ai_rule_log_refine_page_failed: "leqephe la lintlha ha le baloe: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "teko ea molao: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "molao o lokile: {pages}",
@@ -646,5 +650,11 @@ registerLocale("st", {
     rule_step_detail: "dintlha",
     rule_step_content: "dikahare",
     rule_step_search: "batla",
-    rule_step_category: "sehlopha"
+    rule_step_category: "sehlopha",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

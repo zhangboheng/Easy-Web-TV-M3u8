@@ -607,6 +607,10 @@ registerLocale("ru", {
     settings_ai_rule_log_refine_done: "деталь/контент добавлен с реальной страницы",
     settings_ai_rule_log_refine_kept: "сохранил правило «только проверенный список»",
     settings_ai_rule_log_refine_unreadable: "страница с подробными сведениями не читается: {error}",
+    settings_ai_rule_log_refine_page_failed: "страница с подробными сведениями не читается: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "проверка правила: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "правило готово: {pages}",
@@ -648,5 +652,11 @@ registerLocale("ru", {
     rule_step_detail: "деталь",
     rule_step_content: "содержание",
     rule_step_search: "поиск",
-    rule_step_category: "категория"
+    rule_step_category: "категория",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

@@ -605,6 +605,10 @@ registerLocale("ha", {
     settings_ai_rule_log_refine_done: "dalla-dalla / abun ciki da aka ƙara daga ainihin shafin",
     settings_ai_rule_log_refine_kept: "kiyaye tabbataccen ƙa'idar jeri-kawai",
     settings_ai_rule_log_refine_unreadable: "dalla-dalla shafin da ba a iya karantawa: {error}",
+    settings_ai_rule_log_refine_page_failed: "dalla-dalla shafin da ba a iya karantawa: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "gwajin doka: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "tsarin mulki: {pages}",
@@ -646,5 +650,11 @@ registerLocale("ha", {
     rule_step_detail: "daki-daki",
     rule_step_content: "abun ciki",
     rule_step_search: "bincika",
-    rule_step_category: "category"
+    rule_step_category: "category",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

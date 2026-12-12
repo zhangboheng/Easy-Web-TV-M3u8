@@ -605,6 +605,10 @@ registerLocale("ga", {
     settings_ai_rule_log_refine_done: "sonraí/ábhar curtha leis ón bhfíorleathanach",
     settings_ai_rule_log_refine_kept: "choinnigh an riail fíoraithe liosta-amháin",
     settings_ai_rule_log_refine_unreadable: "leathanach mionsonraí do-léite: {error}",
+    settings_ai_rule_log_refine_page_failed: "leathanach mionsonraí do-léite: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "tástáil rialach: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "riail réidh: {pages}",
@@ -646,5 +650,11 @@ registerLocale("ga", {
     rule_step_detail: "mion",
     rule_step_content: "ábhar",
     rule_step_search: "cuardaigh",
-    rule_step_category: "chatagóir"
+    rule_step_category: "chatagóir",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

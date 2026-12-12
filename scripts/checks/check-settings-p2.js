@@ -13,6 +13,7 @@ const root = path.resolve(__dirname, '..', '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 const html = read('index.html');
 const js = read('js/index.js');
+const css = read('css/style.css');
 const changelog = read('js/changelog.js');
 const sw = read('sw.js');
 const workflow = read('.github/workflows/checks.yml');
@@ -120,6 +121,28 @@ check(/trapFocus:\s*function/.test(js), 'SettingsModal must trap Tab inside the 
 check(/SettingsModal\.trapFocus\(e\)/.test(js), 'the focus trap must be bound to keydown');
 check(/this\.clearSearch\(\);/.test(method('hide')),
     'hide() must clear the search so the panel reopens complete');
+check(/isLockedHidden:\s*function/.test(js) && /setLockedHidden:\s*function/.test(js),
+    'SettingsModal must separate locked-hidden policy state from search filtering');
+const filterFn = method('filterSettings');
+check(filterFn.indexOf('isLockedHidden') !== -1 && filterFn.indexOf('settings-search-hidden') !== -1 &&
+      filterFn.indexOf('style.display') === -1,
+    'settings search must not clear locked hidden rows or write inline display');
+check(js.indexOf('SettingsModal.setLockedHidden(sensitiveSetting, true)') !== -1,
+    'banned-country policy must lock the Sensitive Content row instead of only hiding it inline');
+check(method('syncPornVisibility').indexOf('setLockedHidden(pornBtn') !== -1 &&
+      method('syncPornVisibility').indexOf('setLockedHidden(pornPanel') !== -1,
+    'Porn tab and panel must use locked-hidden state');
+check(method('_visibleItemCount').indexOf('isLockedHidden') !== -1 &&
+      method('_visibleItemCount').indexOf('settings-search-hidden') !== -1,
+    'nav badges must exclude locked-hidden and search-filtered rows');
+check(js.indexOf('SettingsModal.isLockedHidden(item)') !== -1,
+    'banned-country badge count must exclude locked-hidden rows');
+check(/\.settings-item\[data-locked-hidden="true"\]/.test(css) &&
+      /\.settings-item\.settings-search-hidden/.test(css) &&
+      /\.source-type-btn\[data-locked-hidden="true"\]/.test(css) &&
+      /display:\s*none\s*!important/.test(css),
+    'CSS must keep policy-hidden and search-hidden rows hidden independently');
+
 
 check(/check-settings-p2\.js/.test(workflow), 'checks.yml must run check-settings-p2.js');
 

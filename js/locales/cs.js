@@ -605,6 +605,10 @@ registerLocale("cs", {
     settings_ai_rule_log_refine_done: "detail/obsah přidaný ze skutečné stránky",
     settings_ai_rule_log_refine_kept: "dodržel pravidlo ověřeného seznamu",
     settings_ai_rule_log_refine_unreadable: "stránka podrobností nečitelná: {error}",
+    settings_ai_rule_log_refine_page_failed: "stránka podrobností nečitelná: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "test pravidla: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "pravidlo připraveno: {pages}",
@@ -646,5 +650,11 @@ registerLocale("cs", {
     rule_step_detail: "detail",
     rule_step_content: "obsahu",
     rule_step_search: "hledat",
-    rule_step_category: "kategorie"
+    rule_step_category: "kategorie",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

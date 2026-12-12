@@ -605,6 +605,10 @@ registerLocale("nl", {
     settings_ai_rule_log_refine_done: "detail/inhoud toegevoegd vanaf de echte pagina",
     settings_ai_rule_log_refine_kept: "de geverifieerde lijst-only-regel behouden",
     settings_ai_rule_log_refine_unreadable: "detailpagina onleesbaar: {error}",
+    settings_ai_rule_log_refine_page_failed: "detailpagina onleesbaar: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "regeltest: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "regel klaar: {pages}",
@@ -646,5 +650,11 @@ registerLocale("nl", {
     rule_step_detail: "details",
     rule_step_content: "inhoud",
     rule_step_search: "zoeken",
-    rule_step_category: "categorie"
+    rule_step_category: "categorie",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

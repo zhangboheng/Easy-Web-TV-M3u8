@@ -605,6 +605,10 @@ registerLocale("kk", {
     settings_ai_rule_log_refine_done: "нақты беттен қосылған мәліметтер/мазмұн",
     settings_ai_rule_log_refine_kept: "Тек тексерілген тізім ережесін сақтады",
     settings_ai_rule_log_refine_unreadable: "мәліметтер беті оқылмайды: {error}",
+    settings_ai_rule_log_refine_page_failed: "мәліметтер беті оқылмайды: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "ереже сынағы: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "ереже дайын: {pages}",
@@ -646,5 +650,11 @@ registerLocale("kk", {
     rule_step_detail: "деталь",
     rule_step_content: "мазмұны",
     rule_step_search: "іздеу",
-    rule_step_category: "санат"
+    rule_step_category: "санат",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

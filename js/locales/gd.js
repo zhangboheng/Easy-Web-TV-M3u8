@@ -605,6 +605,10 @@ registerLocale("gd", {
     settings_ai_rule_log_refine_done: "mion-fhiosrachadh / susbaint air a chur ris bhon fhìor dhuilleag",
     settings_ai_rule_log_refine_kept: "chùm e an riaghailt liosta dearbhte a-mhàin",
     settings_ai_rule_log_refine_unreadable: "duilleag mion-fhiosrachaidh gun leughadh: {error}",
+    settings_ai_rule_log_refine_page_failed: "duilleag mion-fhiosrachaidh gun leughadh: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "deuchainn riaghailt: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "riaghailt deiseil: {pages}",
@@ -646,5 +650,11 @@ registerLocale("gd", {
     rule_step_detail: "mion-fhiosrachadh",
     rule_step_content: "susbaint",
     rule_step_search: "lorg",
-    rule_step_category: "roinn-seòrsa"
+    rule_step_category: "roinn-seòrsa",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

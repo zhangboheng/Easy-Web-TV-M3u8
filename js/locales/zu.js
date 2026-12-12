@@ -605,6 +605,10 @@ registerLocale("zu", {
     settings_ai_rule_log_refine_done: "imininingwane/okuqukethwe okwengezwe ekhasini langempela",
     settings_ai_rule_log_refine_kept: "igcine umthetho wohlu kuphela oqinisekisiwe",
     settings_ai_rule_log_refine_unreadable: "ikhasi lemininingwane alifundeki: {error}",
+    settings_ai_rule_log_refine_page_failed: "ikhasi lemininingwane alifundeki: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "ukuhlolwa komthetho: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "umthetho ulungile: {pages}",
@@ -646,5 +650,11 @@ registerLocale("zu", {
     rule_step_detail: "imininingwane",
     rule_step_content: "okuqukethwe",
     rule_step_search: "sesha",
-    rule_step_category: "isigaba"
+    rule_step_category: "isigaba",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

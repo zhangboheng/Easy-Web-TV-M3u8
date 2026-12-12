@@ -28,6 +28,8 @@ jobs:
         run: node scripts/checks/check-gameplay-shell.js
       - name: Player shell overlay
         run: node scripts/checks/check-player-shell.js
+      - name: Player immersion
+        run: node scripts/checks/check-player-immersive.js
       - name: Sidebar toggle styling
         run: node scripts/checks/check-sidebar-toggle.js
       - name: Fullscreen fallback

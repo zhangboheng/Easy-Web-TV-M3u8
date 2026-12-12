@@ -1393,6 +1393,15 @@ button.stylebtn:active {
     margin-bottom: 0;
 }
 
+/* Search filtering and policy hiding must not overwrite each other. Rows hidden
+   by country/age policy carry data-locked-hidden; search uses its own class. */
+.settings-item[data-locked-hidden="true"],
+.settings-item.settings-search-hidden,
+.source-type-btn[data-locked-hidden="true"],
+.source-options[data-locked-hidden="true"] {
+    display: none !important;
+}
+
 .settings-item .item-label {
     color: #fff;
     font-size: 15px;

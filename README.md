@@ -6,7 +6,7 @@
 [![Forks](https://img.shields.io/github/forks/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/network/members)
 [![Stars](https://img.shields.io/github/stars/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/stargazers)
 [![License](https://img.shields.io/github/license/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-8.7.1-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
+[![Version](https://img.shields.io/badge/version-8.7.2-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
 
 An all-in-one web entertainment platform to watch TV, movies, series, anime, shows, listen to music and radio, read novels and manga, and play games - all in one place.
 
@@ -46,6 +46,8 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - **YouTube channels**: two built-in channels (Blender, Blender Studio) are listed with their official RSS URLs under Settings → Source Control → 📺 YouTube; add any other channel's `videos.xml?channel_id=...` RSS feed there too, then pick a channel in Theater to load its latest ~15 videos live from RSS (fetched through the configurable CORS proxy pool, played via YouTube's official youtube-nocookie iframe; no video is downloaded or stored)
 - Favorites; online viewing history is available from the clock button or Settings → Viewing History
 - 🎮 **Player controls**: playback speed (0.5x–2x), ±10s skip buttons around the progress bar, keyboard shortcuts (Space = play/pause, ←/→ = seek ±10s), plus Video.js built-ins (F fullscreen, M mute); mobile-friendly control bar
+- 🧘 **Focus mode**: TV, Theater, Radio, Music and Adult players share an `I` shortcut / toolbar button that hides the sidebar and toolbar, fades idle controls and gives audio a larger now-playing stage; press `I` or `Esc` (or the × button) to exit
+- 🌌 **Ambient stage**: the active channel logo, cover art or station favicon becomes a blurred backdrop; Music gets a large cover and a queue button, Radio gets a station logo, and Theater/Adult offer an “Up next” card instead of an abrupt auto-switch
 
 ### 🎵 Music & Radio
 - Search and listen to music

@@ -605,6 +605,10 @@ registerLocale("eu", {
     settings_ai_rule_log_refine_done: "xehetasuna/edukia orrialde errealetik gehituta",
     settings_ai_rule_log_refine_kept: "egiaztatutako zerrendarako soilik araua mantendu zuen",
     settings_ai_rule_log_refine_unreadable: "Xehetasun orria irakur ezina: {error}",
+    settings_ai_rule_log_refine_page_failed: "Xehetasun orria irakur ezina: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "arau proba: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "araua prest: {pages}",
@@ -646,5 +650,11 @@ registerLocale("eu", {
     rule_step_detail: "xehetasuna",
     rule_step_content: "edukia",
     rule_step_search: "bilatu",
-    rule_step_category: "kategoria"
+    rule_step_category: "kategoria",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

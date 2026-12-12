@@ -1,0 +1,536 @@
+/* Shared player immersion layer (P0/P1).
+ *
+ * Loaded after each page's inline <style> and css/player-shell.css. It only
+ * adds the focus-mode chrome/geometry and the CSS custom properties the later
+ * ambient-art stage will use; it deliberately does NOT alter the mobile drawer
+ * z-index Contract owned by player-shell.css / sidebar-toggle.css.
+ */
+/* Snappier focus-mode entry. The page inline styles animate the sidebar and
+ * video-wrapper over 0.3–0.4s; that is fine for normal toggling but makes the
+ * focus transition feel laggy. Keep the shared idle timer short as well. */
+.player-container.ewtv-focus-mode .sidebar,
+.player-container.ewtv-focus-mode .video-wrapper {
+    transition-duration: 0.12s !important;
+}
+
+:root {
+    --ewtv-player-accent: #a3001b;
+    --ewtv-player-art: none;
+}
+
+.toolbar-btn.ewtv-focus-btn,
+.action-btn.ewtv-focus-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Toolbar fallback keeps its own icon sizing; action-buttons inherit page styles. */
+.toolbar-btn.ewtv-focus-btn i {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 16px;
+}
+
+.toolbar-btn.ewtv-focus-btn:hover i {
+    color: #fff;
+}
+
+.ewtv-focus-exit {
+    display: none;
+    position: fixed;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    z-index: 340;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.78);
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.ewtv-focus-exit:hover,
+.ewtv-focus-exit:focus-visible {
+    border-color: var(--ewtv-player-accent);
+    background: rgba(0, 0, 0, 0.92);
+    outline: none;
+}
+
+/* Focus mode: the page chrome is withdrawn, the media stage takes over. */
+body.ewtv-focus-mode {
+    overflow: hidden;
+}
+
+.player-container.ewtv-focus-mode .sidebar {
+    width: 0 !important;
+    border-right: none !important;
+}
+
+.player-container.ewtv-focus-mode .sidebar-content {
+    opacity: 0;
+    visibility: hidden;
+}
+
+body.ewtv-focus-mode .ewtv-focus-exit {
+    display: block;
+}
+
+/* Audio pages keep a centred stage, but give the artwork/visualiser and the
+ * now-playing copy more room instead of the normal compact 60px player row. */
+.player-container[data-player-kind="audio"].ewtv-focus-mode .audio-container {
+    padding-top: calc(56px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.player-container[data-player-kind="audio"].ewtv-focus-mode .music-visualizer,
+.player-container[data-player-kind="audio"].ewtv-focus-mode .radio-visualizer {
+    transform: scale(1.18);
+}
+
+.player-container[data-player-kind="audio"].ewtv-focus-mode .song-info .song-title,
+.player-container[data-player-kind="audio"].ewtv-focus-mode .station-info .station-title {
+    font-size: 30px;
+}
+
+.player-container[data-player-kind="audio"].ewtv-focus-mode .video-wrapper {
+    max-width: 960px;
+}
+
+/* Video.js shows its hover time tooltip ABOVE the progress bar. main.css
+ * clips the control bar with `overflow: hidden` to keep narrow screens tidy,
+ * which cut the tooltip off (it looked like the video covered the time).
+ * The immersive layer is loaded after main.css on the player pages only, so
+ * let the tooltip escape here; main.css media queries still hide low-value
+ * controls on small screens. */
+.player-container .video-js:not(.audio-player) .vjs-control-bar {
+    overflow: visible;
+}
+
+/* Idle chrome fade. `:focus-within` keeps keyboard users in control, and a
+ * paused video.js player always shows its bar regardless of the idle timer. */
+.player-container.ewtv-chrome-hidden .vjs-control-bar,
+.player-container.ewtv-chrome-hidden .action-buttons,
+.player-container.ewtv-chrome-hidden .toggle-sidebar,
+.player-container.ewtv-chrome-hidden .sidebar-backdrop,
+.player-container.ewtv-chrome-hidden .top-toolbar {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.player-container.ewtv-chrome-hidden:focus-within .vjs-control-bar,
+.player-container.ewtv-chrome-hidden:focus-within .action-buttons,
+.player-container.ewtv-chrome-hidden:focus-within .toggle-sidebar,
+.player-container.ewtv-chrome-hidden:focus-within .sidebar-backdrop,
+.player-container.ewtv-chrome-hidden:focus-within .top-toolbar,
+.player-container.ewtv-chrome-hidden .video-js.vjs-has-started.vjs-paused .vjs-control-bar {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media screen and (max-width: 768px) {
+    .player-container[data-player-kind="audio"].ewtv-focus-mode .music-visualizer,
+    .player-container[data-player-kind="audio"].ewtv-focus-mode .radio-visualizer {
+        transform: scale(1);
+    }
+
+    .player-container[data-player-kind="audio"].ewtv-focus-mode .song-info .song-title,
+    .player-container[data-player-kind="audio"].ewtv-focus-mode .station-info .station-title {
+        font-size: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .player-container.ewtv-chrome-hidden .vjs-control-bar,
+    .player-container.ewtv-chrome-hidden .action-buttons,
+    .player-container.ewtv-chrome-hidden .toggle-sidebar,
+    .player-container.ewtv-chrome-hidden .sidebar-backdrop {
+        transition: none;
+    }
+
+    .player-container[data-player-kind="audio"].ewtv-focus-mode .music-visualizer,
+    .player-container[data-player-kind="audio"].ewtv-focus-mode .radio-visualizer {
+        transform: none;
+    }
+}
+
+/* P2: ambient artwork stage. The artwork URL is supplied by each module via
+ * PlayerImmersive.setArtwork(); no canvas pixel reading means cross-origin
+ * cover/favicon URLs cannot taint anything. */
+.ewtv-ambient-layer {
+    position: absolute;
+    inset: -8%;
+    z-index: 0;
+    pointer-events: none;
+    background-image: var(--ewtv-player-art, none);
+    background-position: center;
+    background-size: cover;
+    filter: blur(48px) saturate(1.25);
+    transform: scale(1.08);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+.main-content {
+    position: relative;
+    z-index: 1;
+}
+
+.player-container[data-player-art] .ewtv-ambient-layer {
+    opacity: 0.14;
+}
+
+.player-container[data-player-art].ewtv-focus-mode .ewtv-ambient-layer {
+    opacity: 0.3;
+}
+
+/* P4: shared floating cards. They stay hidden unless a module explicitly
+ * asks for them, so Theatre/Adult privacy and live TV controls stay calm. */
+.ewtv-player-card {
+    position: absolute;
+    z-index: 150;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.ewtv-player-card.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.ewtv-now-card {
+    top: calc(76px + env(safe-area-inset-top, 0px));
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: min(360px, calc(100vw - 40px));
+    padding: 10px 14px 10px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.62);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translateY(-8px);
+}
+
+.ewtv-now-card.visible {
+    transform: none;
+}
+
+.ewtv-now-card img {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.ewtv-now-title {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ewtv-now-subtitle {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 11px;
+    margin-top: 3px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ewtv-next-card {
+    right: 20px;
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    width: min(320px, calc(100vw - 40px));
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.88);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transform: translateY(12px);
+}
+
+.ewtv-next-card.visible {
+    transform: none;
+}
+
+.ewtv-next-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.ewtv-next-art {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.ewtv-next-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.ewtv-next-label {
+    color: var(--ewtv-player-accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ewtv-next-title {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ewtv-next-subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 11px;
+    margin-top: 3px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ewtv-next-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.ewtv-next-action {
+    flex: 1;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--ewtv-player-accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ewtv-next-dismiss {
+    width: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 9px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.75);
+    cursor: pointer;
+}
+
+.ewtv-next-progress {
+    height: 3px;
+    margin-top: 12px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+}
+
+.ewtv-next-progress span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--ewtv-player-accent);
+    transform-origin: left;
+}
+
+.ewtv-switching {
+    top: 50%;
+    left: 50%;
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 30px;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    font-size: 13px;
+    transform: translate(-50%, calc(-50% + 8px));
+}
+
+.ewtv-switching.visible {
+    transform: translate(-50%, -50%);
+}
+
+
+/* P4: audio artwork + station logo in the now-playing stage. */
+.ewtv-cover-frame {
+    width: 180px;
+    height: 180px;
+    margin-bottom: 24px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+
+.ewtv-cover-frame img,
+.station-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.station-logo {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.channel-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.player-container[data-player-kind="audio"].ewtv-focus-mode .ewtv-cover-frame {
+    width: 260px;
+    height: 260px;
+}
+
+.player-container[data-player-kind="audio"].ewtv-focus-mode .station-logo {
+    width: 132px;
+    height: 132px;
+}
+
+/* Focus mode queue drawer: Music's song list can be reopened without leaving
+ * focus mode. The desktop `collapsed` class stays authoritative on exit. */
+.player-container.ewtv-focus-mode.ewtv-queue-open .sidebar {
+    width: 250px !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.player-container.ewtv-focus-mode.ewtv-queue-open .sidebar-content {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* The page inline styles pin the handle to the normal 280px sidebar width.
+ * In focus mode the queue drawer is 250px, so keep the handle flush with it
+ * on desktop; mobile geometry stays owned by sidebar-toggle.css. */
+@media screen and (min-width: 769px) {
+    .player-container.ewtv-focus-mode.ewtv-queue-open .toggle-sidebar {
+        left: 250px !important;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .ewtv-now-card {
+        top: calc(66px + env(safe-area-inset-top, 0px));
+        left: 12px;
+    }
+
+    .ewtv-next-card {
+        right: 12px;
+        bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .player-container[data-player-kind="audio"].ewtv-focus-mode .ewtv-cover-frame {
+        width: 190px;
+        height: 190px;
+    }
+
+    .player-container[data-player-kind="audio"].ewtv-focus-mode .station-logo {
+        width: 104px;
+        height: 104px;
+    }
+
+    .player-container.ewtv-focus-mode.ewtv-queue-open .sidebar {
+        width: 250px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ewtv-ambient-layer,
+    .ewtv-player-card {
+        transition: none;
+    }
+}
+
+
+@keyframes ewtv-next-countdown {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+/* P3: larger, easier audio controls for Music/Radio. */
+.player-container[data-player-kind="audio"] .video-js.audio-player {
+    height: 72px;
+}
+
+.player-container[data-player-kind="audio"] .video-js.audio-player .vjs-control-bar {
+    height: 72px;
+    padding: 0 18px;
+    gap: 4px;
+}
+
+.player-container[data-player-kind="audio"] .video-js.audio-player .vjs-play-control {
+    width: 52px;
+}
+
+.player-container[data-player-kind="audio"] .video-js.audio-player .vjs-play-control .vjs-icon-placeholder:before {
+    font-size: 2.2em;
+    line-height: 72px;
+}
+
+.player-container[data-player-kind="audio"] .video-js.audio-player .vjs-volume-panel,
+.player-container[data-player-kind="audio"] .video-js.audio-player .vjs-time-control,
+.player-container[data-player-kind="audio"] .video-js.audio-player .vjs-progress-control {
+    align-self: center;
+}
+
+.player-container[data-player-kind="audio"] .video-js.audio-player .vjs-progress-control {
+    min-width: 0;
+}
+
+.player-container[data-player-kind="audio"] .video-js.audio-player .vjs-button > .vjs-icon-placeholder:before {
+    line-height: 72px;
+}
+
+.player-container[data-player-kind="audio"] .video-wrapper {
+    width: min(900px, 92vw);
+}
+
+@media (max-width: 768px) {
+    .player-container[data-player-kind="audio"] .video-js.audio-player,
+    .player-container[data-player-kind="audio"] .video-js.audio-player .vjs-control-bar {
+        height: 64px;
+    }
+    .player-container[data-player-kind="audio"] .video-js.audio-player .vjs-play-control .vjs-icon-placeholder:before,
+    .player-container[data-player-kind="audio"] .video-js.audio-player .vjs-button > .vjs-icon-placeholder:before {
+        line-height: 64px;
+    }
+}
+

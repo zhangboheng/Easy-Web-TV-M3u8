@@ -605,6 +605,10 @@ registerLocale("mr", {
     settings_ai_rule_log_refine_done: "वास्तविक पृष्ठावरून तपशील/सामग्री जोडली",
     settings_ai_rule_log_refine_kept: "सत्यापित सूची-केवळ नियम ठेवला",
     settings_ai_rule_log_refine_unreadable: "तपशील पृष्ठ न वाचण्याजोगे: {error}",
+    settings_ai_rule_log_refine_page_failed: "तपशील पृष्ठ न वाचण्याजोगे: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "नियम चाचणी: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "नियम तयार: {pages}",
@@ -646,5 +650,11 @@ registerLocale("mr", {
     rule_step_detail: "तपशील",
     rule_step_content: "सामग्री",
     rule_step_search: "शोध",
-    rule_step_category: "श्रेणी"
+    rule_step_category: "श्रेणी",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

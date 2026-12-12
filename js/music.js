@@ -73,6 +73,7 @@ function favoriteFromKey(key) {
 
 document.addEventListener('DOMContentLoaded', function () {
     var player = videojs(document.querySelector('#video1'));
+    window.player = player;
     
     // Error handling - prevent loading spinner and error icon showing simultaneously
     player.on('error', function() {
@@ -369,6 +370,22 @@ function playSong(songId, songName, songProvider, fallback) {
     $('#currentSong').textContent = displayName;
     $('#songTitle').textContent = displayName;
     $('#artistName span').textContent = artistName;
+    var coverUrl = track.cover || '';
+    var coverArt = document.getElementById('coverArt');
+    if (coverArt) {
+        if (coverUrl) {
+            coverArt.style.display = '';
+            coverArt.onerror = function () { coverArt.style.display = 'none'; };
+            if (coverArt.getAttribute('src') !== coverUrl) coverArt.setAttribute('src', coverUrl);
+        } else {
+            coverArt.style.display = 'none';
+            coverArt.removeAttribute('src');
+        }
+    }
+    if (window.PlayerImmersive) {
+        window.PlayerImmersive.setArtwork(coverUrl);
+        window.PlayerImmersive.setTitle(displayName, artistName || '');
+    }
     
     // Update active state
     $$('#songList .song-item').forEach(function(item) {
@@ -403,6 +420,7 @@ function playSong(songId, songName, songProvider, fallback) {
             return;
         }
         var player = videojs(document.querySelector('#video1'));
+        window.player = player;
         // Proxies such as corsfix refuse requests without a browser Origin
         // header. Enable CORS media fetch only for proxy URLs; direct streams
         // keep the original no-cors behavior so existing providers still work.

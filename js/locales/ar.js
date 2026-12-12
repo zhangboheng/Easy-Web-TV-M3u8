@@ -606,6 +606,10 @@ registerLocale("ar", {
     settings_ai_rule_log_refine_done: "التفاصيل/المحتوى المضاف من الصفحة الحقيقية",
     settings_ai_rule_log_refine_kept: "احتفظ بقاعدة القائمة التي تم التحقق منها فقط",
     settings_ai_rule_log_refine_unreadable: "صفحة التفاصيل غير قابلة للقراءة: {error}",
+    settings_ai_rule_log_refine_page_failed: "صفحة التفاصيل غير قابلة للقراءة: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "اختبار القاعدة: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "القاعدة جاهزة: {pages}",
@@ -647,5 +651,11 @@ registerLocale("ar", {
     rule_step_detail: "التفاصيل",
     rule_step_content: "المحتوى",
     rule_step_search: "بحث",
-    rule_step_category: "الفئة"
+    rule_step_category: "الفئة",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

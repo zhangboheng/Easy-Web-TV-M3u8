@@ -606,6 +606,10 @@ registerLocale("am", {
     settings_ai_rule_log_refine_done: "ዝርዝር/ይዘት ከእውነተኛው ገጽ ታክሏል።",
     settings_ai_rule_log_refine_kept: "የተረጋገጠውን ዝርዝር-ብቻ ደንብ ጠብቋል",
     settings_ai_rule_log_refine_unreadable: "የዝርዝር ገጽ የማይነበብ፡ {error}",
+    settings_ai_rule_log_refine_page_failed: "የዝርዝር ገጽ የማይነበብ፡ {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "ደንብ ሙከራ፡ {error}",
     settings_ai_rule_log_fail_stage: "{stage}፡ {error}",
     settings_ai_rule_log_done_ok: "ደንቡ ዝግጁ፡ {pages}",
@@ -647,5 +651,11 @@ registerLocale("am", {
     rule_step_detail: "ዝርዝር",
     rule_step_content: "ይዘት",
     rule_step_search: "ፍለጋ",
-    rule_step_category: "ምድብ"
+    rule_step_category: "ምድብ",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

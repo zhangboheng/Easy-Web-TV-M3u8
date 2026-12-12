@@ -605,6 +605,10 @@ registerLocale("ro", {
     settings_ai_rule_log_refine_done: "detaliu/conținut adăugat din pagina reală",
     settings_ai_rule_log_refine_kept: "a păstrat regula verificată numai pentru liste",
     settings_ai_rule_log_refine_unreadable: "pagina de detalii imposibil de citit: {error}",
+    settings_ai_rule_log_refine_page_failed: "pagina de detalii imposibil de citit: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "testul regulilor: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "regula gata: {pages}",
@@ -646,5 +650,11 @@ registerLocale("ro", {
     rule_step_detail: "detaliu",
     rule_step_content: "continut",
     rule_step_search: "caută",
-    rule_step_category: "categorie"
+    rule_step_category: "categorie",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

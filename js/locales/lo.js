@@ -605,6 +605,10 @@ registerLocale("lo", {
     settings_ai_rule_log_refine_done: "ລາຍ​ລະ​ອຽດ / ເນື້ອ​ໃນ​ເພີ່ມ​ຈາກ​ຫນ້າ​ທີ່​ແທ້​ຈິງ​",
     settings_ai_rule_log_refine_kept: "ຮັກສາກົດລະບຽບບັນຊີລາຍການທີ່ຢັ້ງຢືນເທົ່ານັ້ນ",
     settings_ai_rule_log_refine_unreadable: "ໜ້າລາຍລະອຽດບໍ່ສາມາດອ່ານໄດ້: {error}",
+    settings_ai_rule_log_refine_page_failed: "ໜ້າລາຍລະອຽດບໍ່ສາມາດອ່ານໄດ້: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "ການທົດສອບກົດລະບຽບ: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "ກົດລະບຽບພ້ອມ: {pages}",
@@ -646,5 +650,11 @@ registerLocale("lo", {
     rule_step_detail: "ລາຍລະອຽດ",
     rule_step_content: "ເນື້ອໃນ",
     rule_step_search: "ຊອກຫາ",
-    rule_step_category: "ປະເພດ"
+    rule_step_category: "ປະເພດ",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

@@ -605,6 +605,10 @@ registerLocale("sv", {
     settings_ai_rule_log_refine_done: "detalj/innehåll läggs till från den riktiga sidan",
     settings_ai_rule_log_refine_kept: "behöll den verifierade regeln för endast lista",
     settings_ai_rule_log_refine_unreadable: "detaljsida oläsbar: {error}",
+    settings_ai_rule_log_refine_page_failed: "detaljsida oläsbar: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "regeltest: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "regel klar: {pages}",
@@ -646,5 +650,11 @@ registerLocale("sv", {
     rule_step_detail: "detalj",
     rule_step_content: "innehåll",
     rule_step_search: "sök",
-    rule_step_category: "kategori"
+    rule_step_category: "kategori",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

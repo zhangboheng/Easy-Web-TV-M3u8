@@ -607,6 +607,10 @@ registerLocale("es", {
     settings_ai_rule_log_refine_done: "detalle/contenido añadido desde la página real",
     settings_ai_rule_log_refine_kept: "mantuvo la regla de solo lista verificada",
     settings_ai_rule_log_refine_unreadable: "página de detalles ilegible: {error}",
+    settings_ai_rule_log_refine_page_failed: "página de detalles ilegible: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "prueba de regla: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "regla lista: {pages}",
@@ -648,5 +652,11 @@ registerLocale("es", {
     rule_step_detail: "detalle",
     rule_step_content: "contenido",
     rule_step_search: "buscar",
-    rule_step_category: "categoría"
+    rule_step_category: "categoría",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

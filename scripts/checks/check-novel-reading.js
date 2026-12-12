@@ -17,6 +17,8 @@ const listHtml = read('routes/novel.html');
 const listJs = read('js/tonovel.js');
 const mangaListHtml = read('routes/manga.html');
 const mangaListJs = read('js/tomanga.js');
+const mangaPlayHtml = read('catalogues/mangaplay.html');
+const mangaJs = read('js/manga.js');
 const translations = read('js/translations.js');
 
 const i1024 = html.indexOf('@media screen and (max-width: 1024px)');
@@ -67,6 +69,26 @@ check(/reader-focus/.test(html) && /100dvh/.test(html),
     'novel reader must ship the in-page immersive fallback');
 check(/function setupFullscreenButton\(\)/.test(js),
     'novel.js must wire the immersive reader button');
+check(/function nativeFullscreenActive\(\)/.test(js) &&
+      /function syncReaderFullscreenState\(\)/.test(js) &&
+      /addEventListener\(eventName, syncReaderFullscreenState\)/.test(js),
+    'novel fullscreen must add reader-focus for native fullscreen and restore it on fullscreenchange');
+check(/if \(nativeFullscreenActive\(\)\)[\s\S]{0,320}exitFullscreen/.test(js),
+    'novel fullscreen button must exit native fullscreen before the fallback');
+check(/\.reader-container\.reader-focus \.reader-nav[\s\S]{0,160}z-index:\s*950/.test(html) &&
+      !/\.reader-container\.reader-focus \.reader-nav[\s\S]{0,160}display:\s*none/.test(html),
+    'novel immersive mode must keep chapter navigation visible');
+
+check(/id="fullscreenBtn"/.test(mangaPlayHtml) && /reader-focus/.test(mangaPlayHtml),
+    'manga reader must expose a fullscreen/immersive button');
+check(/function nativeFullscreenActive\(\)/.test(mangaJs) &&
+      /function syncReaderFullscreenState\(\)/.test(mangaJs) &&
+      /addEventListener\(eventName, syncReaderFullscreenState\)/.test(mangaJs),
+    'manga fullscreen must add reader-focus for native fullscreen and restore it on fullscreenchange');
+check(/if \(nativeFullscreenActive\(\)\)[\s\S]{0,320}exitFullscreen/.test(mangaJs),
+    'manga fullscreen button must exit native fullscreen before the fallback');
+check(/\.reader-container\.reader-focus \.nav-buttons[\s\S]{0,160}z-index:\s*950/.test(mangaPlayHtml),
+    'manga immersive mode must keep page/chapter navigation above the fullscreen reader');
 
 check(/id="readingProgressFill"/.test(html) && /id="readingProgressText"/.test(html) &&
     /function syncReadingProgress\(\)/.test(js),

@@ -122,12 +122,45 @@ async function run() {
         'a rule truncated by several closing braces must be recovered');
     check(G.normalizeCandidate(JSON.stringify(goodRule), 'https://example.com').name === 'Demo',
         'a stringified rule candidate must be parsed before validation');
+    const normalized = G.normalizeCandidate({
+        name: 'Demo',
+        pages: { list: { url: '/list/{page:1}', item: '.post',
+            fields: { title: { selector: 'h2', function: 'text', regex: [] } } } },
+        categories: [{ name: 'Latest News', url: '/news' }]
+    }, 'https://example.com');
+    check(normalized.pages.list.url === 'https://example.com/list/{page:1}' &&
+          normalized.categories[0].id === 'latest-news-1' &&
+          normalized.categories[0].url === 'https://example.com/news' &&
+          normalized.pages.list.fields.title.regex === undefined,
+        'normalization must resolve URLs, fill category ids and drop unusable regexes');
+    const rawPlaceholder = G.normalizeCandidate({
+        name: 'Demo',
+        pages: { detail: { url: '{idCodeRaw}', item: 'li.mulu', fields: {} } }
+    }, 'https://example.com');
+    check(rawPlaceholder.pages.detail.url === '{idCodeRaw}',
+        'normalization must not resolve whole-URL placeholders against the site base');
     const genSource = read('js/ai-rule-generator.js');
     check(/maxTokens: 8192/.test(genSource) && /reasoning: opts\.lowReasoning/.test(genSource),
         'generation must raise the token cap and retry reasoning models with low effort');
     check(/A rule with only pages\.list is a valid success/.test(genSource) &&
           /Missing detail, content or search/.test(genSource),
         'the prompt must allow list-only rules instead of rejecting partial samples');
+    check(genSource.indexOf('Every page must have an absolute http(s) url, a non-empty item') !== -1 &&
+          genSource.indexOf('"detail":{"url":"...","item"') !== -1 &&
+          genSource.indexOf('"content":{"url":"...","item"') !== -1,
+        'the prompt must require an item selector on detail and content pages');
+    check(genSource.indexOf('"categories":[{"id":"stable-slug"') !== -1,
+        'the prompt must require a stable id for every category');
+    check(genSource.indexOf('never use selector, function, param, regex or index as a key') !== -1,
+        'the prompt must keep fields as a logical-name map');
+    check(genSource.indexOf('regex must be a non-empty string when present') !== -1,
+        'the prompt must reject empty or non-string regexes');
+    check(genSource.indexOf('Use {idCodeRaw} or {cidCodeRaw}') !== -1 &&
+          genSource.indexOf('they are URL-encoded') !== -1,
+        'the prompt must explain raw placeholders for absolute ids');
+    check(genSource.indexOf('instead of hardcoding this one sample URL') !== -1,
+        'refinement must warn against hardcoding the first item URL');
+
 
     // Wiring: the module must be loaded, precached, registered in CI and have
     // a localized entry point in the Rule Sources page.
@@ -373,6 +406,33 @@ async function run() {
     check(r.ok && r.rule.pages.detail && r.rule.pages.content && c.ai.length === 2,
         'a list-only novel rule must refine detail/content from the first item page');
 
+    // 12c. Single-article full-text pages may refine to content-only (no chapter list).
+    const singleArticleRule = { name: 'Single', kind: 'novel', baseUrl: 'https://example.com',
+        pages: { list: goodRule.pages.list,
+            content: { url: '{idCodeRaw}', item: '.entry-content',
+                fields: { title: { selector: 'h1', function: 'text' },
+                    text: { selector: '.entry-content', function: 'text' } } } } };
+    c = setup({
+        aiText: function(n) { return wrapped(n === 1 ? goodRule : singleArticleRule); },
+        testResults: [
+            { ok: true, count: 3, steps: [{ name: 'list', ok: true, count: 3 }],
+                items: [{ id: 'https://example.com/d/x' }] },
+            { ok: true, count: 3, steps: [{ name: 'list', ok: true, count: 3 },
+                { name: 'content', ok: true, count: 1 }] }
+        ],
+        htmlBy: { 'https://example.com/d/x': '<div class="entry-content"><p>hello</p></div>' }
+    });
+    r = await G.generate('https://example.com/', 'novel', lang);
+    check(r.ok && !r.rule.pages.detail && r.rule.pages.content && r.rule.pages.content.url === '{idCodeRaw}',
+        'single-article full-text pages must accept content-only refinement without inventing detail chapters');
+    check(c.ai.length === 2 && c.test.length === 2,
+        'content-only refinement must make one extra AI call and one extra test');
+    const refinePrompt = JSON.stringify(c.ai[1].body);
+    check(/full article body with NO chapter list/i.test(refinePrompt) &&
+          /omit pages\.detail/i.test(refinePrompt) &&
+          /Never invent a search page/i.test(JSON.stringify(c.ai[0].body)),
+        'refinement prompt must allow content-only single articles and must not invent search');
+
     // 13. When the detail sample cannot be read, the verified list rule is kept.
     c = setup({
         aiText: function(n) { return wrapped(n === 1 ? firstAttempt : refinedRule); },
@@ -381,9 +441,34 @@ async function run() {
             items: [{ id: 'https://example.com/d/x' }] }],
         htmlBy: { 'https://example.com/d/x': '' }
     });
-    r = await G.generate('https://example.com/', 'comic', lang);
+    const unreadableLogs = [];
+    r = await G.generate('https://example.com/', 'comic', lang, function(entry) { unreadableLogs.push(entry); });
     check(r.ok && r.rule.pages.detail.item === 'article.post' && c.ai.length === 1,
         'an unreadable detail sample must keep the verified list-only rule');
+    check(unreadableLogs.some(function(e) { return e.key === 'refine_page_failed'; }) &&
+          !unreadableLogs.some(function(e) { return e.key === 'refine_unreadable' && /Failed to fetch|empty detail page/i.test(e.text || ''); }),
+        'detail-page read failures must be reported as refine_page_failed, not a generic refinement failure');
+
+    // 13b. A refinement AI failure after the detail page was read must not be
+    //      mislabeled as "detail page unreadable".
+    c = setup({
+        aiText: function(n) {
+            if (n === 1) return wrapped(firstAttempt);
+            throw new Error('Failed to fetch');
+        },
+        testResults: [{ ok: true, count: 3, steps: [{ name: 'list', ok: true, count: 3 },
+            { name: 'detail', ok: false, error: 'no items' }],
+            items: [{ id: 'https://example.com/d/x' }] }],
+        htmlBy: { 'https://example.com/d/x': detailPageHtml }
+    });
+    const refineAiLogs = [];
+    r = await G.generate('https://example.com/', 'comic', lang, function(entry) { refineAiLogs.push(entry); });
+    check(r.ok && r.rule.pages.detail.item === 'article.post',
+        'a refinement AI failure must keep the verified list-only rule');
+    check(refineAiLogs.some(function(e) { return e.key === 'refine_detail_read'; }) &&
+          refineAiLogs.some(function(e) { return e.key === 'refine_ai_failed'; }) &&
+          !refineAiLogs.some(function(e) { return e.key === 'refine_unreadable'; }),
+        'after a detail sample is read, AI failures must be reported as refine_ai_failed');
 
     // 14. Passing detail/content steps must not trigger a refinement round.
     c = setup({
@@ -398,7 +483,8 @@ async function run() {
     // 15. The generation log and technical diagnostics must be localized, not
     //     hardcoded English in the UI.
     const logKeys = ['page_fetch', 'page_sample', 'ai_request', 'parse_invalid',
-        'validate_failed', 'test_ok', 'refine_detail_read', 'done_fail'];
+        'validate_failed', 'test_ok', 'refine_detail_read', 'refine_page_failed',
+        'refine_ai_failed', 'refine_test_failed', 'done_fail'];
     logKeys.forEach(function(k) {
         const full = 'settings_ai_rule_log_' + k;
         check(en.indexOf(full + ':') !== -1 && zh.indexOf(full + ':') !== -1,

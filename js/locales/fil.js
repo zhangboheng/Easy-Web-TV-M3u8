@@ -605,6 +605,10 @@ registerLocale("fil", {
     settings_ai_rule_log_refine_done: "detalye/nilalaman na idinagdag mula sa totoong pahina",
     settings_ai_rule_log_refine_kept: "pinanatili ang na-verify na panuntunang listahan lamang",
     settings_ai_rule_log_refine_unreadable: "hindi nababasa ang pahina ng detalye: {error}",
+    settings_ai_rule_log_refine_page_failed: "hindi nababasa ang pahina ng detalye: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "pagsubok ng panuntunan: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "handa na ang panuntunan: {pages}",
@@ -646,5 +650,11 @@ registerLocale("fil", {
     rule_step_detail: "detalye",
     rule_step_content: "nilalaman",
     rule_step_search: "paghahanap",
-    rule_step_category: "kategorya"
+    rule_step_category: "kategorya",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

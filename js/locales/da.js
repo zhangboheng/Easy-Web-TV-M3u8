@@ -605,6 +605,10 @@ registerLocale("da", {
     settings_ai_rule_log_refine_done: "detalje/indhold tilføjet fra den rigtige side",
     settings_ai_rule_log_refine_kept: "beholdt den verificerede liste-kun-regel",
     settings_ai_rule_log_refine_unreadable: "detaljeside ulæselig: {error}",
+    settings_ai_rule_log_refine_page_failed: "detaljeside ulæselig: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "regeltest: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "regel klar: {pages}",
@@ -646,5 +650,11 @@ registerLocale("da", {
     rule_step_detail: "detalje",
     rule_step_content: "indhold",
     rule_step_search: "søge",
-    rule_step_category: "kategori"
+    rule_step_category: "kategori",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

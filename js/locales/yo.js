@@ -605,6 +605,10 @@ registerLocale("yo", {
     settings_ai_rule_log_refine_done: "alaye / akoonu kun lati oju-iwe gidi",
     settings_ai_rule_log_refine_kept: "tọju ofin atokọ-nikan ti a rii daju",
     settings_ai_rule_log_refine_unreadable: "oju-iwe alaye ko ṣee ka: {error}",
+    settings_ai_rule_log_refine_page_failed: "oju-iwe alaye ko ṣee ka: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "Idanwo ofin: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "ofin setan: {pages}",
@@ -646,5 +650,11 @@ registerLocale("yo", {
     rule_step_detail: "apejuwe awọn",
     rule_step_content: "akoonu",
     rule_step_search: "wa",
-    rule_step_category: "ẹka"
+    rule_step_category: "ẹka",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

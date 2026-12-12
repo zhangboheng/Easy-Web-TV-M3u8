@@ -605,6 +605,10 @@ registerLocale("sn", {
     settings_ai_rule_log_refine_done: "tsanangudzo/zvinyorwa zvakawedzerwa kubva papeji chaiyo",
     settings_ai_rule_log_refine_kept: "chengeta mutemo wakasimbiswa wezita-chete",
     settings_ai_rule_log_refine_unreadable: "peji ine zvakawanda haiverengeki: {error}",
+    settings_ai_rule_log_refine_page_failed: "peji ine zvakawanda haiverengeki: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "mutemo bvunzo: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "mutemo wakagadzirira: {pages}",
@@ -646,5 +650,11 @@ registerLocale("sn", {
     rule_step_detail: "tsanangudzo",
     rule_step_content: "content",
     rule_step_search: "tsvaga",
-    rule_step_category: "category"
+    rule_step_category: "category",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

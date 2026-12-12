@@ -486,6 +486,10 @@ registerLocale("zh-TW", {
     settings_ai_rule_log_refine_done: "從真實頁面添加的詳細資訊/內容",
     settings_ai_rule_log_refine_kept: "保留已驗證的僅清單規則",
     settings_ai_rule_log_refine_unreadable: "詳細資訊頁面無法讀取：{error}",
+    settings_ai_rule_log_refine_page_failed: "詳細資訊頁面無法讀取：{error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "規則測試：{error}",
     settings_ai_rule_log_fail_stage: "{stage}：{error}",
     settings_ai_rule_log_done_ok: "規則準備就緒：{pages}",
@@ -647,5 +651,11 @@ registerLocale("zh-TW", {
     play_unknown_podcast: "未知的播客",
     play_remove: "刪除",
     play_speed: "播放速度",
-    source_type_podcast: "🎧 播客"
+    source_type_podcast: "🎧 播客",
+    play_focus_mode: "專注模式",
+    play_focus_exit: "退出專注模式",
+    play_switching: "切換中...",
+    play_next_up: "接下來",
+    play_next_episode: "下一集",
+    play_queue: "播放佇列",
 });

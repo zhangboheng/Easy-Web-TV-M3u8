@@ -85,6 +85,7 @@ function currentStationUrl() {
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize video.js player
     player = videojs('video1');
+    window.player = player;
     
     // Error handling - prevent loading spinner and error icon showing simultaneously,
     // and explain why the station may refuse to play on this device.
@@ -400,6 +401,25 @@ function playStation(url, name, country) {
     // Update UI
     document.getElementById('currentStation').textContent = name;
     document.getElementById('stationTitle').textContent = name;
+    var favicon = '';
+    for (var s = 0; s < stations.length; s++) {
+        if (stations[s] && stations[s].url === url) { favicon = stations[s].favicon || ''; break; }
+    }
+    var stationLogo = document.getElementById('stationLogo');
+    if (stationLogo) {
+        if (favicon) {
+            stationLogo.style.display = '';
+            stationLogo.onerror = function () { stationLogo.style.display = 'none'; };
+            if (stationLogo.getAttribute('src') !== favicon) stationLogo.setAttribute('src', favicon);
+        } else {
+            stationLogo.style.display = 'none';
+            stationLogo.removeAttribute('src');
+        }
+    }
+    if (window.PlayerImmersive) {
+        window.PlayerImmersive.setArtwork(favicon);
+        window.PlayerImmersive.setTitle(name || '', country || '');
+    }
     if (country) {
         document.getElementById('stationCountry').innerHTML = '<i class="fas fa-globe"></i><span>' + country + '</span>';
     }

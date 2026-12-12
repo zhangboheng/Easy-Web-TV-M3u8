@@ -605,6 +605,10 @@ registerLocale("ms", {
     settings_ai_rule_log_refine_done: "butiran/kandungan ditambah dari halaman sebenar",
     settings_ai_rule_log_refine_kept: "mengekalkan peraturan senarai sahaja yang disahkan",
     settings_ai_rule_log_refine_unreadable: "halaman butiran tidak boleh dibaca: {error}",
+    settings_ai_rule_log_refine_page_failed: "halaman butiran tidak boleh dibaca: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "ujian peraturan: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "peraturan sedia: {pages}",
@@ -646,5 +650,11 @@ registerLocale("ms", {
     rule_step_detail: "terperinci",
     rule_step_content: "kandungan",
     rule_step_search: "cari",
-    rule_step_category: "kategori"
+    rule_step_category: "kategori",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

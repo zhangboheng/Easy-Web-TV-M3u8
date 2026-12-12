@@ -606,6 +606,10 @@ registerLocale("zh-CN", {
     settings_ai_rule_log_refine_done: "已根据真实详情页补全 detail/content",
     settings_ai_rule_log_refine_kept: "保留已验证的仅列表规则",
     settings_ai_rule_log_refine_unreadable: "详情页无法读取：{error}",
+    settings_ai_rule_log_refine_page_failed: "详情页无法读取：{error}",
+    settings_ai_rule_log_refine_ai_failed: "精修 AI 请求失败：{error}",
+    settings_ai_rule_log_refine_test_failed: "精修规则实测失败：{error}",
+    settings_ai_rule_log_refine_failed: "精修失败：{error}",
     settings_ai_rule_log_fail_rule_test: "规则实测：{error}",
     settings_ai_rule_log_fail_stage: "{stage}：{error}",
     settings_ai_rule_log_done_ok: "规则就绪：{pages}",
@@ -647,5 +651,11 @@ registerLocale("zh-CN", {
     rule_step_detail: "详情",
     rule_step_content: "正文",
     rule_step_search: "搜索",
-    rule_step_category: "分类"
+    rule_step_category: "分类",
+    play_focus_mode: "专注模式",
+    play_focus_exit: "退出专注模式",
+    play_switching: "切换中...",
+    play_next_up: "接下来",
+    play_next_episode: "下一集",
+    play_queue: "播放队列",
 });

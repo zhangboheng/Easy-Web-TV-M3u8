@@ -51,6 +51,12 @@ check(RuleEngine.fill('https://example.com/comic/{idCode:}/{cidCode}/{keyword:}'
     { idCode: 'a/b', cidCode: '12', keyword: 'one two' }) ===
     'https://example.com/comic/a%2Fb/12/one%20two',
     'id/cid/keyword placeholders must accept both {name} and {name:}');
+check(RuleEngine.fill('https://example.com/article/{idCode}', { idCode: 'https://69story.com/article/3130-a.html' }) ===
+    'https://69story.com/article/3130-a.html',
+    'encoded full-URL ids must not produce a double URL');
+check(RuleEngine.fill('{idCode}', { idCode: 'https://69story.com/article/3130-a.html' }) ===
+    'https://69story.com/article/3130-a.html',
+    'encoded whole-URL placeholder must recover the embedded absolute URL');
 check(RuleEngine.absolute('/cover.jpg', 'https://example.com/list/1') === 'https://example.com/cover.jpg',
     'relative URL must resolve against baseUrl');
 check(RuleEngine.absolute('javascript:alert(1)', 'https://example.com') === '',
@@ -159,6 +165,21 @@ check(fasyRule.pages.content.url.indexOf('{idCodeRaw}') !== -1 &&
 check(RuleEngine.fill('{idCodeNum}|{idCodeRaw}', { idCode: '26/Slug' }) === '26|26/Slug' &&
       RuleEngine.fill('bid={idCodeNum}', { idCode: '26/Slug' }) === 'bid=26',
     'rule placeholders must expose numeric and raw forms of composite ids');
+check(RuleEngine.fill('{cidCodeRaw}', { cidCode: 'https://example.com/c/1.html' }) ===
+      'https://example.com/c/1.html',
+    'cidCodeRaw must preserve an absolute chapter URL');
+const rawUrlRule = JSON.parse(JSON.stringify(good));
+rawUrlRule.pages.detail = { url: '{idCodeRaw}', item: 'li.mulu', fields: {
+    id: { selector: 'a', function: 'attr', param: 'href' },
+    title: { selector: 'a', function: 'text' }
+} };
+rawUrlRule.pages.content = { url: '{cidCodeRaw}', item: '.article-content', fields: {
+    text: { selector: 'this', function: 'text' }
+} };
+result = RuleSources.validate(rawUrlRule);
+check(result.ok, 'page rules may use whole-URL raw placeholders: ' + result.errors.join('; '));
+check(!RuleSources.validate(Object.assign({}, good, { baseUrl: '{idCodeRaw}' })).ok,
+    'baseUrl must remain an absolute http(s) URL');
 check(/options && options.method/.test(fs.readFileSync(path.join(root, 'js', 'apiproxy.js'), 'utf8')) &&
       /options && options.body/.test(fs.readFileSync(path.join(root, 'js', 'apiproxy.js'), 'utf8')),
     'the proxy pool must forward rule POST methods and bodies');

@@ -605,6 +605,10 @@ registerLocale("mt", {
     settings_ai_rule_log_refine_done: "dettall/kontenut miżjud mill-paġna reali",
     settings_ai_rule_log_refine_kept: "żammet ir-regola tal-lista verifikata biss",
     settings_ai_rule_log_refine_unreadable: "paġna tad-dettall ma tistax tinqara: {error}",
+    settings_ai_rule_log_refine_page_failed: "paġna tad-dettall ma tistax tinqara: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "test tar-regola: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "regola lesta: {pages}",
@@ -646,5 +650,11 @@ registerLocale("mt", {
     rule_step_detail: "dettall",
     rule_step_content: "kontenut",
     rule_step_search: "tfittxija",
-    rule_step_category: "kategorija"
+    rule_step_category: "kategorija",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

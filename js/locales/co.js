@@ -605,6 +605,10 @@ registerLocale("co", {
     settings_ai_rule_log_refine_done: "dettagliu / cuntenutu aghjuntu da a pagina reale",
     settings_ai_rule_log_refine_kept: "mantene a regula verificata solu di lista",
     settings_ai_rule_log_refine_unreadable: "pagina di dettagliu illeggibile: {error}",
+    settings_ai_rule_log_refine_page_failed: "pagina di dettagliu illeggibile: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "prova di regula: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "regula pronta: {pages}",
@@ -646,5 +650,11 @@ registerLocale("co", {
     rule_step_detail: "dettagliu",
     rule_step_content: "cuntenutu",
     rule_step_search: "cerca",
-    rule_step_category: "categuria"
+    rule_step_category: "categuria",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

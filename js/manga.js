@@ -312,10 +312,22 @@ function toggleSidebar() {
 }
 
 // ---- Fullscreen / immersive reader ---------------------------------------
-function readerFullscreenActive() {
-    const container = document.querySelector('.reader-container');
+let immersiveFallbackActive = false;
+
+function nativeFullscreenActive() {
     return !!(document.fullscreenElement || document.webkitFullscreenElement ||
-        (container && container.classList.contains('reader-focus')));
+        document.msFullscreenElement);
+}
+
+function setReaderImmersive(active) {
+    const container = document.querySelector('.reader-container');
+    if (container) container.classList.toggle('reader-focus', !!active);
+    syncReaderFullscreenIcon();
+}
+
+function readerFullscreenActive() {
+    return nativeFullscreenActive() ||
+        !!document.querySelector('.reader-container.reader-focus');
 }
 
 function syncReaderFullscreenIcon() {
@@ -329,6 +341,16 @@ function syncReaderFullscreenIcon() {
     }
 }
 
+function syncReaderFullscreenState() {
+    if (nativeFullscreenActive()) {
+        immersiveFallbackActive = false;
+        setReaderImmersive(true);
+        return;
+    }
+    if (!immersiveFallbackActive) setReaderImmersive(false);
+    else syncReaderFullscreenIcon();
+}
+
 function needsImmersiveReaderFallback() {
     // Chrome for iOS is WebKit under the hood and has no element fullscreen.
     // Safari on iPhone has the same restriction; only <video> can go native.
@@ -340,15 +362,13 @@ function needsImmersiveReaderFallback() {
 }
 
 function enterImmersiveReader() {
-    const container = document.querySelector('.reader-container');
-    if (container) container.classList.add('reader-focus');
-    syncReaderFullscreenIcon();
+    immersiveFallbackActive = true;
+    setReaderImmersive(true);
 }
 
 function exitImmersiveReader() {
-    const container = document.querySelector('.reader-container');
-    if (container) container.classList.remove('reader-focus');
-    syncReaderFullscreenIcon();
+    immersiveFallbackActive = false;
+    setReaderImmersive(false);
 }
 
 function enterReaderFullscreen() {
@@ -366,8 +386,16 @@ function enterReaderFullscreen() {
         const result = request.call(el);
         // A rejected promise means the browser refused fullscreen (policy,
         // inline frame, iOS WebKit exposing a prefix but rejecting it).
-        if (result && typeof result.catch === 'function') {
-            result.catch(function () { enterImmersiveReader(); });
+        if (result && typeof result.then === 'function') {
+            result.then(function () {
+                if (nativeFullscreenActive()) {
+                    immersiveFallbackActive = false;
+                    setReaderImmersive(true);
+                }
+            }, function () { enterImmersiveReader(); });
+        } else {
+            immersiveFallbackActive = false;
+            setReaderImmersive(true);
         }
     } catch (error) {
         enterImmersiveReader();
@@ -379,12 +407,9 @@ function setupFullscreenButton() {
     if (!btn) return;
 
     btn.addEventListener('click', function() {
-        const container = document.querySelector('.reader-container');
-        if (container && container.classList.contains('reader-focus')) {
-            exitImmersiveReader();
-            return;
-        }
-        if (readerFullscreenActive()) {
+        // A real native fullscreen must be exited through the Fullscreen API;
+        // reader-focus is only the in-page fallback (or the immersive UI state).
+        if (nativeFullscreenActive()) {
             const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
             if (exit) {
                 const result = exit.call(document);
@@ -392,11 +417,16 @@ function setupFullscreenButton() {
             }
             return;
         }
+        const container = document.querySelector('.reader-container');
+        if (container && container.classList.contains('reader-focus')) {
+            exitImmersiveReader();
+            return;
+        }
         enterReaderFullscreen();
     });
 
     ['fullscreenchange', 'webkitfullscreenchange', 'msfullscreenchange'].forEach(function(eventName) {
-        document.addEventListener(eventName, syncReaderFullscreenIcon);
+        document.addEventListener(eventName, syncReaderFullscreenState);
     });
 }
 

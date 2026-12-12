@@ -1,8 +1,10 @@
-// Version history for the About dialog and the version-history modal (v8.7.1).
+// Version history for the About dialog and the version-history modal (v8.7.2).
 // One "[YYYY-MM-DD] <text>" string per release, newest first. Rendered by
 // js/index.js and validated by scripts/checks/check-settings-p2.js, so the list
 // cannot drift from js/version.js or grow duplicate releases.
 window.EWTV_CHANGELOG = [
+    "[2026-12-12] V8.7.2 Add unified immersive player controls and focus mode across TV, Comprehensive, Radio, Music and Adult players, add ambient artwork, now-playing/queue cues and consistent keyboard shortcuts, and fix the Video.js hover-time tooltip, queue handle geometry and focus transition timing",
+
     "[2026-12-11] V8.7.1 Stabilize novel and manga list loading states, harden rule-source and HTTPS audiobook playback, add sidebar/fullscreen fallbacks, complete i18n notices, and simplify proxy guidance",
 
     "[2026-12-10] V8.7.0 Add rule-driven music and audiobooks, TV Source Control with custom M3U playlists, single-line custom-source group navigation, and harden rule, search and TV settings state fixes",

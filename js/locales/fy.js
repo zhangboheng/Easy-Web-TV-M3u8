@@ -605,6 +605,10 @@ registerLocale("fy", {
     settings_ai_rule_log_refine_done: "detail / ynhâld tafoege fan 'e echte side",
     settings_ai_rule_log_refine_kept: "hâlden de ferifiearre list-allinne regel",
     settings_ai_rule_log_refine_unreadable: "detailside net te lêzen: {error}",
+    settings_ai_rule_log_refine_page_failed: "detailside net te lêzen: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "regel test: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "regel klear: {pages}",
@@ -646,5 +650,11 @@ registerLocale("fy", {
     rule_step_detail: "detail",
     rule_step_content: "ynhâld",
     rule_step_search: "sykje",
-    rule_step_category: "kategory"
+    rule_step_category: "kategory",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

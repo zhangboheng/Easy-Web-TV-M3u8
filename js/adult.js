@@ -9,6 +9,7 @@ var FAV_PREFIX = 'fav_adult_';
 var currentApiUrl = '';
 var currentVideoId = '';
 var currentVideoName = '';
+var currentVideoCover = '';
 var currentPlayUrl = '';
 var player = null;
 var favorites = [];
@@ -150,15 +151,26 @@ document.addEventListener('DOMContentLoaded', function() {
         player.removeClass('vjs-loading');
     });
     
-    // Auto-play next episode when current episode ends
+    // Auto-play next episode when current episode ends. The card intentionally
+    // carries no title: adult metadata must not become a new floating index.
     player.on('ended', function() {
         console.log('Video ended, checking for next episode...');
         if (currentPlayIndex >= 0 && currentPlayIndex < playItems.length - 1) {
             var nextIndex = currentPlayIndex + 1;
-            console.log('Auto-playing next episode:', nextIndex + 1);
-            playVideo(playItems[nextIndex].url, playItems[nextIndex].name);
-            $$('.channel-item').forEach(function(el) { el.classList.remove('active'); });
-            $$('.channel-item')[nextIndex].classList.add('active');
+            var nextItem = playItems[nextIndex];
+            var activateNext = function () {
+                playVideo(nextItem.url, nextItem.name, nextItem.meta);
+                $$('.channel-item').forEach(function(el) { el.classList.remove('active'); });
+                if ($$('.channel-item')[nextIndex]) $$('.channel-item')[nextIndex].classList.add('active');
+            };
+            if (window.PlayerImmersive) {
+                window.PlayerImmersive.showNextUp({
+                    art: currentVideoCover || '',
+                    onAction: activateNext
+                });
+            } else {
+                activateNext();
+            }
         } else {
             console.log('No more episodes to play');
         }
@@ -365,6 +377,7 @@ function loadVideoDetail(apiUrl, videoId) {
             
             var video = parsedData.list[0];
             currentVideoName = video.vod_name || video.name || 'Unknown';
+            currentVideoCover = video.vod_pic || video.pic || '';
             var videoContent = video.vod_content || video.des || video.content || '暂无简介';
             
             var playUrlRaw = video.vod_play_url || video.vpath || video.play_url || video.url || video.dl || '';
@@ -521,6 +534,12 @@ function playVideo(url, name, meta) {
     }
     
     currentPlayUrl = url;
+
+    if (window.PlayerImmersive) {
+        window.PlayerImmersive.hideNextUp();
+        window.PlayerImmersive.setArtwork(currentVideoCover || '');
+        window.PlayerImmersive.setTitle(currentVideoName || '', '');
+    }
 
     // adult history is kept but hidden while the sensitive-content gate
     // is closed. MediaHistory enforces that gate before writing.
@@ -799,26 +818,8 @@ function setupUIInteractions() {
         }
     });
     
-    // Keyboard shortcuts: Space = play/pause, ArrowLeft/Right = seek ±10s.
-    // Skipped when the event comes from inside the player (video.js handles
-    // its own shortcuts there) or from an input field.
-    document.addEventListener('keydown', function(e) {
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-        if (e.target.closest && e.target.closest('.video-js')) return;
-        
-        if (e.key === ' ') {
-            e.preventDefault();
-            if (player.paused()) {
-                player.play();
-            } else {
-                player.pause();
-            }
-        } else if (e.key === 'ArrowLeft') {
-            player.currentTime(Math.max(0, player.currentTime() - 10));
-        } else if (e.key === 'ArrowRight') {
-            player.currentTime(player.currentTime() + 10);
-        }
-    });
+    // Playback keys (Space/Arrows/M/F/K/I) are handled by the shared
+    // player-immersive controller so TV/Radio/VOD pages behave consistently.
     
     // Show toolbar on mouse move near top
     document.addEventListener('mousemove', function(e) {

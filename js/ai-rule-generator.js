@@ -47,13 +47,21 @@ const AIRuleGenerator = {
             'Stable failure codes: ai_not_configured, invalid_url, fetch_failed, http_error, empty_page, cors_blocked, invalid_json, invalid_rule, no_items, partial_steps, unsupported_site, ai_timeout, generation_failed, cancelled.',
             'Rule schema (only these keys are accepted):',
             'The rule object must contain a name and a pages object with a list page; never return an empty rule object.',
+            'Every page must have an absolute http(s) url, a non-empty item and a fields object.',
+            'For HTML, item is a CSS selector matching repeated records. For decode:"json", item is a dot path to a JSON array (for example "data.list") and fields use path strings.',
             '{"name":"string","kind":"comic|novel|video|music|adult","baseUrl":"https://...","adult":false,',
-            '"pages":{"list":{"url":"absolute URL","item":"CSS selector","fields":{...}},',
-            '"detail":{"url":"...","fields":{...}},"content":{"url":"...","fields":{...}},',
-            '"search":{"url":"...","item":"CSS selector","fields":{...}}},',
-            '"categories":[{"name":"...","url":"..."}],"request":{"headers":{"Referer":"https://..."}}}',
+            '"pages":{"list":{"url":"absolute URL","item":"CSS selector","fields":{"id":{"selector":"a","function":"attr","param":"href"},"title":{"selector":"h2","function":"text"}}},',
+            '"detail":{"url":"...","item":"CSS selector","fields":{"title":{"selector":"h1","function":"text"}}},',
+            '"content":{"url":"...","item":"CSS selector","fields":{"playableUrl":{"selector":"a","function":"attr","param":"href"}}},',
+            '"search":{"url":"...","item":"CSS selector","fields":{"id":{"selector":"a","function":"attr","param":"href"},"title":{"selector":"h2","function":"text"}}}},',
+            '"categories":[{"id":"stable-slug","name":"...","url":"https://absolute/..."}],"request":{"headers":{"Referer":"https://..."}}}',
+            'In fields, the key is a logical field name such as id, title, url, cover, playableUrl or artistName; never use selector, function, param, regex or index as a key.',
             'Field value: {"selector":"CSS selector","function":"text|html|attr","param":"attribute name for attr"}',
-            'or {"regex":"pattern","index":0} for a regex match. Fields may use {idCode}, {cidCode} and {keyword};',
+            'or {"path":"data.title","trim":true} for decode:"json". Optional {"regex":"non-empty JS regex","index":0} is allowed only inside a field value; omit regex entirely when unused.',
+            'regex must be a non-empty string when present; never an array, object or empty string.',
+            'Use {idCode} and {cidCode} only for simple slugs or numbers; they are URL-encoded.',
+            'Use {idCodeRaw} or {cidCodeRaw} as the whole page url when the list id or chapter id is already an absolute http(s) URL.',
+            'Fields may use {idCode}, {cidCode} and {keyword};',
             'pagination uses {page:1}; offset-based APIs use {pageOffset:200} (0, 200, 400...). ',
             'Placeholders must be resolvable on the page where they appear.',
             'Rules must use absolute http(s) URLs and real CSS selectors observed in the page sample.',
@@ -64,8 +72,10 @@ const AIRuleGenerator = {
             'A rule with only pages.list is a valid success. Missing detail, content or search',
             'samples is NOT a failure: never return ok:false just because those samples are absent.',
             'Add detail, content or search pages only when their structure is visible in the samples.',
-            'If the request includes a detail page sample, write detail and content from it and keep',
-            'the verified list section.',
+            'If the request includes a detail page sample, keep the verified list section.',
+            'For chapter/catalog sites, write detail and content from it.',
+            'For a single-article full-text page with no chapter list, omit pages.detail and write pages.content only (extract the readable body/images); do not invent chapters.',
+            'Never invent a search page unless a real search endpoint and result structure are visible.',
             'Only page names list, detail, content and search are accepted; no other page names.',
             'Never emit an empty categories array - omit the key entirely when there are no categories.',
             'function must be exactly text, html or attr, and attr requires param.',
@@ -100,6 +110,14 @@ const AIRuleGenerator = {
                 '\nA rule whose list page is verified working. Keep its list section unless it is wrong:\n' +
                 JSON.stringify(rule) +
                 '\n\nDetail page URL: ' + detailUrl +
+                '\nThat URL came from the first list item. The real read test passes that item as idCode, ' +
+                'and {idCode} is URL-encoded. If the item id is already an absolute URL, use "{idCodeRaw}" ' +
+                'for detail/content page URLs instead of hardcoding this one sample URL. Chapter URLs may use "{cidCodeRaw}" ' +
+                'when a chapter id is already an absolute URL.' +
+                '\nIf this detail page is a full article body with NO chapter list, return a content-only rule: ' +
+                'omit pages.detail and set pages.content.url to "{idCodeRaw}" (or the real content URL pattern) ' +
+                'with fields that extract readable text/body (for novel/comic text use selector "body" or the main text container and function "text"/"html" as appropriate).' +
+                '\nIf this page contains a chapter list, return detail+content as usual.' +
                 '\nDetail page sample (may be truncated):\n' + sample }
         ];
     },
@@ -121,10 +139,12 @@ const AIRuleGenerator = {
     // result is never worse than the first stage.
     refineDetail: function(url, kind, lang, rule, detailUrl, onLog) {
         var self = this;
+        var refineStage = 'refine-page';
         return Promise.resolve()
             .then(function() {
                 if (typeof fetchWithProxy !== 'function') throw new Error('fetch failed');
-                self._stage = 'page';
+                refineStage = 'refine-page';
+                self._stage = 'refine-page';
                 return fetchWithProxy(detailUrl);
             })
             .then(function(resp) {
@@ -139,7 +159,8 @@ const AIRuleGenerator = {
                 });
             })
             .then(function(sample) {
-                self._stage = 'ai';
+                refineStage = 'refine-ai';
+                self._stage = 'refine-ai';
                 self.log(onLog, 'ai', 'ai_refine_request', {}, 'refinement request');
                 return self.callAI(self.buildRefineMessages(rule, kind, lang, detailUrl, sample));
             })
@@ -155,7 +176,8 @@ const AIRuleGenerator = {
                     { errors: errors }, valid && valid.ok ? 'refined rule passed'
                         : 'refined rule rejected: ' + errors);
                 if (!valid || valid.ok !== true || !valid.rule) return null;
-                self._stage = 'test';
+                refineStage = 'refine-test';
+                self._stage = 'refine-test';
                 return RuleEngine.test(valid.rule).then(function(res) {
                     var steps = (res && res.steps) || [];
                     var refined = steps.filter(function(s) {
@@ -163,15 +185,39 @@ const AIRuleGenerator = {
                     });
                     self.log(onLog, 'test', 'test_refine', { steps: refined },
                         'refined read: ' + self.stepText(refined));
-                    if (!res || !res.ok || !refined.length ||
-                        refined.some(function(s) { return !s.ok || !s.count; })) return null;
+                    // Accept a genuinely improved rule. Single-article sites may
+                    // return content-only (no chapter detail); chapter sites should
+                    // return working content (and usually detail). Prefer content
+                    // success; allow detail-only only when no content page exists.
+                    var contentStep = refined.filter(function(s) { return s.name === 'content'; })[0];
+                    var detailStep = refined.filter(function(s) { return s.name === 'detail'; })[0];
+                    var contentOk = !!(contentStep && contentStep.ok && contentStep.count > 0);
+                    var detailOk = !!(detailStep && detailStep.ok && detailStep.count > 0);
+                    var hasContentPage = !!(valid.rule && valid.rule.pages && valid.rule.pages.content);
+                    var improved = contentOk || (detailOk && !hasContentPage);
+                    if (!res || !res.ok || !refined.length || !improved) return null;
                     return { ok: true, rule: valid.rule, count: res.count,
                         steps: steps, diagnostic: 'detail pages refined from a real page read' };
-                }, function() { return null; });
-            }, function(err) {
+                }, function(err) {
+                    var terr = err && err.message ? err.message : String(err);
+                    self.log(onLog, 'fail', 'refine_test_failed', { error: terr },
+                        'refined rule test failed: ' + terr);
+                    return null;
+                });
+            })
+            .catch(function(err) {
                 var error = err && err.message ? err.message : String(err);
-                self.log(onLog, 'fail', 'refine_unreadable', { error: error },
-                    'detail page unreadable: ' + error);
+                // callAI() resets _stage to "ai"; use local refineStage for classification.
+                var stage = refineStage || self._stage || 'refine';
+                var key = stage === 'refine-page' ? 'refine_page_failed'
+                    : stage === 'refine-ai' ? 'refine_ai_failed'
+                    : stage === 'refine-test' ? 'refine_test_failed'
+                    : 'refine_failed';
+                var prefix = stage === 'refine-page' ? 'detail page unreadable: '
+                    : stage === 'refine-ai' ? 'refinement AI failed: '
+                    : stage === 'refine-test' ? 'refined rule test failed: '
+                    : 'refinement failed: ';
+                self.log(onLog, 'fail', key, { error: error, stage: stage }, prefix + error);
                 return null;
             });
     },
@@ -328,8 +374,9 @@ const AIRuleGenerator = {
     },
 
     // Apply only unambiguous local fixes before validation: resolve relative
-    // URLs against the requested site and drop structures the schema rejects
-    // outright. Ambiguous fields are left for validate() to report.
+    // URLs against the requested site, fill missing category ids, drop unusable
+    // regex filters and remove structures the schema rejects outright.
+    // Ambiguous fields are left for validate() to report.
     normalizeCandidate: function(candidate, targetUrl) {
         if (typeof candidate === 'string') {
             try { candidate = JSON.parse(candidate); } catch (e) { return candidate; }
@@ -339,6 +386,9 @@ const AIRuleGenerator = {
         var base = this.normalizeUrl(targetUrl);
         var resolve = function(value) {
             if (typeof value !== 'string' || !value.trim()) return value;
+            // A whole-URL placeholder is filled at runtime; cannot be made
+            // absolute by resolving it against the site base.
+            if (/^\{[^{}]+\}$/.test(value.trim())) return value;
             var marks = [];
             var masked = value.replace(/\{[^{}]*\}/g, function(m) {
                 marks.push(m); return '__EWTV' + (marks.length - 1) + '__';
@@ -349,6 +399,11 @@ const AIRuleGenerator = {
             marks.forEach(function(m, i) { resolved = resolved.replace('__EWTV' + i + '__', m); });
             return resolved;
         };
+        var categoryId = function(cat, index) {
+            var slug = String((cat && cat.name) || '').toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+            return (slug || 'category') + '-' + (index + 1);
+        };
         if (out.baseUrl) out.baseUrl = resolve(out.baseUrl) || out.baseUrl;
         if (out.pages && typeof out.pages === 'object' && !Array.isArray(out.pages)) {
             Object.keys(out.pages).forEach(function(name) {
@@ -357,12 +412,22 @@ const AIRuleGenerator = {
                     return;
                 }
                 var page = out.pages[name];
-                if (page && typeof page === 'object' && page.url) page.url = resolve(page.url) || page.url;
+                if (!page || typeof page !== 'object' || Array.isArray(page)) return;
+                if (page.url) page.url = resolve(page.url) || page.url;
+                if (!page.fields || typeof page.fields !== 'object' || Array.isArray(page.fields)) return;
+                Object.keys(page.fields).forEach(function(key) {
+                    var field = page.fields[key];
+                    if (!field || typeof field !== 'object' || Array.isArray(field)) return;
+                    if (field.regex !== undefined &&
+                        (typeof field.regex !== 'string' || !field.regex.trim())) delete field.regex;
+                });
             });
         }
         if (Array.isArray(out.categories) && !out.categories.length) delete out.categories;
-        if (Array.isArray(out.categories)) out.categories.forEach(function(cat) {
-            if (cat && typeof cat === 'object' && cat.url) cat.url = resolve(cat.url) || cat.url;
+        if (Array.isArray(out.categories)) out.categories.forEach(function(cat, index) {
+            if (!cat || typeof cat !== 'object' || Array.isArray(cat)) return;
+            if (!String(cat.id || '').trim()) cat.id = categoryId(cat, index);
+            if (cat.url) cat.url = resolve(cat.url) || cat.url;
         });
         return out;
     },
@@ -442,11 +507,11 @@ const AIRuleGenerator = {
                         });
                         var detailBroken = !detailSteps.length ||
                             detailSteps.some(function(s) { return !s.ok || !s.count; });
-                        // Manga/novel catalogs almost always have a detail page.
-                        // If the first-stage sample only showed the list, read
-                        // the first item's real page and let the AI add detail
-                        // and content. This is skipped for video rules, whose
-                        // list items are usually playable directly.
+                        // Manga/novel catalogs usually need a real item page:
+                        // chapter sites need detail+content, while single-article
+                        // sites need content-only. Refine when detail/content is
+                        // missing or broken. Video list items are often playable
+                        // directly, so they are skipped.
                         var wantsRefine = (kind === 'comic' || kind === 'novel') &&
                             (!hasDetail || !hasContent || detailBroken);
                         if (wantsRefine) {

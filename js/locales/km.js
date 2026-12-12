@@ -605,6 +605,10 @@ registerLocale("km", {
     settings_ai_rule_log_refine_done: "ព័ត៌មានលម្អិត/ខ្លឹមសារបន្ថែមពីទំព័រពិត",
     settings_ai_rule_log_refine_kept: "បានរក្សាទុកច្បាប់សម្រាប់តែបញ្ជីដែលបានផ្ទៀងផ្ទាត់",
     settings_ai_rule_log_refine_unreadable: "ទំព័រ​លម្អិត​មិន​អាច​អាន​បាន៖ {error}",
+    settings_ai_rule_log_refine_page_failed: "ទំព័រ​លម្អិត​មិន​អាច​អាន​បាន៖ {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "ការធ្វើតេស្តក្បួន៖ {error}",
     settings_ai_rule_log_fail_stage: "{stage}៖ {error}",
     settings_ai_rule_log_done_ok: "ច្បាប់រួចរាល់៖ {pages}",
@@ -646,5 +650,11 @@ registerLocale("km", {
     rule_step_detail: "លម្អិត",
     rule_step_content: "មាតិកា",
     rule_step_search: "ស្វែងរក",
-    rule_step_category: "ប្រភេទ"
+    rule_step_category: "ប្រភេទ",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

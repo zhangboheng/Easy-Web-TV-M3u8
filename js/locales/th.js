@@ -605,6 +605,10 @@ registerLocale("th", {
     settings_ai_rule_log_refine_done: "รายละเอียด/เนื้อหาเพิ่มจากเพจจริง",
     settings_ai_rule_log_refine_kept: "คงกฎเฉพาะรายการที่ได้รับการยืนยันไว้",
     settings_ai_rule_log_refine_unreadable: "หน้ารายละเอียดไม่สามารถอ่านได้: {error}",
+    settings_ai_rule_log_refine_page_failed: "หน้ารายละเอียดไม่สามารถอ่านได้: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "การทดสอบกฎ: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "กฎพร้อมแล้ว: {pages}",
@@ -646,5 +650,11 @@ registerLocale("th", {
     rule_step_detail: "รายละเอียด",
     rule_step_content: "เนื้อหา",
     rule_step_search: "ค้นหา",
-    rule_step_category: "หมวดหมู่"
+    rule_step_category: "หมวดหมู่",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

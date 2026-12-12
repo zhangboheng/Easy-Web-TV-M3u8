@@ -1,10 +1,10 @@
 /**
  * Easy Web TV - Main Application
  * Native JavaScript (No jQuery)
- * @version 8.7.1
+ * @version 8.7.2
  */
 
-// Keep the visible version badge in sync with js/version.js (v8.7.1).
+// Keep the visible version badge in sync with js/version.js (v8.7.2).
 document.addEventListener('DOMContentLoaded', function () {
     var el = document.getElementById('app-version');
     if (el && window.EWTV_VERSION) el.textContent = window.EWTV_VERSION;
@@ -1906,14 +1906,17 @@ const SettingsModal = {
 
     // Hide/show the Porn source category based on Sensitive Content toggle state
     syncPornVisibility: function() {
+        var self = this;
         var adultEnabled = window.localStorage.getItem('adult') === 'open';
         var pornBtn = DOM.$('#porn-source-btn');
         var pornPanel = DOM.$('.source-options[data-source-type="porn"]');
         if (pornBtn) {
-            pornBtn.style.display = adultEnabled ? '' : 'none';
+            pornBtn.style.display = '';
+            self.setLockedHidden(pornBtn, !adultEnabled);
         }
         if (pornPanel) {
-            pornPanel.style.display = adultEnabled ? '' : 'none';
+            pornPanel.style.display = '';
+            self.setLockedHidden(pornPanel, !adultEnabled);
             // If adult is disabled and porn panel was active, switch back to the default TV tab
             if (!adultEnabled && pornPanel.classList.contains('hidden') === false) {
                 DOM.addClass(pornPanel, 'hidden');
@@ -2047,7 +2050,22 @@ const SettingsModal = {
     // every new row silently made them wrong. Count the real rows instead: the
     // badge appears/disappears with the content and shrinks to the match count
     // while searching. Re-run on open, after the sensitive toggle and per keystroke.
+    // "Locked hidden" is policy state (for example the Sensitive Content toggle
+    // in banned countries). Search must never clear it; it uses its own class.
+    isLockedHidden: function(element) {
+        return !!(element && element.getAttribute &&
+            element.getAttribute('data-locked-hidden') === 'true');
+    },
+
+    setLockedHidden: function(element, hidden) {
+        if (!element || !element.setAttribute) return;
+        if (hidden) element.setAttribute('data-locked-hidden', 'true');
+        else element.removeAttribute('data-locked-hidden');
+    },
+
+
     _visibleItemCount: function(page) {
+        var self = this;
         var count = 0;
         if (!page) return 0;
         // Source Control's nav badge counts content categories, not the
@@ -2055,11 +2073,12 @@ const SettingsModal = {
         // Porn tab does not count while Sensitive Content is off.
         if (page.getAttribute && page.getAttribute('data-page') === 'source') {
             page.querySelectorAll('.source-type-btn').forEach(function(btn) {
-                if (btn.style.display !== 'none') count++;
+                if (!self.isLockedHidden(btn) && btn.style.display !== 'none') count++;
             });
             return count;
         }
         page.querySelectorAll('.settings-item:not([data-subitem])').forEach(function(item) {
+            if (self.isLockedHidden(item) || item.classList.contains('settings-search-hidden')) return;
             if (item.style.display !== 'none') count++;
         });
         return count;
@@ -2094,8 +2113,9 @@ const SettingsModal = {
         var firstMatchPage = null;
         DOM.$$('.settings-page').forEach(function(page) {
             page.querySelectorAll('.settings-item').forEach(function(item) {
+                if (self.isLockedHidden(item)) return;
                 var match = !q || (item.textContent || '').toLowerCase().indexOf(q) !== -1;
-                item.style.display = match ? '' : 'none';
+                DOM.toggleClass(item, 'settings-search-hidden', !match);
                 if (match && !firstMatchPage) {
                     firstMatchPage = page.getAttribute('data-page');
                 }
@@ -2761,7 +2781,7 @@ const SettingsModal = {
             try {
                 var payload = {
                     app: 'easy-web-tv',
-                    version: (window.EWTV_VERSION || '8.7.1'),
+                    version: (window.EWTV_VERSION || '8.7.2'),
                     exportedAt: new Date().toISOString(),
                     data: data,
                     localMedia: localMedia
@@ -3172,7 +3192,12 @@ DOM.ready(function() {
 // Hide the Sensitive Content toggle in settings for banned countries
 function hideSensitiveContent() {
     var sensitiveSetting = DOM.$('#sensitive-setting');
-    if (sensitiveSetting) sensitiveSetting.style.display = 'none';
+    if (sensitiveSetting && typeof SettingsModal !== 'undefined' && SettingsModal.setLockedHidden) {
+        SettingsModal.setLockedHidden(sensitiveSetting, true);
+        sensitiveSetting.style.display = '';
+    } else if (sensitiveSetting) {
+        sensitiveSetting.style.display = 'none';
+    }
     // Keep the Basic Settings badge in sync with the number of visible items.
     var basicPage = DOM.$('.settings-page[data-page="basic"]');
     var basicNav = DOM.$('.settings-nav-item[data-target="basic"]');
@@ -3180,7 +3205,11 @@ function hideSensitiveContent() {
         var badge = basicNav.querySelector('.nav-badge');
         var visibleItems = Array.prototype.filter.call(
             basicPage.querySelectorAll('.settings-item:not([data-subitem])'),
-            function (item) { return item.style.display !== 'none'; }
+            function (item) {
+                if (typeof SettingsModal !== 'undefined' && SettingsModal.isLockedHidden &&
+                    SettingsModal.isLockedHidden(item)) return false;
+                return !item.classList.contains('settings-search-hidden') && item.style.display !== 'none';
+            }
         ).length;
         if (badge) badge.textContent = String(visibleItems);
     }

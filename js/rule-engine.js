@@ -11,7 +11,7 @@
 const RuleEngine = {
     fill: function(template, ctx) {
         var c = ctx || {};
-        return String(template || '')
+        var filled = String(template || '')
             .replace(/\{page(?::(\d+))?\}/g, function(_, num) {
                 return encodeURIComponent(String(c.page || num || 1));
             })
@@ -23,7 +23,32 @@ const RuleEngine = {
             .replace(/\{idCodeRaw\}/g, String(c.idCode || ''))
             .replace(/\{idCodeNum\}/g, encodeURIComponent(String(c.idCode || '').split('/')[0]))
             .replace(/\{cidCode:?\}/g, encodeURIComponent(String(c.cidCode || '')))
+            .replace(/\{cidCodeRaw\}/g, String(c.cidCode || ''))
             .replace(/\{keyword:?\}/g, encodeURIComponent(String(c.keyword || '')));
+        return this.recoverEmbeddedUrl(filled);
+    },
+
+    recoverEmbeddedUrl: function(url) {
+        // When a full absolute URL is URL-encoded into an {idCode}/{cidCode}
+        // slot, the result looks like https://host/path/https%3A%2F%2F... or a
+        // fully-encoded absolute URL. Recover the embedded URL so bad rules
+        // (full-URL id used with {idCode} instead of {idCodeRaw}) still work.
+        var s = String(url || '');
+        var m = s.match(/^(https?:\/\/[^/]+\/[^?#]*?)(https?%3A%2F%2F[^?#]+)(.*)$/i);
+        if (m) {
+            try {
+                var inner = decodeURIComponent(m[2]);
+                if (/^https?:\/\//i.test(inner)) return inner + (m[3] || '');
+            } catch (e) { /* keep original */ }
+        }
+        // Fully encoded absolute URL (e.g. "{idCode}" filled with an absolute URL).
+        if (/^https?%3A%2F%2F/i.test(s)) {
+            try {
+                var decoded = decodeURIComponent(s);
+                if (/^https?:\/\//i.test(decoded)) return decoded;
+            } catch (e2) { /* keep original */ }
+        }
+        return s;
     },
 
     absolute: function(raw, base) {
@@ -401,6 +426,17 @@ const RuleEngine = {
                     return [{ name: 'detail', ok: false,
                         error: error && error.message ? error.message : String(error) }];
                 }));
+            } else if (pages.content && items.length) {
+                // Single-article/content-only rules have no chapter detail page;
+                // test content directly from the first list item.
+                var cid = String(items[0].id || items[0].url || '');
+                tasks.push(self.step('content', self.page(normalized, 'content', {
+                    idCode: cid,
+                    cidCode: cid,
+                    mid: '',
+                    cs: '',
+                    page: 1
+                })));
             }
             return Promise.all(tasks).then(function(results) {
                 var steps = [{ name: 'list', ok: true, count: items.length }];

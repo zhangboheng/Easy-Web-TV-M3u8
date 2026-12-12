@@ -432,7 +432,10 @@ function renderChannelList(parsed) {
     channelList.forEach(function (channel, index) {
         var isFav = channel.isFavorite ? 'active' : '';
         html += '<div class="channel-item ' + (index === 0 ? 'active' : '') + '" data-url="' + escapeHtml(channel.url) + '" data-name="' + escapeHtml(channel.name) + '">';
-        html += '    <div class="channel-icon"><i class="fas fa-tv"></i></div>';
+        var logoHtml = channel.logo
+            ? '<img src="' + escapeHtml(channel.logo) + '" alt="" onerror="this.style.display=\'none\'" />'
+            : '<i class="fas fa-tv"></i>';
+        html += '    <div class="channel-icon">' + logoHtml + '</div>';
         html += '    <span class="channel-name">' + escapeHtml(channel.name) + '</span>';
         html += '    <i class="fas fa-heart favorite-btn ' + isFav + '" title="Add to favorites" data-pt-title="play_add_favorite"></i>';
         html += '</div>';
@@ -484,7 +487,19 @@ function playChannel(url, name) {
         src: url,
         type: 'application/x-mpegURL'
     });
-    
+
+    if (window.PlayerImmersive) {
+        var activeChannel = channels[currentChannelIndex];
+        var sourceLabel = new URLSearchParams(window.location.search).get('key') || '';
+        window.PlayerImmersive.showSwitching();
+        window.PlayerImmersive.showNowPlaying({
+            title: name || 'TV channel',
+            subtitle: sourceLabel,
+            art: (activeChannel && activeChannel.logo) || ''
+        });
+        player.one('playing', function () { window.PlayerImmersive.hideSwitching(); });
+    }
+
     player.play();
     $('#currentChannel').textContent = name;
 }

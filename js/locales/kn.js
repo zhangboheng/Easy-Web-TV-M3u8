@@ -605,6 +605,10 @@ registerLocale("kn", {
     settings_ai_rule_log_refine_done: "ವಿವರ/ವಿಷಯವನ್ನು ನೈಜ ಪುಟದಿಂದ ಸೇರಿಸಲಾಗಿದೆ",
     settings_ai_rule_log_refine_kept: "ಪರಿಶೀಲಿಸಿದ ಪಟ್ಟಿ-ಮಾತ್ರ ನಿಯಮವನ್ನು ಇಟ್ಟುಕೊಂಡಿದೆ",
     settings_ai_rule_log_refine_unreadable: "ವಿವರವಾದ ಪುಟವನ್ನು ಓದಲಾಗುವುದಿಲ್ಲ: {error}",
+    settings_ai_rule_log_refine_page_failed: "ವಿವರವಾದ ಪುಟವನ್ನು ಓದಲಾಗುವುದಿಲ್ಲ: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "ನಿಯಮ ಪರೀಕ್ಷೆ: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "ನಿಯಮ ಸಿದ್ಧವಾಗಿದೆ: {pages}",
@@ -646,5 +650,11 @@ registerLocale("kn", {
     rule_step_detail: "ವಿವರ",
     rule_step_content: "ವಿಷಯ",
     rule_step_search: "ಹುಡುಕು",
-    rule_step_category: "ವರ್ಗ"
+    rule_step_category: "ವರ್ಗ",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

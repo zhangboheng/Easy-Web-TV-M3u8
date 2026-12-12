@@ -3,7 +3,7 @@
 // after a CORS re-fetch confirms a real 2xx (an opaque no-cors 404 looks like
 // status 0 and would suppress the card's Games-icon onerror fallback).
 // Cache name is kept in sync with js/version.js by check-version.js.
-const CACHE_NAME = 'easy-web-tv-v8.7.1';
+const CACHE_NAME = 'easy-web-tv-v8.7.2';
 
 // Cross-origin-isolated generic Web Game pages are served through this same-origin
 // proxy so COEP require-corp does not block their documents. Both upstreams opt
@@ -80,6 +80,8 @@ const PRECACHE_ASSETS = [
   '/js/media-history-ui.js',
   '/js/translator.js',
   '/js/player-i18n.js',
+  '/css/player-immersive.css',
+  '/js/player-immersive.js',
   // Only the translation core (infrastructure + the `en` baseline) is
   // precached. The 95 other languages live in /js/locales/<code>.js and the
   // game detail extension in /js/game-locales/<code>.js; both are fetched on

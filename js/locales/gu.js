@@ -605,6 +605,10 @@ registerLocale("gu", {
     settings_ai_rule_log_refine_done: "વિગતો/સામગ્રી વાસ્તવિક પૃષ્ઠ પરથી ઉમેરવામાં આવે છે",
     settings_ai_rule_log_refine_kept: "માત્ર ચકાસાયેલ સૂચિનો નિયમ રાખ્યો",
     settings_ai_rule_log_refine_unreadable: "વિગતવાર પૃષ્ઠ વાંચી ન શકાય તેવું: {error}",
+    settings_ai_rule_log_refine_page_failed: "વિગતવાર પૃષ્ઠ વાંચી ન શકાય તેવું: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "નિયમ પરીક્ષણ: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "નિયમ તૈયાર છે: {pages}",
@@ -646,5 +650,11 @@ registerLocale("gu", {
     rule_step_detail: "વિગત",
     rule_step_content: "સામગ્રી",
     rule_step_search: "શોધ",
-    rule_step_category: "શ્રેણી"
+    rule_step_category: "શ્રેણી",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

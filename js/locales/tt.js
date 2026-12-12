@@ -605,6 +605,10 @@ registerLocale("tt", {
     settings_ai_rule_log_refine_done: "реаль биттән деталь / эчтәлек өстәлде",
     settings_ai_rule_log_refine_kept: "расланган исемлек кагыйдәсен саклаган",
     settings_ai_rule_log_refine_unreadable: "укылмый торган деталь бит: {error}",
+    settings_ai_rule_log_refine_page_failed: "укылмый торган деталь бит: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "кагыйдә тесты: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "кагыйдә әзер: {pages}",
@@ -646,5 +650,11 @@ registerLocale("tt", {
     rule_step_detail: "деталь",
     rule_step_content: "эчтәлеге",
     rule_step_search: "эзләү",
-    rule_step_category: "категориясе"
+    rule_step_category: "категориясе",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

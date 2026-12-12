@@ -24,6 +24,7 @@ function cpT(key) { return (CP_I18N[cpLang] && CP_I18N[cpLang][key]) || CP_I18N.
 var episodes = [];
 var links = [];
 var videoName = '';
+var videoCover = '';
 var videoDes = '';
 var player = null;
 var currentEpisodeIndex = -1;  // Track current playing episode
@@ -266,8 +267,16 @@ document.addEventListener('DOMContentLoaded', function() {
         if (localProgress) localProgress.flush();
         if (currentEpisodeIndex >= 0 && currentEpisodeIndex < links.length - 1) {
             var nextIndex = currentEpisodeIndex + 1;
-            console.log('Auto-playing next episode:', nextIndex + 1);
-            playEpisode(nextIndex);
+            if (window.PlayerImmersive) {
+                window.PlayerImmersive.showNextUp({
+                    title: episodes[nextIndex] || '',
+                    subtitle: videoName || '',
+                    art: videoCover || '',
+                    onAction: function () { playEpisode(nextIndex); }
+                });
+            } else {
+                playEpisode(nextIndex);
+            }
         } else {
             console.log('No more episodes to play');
         }
@@ -460,6 +469,7 @@ function loadVideoData(linkUrl, videoId) {
             
             var video = videos[0];
             videoName = video.vod_name || 'Unknown';
+            videoCover = video.vod_pic || '';
             videoDes = video.vod_content || 'No description available';
             var vodPlayUrl = video.vod_play_url || '';
             
@@ -586,6 +596,12 @@ function playEpisode(index) {
     currentEpisodeIndex = index;  // Update current index
     var url = links[index];
     var name = episodes[index];
+
+    if (window.PlayerImmersive) {
+        window.PlayerImmersive.hideNextUp();
+        window.PlayerImmersive.setArtwork(videoCover || '');
+        window.PlayerImmersive.setTitle(videoName || '', name || '');
+    }
 
     if (isRuleVideoSource() && currentVideoRule) {
         var meta = videoRuleEpisodes[index];
@@ -981,24 +997,7 @@ function initUIInteractions() {
             document.getElementById('detailPanel').classList.remove('show');
             document.getElementById('linkInputWrapper').classList.remove('show');
         }
-        
-        // Space to toggle play/pause (when not focused on an input). Skip when
-        // the event comes from inside the player: video.js handles its own Space
-        // shortcut there and both firing would double-toggle play/pause.
-        if (e.key === ' ' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA' &&
-            !(e.target.closest && e.target.closest('.video-js'))) {
-            e.preventDefault();
-            if (player.paused()) {
-                player.play();
-            } else {
-                player.pause();
-            }
-        } else if (e.key === 'ArrowLeft' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA' &&
-            !(e.target.closest && e.target.closest('.video-js'))) {
-            player.currentTime(Math.max(0, player.currentTime() - 10));
-        } else if (e.key === 'ArrowRight' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA' &&
-            !(e.target.closest && e.target.closest('.video-js'))) {
-            player.currentTime(player.currentTime() + 10);
-        }
+        // Playback keys (Space/Arrows/M/F/K/I) are handled by the shared
+        // player-immersive controller so TV/Radio/VOD pages behave consistently.
     });
 }

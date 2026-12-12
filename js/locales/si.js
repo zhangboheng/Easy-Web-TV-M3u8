@@ -605,6 +605,10 @@ registerLocale("si", {
     settings_ai_rule_log_refine_done: "සැබෑ පිටුවෙන් එකතු කරන ලද විස්තර/අන්තර්ගතය",
     settings_ai_rule_log_refine_kept: "සත්‍යාපිත ලැයිස්තුව-පමණි රීතිය තබා ඇත",
     settings_ai_rule_log_refine_unreadable: "විස්තර පිටුව කියවිය නොහැක: {error}",
+    settings_ai_rule_log_refine_page_failed: "විස්තර පිටුව කියවිය නොහැක: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "රීති පරීක්ෂණය: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "රීතිය සූදානම්: {pages}",
@@ -646,5 +650,11 @@ registerLocale("si", {
     rule_step_detail: "විස්තර",
     rule_step_content: "අන්තර්ගතය",
     rule_step_search: "සොයන්න",
-    rule_step_category: "ප්රවර්ගය"
+    rule_step_category: "ප්රවර්ගය",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

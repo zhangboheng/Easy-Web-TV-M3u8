@@ -632,14 +632,18 @@ const RuleSources = {
         return 'rule-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
     },
 
-    // Placeholders such as {page:1} must not make URL parsing fail.
-    urlForCheck: function(url) {
-        return String(url || '').replace(/\{[^{}]*\}/g, '1');
+    // Placeholders such as {page:1} must not make URL parsing fail. Page rules
+    // may also use a whole-URL placeholder ({idCodeRaw}/{cidCodeRaw}) when the
+    // list/chapter id is already an absolute URL; baseUrl and categories cannot.
+    urlForCheck: function(url, allowWholePlaceholder) {
+        var text = String(url == null ? '' : url).trim();
+        if (allowWholePlaceholder && /^\{[^{}]+\}$/.test(text)) return 'https://example.com/';
+        return text.replace(/\{[^{}]*\}/g, '1');
     },
 
-    isValidUrl: function(url) {
+    isValidUrl: function(url, allowWholePlaceholder) {
         try {
-            var u = new URL(this.urlForCheck(url));
+            var u = new URL(this.urlForCheck(url, allowWholePlaceholder));
             return u.protocol === 'https:' || u.protocol === 'http:';
         } catch (e) {
             return false;
@@ -682,7 +686,7 @@ const RuleSources = {
             errors.push('pages.' + name + ': must be an object');
             return;
         }
-        if (!this.isValidUrl(page.url)) {
+        if (!this.isValidUrl(page.url, true)) {
             errors.push('pages.' + name + '.url: must be an absolute http(s) URL');
         }
         if (!this.isValidSelector(page.item)) {

@@ -605,6 +605,10 @@ registerLocale("uz", {
     settings_ai_rule_log_refine_done: "Haqiqiy sahifadan qo'shilgan tafsilotlar/tarkib",
     settings_ai_rule_log_refine_kept: "faqat tasdiqlangan roʻyxat qoidasini saqlab qoldi",
     settings_ai_rule_log_refine_unreadable: "Tafsilotlar sahifasini o'qib bo'lmaydi: {error}",
+    settings_ai_rule_log_refine_page_failed: "Tafsilotlar sahifasini o'qib bo'lmaydi: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "qoida testi: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "qoida tayyor: {pages}",
@@ -646,5 +650,11 @@ registerLocale("uz", {
     rule_step_detail: "tafsilot",
     rule_step_content: "mazmuni",
     rule_step_search: "qidirish",
-    rule_step_category: "kategoriya"
+    rule_step_category: "kategoriya",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });

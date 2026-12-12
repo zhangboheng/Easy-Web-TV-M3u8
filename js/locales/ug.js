@@ -605,6 +605,10 @@ registerLocale("ug", {
     settings_ai_rule_log_refine_done: "تەپسىلات / مەزمۇن ھەقىقىي بەتتىن قوشۇلدى",
     settings_ai_rule_log_refine_kept: "دەلىللەنگەن تىزىملىك پەقەت قائىدىسىنى ساقلىدى",
     settings_ai_rule_log_refine_unreadable: "تەپسىلات بەتنى ئوقۇغىلى بولمايدۇ: {error}",
+    settings_ai_rule_log_refine_page_failed: "تەپسىلات بەتنى ئوقۇغىلى بولمايدۇ: {error}",
+    settings_ai_rule_log_refine_ai_failed: "refinement AI failed: {error}",
+    settings_ai_rule_log_refine_test_failed: "refined rule test failed: {error}",
+    settings_ai_rule_log_refine_failed: "refinement failed: {error}",
     settings_ai_rule_log_fail_rule_test: "قائىدە سىنىقى: {error}",
     settings_ai_rule_log_fail_stage: "{stage}: {error}",
     settings_ai_rule_log_done_ok: "قائىدە تەييار: {pages}",
@@ -646,5 +650,11 @@ registerLocale("ug", {
     rule_step_detail: "تەپسىلاتى",
     rule_step_content: "مەزمۇن",
     rule_step_search: "ئىزدەش",
-    rule_step_category: "تۈرى"
+    rule_step_category: "تۈرى",
+    play_focus_mode: "Focus mode",
+    play_focus_exit: "Exit focus mode",
+    play_switching: "Switching...",
+    play_next_up: "Up next",
+    play_next_episode: "Next episode",
+    play_queue: "Queue",
 });
