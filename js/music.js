@@ -25,13 +25,17 @@ function $$(selector) {
 }
 
 function musicUnavailableText() {
-    var key = (typeof MusicProviders !== 'undefined' &&
-        MusicProviders.unavailableReason() === 'jamendo-missing-key')
+    var reason = (typeof MusicProviders !== 'undefined' && MusicProviders.unavailableReason)
+        ? MusicProviders.unavailableReason()
+        : 'no-provider';
+    var key = reason === 'jamendo-missing-key'
         ? 'music_source_jamendo_missing_key'
-        : 'music_source_unavailable';
-    var fallback = (key === 'music_source_jamendo_missing_key')
+        : (reason === 'netease-missing-url' ? 'music_source_netease_missing_url' : 'music_source_unavailable');
+    var fallback = reason === 'jamendo-missing-key'
         ? 'Jamendo is enabled but no client ID is set in Source Control.'
-        : 'No enabled online music source is available.';
+        : (reason === 'netease-missing-url'
+            ? 'NetEase is enabled but no API base URL is set in Source Control.'
+            : 'No enabled online music source is available.');
     return (typeof ewtvT === 'function') ? ewtvT(key) : fallback;
 }
 
@@ -402,11 +406,11 @@ function playSong(songId, songName, songProvider, fallback) {
     }
     
     function isMusicProxyUrl(url) {
-        if (/^https?:\/\/proxy\.corsfix\.com\//i.test(url)) return true;
-        if (typeof ProxyConfig !== 'undefined' && typeof ProxyConfig.getCustom === 'function') {
-            var custom = ProxyConfig.getCustom() || [];
-            for (var i = 0; i < custom.length; i++) {
-                var prefix = String((custom[i] && custom[i].enabled ? custom[i].url : '') || '');
+        if (typeof ProxyConfig === 'undefined') return false;
+        if (typeof ProxyConfig.getProxies === 'function') {
+            var pool = ProxyConfig.getProxies({ kind: 'binary' }) || [];
+            for (var i = 0; i < pool.length; i++) {
+                var prefix = String(pool[i] || '');
                 if (prefix && String(url).indexOf(prefix) === 0) return true;
             }
         }
@@ -421,9 +425,9 @@ function playSong(songId, songName, songProvider, fallback) {
         }
         var player = videojs(document.querySelector('#video1'));
         window.player = player;
-        // Proxies such as corsfix refuse requests without a browser Origin
-        // header. Enable CORS media fetch only for proxy URLs; direct streams
-        // keep the original no-cors behavior so existing providers still work.
+        // Proxies can require a browser Origin header. Enable CORS media fetch
+        // only for configured proxy URLs; direct streams keep the original
+        // no-cors behavior so existing providers still work.
         var videoEl = document.querySelector('#video1');
         if (videoEl) {
             if (isMusicProxyUrl(url)) {

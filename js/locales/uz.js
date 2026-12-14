@@ -657,4 +657,18 @@ registerLocale("uz", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API asosiy URL manzili",
+    settings_netease_api_base_hint: "NetEase Cloud Music-ni o'chirish uchun bo'sh qoldiring. /artist/list, /search, /artist/qo'shiqlar va /song/url-ni ochish uchun o'zingizning HTTPS so'nggi nuqtasidan foydalaning; u faqat ushbu brauzerda saqlanadi.",
+    source_netease_invalid_url: "Iltimos, haqiqiy NetEase API URL manzilini kiriting.",
+    music_source_netease_missing_url: "NetEase yoqilgan, lekin Source Control'da API asosiy URL manzili o'rnatilmagan.",
+    source_import_title: "TVBox / ZY obunasini import qiling",
+    source_import_url: "Obuna URL manzili (ixtiyoriy)",
+    source_import_paste: "Yoki bu yerga JSON obunasini joylashtiring",
+    source_import_file: "JSON faylini yuklang",
+    source_import_preview: "Ko‘rib chiqish",
+    source_import_confirm: "Tanlangan qo'shish",
+    source_import_done: "Import qilingan {n} manbalar; {m} oʻtkazib yuborildi.",
+    source_import_limit: "Cheklovga yetdi",
+    source_import_unsupported: "Qo'llab-quvvatlanmaydigan sayt (JS spider / Apple CMS bo'lmagan)",
+    source_import_duplicate: "Ikki nusxadagi sayt"
 });

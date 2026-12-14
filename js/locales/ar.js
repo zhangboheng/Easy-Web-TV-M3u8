@@ -658,4 +658,18 @@ registerLocale("ar", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "عنوان URL الأساسي لواجهة برمجة تطبيقات NetEase",
+    settings_netease_api_base_hint: "اتركه فارغًا لتعطيل NetEase Cloud Music. استخدم نقطة نهاية HTTPS الخاصة بك للكشف عن /artist/list و/search و/artist/songs و/song/url؛ يتم تخزينه فقط في هذا المتصفح.",
+    source_netease_invalid_url: "الرجاء إدخال عنوان URL الأساسي لـ http(s) NetEase API صالح.",
+    music_source_netease_missing_url: "تم تمكين NetEase ولكن لم يتم تعيين عنوان URL الأساسي لواجهة برمجة التطبيقات في التحكم بالمصدر.",
+    source_import_title: "استيراد اشتراك TVBox / ZY",
+    source_import_url: "عنوان URL للاشتراك (اختياري)",
+    source_import_paste: "أو الصق اشتراك JSON هنا",
+    source_import_file: "قم بتحميل ملف JSON",
+    source_import_preview: "معاينة",
+    source_import_confirm: "إضافة المحدد",
+    source_import_done: "مصادر {n} مستوردة؛ تخطي {m}.",
+    source_import_limit: "تم الوصول إلى الحد",
+    source_import_unsupported: "موقع غير مدعوم (JS Spider / غير Apple CMS)",
+    source_import_duplicate: "موقع مكرر"
 });

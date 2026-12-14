@@ -657,4 +657,18 @@ registerLocale("hu", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API alap URL",
+    settings_netease_api_base_hint: "Hagyja üresen a NetEase Cloud Music letiltásához. Használja saját HTTPS-végpontját az /artist/list, /search, /artist/songs és /song/url megjelenítéséhez; csak ebben a böngészőben van tárolva.",
+    source_netease_invalid_url: "Adjon meg egy érvényes http(k) NetEase API alap URL-t.",
+    music_source_netease_missing_url: "A NetEase engedélyezve van, de nincs API alap URL beállítva a Forrásvezérlésben.",
+    source_import_title: "TVBox / ZY előfizetés importálása",
+    source_import_url: "Előfizetési URL (nem kötelező)",
+    source_import_paste: "Vagy illessze be ide a JSON-előfizetést",
+    source_import_file: "JSON fájl betöltése",
+    source_import_preview: "Előnézet",
+    source_import_confirm: "Kijelölt hozzáadása",
+    source_import_done: "Importált {n} forrás; kihagyva {m}.",
+    source_import_limit: "Elérte a határt",
+    source_import_unsupported: "Nem támogatott webhely (JS spider / nem Apple CMS)",
+    source_import_duplicate: "Duplikált webhely"
 });

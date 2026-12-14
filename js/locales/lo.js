@@ -657,4 +657,18 @@ registerLocale("lo", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL ພື້ນຖານ NetEase API",
+    settings_netease_api_base_hint: "ປ່ອຍໃຫ້ຫວ່າງເພື່ອປິດ NetEase Cloud Music. ໃຊ້ຈຸດສິ້ນສຸດ HTTPS ຂອງຕົນເອງທີ່ເປີດເຜີຍ / ສິລະປິນ / ລາຍຊື່, / ຄົ້ນຫາ, / ສິລະປິນ / ເພງແລະ / ເພງ / url; ມັນຖືກເກັບໄວ້ໃນ browser ນີ້ເທົ່ານັ້ນ.",
+    source_netease_invalid_url: "ກະລຸນາໃສ່ URL ຖານ NetEase API ທີ່ຖືກຕ້ອງ.",
+    music_source_netease_missing_url: "NetEase ຖືກເປີດໃຊ້ແຕ່ບໍ່ມີ URL ພື້ນຖານ API ຖືກກໍານົດໄວ້ໃນການຄວບຄຸມແຫຼ່ງ.",
+    source_import_title: "ນໍາເຂົ້າການຈອງ TVBox / ZY",
+    source_import_url: "URL ການສະໝັກໃຊ້ (ທາງເລືອກ)",
+    source_import_paste: "ຫຼືວາງການສະໝັກໃຊ້ JSON ທີ່ນີ້",
+    source_import_file: "ໂຫລດໄຟລ໌ JSON",
+    source_import_preview: "ເບິ່ງຕົວຢ່າງ",
+    source_import_confirm: "ເພີ່ມທີ່ເລືອກ",
+    source_import_done: "ນໍາເຂົ້າ {n} ແຫຼ່ງ; ຂ້າມ {m}.",
+    source_import_limit: "ຮອດຂີດຈຳກັດແລ້ວ",
+    source_import_unsupported: "ເວັບໄຊທີ່ບໍ່ຮອງຮັບ (JS spider / ບໍ່ແມ່ນ Apple CMS)",
+    source_import_duplicate: "ສະຖານທີ່ຊ້ໍາກັນ"
 });

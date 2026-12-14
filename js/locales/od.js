@@ -657,4 +657,18 @@ registerLocale("od", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API ଆଧାର URL |",
+    settings_netease_api_base_hint: "NetEase କ୍ଲାଉଡ୍ ମ୍ୟୁଜିକ୍ ଅକ୍ଷମ କରିବାକୁ ଖାଲି ଛାଡିଦିଅ | ଆପଣଙ୍କର ନିଜର HTTPS ଶେଷ ପଏଣ୍ଟ ଏକ୍ସପୋଜିଂ / କଳାକାର / ତାଲିକା, / ସନ୍ଧାନ, / କଳାକାର / ଗୀତ ଏବଂ / ଗୀତ / url ବ୍ୟବହାର କରନ୍ତୁ | ଏହା କେବଳ ଏହି ବ୍ରାଉଜରରେ ଗଚ୍ଛିତ ଅଛି |",
+    source_netease_invalid_url: "ଦୟାକରି ଏକ ବ valid ଧ http (ଗୁଡିକ) NetEase API ଆଧାର URL ପ୍ରବେଶ କରନ୍ତୁ |",
+    music_source_netease_missing_url: "NetEase ସକ୍ଷମ ହୋଇଛି କିନ୍ତୁ ଉତ୍ସ ନିୟନ୍ତ୍ରଣରେ କ API ଣସି API ଆଧାର URL ସେଟ୍ ହୋଇନାହିଁ |",
+    source_import_title: "TVBox / ZY ସଦସ୍ୟତା ଆମଦାନୀ କରନ୍ତୁ |",
+    source_import_url: "ସଦସ୍ୟତା URL (ବ al କଳ୍ପିକ)",
+    source_import_paste: "କିମ୍ବା JSON ସବସ୍କ୍ରିପସନ୍ ଏଠାରେ ଲେପନ କରନ୍ତୁ |",
+    source_import_file: "JSON ଫାଇଲ୍ ଲୋଡ୍ କରନ୍ତୁ |",
+    source_import_preview: "ପୂର୍ବାବଲୋକନ",
+    source_import_confirm: "ମନୋନୀତ ଯୋଡନ୍ତୁ |",
+    source_import_done: "Imported {n} sources; skipped {m}.",
+    source_import_limit: "ସୀମା ପହ reached ୍ଚିଗଲା |",
+    source_import_unsupported: "ଅସମର୍ଥିତ ସାଇଟ୍ (JS ସ୍ପାଇଡର୍ / ଅଣ ଆପଲ୍ CMS)",
+    source_import_duplicate: "ନକଲ ସାଇଟ୍ |"
 });

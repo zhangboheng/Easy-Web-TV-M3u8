@@ -657,4 +657,18 @@ registerLocale("sr", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "Основни УРЛ НетЕасе АПИ-ја",
+    settings_netease_api_base_hint: "Оставите празно да бисте онемогућили НетЕасе Цлоуд Мусиц. Користите сопствену ХТТПС крајњу тачку излажући /артист/лист, /сеарцх, /артист/сонгс и /сонг/урл; чува се само у овом претраживачу.",
+    source_netease_invalid_url: "Унесите важећи хттп(е) основни УРЛ НетЕасе АПИ-ја.",
+    music_source_netease_missing_url: "НетЕасе је омогућен, али није постављена основна УРЛ адреса АПИ-ја у контроли извора.",
+    source_import_title: "Увезите ТВБок / ЗИ претплату",
+    source_import_url: "УРЛ претплате (опционално)",
+    source_import_paste: "Или овде налепите ЈСОН за претплату",
+    source_import_file: "Учитајте ЈСОН датотеку",
+    source_import_preview: "Преглед",
+    source_import_confirm: "Додај изабрано",
+    source_import_done: "Увезено {n} извора; прескочио {m}.",
+    source_import_limit: "Лимит је достигнут",
+    source_import_unsupported: "Неподржан сајт (ЈС спидер / не Аппле ЦМС)",
+    source_import_duplicate: "Дупликат сајта"
 });

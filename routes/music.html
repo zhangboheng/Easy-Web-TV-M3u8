@@ -463,7 +463,7 @@
             min-height: 0;
         }
 
-        #podcast.discovery-open .podcast-empty,
+        #podcast.discovery-open #podcastEmpty,
         #podcast.discovery-open #podcastGrid {
             display: none !important;
         }
@@ -526,12 +526,29 @@
 
         .podcast-grid.discovery-results {
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            /* Masonry rows: each card spans as many 8px rows as its content needs.
+               The row span is written after measuring the real card height. */
+            grid-auto-rows: 8px;
             gap: 24px;
             padding: 16px 30px 28px;
             flex: 1 1 auto;
             min-height: 0;
             overflow-y: auto;
             overflow-x: hidden;
+            align-content: start;
+            align-items: stretch;
+        }
+
+        /* Measurement pass: temporarily let each card size to its own content,
+           otherwise a long title can hide the Add button behind a clipped card. */
+        .podcast-grid.discovery-results.masonry-measure {
+            grid-auto-rows: auto;
+            align-items: start;
+        }
+
+        .podcast-grid.discovery-results.masonry-measure .discovery-card {
+            grid-row-end: auto !important;
+            overflow: visible !important;
         }
 
         .card-item.discovery-card {
@@ -547,43 +564,56 @@
         .card-item.discovery-card .card-info {
             display: flex;
             flex: 1;
+            min-height: 0;
             flex-direction: column;
+            gap: 8px;
             padding: 14px 15px 15px;
         }
 
         .card-item.discovery-card .card-type {
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
             max-width: 100%;
-            margin-bottom: 8px;
+            margin-bottom: 0;
             white-space: normal;
+            overflow: hidden;
             overflow-wrap: anywhere;
         }
 
         .card-item.discovery-card .card-title {
-            white-space: normal;
-            overflow: visible;
-            text-overflow: clip;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
             line-height: 1.4;
             overflow-wrap: anywhere;
+            margin: 0;
         }
 
         .card-item.discovery-card .card-subtitle {
-            margin-top: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            margin-top: 0;
             color: rgba(255,255,255,0.65);
             font-size: 12px;
             line-height: 1.45;
-            white-space: normal;
-            overflow: visible;
-            text-overflow: clip;
+            overflow: hidden;
             overflow-wrap: anywhere;
         }
 
         .discovery-add-btn {
+            position: sticky;
+            bottom: 0;
+            z-index: 1;
+            flex: 0 0 auto;
             width: 100%;
-            margin: auto 0 0;
+            margin-top: auto;
             padding: 9px 12px;
             border: 1px solid #a3001b;
             border-radius: 8px;
-            background: rgba(163,0,27,0.18);
+            background: #4a1018;
             color: #fff;
             font-size: 13px;
             cursor: pointer;
@@ -2071,6 +2101,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../css/state-centering.css" />
     <script src="../js/background-manager.js"></script>
     <link rel="stylesheet" href="../css/sidebar-toggle.css" />
 </head>

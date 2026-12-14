@@ -657,4 +657,18 @@ registerLocale("st", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API ea motheo ea URL",
+    settings_netease_api_base_hint: "Tloha ho se na letho ho tima NetEase Cloud Music. Sebelisa ntlha ea hau ea ho qetela ea HTTPS e pepesang / motaki / lenane, / batla, /artist/lipina le /song/url; e bolokoa feela ho sebatli sena.",
+    source_netease_invalid_url: "Ka kopo, kenya URL e nepahetseng ea http(s) NetEase API.",
+    music_source_netease_missing_url: "NetEase e lumelletsoe empa ha ho na URL ea motheo ea API e behiloeng ho Taolo ea Mohloli.",
+    source_import_title: "Kenya peeletso ea TVBox / ZY",
+    source_import_url: "Ngoliso URL (ka boikhethelo)",
+    source_import_paste: "Kapa beha peeletso ea JSON mona",
+    source_import_file: "Kenya faele ea JSON",
+    source_import_preview: "Sheba esale pele",
+    source_import_confirm: "Kenya e khethiloeng",
+    source_import_done: "Mehloli ea {n} e tsoang kantle; tlola {m}.",
+    source_import_limit: "Moeli o fihletsoe",
+    source_import_unsupported: "Sebaka se sa tšehetsoeng (JS spider / non Apple CMS)",
+    source_import_duplicate: "Sebaka sa marang-rang"
 });

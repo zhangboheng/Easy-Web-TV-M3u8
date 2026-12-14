@@ -657,4 +657,18 @@ registerLocale("is", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API grunnslóð",
+    settings_netease_api_base_hint: "Skildu eftir tómt til að slökkva á NetEase Cloud Music. Notaðu þinn eigin HTTPS endapunkt sem afhjúpar /artist/list, /search, /artist/songs og /song/url; það er aðeins geymt í þessum vafra.",
+    source_netease_invalid_url: "Vinsamlega sláðu inn gilda http(s) NetEase API grunnvefslóð.",
+    music_source_netease_missing_url: "NetEase er virkt en engin API grunnvefslóð er stillt í Source Control.",
+    source_import_title: "Flytja inn TVBox / ZY áskrift",
+    source_import_url: "Slóð áskriftar (valfrjálst)",
+    source_import_paste: "Eða límdu JSON áskrift hér",
+    source_import_file: "Hlaða JSON skrá",
+    source_import_preview: "Forskoðun",
+    source_import_confirm: "Bæta við völdum",
+    source_import_done: "Innfluttar {n} heimildir; sleppti {m}.",
+    source_import_limit: "Takmarki náð",
+    source_import_unsupported: "Óstudd síða (JS spider / non Apple CMS)",
+    source_import_duplicate: "Afrit síða"
 });

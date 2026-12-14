@@ -658,4 +658,18 @@ registerLocale("am", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase ኤፒአይ መሠረት URL",
+    settings_netease_api_base_hint: "NetEase Cloud Musicን ለማሰናከል ባዶ ይተውት። /አርቲስት/ዝርዝር፣/ፍለጋ፣/አርቲስት/ዘፈኖች እና/ዘፈን/url በማጋለጥ የራስዎን HTTPS የመጨረሻ ነጥብ ይጠቀሙ። የሚቀመጠው በዚህ አሳሽ ውስጥ ብቻ ነው።",
+    source_netease_invalid_url: "እባክህ የሚሰራ http(ዎች) NetEase API base URL አስገባ።",
+    music_source_netease_missing_url: "NetEase ነቅቷል ነገር ግን ምንም የኤፒአይ መሰረት ዩአርኤል በምንጭ መቆጣጠሪያ ውስጥ አልተዘጋጀም።",
+    source_import_title: "የTVBox/ZY ምዝገባን አስመጣ",
+    source_import_url: "የደንበኝነት ምዝገባ ዩአርኤል (አማራጭ)",
+    source_import_paste: "ወይም የደንበኝነት ምዝገባ JSON እዚህ ይለጥፉ",
+    source_import_file: "JSON ፋይል ጫን",
+    source_import_preview: "ቅድመ እይታ",
+    source_import_confirm: "የተመረጠ ያክሉ",
+    source_import_done: "ከውጭ የመጡ {n} ምንጮች; {m} ተዘለለ።",
+    source_import_limit: "ገደብ ደርሷል",
+    source_import_unsupported: "የማይደገፍ ጣቢያ (JS ሸረሪት / አፕል CMS ያልሆነ)",
+    source_import_duplicate: "የተባዛ ጣቢያ"
 });

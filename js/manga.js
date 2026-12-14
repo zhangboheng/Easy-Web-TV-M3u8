@@ -16,6 +16,8 @@ let chapters = [];
 let currentPageIndex = 0;
 let currentPages = [];
 let mangaInfo = null;
+// Scroll mode shows every page vertically like before; opening one switches to
+// single-page mode at that index until the user returns to all pages.
 let isScrollMode = true;
 let localMangaSession = null;
 let localMangaFiles = {};
@@ -498,6 +500,29 @@ function setupEventListeners() {
             loadChapter(chapters[randomIndex].id);
         }
     });
+
+    // All-pages image -> single page at the clicked index; keyboard equivalent.
+    const readerWrapper = document.getElementById('readerWrapper');
+    function openClickedPage(e) {
+        const thumb = e.target && e.target.closest
+            ? e.target.closest('.manga-page[data-page-index]')
+            : null;
+        if (!thumb) return;
+        // Space would otherwise scroll the chapter while opening a page.
+        if (e.type === 'keydown') e.preventDefault();
+        openPage(thumb.getAttribute('data-page-index'));
+    }
+    if (readerWrapper) {
+        readerWrapper.addEventListener('click', openClickedPage);
+        readerWrapper.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                openClickedPage(e);
+            }
+        });
+    }
+
+    const galleryBackBtn = document.getElementById('galleryBackBtn');
+    if (galleryBackBtn) galleryBackBtn.addEventListener('click', showAllPages);
     
     // Info panel
     document.getElementById('infoBtn').addEventListener('click', function() {
@@ -545,8 +570,11 @@ function setupEventListeners() {
         }
     });
     
-    // Click on reader area to navigate
+    // Click on reader area to navigate (single-page mode only). Gallery
+    // thumbnails have their own click handler and must not also step pages.
     document.getElementById('readerWrapper').addEventListener('click', function(e) {
+        if (isScrollMode) return;
+        if (e.target && e.target.closest && e.target.closest('.manga-page[data-page-index]')) return;
         const width = this.offsetWidth;
         const rect = this.getBoundingClientRect();
         const clickX = e.pageX - rect.left;
@@ -1062,6 +1090,7 @@ async function loadChapter(chapterId) {
         }
 
         if (currentPages.length === 0) throw new Error('No pages available');
+        isScrollMode = true;
         displayPages();
         updateNavigation();
     } catch (error) {
@@ -1084,13 +1113,17 @@ function displayPages() {
     
     document.getElementById('navButtons').style.display = '';
     
+    const wrapper = document.getElementById('readerWrapper');
+    const galleryBackBtn = document.getElementById('galleryBackBtn');
+    if (galleryBackBtn) galleryBackBtn.style.display = 'none';
+
     if (isScrollMode) {
-        // Scroll mode - show all pages vertically
+        // Scroll mode - show all pages vertically, exactly as before.
         let html = '';
         currentPages.forEach((page, index) => {
-            html += `<img src="${page}" class="manga-page" alt="Page ${index + 1}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div style=&quot;padding:40px 20px;text-align:center;color:rgba(255,255,255,0.5);border:1px dashed rgba(255,255,255,0.15);border-radius:8px;margin:8px 0;font-size:14px;&quot;>⚠ Page ${index + 1}: image blocked by CDN hotlink protection</div>'">`;
+            html += `<img src="${page}" class="manga-page" data-page-index="${index}" alt="Page ${index + 1}" loading="lazy" tabindex="0" role="button" referrerpolicy="no-referrer" onerror="this.outerHTML='<div style=&quot;padding:40px 20px;text-align:center;color:rgba(255,255,255,0.5);border:1px dashed rgba(255,255,255,0.15);border-radius:8px;margin:8px 0;font-size:14px;&quot;>⚠ Page ${index + 1}: image blocked by CDN hotlink protection</div>'">`;
         });
-        document.getElementById('readerWrapper').innerHTML = html;
+        wrapper.innerHTML = html;
         document.getElementById('pageText').textContent = pendingPdfNotice
             ? pendingPdfNotice
             : `Total: ${currentPages.length} pages`;
@@ -1106,7 +1139,10 @@ function displayCurrentPage() {
     
     const pageUrl = currentPages[currentPageIndex];
     const idx = currentPageIndex;
-    document.getElementById('readerWrapper').innerHTML = `
+    const wrapper = document.getElementById('readerWrapper');
+    const galleryBackBtn = document.getElementById('galleryBackBtn');
+    if (galleryBackBtn) galleryBackBtn.style.display = '';
+    wrapper.innerHTML = `
         <img src="${pageUrl}" class="manga-page" alt="Page ${idx + 1}" referrerpolicy="no-referrer" onerror="this.outerHTML='<div style=&quot;padding:40px 20px;text-align:center;color:rgba(255,255,255,0.5);border:1px dashed rgba(255,255,255,0.15);border-radius:8px;margin:8px 0;font-size:14px;&quot;>⚠ Page ${idx + 1}: image blocked by CDN hotlink protection</div>'">
     `;
     
@@ -1115,6 +1151,27 @@ function displayCurrentPage() {
         : `Page ${idx + 1} / ${currentPages.length}`;
     updateNavigation();
 }
+
+// Open a specific page from the all-pages scroll view in single-page mode.
+function openPage(index) {
+    if (!currentPages.length) return;
+    const page = Number(index);
+    if (!Number.isFinite(page)) return;
+    currentPageIndex = Math.max(0, Math.min(currentPages.length - 1, Math.floor(page)));
+    isScrollMode = false;
+    displayCurrentPage();
+    const wrapper = document.getElementById('readerWrapper');
+    if (wrapper) wrapper.scrollTop = 0;
+}
+
+// Return from a single page to the full all-pages scroll view.
+function showAllPages() {
+    isScrollMode = true;
+    displayPages();
+    const wrapper = document.getElementById('readerWrapper');
+    if (wrapper) wrapper.scrollTop = 0;
+}
+
 
 // Update Navigation
 function updateNavigation() {

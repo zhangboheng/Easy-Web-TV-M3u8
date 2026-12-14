@@ -657,4 +657,18 @@ registerLocale("su", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL dasar API NetEase",
+    settings_netease_api_base_hint: "Ninggalkeun kosong pikeun nganonaktipkeun NetEase Cloud Music. Anggo titik tungtung HTTPS anjeun nyalira / artis / daptar, / milarian, / artis / lagu sareng / lagu / url; eta disimpen ngan dina browser ieu.",
+    source_netease_invalid_url: "Mangga lebetkeun http(s) URL dasar API NetEase anu valid.",
+    music_source_netease_missing_url: "NetEase diaktipkeun tapi teu aya URL dasar API anu disetel dina Kontrol Sumber.",
+    source_import_title: "Impor TVBox / langganan ZY",
+    source_import_url: "URL langganan (opsional)",
+    source_import_paste: "Atanapi témpél JSON langganan di dieu",
+    source_import_file: "Muat file JSON",
+    source_import_preview: "Sawangan",
+    source_import_confirm: "Tambahkeun dipilih",
+    source_import_done: "Sumber impor {n}; dilewatan {m}.",
+    source_import_limit: "Wates ngahontal",
+    source_import_unsupported: "Situs anu teu didukung (JS spider / non Apple CMS)",
+    source_import_duplicate: "Situs duplikat"
 });

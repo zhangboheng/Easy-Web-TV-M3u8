@@ -657,4 +657,18 @@ registerLocale("ky", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API базалык URL",
+    settings_netease_api_base_hint: "NetEase Cloud Music'ти өчүрүү үчүн бош калтырыңыз. /артист/тизме, /издөө, /артист/ырлар жана /ыр/url ачуу үчүн өзүңүздүн HTTPS акыркы чекитиңизди колдонуңуз; бул браузерде гана сакталат.",
+    source_netease_invalid_url: "Сураныч, жарактуу http(лер) NetEase API URL'ин киргизиңиз.",
+    music_source_netease_missing_url: "NetEase иштетилди, бирок Source Control'до API базалык URL орнотулбайт.",
+    source_import_title: "TVBox / ZY жазылуусун импорттоо",
+    source_import_url: "Жазылуу URL (милдеттүү эмес)",
+    source_import_paste: "Же бул жерге жазылуу JSON чаптаңыз",
+    source_import_file: "JSON файлын жүктөө",
+    source_import_preview: "Алдын ала көрүү",
+    source_import_confirm: "Тандалган кошуу",
+    source_import_done: "Импорттолгон {n} булактар; {m} өтүп кетти.",
+    source_import_limit: "Чекке жетти",
+    source_import_unsupported: "Колдоого алынбаган сайт (JS Spider / Apple CMS эмес)",
+    source_import_duplicate: "Дубликат сайт"
 });

@@ -657,4 +657,18 @@ registerLocale("be", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "Базавы URL NetEase API",
+    settings_netease_api_base_hint: "Пакіньце пустым, каб адключыць NetEase Cloud Music. Выкарыстоўвайце ўласную канчатковую кропку HTTPS, якая паказвае /artist/list, /search, /artist/songs і /song/url; ён захоўваецца толькі ў гэтым браўзеры.",
+    source_netease_invalid_url: "Калі ласка, увядзіце сапраўдны базавы URL NetEase API http(s).",
+    music_source_netease_missing_url: "NetEase уключаны, але базавы URL-адрас API не зададзены ў Source Control.",
+    source_import_title: "Імпарт падпіскі TVBox / ZY",
+    source_import_url: "URL падпіскі (неабавязкова)",
+    source_import_paste: "Або ўстаўце сюды JSON падпіскі",
+    source_import_file: "Загрузіць файл JSON",
+    source_import_preview: "Папярэдні прагляд",
+    source_import_confirm: "Дадаць выбранае",
+    source_import_done: "Імпартавана {n} крыніц; прапусціў {m}.",
+    source_import_limit: "Ліміт дасягнуты",
+    source_import_unsupported: "Сайт, які не падтрымліваецца (JS-павук / не Apple CMS)",
+    source_import_duplicate: "Дублікат сайта"
 });

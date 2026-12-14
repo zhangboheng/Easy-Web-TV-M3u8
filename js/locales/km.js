@@ -657,4 +657,18 @@ registerLocale("km", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL មូលដ្ឋាន NetEase API",
+    settings_netease_api_base_hint: "ទុកទទេដើម្បីបិទ NetEase Cloud Music។ ប្រើចំណុចបញ្ចប់ HTTPS ផ្ទាល់ខ្លួនរបស់អ្នកដែលបង្ហាញ /artist/list, /search, /artist/songs និង /song/url; វាត្រូវបានរក្សាទុកតែនៅក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ។",
+    source_netease_invalid_url: "សូមបញ្ចូល URL មូលដ្ឋាន NetEase API ដែលមានសុពលភាព។",
+    music_source_netease_missing_url: "NetEase ត្រូវបានបើក ប៉ុន្តែគ្មាន URL មូលដ្ឋាន API ត្រូវបានកំណត់នៅក្នុងការគ្រប់គ្រងប្រភពទេ។",
+    source_import_title: "នាំចូលការជាវ TVBox / ZY",
+    source_import_url: "URL ការជាវ (ជាជម្រើស)",
+    source_import_paste: "ឬបិទភ្ជាប់ការជាវ JSON នៅទីនេះ",
+    source_import_file: "ផ្ទុកឯកសារ JSON",
+    source_import_preview: "មើលជាមុន",
+    source_import_confirm: "បន្ថែមដែលបានជ្រើសរើស",
+    source_import_done: "នាំចូល {n} ប្រភព; បានរំលង {m} ។",
+    source_import_limit: "បានដល់ដែនកំណត់",
+    source_import_unsupported: "គេហទំព័រមិនគាំទ្រ (JS spider / non Apple CMS)",
+    source_import_duplicate: "គេហទំព័រស្ទួន"
 });

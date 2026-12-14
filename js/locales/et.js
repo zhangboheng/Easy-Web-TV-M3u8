@@ -657,4 +657,18 @@ registerLocale("et", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API baas-URL",
+    settings_netease_api_base_hint: "NetEase Cloud Musicu keelamiseks jätke tühjaks. Kasutage oma HTTPS-i lõpp-punkti, mis paljastab /artist/list, /search, /artist/songs ja /song/url; see salvestatakse ainult selles brauseris.",
+    source_netease_invalid_url: "Sisestage kehtiv http(id) NetEase API baas-URL.",
+    music_source_netease_missing_url: "NetEase on lubatud, kuid allika juhtimises pole API baas-URL-i määratud.",
+    source_import_title: "Importige TVBoxi / ZY tellimus",
+    source_import_url: "Tellimuse URL (valikuline)",
+    source_import_paste: "Või kleepige siia tellimuse JSON",
+    source_import_file: "Laadige JSON-fail",
+    source_import_preview: "Eelvaade",
+    source_import_confirm: "Lisa valitud",
+    source_import_done: "Imporditud {n} allikat; vahele jäi {m}.",
+    source_import_limit: "Limiit saavutatud",
+    source_import_unsupported: "Toetamata sait (JS spider / mitte Apple CMS)",
+    source_import_duplicate: "Dubleeritud sait"
 });

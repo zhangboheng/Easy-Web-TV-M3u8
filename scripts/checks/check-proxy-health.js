@@ -28,10 +28,11 @@ const ProxyConfig = mod.ProxyConfig;
 const BUILTIN_PROXIES = mod.BUILTIN_PROXIES;
 
 // --- 1. pool ordering -------------------------------------------------------
-check(BUILTIN_PROXIES.length === 5, 'pool must hold 5 proxies, found ' + BUILTIN_PROXIES.length);
-check(BUILTIN_PROXIES[0].indexOf('corsmirror') !== -1, 'corsmirror must be first');
-check(BUILTIN_PROXIES[1].indexOf('proxy.corsfix.com') !== -1, 'corsfix must be second');
+check(BUILTIN_PROXIES.length === 2, 'pool must hold 2 proxies, found ' + BUILTIN_PROXIES.length);
+check(BUILTIN_PROXIES[0].indexOf('luckydesigner') !== -1, 'generic proxy must be first');
+check(BUILTIN_PROXIES[1] === 'https://r.jina.ai/', 'Jina must be the text-only fallback');
 check(BUILTIN_PROXIES.indexOf('https://api.codetabs.com/v1/proxy/?quest=') === -1, 'codetabs must be removed');
+check(BUILTIN_PROXIES.indexOf('https://proxy.corsfix.com/?url=') === -1, 'corsfix must be removed');
 
 // --- 2. a fresh pool is in declared order -----------------------------------
 ProxyConfig.clearHealth();
@@ -61,13 +62,13 @@ check(h.remainingMs > first, 'second cooldown must be longer (' + h.remainingMs 
 
 // --- 6. duplicate reports inside the dedupe window are ignored -------------
 ProxyConfig.clearHealth();
-ProxyConfig.reportFailure(BUILTIN_PROXIES[2], t0);
-ProxyConfig.reportFailure(BUILTIN_PROXIES[2], t0 + 500); // same failure, reported twice
+ProxyConfig.reportFailure(BUILTIN_PROXIES[1], t0);
+ProxyConfig.reportFailure(BUILTIN_PROXIES[1], t0 + 500); // same failure, reported twice
 check(ProxyConfig.getHealth(t0 + 500)[0].fails === 1, 'duplicate report must not double count');
 
 // --- 7. success clears the record ------------------------------------------
-ProxyConfig.reportSuccess(BUILTIN_PROXIES[2]);
-check(ProxyConfig.isCoolingDown(BUILTIN_PROXIES[2], t0 + 600) === false, 'success must clear the cooldown');
+ProxyConfig.reportSuccess(BUILTIN_PROXIES[1]);
+check(ProxyConfig.isCoolingDown(BUILTIN_PROXIES[1], t0 + 600) === false, 'success must clear the cooldown');
 
 // --- 8. binary corruption gets the long cooldown ---------------------------
 ProxyConfig.clearHealth();
@@ -80,11 +81,11 @@ check(h.remainingMs === 30 * 60 * 1000, 'corruption cooldown must be 30min, got 
 // The download scripts pass the URL they actually fetched, so attribution is
 // per request instead of "whichever proxied fetch started last".
 ProxyConfig.clearHealth();
-const proxied3 = BUILTIN_PROXIES[3] + encodeURIComponent('https://example.com/a.iso');
-const matchedProxy = ProxyConfig.reportCorruptionFor(proxied3);
-check(matchedProxy === BUILTIN_PROXIES[3],
+const proxied = BUILTIN_PROXIES[1] + encodeURIComponent('https://example.com/a.iso');
+const matchedProxy = ProxyConfig.reportCorruptionFor(proxied);
+check(matchedProxy === BUILTIN_PROXIES[1],
       'reportCorruptionFor must return the matched proxy, got ' + matchedProxy);
-check(ProxyConfig.isCoolingDown(BUILTIN_PROXIES[3], Date.now()) === true,
+check(ProxyConfig.isCoolingDown(BUILTIN_PROXIES[1], Date.now()) === true,
       'the matched proxy must cool down');
 
 // A direct URL cannot be blamed on any proxy.
@@ -116,7 +117,7 @@ localStorageShim.setItem(ProxyConfig.KEY, JSON.stringify([
 ]));
 pool = ProxyConfig.getProxies();
 check(pool[0] === 'https://my.example/?u=', 'enabled custom proxy must come first, got ' + pool[0]);
-check(pool.length === 6, 'pool must hold 5 built-ins + 1 custom, got ' + pool.length);
+check(pool.length === 3, 'pool must hold 2 built-ins + 1 custom, got ' + pool.length);
 
 // --- 11. consumers must not snapshot the pool at script load ---------------
 // Regression for BUG #1/#2: every consumer used to do
@@ -138,7 +139,7 @@ CONSUMER_FILES.forEach(function (rel) {
   const src = fs.readFileSync(path.join(repoRoot, rel), 'utf8');
   check(!SNAPSHOT_AT_LOAD.test(src),
         rel + ' must not snapshot ProxyConfig.getProxies() at load time');
-  check(/function\s+getProxyPool\s*\(\s*\)/.test(src),
+  check(/function\s+getProxyPool\s*\(\s*(?:kind)?\s*\)/.test(src),
         rel + ' must define a getProxyPool() helper');
 });
 
@@ -148,7 +149,7 @@ CONSUMER_FILES.forEach(function (rel) {
 localStorageShim.setItem(ProxyConfig.KEY, '[]'); // drop the custom proxy from test 10
 CONSUMER_FILES.forEach(function (rel) {
   const src = fs.readFileSync(path.join(repoRoot, rel), 'utf8');
-  const m = src.match(/function\s+getProxyPool\s*\(\s*\)\s*\{[\s\S]*?\n\}/);
+  const m = src.match(/function\s+getProxyPool\s*\(\s*(?:kind)?\s*\)\s*\{[\s\S]*?\n\}/);
   check(!!m, rel + ' getProxyPool() body must be extractable');
   if (!m) return;
   const getProxyPool = new Function('ProxyConfig', m[0] + '; return getProxyPool;')(ProxyConfig);
@@ -173,8 +174,8 @@ CONSUMER_FILES.forEach(function (rel) {
 });
 
 // --- 14. a corruption record survives a later success ----------------------
-// corsmirror answers JSON with 200 but still mangles binary bodies, so a later
-// successful JSON call must not re-enable it for downloads.
+// A text-transcoding proxy can answer JSON with 200 but still mangle binary
+// bodies, so a later successful JSON call must not re-enable it for downloads.
 ProxyConfig.clearHealth();
 ProxyConfig.reportCorruption(BUILTIN_PROXIES[0], Date.now());
 ProxyConfig.reportSuccess(BUILTIN_PROXIES[0]);
@@ -202,17 +203,17 @@ check(ProxyConfig.isProxyFault(0) === false, 'an opaque/0 status must not demote
 // proxy that wrecks downloads.
 ProxyConfig.clearHealth();
 const t16 = Date.now();
-ProxyConfig.reportCorruption(BUILTIN_PROXIES[2], t16);
-const corruptRec = ProxyConfig.getHealth(t16).filter((h) => h.url === BUILTIN_PROXIES[2])[0];
-ProxyConfig.reportFailure(BUILTIN_PROXIES[2], t16 + 5000);
-const afterFail = ProxyConfig.getHealth(t16 + 5000).filter((h) => h.url === BUILTIN_PROXIES[2])[0];
+ProxyConfig.reportCorruption(BUILTIN_PROXIES[1], t16);
+const corruptRec = ProxyConfig.getHealth(t16).filter((h) => h.url === BUILTIN_PROXIES[1])[0];
+ProxyConfig.reportFailure(BUILTIN_PROXIES[1], t16 + 5000);
+const afterFail = ProxyConfig.getHealth(t16 + 5000).filter((h) => h.url === BUILTIN_PROXIES[1])[0];
 check(afterFail && afterFail.coolingDown === true,
       'a corruption record must stay in cooldown after a later plain failure');
 check(afterFail && corruptRec && afterFail.remainingMs >= corruptRec.remainingMs - 5000,
       'a plain failure must not shorten a corruption cooldown (' +
       (afterFail && Math.round(afterFail.remainingMs / 60000)) + 'min left)');
-ProxyConfig.reportSuccess(BUILTIN_PROXIES[2]);
-check(ProxyConfig.isCoolingDown(BUILTIN_PROXIES[2], t16 + 6000) === true,
+ProxyConfig.reportSuccess(BUILTIN_PROXIES[1]);
+check(ProxyConfig.isCoolingDown(BUILTIN_PROXIES[1], t16 + 6000) === true,
       'a success after that plain failure must still not clear the corruption record');
 
 console.log('proxy health cache check: ' + (ok ? 'ALL OK' : 'FAIL'));

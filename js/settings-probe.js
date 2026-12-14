@@ -56,13 +56,32 @@ var SettingsProbe = (function () {
         var isYt = type === 'youtube';
         var isTv = type === 'tv';
         var isGeneric = mode === 'generic';
-        var target = (isYt || isTv || isGeneric) ? url : (url + (url.indexOf('?') === -1 ? '?' : '&') + 'ac=videolist&pg=1');
+        var isNetease = mode === 'netease';
+        var isAppleCms = mode === 'applecms';
+        var target = isAppleCms
+            ? ((typeof SourceImporter !== 'undefined' && SourceImporter.buildProbeUrl(url)) ||
+                (url + (url.indexOf('?') === -1 ? '?' : '&') + 'ac=videolist&pg=1'))
+            : (isNetease ? url : ((isYt || isTv || isGeneric) ? url : (url + (url.indexOf('?') === -1 ? '?' : '&') + 'ac=videolist&pg=1')));
         var started = Date.now();
         function valid(text) {
             // Built-in catalogue URLs use many shapes (JSON APIs, RSS, HTML
             // directory pages, M3U). For those, prove reachability and a
             // non-empty response instead of assuming an Apple CMS payload.
             if (isGeneric) return !!text && text.trim().length > 0;
+            if (isAppleCms) {
+                try { var j = JSON.parse(text); return !!j && Array.isArray(j.list); }
+                catch (e) { return false; }
+            }
+            if (isNetease) {
+                try {
+                    var j = JSON.parse(text);
+                    if (!j || typeof j !== 'object' || !Object.keys(j).length) return false;
+                    if (j.code !== undefined && j.code !== 200) return false;
+                    return !!(j.result || j.data || j.songs || j.artists);
+                } catch (e) {
+                    return false;
+                }
+            }
             if (isYt) return /<feed[\s>]/.test(text) && /<entry[\s>]/.test(text);
             if (isTv) return /#EXTM3U/.test(text) && /#EXTINF/.test(text) &&
                 /^https?:\/\/\S+/m.test(text);
@@ -79,7 +98,8 @@ var SettingsProbe = (function () {
                 throw new Error('invalid payload');
             })
             .catch(function () {
-                var pool = (typeof ProxyConfig !== 'undefined') ? ProxyConfig.getProxies() : [];
+                var pool = (typeof ProxyConfig !== 'undefined')
+                    ? ProxyConfig.getProxies({ kind: isAppleCms ? 'json' : undefined }) : [];
                 function attempt(i) {
                     if (i >= pool.length) return Promise.resolve({ ok: false, ms: Date.now() - started });
                     return fetchWithTimeout(proxyUrl(pool[i], target), TIMEOUT_MS)
@@ -101,5 +121,90 @@ var SettingsProbe = (function () {
             });
     }
 
-    return { testProxy: testProxy, testSource: testSource, PROBE_TARGET: PROBE_TARGET };
+    // Fetch a TVBox/ZY subscription URL as text. Direct fetch first, then
+    // JSON proxies, then text proxies. Jina-style wrappers are unwrapped before
+    // the UI parses the JSON or M3U, so text proxies can serve both subscription types.
+    function extractJson(text) {
+        var raw = String(text || '');
+        var starts = [raw.indexOf('{'), raw.indexOf('[')].filter(function (i) { return i >= 0; });
+        if (!starts.length) return raw;
+        var start = Math.min.apply(null, starts);
+        var end = Math.max(raw.lastIndexOf('}'), raw.lastIndexOf(']'));
+        if (end <= start) return raw;
+        var candidate = raw.slice(start, end + 1);
+        try { JSON.parse(candidate); return candidate; }
+        catch (e) { return raw; }
+    }
+
+    function extractSubscription(text) {
+        var raw = String(text || '');
+        var m3u = raw.indexOf('#EXTM3U');
+        if (m3u !== -1) return raw.slice(m3u);
+        return extractJson(raw);
+    }
+
+    function isSubscriptionPayload(text) {
+        if (/^\s*#EXTM3U/.test(text)) {
+            return /#EXTINF/.test(text) && /^https?:\/\/\S+/m.test(text);
+        }
+        try {
+            var data = JSON.parse(text);
+            return !!data && typeof data === 'object';
+        } catch (e) { return false; }
+    }
+
+    function readSubscription(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text().then(function (text) {
+            if (!text || text.length > 2 * 1024 * 1024) throw new Error('bad subscription');
+            return extractSubscription(text);
+        });
+    }
+
+    function subscriptionPool() {
+        if (typeof ProxyConfig === 'undefined') return [];
+        var json = ProxyConfig.getProxies({ kind: 'json' }) || [];
+        var text = ProxyConfig.getProxies({ kind: 'text' }) || [];
+        var seen = {};
+        return json.concat(text).filter(function (url) {
+            if (seen[url]) return false;
+            seen[url] = true;
+            return !!url;
+        });
+    }
+
+    function fetchSubscription(url) {
+        return fetchWithTimeout(url, TIMEOUT_MS)
+            .then(readSubscription)
+            .then(function (text) {
+                if (!isSubscriptionPayload(text)) throw new Error('invalid subscription');
+                return text;
+            })
+            .catch(function () {
+                var pool = subscriptionPool();
+                function attempt(i) {
+                    if (i >= pool.length) throw new Error('subscription fetch failed');
+                    var prefix = pool[i];
+                    return fetchWithTimeout(proxyUrl(prefix, url), TIMEOUT_MS)
+                        .then(readSubscription)
+                        .then(function (text) {
+                            if (!isSubscriptionPayload(text)) throw new Error('invalid subscription');
+                            if (typeof ProxyConfig !== 'undefined') ProxyConfig.reportSuccess(prefix);
+                            return text;
+                        })
+                        .catch(function () {
+                            if (typeof ProxyConfig !== 'undefined') ProxyConfig.reportFailure(prefix);
+                            return attempt(i + 1);
+                        });
+                }
+                return attempt(0);
+            });
+    }
+
+    return {
+        testProxy: testProxy,
+        testSource: testSource,
+        fetchSubscription: fetchSubscription,
+        PROBE_TARGET: PROBE_TARGET
+    };
 })();

@@ -657,4 +657,18 @@ registerLocale("eu", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase APIaren oinarrizko URLa",
+    settings_netease_api_base_hint: "Utzi hutsik NetEase Cloud Music desgaitzeko. Erabili zure HTTPS amaierako puntua /artist/list, /search, /artist/songs eta /song/url erakusteko; nabigatzaile honetan bakarrik gordetzen da.",
+    source_netease_invalid_url: "Mesedez, sartu baliozko http(k) NetEase APIaren oinarrizko URL bat.",
+    music_source_netease_missing_url: "NetEase gaituta dago baina ez dago APIaren oinarrizko URLrik ezarri Iturburu-kontrolean.",
+    source_import_title: "Inportatu TVBox / ZY harpidetza",
+    source_import_url: "Harpidetza URLa (aukerakoa)",
+    source_import_paste: "Edo itsatsi harpidetza JSON hemen",
+    source_import_file: "Kargatu JSON fitxategia",
+    source_import_preview: "Aurrebista",
+    source_import_confirm: "Gehitu hautatua",
+    source_import_done: "Inportatutako {n} iturriak; saltatu {m}.",
+    source_import_limit: "Muga iritsi da",
+    source_import_unsupported: "Onartu gabeko gunea (JS armiarma / Apple CMS ez da)",
+    source_import_duplicate: "Gune bikoiztua"
 });

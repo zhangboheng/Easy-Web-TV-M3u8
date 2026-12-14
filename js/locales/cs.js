@@ -657,4 +657,18 @@ registerLocale("cs", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "Základní adresa URL rozhraní NetEase API",
+    settings_netease_api_base_hint: "Chcete-li službu NetEase Cloud Music deaktivovat, ponechte prázdné. Použijte svůj vlastní koncový bod HTTPS odhalující /artist/list, /search, /artist/songs a /song/url; je uložen pouze v tomto prohlížeči.",
+    source_netease_invalid_url: "Zadejte prosím platnou základní adresu URL http(s) NetEase API.",
+    music_source_netease_missing_url: "NetEase je povoleno, ale v Source Control není nastavena žádná základní adresa URL API.",
+    source_import_title: "Importujte předplatné TVBox / ZY",
+    source_import_url: "Adresa URL odběru (volitelné)",
+    source_import_paste: "Nebo sem vložte předplatné JSON",
+    source_import_file: "Načtěte soubor JSON",
+    source_import_preview: "Náhled",
+    source_import_confirm: "Přidat vybrané",
+    source_import_done: "Importovaných {n} zdrojů; přeskočilo {m}.",
+    source_import_limit: "Limit dosažen",
+    source_import_unsupported: "Nepodporovaný web (JS spider / jiný než Apple CMS)",
+    source_import_duplicate: "Duplicitní web"
 });

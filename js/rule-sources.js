@@ -241,7 +241,6 @@ const RuleSources = {
                     request: {
                         method: 'POST',
                         body: 'pagenum={page:1}&pagesize=20&id={idCodeNum}&is_lz=0&order=host',
-                        proxy: 'https://proxy.corsfix.com/?url=',
                         headers: { 'X-Requested-With': 'XMLHttpRequest' }
                     },
                     fields: {
@@ -258,13 +257,12 @@ const RuleSources = {
                     url: 'https://www.fasynovel.com/getchapters.do',
                     item: 'list',
                     decode: 'json',
-                    // corsmirror may return a cached "not found" body with 200;
-                    // checking status lets apiproxy fail over to the next proxy.
+                    // A cached "not found" body can still return 200; checking
+                    // status lets apiproxy fail over to the next POST-capable proxy.
                     jsonCheck: { path: 'status', equals: 1 },
                     request: {
                         method: 'POST',
                         body: 'bid={idCodeNum}&pagenum={page:1}&pagesize=200&sortby=ASC',
-                        proxy: 'https://proxy.corsfix.com/?url=',
                         headers: { 'X-Requested-With': 'XMLHttpRequest' }
                     },
                     fields: {

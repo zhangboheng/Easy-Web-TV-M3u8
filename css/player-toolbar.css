@@ -1,0 +1,36 @@
+/* Shared player toolbar layout: a long title must ellipsize instead of
+   squeezing or pushing the right-hand action buttons off screen.
+   Loaded after each play page's inline styles so these rules win. */
+.top-toolbar {
+    gap: 12px;
+}
+
+.toolbar-left {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.toolbar-btn {
+    flex: 0 0 auto;
+}
+
+.toolbar-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+}
+
+.toolbar-title i {
+    flex: 0 0 auto;
+}
+
+.toolbar-title span {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.toolbar-right {
+    flex: 0 0 auto;
+}

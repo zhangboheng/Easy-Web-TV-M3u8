@@ -657,4 +657,18 @@ registerLocale("mt", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL bażi NetEase API",
+    settings_netease_api_base_hint: "Ħalli vojta biex tiddiżattiva NetEase Cloud Music. Uża l-endpoint HTTPS tiegħek stess li tesponi /artist/list, /search, /artist/songs u /song/url; hija maħżuna biss f'dan il-browser.",
+    source_netease_invalid_url: "Jekk jogħġbok daħħal URL bażi http(i) NetEase API validu.",
+    music_source_netease_missing_url: "NetEase huwa attivat iżda l-ebda URL bażi tal-API ma huwa stabbilit fil-Kontroll tas-Sors.",
+    source_import_title: "Import TVBox / abbonament ZY",
+    source_import_url: "URL tal-abbonament (mhux obbligatorju)",
+    source_import_paste: "Jew waħħal l-abbonament JSON hawn",
+    source_import_file: "Tagħbija fajl JSON",
+    source_import_preview: "Preview",
+    source_import_confirm: "Żid magħżula",
+    source_import_done: "{n} sorsi importati; qabeż {m}.",
+    source_import_limit: "Limitu milħuq",
+    source_import_unsupported: "Sit mhux appoġġjat (JS spider / mhux Apple CMS)",
+    source_import_duplicate: "Sit duplikat"
 });

@@ -22,10 +22,11 @@ function clearArtistGrid() {
 var isSearchMode = false;
 
 function musicUnavailableText() {
-    if (typeof MusicProviders !== 'undefined' &&
-        MusicProviders.unavailableReason() === 'jamendo-missing-key') {
-        return ewtvT('music_source_jamendo_missing_key');
-    }
+    var reason = (typeof MusicProviders !== 'undefined' && MusicProviders.unavailableReason)
+        ? MusicProviders.unavailableReason()
+        : 'no-provider';
+    if (reason === 'jamendo-missing-key') return ewtvT('music_source_jamendo_missing_key');
+    if (reason === 'netease-missing-url') return ewtvT('music_source_netease_missing_url');
     return ewtvT('music_source_unavailable');
 }
 
@@ -663,6 +664,18 @@ document.addEventListener('DOMContentLoaded', function () {
     // Dynamic margin-top for tab-content-wrapper based on header height
     updateContentMargin();
     window.addEventListener('resize', updateContentMargin);
+
+    // Column count changes with width, so re-measure the masonry spans once
+    // resizing settles.
+    var masonryResizeTimer;
+    window.addEventListener('resize', function () {
+        clearTimeout(masonryResizeTimer);
+        masonryResizeTimer = setTimeout(function () {
+            var grid = $('#podcastDiscoveryResults');
+            if (!grid || grid.style.display === 'none') return;
+            if (grid.querySelectorAll('.discovery-card').length) layoutDiscoveryMasonry();
+        }, 150);
+    });
 });
 
 // ============ TOAST & CONFIRM FUNCTIONS ============
@@ -1079,13 +1092,13 @@ function renderDiscoveryResults(results) {
         html += '  <img class="card-image" src="' + escapeHtml(art) + '" alt="' + escapeHtml(result.name) +
             '" onerror="this.src=\'../images/noimage.jpeg\'">';
         html += '  <div class="card-info">';
+        var subtitle = escapeHtml(result.artist) +
+            (result.episodes ? ' · ' + localT('music_discover_episodes').replace('{n}', String(result.episodes)) : '');
         if (result.category) {
-            html += '    <div class="card-type">' + escapeHtml(result.category) + '</div>';
+            html += '    <div class="card-type" title="' + escapeHtml(result.category) + '">' + escapeHtml(result.category) + '</div>';
         }
-        html += '    <div class="card-title">' + escapeHtml(result.name) + '</div>';
-        html += '    <div class="card-subtitle">' + escapeHtml(result.artist) +
-            (result.episodes ? ' · ' + localT('music_discover_episodes').replace('{n}', String(result.episodes)) : '') +
-            '</div>';
+        html += '    <div class="card-title" title="' + escapeHtml(result.name) + '">' + escapeHtml(result.name) + '</div>';
+        html += '    <div class="card-subtitle" title="' + subtitle + '">' + subtitle + '</div>';
         html += '    <button type="button" class="discovery-add-btn" data-feed="' + escapeHtml(result.feedUrl) +
             '" data-name="' + escapeHtml(result.name) + '" data-art="' + escapeHtml(art) +
             '" data-category="' + escapeHtml(result.category) + '"' + (subscribed ? ' disabled' : '') + '>' +
@@ -1095,6 +1108,32 @@ function renderDiscoveryResults(results) {
     });
     grid.innerHTML = html;
     grid.style.display = '';
+    layoutDiscoveryMasonry();
+}
+
+// Discovery cards use a CSS Grid masonry layout: each row is a small fixed unit
+// and each card spans enough rows for its content. A short measurement pass
+// restores auto rows so long text cannot hide the Add button behind a clipped
+// card; the measured height is then converted to a row span.
+function layoutDiscoveryMasonry() {
+    var grid = $('#podcastDiscoveryResults');
+    if (!grid || !grid.querySelectorAll || !window.getComputedStyle) return;
+    var cards = grid.querySelectorAll('.discovery-card');
+    if (!cards.length) return;
+
+    grid.classList.add('masonry-measure');
+    var heights = [];
+    for (var i = 0; i < cards.length; i++) {
+        heights.push(cards[i].getBoundingClientRect().height);
+    }
+    grid.classList.remove('masonry-measure');
+
+    var style = window.getComputedStyle(grid);
+    var row = parseFloat(style.gridAutoRows) || 8;
+    var gap = parseFloat(style.rowGap) || 24;
+    for (var j = 0; j < cards.length; j++) {
+        cards[j].style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((heights[j] + gap) / (row + gap)));
+    }
 }
 
 function runPodcastDiscovery() {

@@ -657,4 +657,18 @@ registerLocale("ms", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL asas API NetEase",
+    settings_netease_api_base_hint: "Biarkan kosong untuk melumpuhkan Muzik Awan NetEase. Gunakan titik akhir HTTPS anda sendiri yang mendedahkan /artis/senarai, /carian, /artis/lagu dan /lagu/url; ia disimpan hanya dalam penyemak imbas ini.",
+    source_netease_invalid_url: "Sila masukkan http(s) URL asas API NetEase yang sah.",
+    music_source_netease_missing_url: "NetEase didayakan tetapi tiada URL asas API ditetapkan dalam Kawalan Sumber.",
+    source_import_title: "Import langganan TVBox / ZY",
+    source_import_url: "URL langganan (pilihan)",
+    source_import_paste: "Atau tampal langganan JSON di sini",
+    source_import_file: "Muatkan fail JSON",
+    source_import_preview: "Pratonton",
+    source_import_confirm: "Tambah yang dipilih",
+    source_import_done: "Sumber {n} yang diimport; dilangkau {m}.",
+    source_import_limit: "Had dicapai",
+    source_import_unsupported: "Tapak tidak disokong (JS spider / bukan Apple CMS)",
+    source_import_duplicate: "Tapak pendua"
 });

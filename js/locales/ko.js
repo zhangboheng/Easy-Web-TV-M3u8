@@ -659,4 +659,18 @@ registerLocale("ko", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API 기본 URL",
+    settings_netease_api_base_hint: "NetEase Cloud Music을 비활성화하려면 비워 두세요. /artist/list, /search, /artist/songs 및 /song/url을 노출하는 자체 HTTPS 엔드포인트를 사용하세요. 이 브라우저에만 저장됩니다.",
+    source_netease_invalid_url: "유효한 http(s) NetEase API 기본 URL을 입력하세요.",
+    music_source_netease_missing_url: "NetEase가 활성화되어 있지만 소스 제어에 API 기본 URL이 설정되어 있지 않습니다.",
+    source_import_title: "TVBox / ZY 구독 가져오기",
+    source_import_url: "구독 URL(선택사항)",
+    source_import_paste: "또는 여기에 구독 JSON을 붙여넣으세요.",
+    source_import_file: "JSON 파일 로드",
+    source_import_preview: "미리보기",
+    source_import_confirm: "선택 항목 추가",
+    source_import_done: "가져온 {n} 소스; {m}을(를) 건너뛰었습니다.",
+    source_import_limit: "한도 도달",
+    source_import_unsupported: "지원되지 않는 사이트(JS 스파이더/비 Apple CMS)",
+    source_import_duplicate: "중복된 사이트"
 });

@@ -657,4 +657,18 @@ registerLocale("te", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API బేస్ URL",
+    settings_netease_api_base_hint: "NetEase క్లౌడ్ సంగీతాన్ని నిలిపివేయడానికి ఖాళీగా ఉంచండి. /కళాకారుడు/జాబితా, /శోధన, /కళాకారుడు/పాటలు మరియు /పాట/urlని బహిర్గతం చేయడానికి మీ స్వంత HTTPS ముగింపు పాయింట్‌ని ఉపయోగించండి; ఇది ఈ బ్రౌజర్‌లో మాత్రమే నిల్వ చేయబడుతుంది.",
+    source_netease_invalid_url: "దయచేసి చెల్లుబాటు అయ్యే http(లు) NetEase API బేస్ URLని నమోదు చేయండి.",
+    music_source_netease_missing_url: "NetEase ప్రారంభించబడింది కానీ సోర్స్ కంట్రోల్‌లో API బేస్ URL సెట్ చేయబడలేదు.",
+    source_import_title: "TVBox / ZY సభ్యత్వాన్ని దిగుమతి చేయండి",
+    source_import_url: "చందా URL (ఐచ్ఛికం)",
+    source_import_paste: "లేదా చందా JSONని ఇక్కడ అతికించండి",
+    source_import_file: "JSON ఫైల్‌ని లోడ్ చేయండి",
+    source_import_preview: "ప్రివ్యూ",
+    source_import_confirm: "ఎంపిక చేసిన జోడించండి",
+    source_import_done: "దిగుమతి చేయబడిన {n} మూలాలు; {m} దాటవేయబడింది.",
+    source_import_limit: "పరిమితిని చేరుకున్నారు",
+    source_import_unsupported: "మద్దతు లేని సైట్ (JS spider / నాన్ Apple CMS)",
+    source_import_duplicate: "నకిలీ సైట్"
 });

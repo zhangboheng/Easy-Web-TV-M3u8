@@ -657,4 +657,18 @@ registerLocale("sl", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "Osnovni URL NetEase API",
+    settings_netease_api_base_hint: "Pustite prazno, da onemogočite NetEase Cloud Music. Uporabite lastno končno točko HTTPS, ki razkriva /artist/list, /search, /artist/songs in /song/url; shranjen je samo v tem brskalniku.",
+    source_netease_invalid_url: "Prosimo, vnesite veljaven osnovni URL http(-ov) NetEase API.",
+    music_source_netease_missing_url: "NetEase je omogočen, vendar v nadzoru vira ni nastavljen noben osnovni URL API-ja.",
+    source_import_title: "Uvozi naročnino TVBox / ZY",
+    source_import_url: "URL naročnine (neobvezno)",
+    source_import_paste: "Ali pa tukaj prilepite JSON naročnine",
+    source_import_file: "Naloži datoteko JSON",
+    source_import_preview: "Predogled",
+    source_import_confirm: "Dodaj izbrano",
+    source_import_done: "Uvoženih {n} virov; preskočil {m}.",
+    source_import_limit: "Omejitev dosežena",
+    source_import_unsupported: "Nepodprto spletno mesto (JS pajek / ne Apple CMS)",
+    source_import_duplicate: "Podvojeno spletno mesto"
 });

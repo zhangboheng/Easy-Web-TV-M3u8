@@ -657,4 +657,18 @@ registerLocale("fa", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL پایه NetEase API",
+    settings_netease_api_base_hint: "برای غیرفعال کردن NetEase Cloud Music، خالی بگذارید. از نقطه پایانی HTTPS خود برای نمایش /artist/list، /search، /artist/ songs و /song/url استفاده کنید. فقط در این مرورگر ذخیره می شود.",
+    source_netease_invalid_url: "لطفاً یک نشانی وب پایه http(های) NetEase API معتبر وارد کنید.",
+    music_source_netease_missing_url: "NetEase فعال است اما هیچ URL پایه API در Source Control تنظیم نشده است.",
+    source_import_title: "اشتراک TVBox / ZY را وارد کنید",
+    source_import_url: "URL اشتراک (اختیاری)",
+    source_import_paste: "یا اشتراک JSON را اینجا بچسبانید",
+    source_import_file: "فایل JSON را بارگیری کنید",
+    source_import_preview: "پیش نمایش",
+    source_import_confirm: "انتخاب شده را اضافه کنید",
+    source_import_done: "{n} منابع وارد شده. {m} رد شد.",
+    source_import_limit: "به حد مجاز رسیده است",
+    source_import_unsupported: "سایت پشتیبانی نشده (JS spider / غیر Apple CMS)",
+    source_import_duplicate: "سایت تکراری"
 });

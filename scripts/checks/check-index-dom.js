@@ -178,15 +178,19 @@ check(/getEnabled\('movie'\)/.test(fs.readFileSync(path.join(root, 'js', 'tocomp
           rel + ' does not order its built-in sources from SourceConfig.getBuiltins()');
 });
 const apiproxySrc = fs.readFileSync(path.join(root, 'js', 'apiproxy.js'), 'utf8');
-check(/getMusicApiBase/.test(apiproxySrc) && /builtins\[i\]\.id === 'netease'/.test(apiproxySrc),
-    'js/apiproxy.js must resolve the NetEase API base even after provider reordering');
+check(/getMusicApiBase/.test(apiproxySrc) && /getNeteaseApiBase\(\)/.test(apiproxySrc) &&
+      !/iwenwiki\.com/.test(apiproxySrc + srcConf),
+    'js/apiproxy.js must read the configurable NetEase API base without a fixed fallback');
+check(/options && options\.direct/.test(apiproxySrc) && /direct:\s*true/.test(apiproxySrc),
+    'the configurable NetEase API must be tried directly before CORS proxies');
 check(/SourceSettings\.render\(\)/.test(js) && /SourceSettings\.bindEvents\(\)/.test(js),
     'js/index.js must render and bind SourceSettings in initSourceControl');
 // Source rows expose the same compact actions everywhere: built-ins get test
 // + enable/pause, custom sources get test + enable/pause + edit + delete.
 check(/data-act="builtin-test"/.test(js) && /data-act="builtin-toggle"/.test(js) &&
-      /testSource\(type, builtin\.url, 'generic'\)/.test(js) &&
-      /testSource\(type, builtin\.url, 'generic'\)[\s\S]{0,500}SettingsModal\.loadSavedSources\(\)/.test(js),
+      /testSource\(type, testUrl, 'generic'\)/.test(js) &&
+      /testSource\(type, testUrl \+ '\/search\?keywords=test&limit=1', 'netease'\)/.test(js) &&
+      /testSource\(type, testUrl, 'generic'\)[\s\S]{0,700}SettingsModal\.loadSavedSources\(\)/.test(js),
     'built-in source rows must offer reachability test and enable/pause without losing saved state');
 check(/data-act="edit"/.test(js) && /data-mode/.test(js) &&
       /SourceConfig\.update\(type, editId/.test(js),
@@ -311,20 +315,23 @@ check(/playableUrl: track\.playableUrl/.test(musicSrc) &&
       /fallback && fallback\.playableUrl/.test(musicSrc),
     'music.js must persist and reuse provider playback URLs for favorites');
 check(/MusicProviders\.unavailableReason\(\)/.test(musicSrc) &&
-      /music_source_jamendo_missing_key/.test(musicSrc),
-    'musicplay error must distinguish a Jamendo client ID that was never set');
+      /music_source_jamendo_missing_key/.test(musicSrc) &&
+      /music_source_netease_missing_url/.test(musicSrc),
+    'musicplay error must distinguish missing Jamendo ID and missing NetEase URL');
 check(!/ProxySettings\.t/.test(toMusicSrc) && !/ProxySettings\.t/.test(musicSrc),
     'music pages must use ewtvT() (ProxySettings only exists on index.html)');
 check(/MusicProviders\.unavailableReason\(\)/.test(toMusicSrc) &&
-      /music_source_jamendo_missing_key/.test(toMusicSrc),
-    'music listing error must distinguish a Jamendo client ID that was never set');
+      /music_source_jamendo_missing_key/.test(toMusicSrc) &&
+      /music_source_netease_missing_url/.test(toMusicSrc),
+    'music listing error must distinguish missing Jamendo ID and missing NetEase URL');
 
 // --- Runtime: built-in source reorder persists and feeds getBuiltins() -------
 (function () {
     const store = {};
     const sandbox = {
-        window: { localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } } },
-        console: console
+        window: { localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } } },
+        console: console,
+        URL: URL
     };
     require('vm').createContext(sandbox);
     require('vm').runInContext(srcConf + '\n;globalThis.__SC = SourceConfig;', sandbox);
@@ -337,6 +344,15 @@ check(/MusicProviders\.unavailableReason\(\)/.test(toMusicSrc) &&
     SC.reorderBuiltins('movie', []); // reset
     check(SC.getBuiltins('movie').map(s => s.id).join(',') === before,
           'reorderBuiltins([]) must restore the default order');
+
+    SC.saveNeteaseApiBase('  https://ne.example:3000/  ');
+    check(SC.getNeteaseApiBase() === 'https://ne.example:3000',
+          'NetEase API base URL must be normalized and persisted');
+    check(SC.isValidNeteaseApiBase('ftp://ne.example') === false,
+          'NetEase API base URL must reject non-http(s) schemes');
+    SC.saveNeteaseApiBase('');
+    check(SC.getNeteaseApiBase() === '',
+          'clearing the NetEase API base URL must disable the provider');
 })();
 
 // 7) Offline shell completeness: every local script/stylesheet index.html loads

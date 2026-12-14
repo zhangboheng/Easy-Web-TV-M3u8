@@ -657,4 +657,18 @@ registerLocale("fi", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API -perus-URL-osoite",
+    settings_netease_api_base_hint: "Jätä tyhjäksi poistaaksesi NetEase Cloud Musicin käytöstä. Käytä omaa HTTPS-päätepistettäsi paljastamalla /artist/list, /search, /artist/songs ja /song/url; se on tallennettu vain tähän selaimeen.",
+    source_netease_invalid_url: "Anna kelvollinen http(t) NetEase API -perus-URL-osoite.",
+    music_source_netease_missing_url: "NetEase on käytössä, mutta lähteenhallinnassa ei ole asetettu API-perus-URL-osoitetta.",
+    source_import_title: "Tuo TVBox / ZY-tilaus",
+    source_import_url: "Tilauksen URL-osoite (valinnainen)",
+    source_import_paste: "Tai liitä tilaus JSON tähän",
+    source_import_file: "Lataa JSON-tiedosto",
+    source_import_preview: "Esikatselu",
+    source_import_confirm: "Lisää valitut",
+    source_import_done: "Tuotu {n} lähdettä; ohitettu {m}.",
+    source_import_limit: "Raja saavutettu",
+    source_import_unsupported: "Sivustoa ei tueta (JS-spider / ei Apple CMS)",
+    source_import_duplicate: "Päällekkäinen sivusto"
 });

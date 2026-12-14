@@ -7,6 +7,8 @@ const vm = require('vm');
 const root = path.resolve(__dirname, '..', '..');
 const src = fs.readFileSync(path.join(root, 'js', 'podcast-discovery.js'), 'utf8');
 const indexSrc = fs.readFileSync(path.join(root, 'js', 'index.js'), 'utf8');
+const musicHtml = fs.readFileSync(path.join(root, 'routes', 'music.html'), 'utf8');
+const toMusicJs = fs.readFileSync(path.join(root, 'js', 'tomusic.js'), 'utf8');
 const failures = [];
 const check = (ok, msg) => { if (!ok) failures.push(msg); };
 
@@ -53,6 +55,34 @@ const PD = sandbox.__PD;
 
 check(!!PD && typeof PD.search === 'function' && typeof PD.getSettings === 'function',
     'PodcastDiscovery must expose search() and getSettings()');
+
+// --- discovery result card layout ----------------------------------------
+// Search results use a masonry grid so long titles/categories can never push
+// the Add button below the clipped card edge.
+check(/\.podcast-grid\.discovery-results\s*\{[^}]*grid-auto-rows:\s*8px/.test(musicHtml),
+    'discovery results grid must use a small fixed row unit for masonry spans');
+check(musicHtml.includes('.podcast-grid.discovery-results.masonry-measure') &&
+    musicHtml.includes('grid-auto-rows: auto') &&
+    musicHtml.includes('.masonry-measure .discovery-card') &&
+    musicHtml.includes('grid-row-end: auto !important'),
+    'a measurement mode must let discovery cards size to their own content');
+check(musicHtml.includes('-webkit-line-clamp: 1') &&
+    musicHtml.includes('-webkit-line-clamp: 3') &&
+    musicHtml.includes('-webkit-line-clamp: 2'),
+    'discovery card category/title/subtitle need line clamps so the Add button stays visible');
+check(/\.discovery-add-btn\s*\{[^}]*position:\s*sticky[^}]*flex:\s*0 0 auto/.test(musicHtml),
+    'discovery Add button must be sticky and non-shrinking');
+check(toMusicJs.includes('function layoutDiscoveryMasonry') &&
+    toMusicJs.includes('layoutDiscoveryMasonry();') &&
+    toMusicJs.includes("classList.add('masonry-measure')") &&
+    /gridRowEnd\s*=\s*'span '/.test(toMusicJs),
+    'tomusic.js must measure discovery cards and write grid row spans');
+check(toMusicJs.includes('class="card-title" title="') &&
+    toMusicJs.includes('class="card-subtitle" title="') &&
+    toMusicJs.includes('class="card-type" title="'),
+    'clamped discovery text must expose the full value via title attributes');
+check(toMusicJs.includes("if (grid.querySelectorAll('.discovery-card').length) layoutDiscoveryMasonry();"),
+    'discovery masonry must re-measure after the responsive column count changes');
 
 const settings = PD.getSettings();
 check(settings.enabled === true, 'enabled podcast discovery must be reported as enabled');

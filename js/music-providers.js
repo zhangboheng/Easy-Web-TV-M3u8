@@ -64,10 +64,24 @@ window.MusicProviders = (function () {
         return jamendoClientId().length > 0;
     }
 
+    function neteaseConfigured() {
+        try {
+            if (typeof SourceConfig !== 'undefined' && SourceConfig.getNeteaseApiBase) {
+                return !!SourceConfig.getNeteaseApiBase();
+            }
+            return !!String(window.localStorage.getItem('netease-api-base') || '').trim();
+        } catch (e) {
+            return false;
+        }
+    }
+
     function unavailableReason() {
         var ids = activeIds();
         if (ids.length === 1 && ids[0] === 'jamendo' && !jamendoConfigured()) {
             return 'jamendo-missing-key';
+        }
+        if (ids.length === 1 && ids[0] === 'netease' && !neteaseConfigured()) {
+            return 'netease-missing-url';
         }
         return 'no-provider';
     }
@@ -259,21 +273,17 @@ window.MusicProviders = (function () {
         // A plain HTTP page can load the HTTP media stream directly.
         if (typeof window !== 'undefined' && window.location &&
             window.location.protocol === 'http:') return value;
-        // HTTPS pages need a proxy. Prefer a user-enabled custom proxy from
-        // Proxy Settings; Jina returns text wrappers and corsmirror mangles
-        // binary bodies, so neither can carry an MP3 stream.
+        // HTTPS pages need a binary-safe proxy. Take the first enabled custom
+        // proxy if present, then the built-ins tagged `binary`; Jina's text
+        // wrapper is excluded by the capability filter. With no proxy available
+        // return the direct URL and let the browser decide (HTTP pages only).
         var prefix = '';
         if (typeof ProxyConfig !== 'undefined' &&
-            typeof ProxyConfig.getCustom === 'function') {
-            var custom = ProxyConfig.getCustom() || [];
-            for (var i = 0; i < custom.length; i++) {
-                var candidate = String((custom[i] && custom[i].enabled ? custom[i].url : '') || '');
-                if (!candidate || /r\.jina\.ai|corsmirror\.onrender\.com/i.test(candidate)) continue;
-                prefix = candidate;
-                break;
-            }
+            typeof ProxyConfig.getProxies === 'function') {
+            var pool = ProxyConfig.getProxies({ kind: 'binary' }) || [];
+            prefix = String(pool[0] || '');
         }
-        if (!prefix) prefix = 'https://proxy.corsfix.com/?url=';
+        if (!prefix) return value;
         if (typeof ProxyConfig !== 'undefined' && typeof ProxyConfig.buildUrl === 'function') {
             return ProxyConfig.buildUrl(prefix, value);
         }
@@ -504,6 +514,7 @@ window.MusicProviders = (function () {
         },
         activeIds: activeIds,
         jamendoConfigured: jamendoConfigured,
+        neteaseConfigured: neteaseConfigured,
         unavailableReason: unavailableReason,
         listArtists: function (opts) {
             return first(opts.provider ? [opts.provider] : null, function (p) { return p.listArtists(opts); });

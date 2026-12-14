@@ -657,4 +657,18 @@ registerLocale("ps", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "د NetEase API اساس URL",
+    settings_netease_api_base_hint: "د NetEase کلاوډ میوزیک غیر فعالولو لپاره خالي پریږدئ. خپل د HTTPS پای ټکی وکاروئ / هنرمند/ لیست، / لټون، / هنرمند/ سندرې او / سندره/ یو آر ایل؛ دا یوازې په دې براوزر کې ساتل کیږي.",
+    source_netease_invalid_url: "مهرباني وکړئ یو معتبر http(s) NetEase API اساس URL داخل کړئ.",
+    music_source_netease_missing_url: "NetEase فعال شوی مګر د سرچینې کنټرول کې د API اساس URL ندی ټاکل شوی.",
+    source_import_title: "د TVBox / ZY ګډون وارد کړئ",
+    source_import_url: "د ګډون URL (اختیاري)",
+    source_import_paste: "یا دلته ګډون JSON پیسټ کړئ",
+    source_import_file: "د JSON فایل پورته کړئ",
+    source_import_preview: "مخکتنه",
+    source_import_confirm: "غوره شوی اضافه کړئ",
+    source_import_done: "وارد شوي {n} سرچینې؛ پریښودل {m}.",
+    source_import_limit: "حد ته ورسید",
+    source_import_unsupported: "نه ملاتړ شوی سایټ (JS spider / غیر Apple CMS)",
+    source_import_duplicate: "نقل شوي سایټ"
 });

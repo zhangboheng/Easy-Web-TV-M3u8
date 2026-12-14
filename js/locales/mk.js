@@ -657,4 +657,18 @@ registerLocale("mk", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL-адреса на базата на NetEase API",
+    settings_netease_api_base_hint: "Оставете празно за да се оневозможи NetEase Cloud Music. Користете ја вашата сопствена крајна точка HTTPS за изложување на /artist/list, /search, /artist/songs и /song/url; се чува само во овој прелистувач.",
+    source_netease_invalid_url: "Внесете важечка основна URL адреса на NetEase API на http(s).",
+    music_source_netease_missing_url: "NetEase е овозможен, но не е поставена основна URL-адреса на API во Контрола на изворот.",
+    source_import_title: "Увезете претплата TVBox / ZY",
+    source_import_url: "URL за претплата (изборно)",
+    source_import_paste: "Или залепете ја претплатата JSON овде",
+    source_import_file: "Вчитај JSON датотека",
+    source_import_preview: "Преглед",
+    source_import_confirm: "Додајте избрани",
+    source_import_done: "Увезени {n} извори; прескокнати {m}.",
+    source_import_limit: "Достигнато е ограничувањето",
+    source_import_unsupported: "Неподдржана локација (JS spider / не Apple CMS)",
+    source_import_duplicate: "Дупликат сајт"
 });

@@ -657,4 +657,18 @@ registerLocale("fy", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API basis URL",
+    settings_netease_api_base_hint: "Lit leech om NetEase Cloud Music út te skeakeljen. Brûk jo eigen HTTPS-einpunt dy't /artist/list, /search, /artist/songs en /song/url eksposearje; it wurdt allinnich opslein yn dizze browser.",
+    source_netease_invalid_url: "Fier asjebleaft in jildige http(s) NetEase API-basis-URL yn.",
+    music_source_netease_missing_url: "NetEase is ynskeakele, mar gjin API-basis-URL is ynsteld yn Boarnekontrôle.",
+    source_import_title: "Ymportearje TVBox / ZY abonnemint",
+    source_import_url: "Abonnemint URL (opsjoneel)",
+    source_import_paste: "Of plak it abonnemint JSON hjir",
+    source_import_file: "Laad JSON-bestân",
+    source_import_preview: "Foarbyld",
+    source_import_confirm: "Taheakje selektearre",
+    source_import_done: "Ymportearre {n} boarnen; oerslaan {m}.",
+    source_import_limit: "Limyt berikt",
+    source_import_unsupported: "Net-stipe side (JS spider / net Apple CMS)",
+    source_import_duplicate: "Dûbele side"
 });

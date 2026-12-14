@@ -657,4 +657,18 @@ registerLocale("da", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API base URL",
+    settings_netease_api_base_hint: "Lad være tom for at deaktivere NetEase Cloud Music. Brug dit eget HTTPS-slutpunkt, der eksponerer /artist/list, /search, /artist/songs og /song/url; den gemmes kun i denne browser.",
+    source_netease_invalid_url: "Indtast venligst en gyldig http(r) NetEase API-base-URL.",
+    music_source_netease_missing_url: "NetEase er aktiveret, men der er ikke angivet nogen API-base-URL i Kildekontrol.",
+    source_import_title: "Importer TVBox / ZY abonnement",
+    source_import_url: "Webadresse for abonnement (valgfrit)",
+    source_import_paste: "Eller indsæt abonnement JSON her",
+    source_import_file: "Indlæs JSON-fil",
+    source_import_preview: "Forhåndsvisning",
+    source_import_confirm: "Tilføj valgte",
+    source_import_done: "Importerede {n} kilder; sprang over {m}.",
+    source_import_limit: "Grænsen er nået",
+    source_import_unsupported: "Ikke-understøttet websted (JS spider / ikke Apple CMS)",
+    source_import_duplicate: "Dubleret websted"
 });

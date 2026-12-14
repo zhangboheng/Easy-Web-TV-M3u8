@@ -161,9 +161,32 @@ function cssZ(selector) {
 // Music providers are configured from the same Source Control tab list.
 const sourceConfigSrc = read('js/source-config.js');
 const musicBuiltinBlock = (sourceConfigSrc.match(/music:\s*\[([\s\S]*?)\]/) || ['', ''])[1];
+const neteaseBuiltin = (musicBuiltinBlock.match(/\{[^}]*id: 'netease'[^}]*\}/) || [''])[0];
 check(/id: 'netease'/.test(musicBuiltinBlock) && /id: 'jamendo'/.test(musicBuiltinBlock) &&
       /id: 'audius'/.test(musicBuiltinBlock),
     'Source Control music tab must list NetEase, Jamendo and Audius');
+check(neteaseBuiltin && !/url:/.test(neteaseBuiltin),
+    'NetEase built-in must not carry a hard-coded API URL');
+check(/id="netease-api-base-input"/.test(js),
+    'Source Control must render the NetEase API base URL input');
+check(/getNeteaseApiBase/.test(sourceConfigSrc + js) && /saveNeteaseApiBase/.test(sourceConfigSrc + js),
+    'NetEase API base URL must be saved and restored through SourceConfig');
+check(/invalidNetease\s*=\s*true[\s\S]{0,500}neteaseInput\.value\s*=\s*\(typeof SourceConfig/.test(js),
+    'an invalid NetEase URL must be replaced immediately with the previous saved value');
+// Every shipped locale must carry the new keys; otherwise registerLocale()
+// silently fills them with English and the Settings row is not localized.
+const neteaseI18nKeys = [
+    'settings_netease_api_base', 'settings_netease_api_base_hint',
+    'source_netease_invalid_url', 'music_source_netease_missing_url'
+];
+const localesDir = path.join(root, 'js', 'locales');
+fs.readdirSync(localesDir).filter((f) => f.endsWith('.js')).forEach((file) => {
+    const text = fs.readFileSync(path.join(localesDir, file), 'utf8');
+    neteaseI18nKeys.forEach((key) => {
+        check(new RegExp('\\b' + key + '\\s*:').test(text),
+            file + ' is missing NetEase i18n key: ' + key);
+    });
+});
 check(/id="jamendo-client-id-input"/.test(js),
     'Source Control must render the Jamendo client ID input');
 check(/getItem\('jamendo-client-id'/.test(js) && /setItem\('jamendo-client-id'/.test(js),

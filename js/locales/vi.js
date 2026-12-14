@@ -657,4 +657,18 @@ registerLocale("vi", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL cơ sở API NetEase",
+    settings_netease_api_base_hint: "Để trống để tắt NetEase Cloud Music. Sử dụng điểm cuối HTTPS của riêng bạn để hiển thị /artist/list, /search, /artist/songs và /song/url; nó chỉ được lưu trữ trong trình duyệt này.",
+    source_netease_invalid_url: "Vui lòng nhập URL cơ sở API NetEase http(s) hợp lệ.",
+    music_source_netease_missing_url: "NetEase được bật nhưng không có URL cơ sở API nào được đặt trong Kiểm soát nguồn.",
+    source_import_title: "Nhập đăng ký TVBox / ZY",
+    source_import_url: "URL đăng ký (tùy chọn)",
+    source_import_paste: "Hoặc dán JSON đăng ký vào đây",
+    source_import_file: "Tải tệp JSON",
+    source_import_preview: "Xem trước",
+    source_import_confirm: "Thêm đã chọn",
+    source_import_done: "Đã nhập {n} nguồn; đã bỏ qua {m}.",
+    source_import_limit: "Đã đạt đến giới hạn",
+    source_import_unsupported: "Trang web không được hỗ trợ (JS Spider/không phải Apple CMS)",
+    source_import_duplicate: "Trang web trùng lặp"
 });

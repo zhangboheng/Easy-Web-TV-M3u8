@@ -657,4 +657,18 @@ registerLocale("el", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL βάσης API NetEase",
+    settings_netease_api_base_hint: "Αφήστε το κενό για να απενεργοποιήσετε το NetEase Cloud Music. Χρησιμοποιήστε το δικό σας τελικό σημείο HTTPS εκθέτοντας τα /artist/list, /search, /artist/songs και /song/url; αποθηκεύεται μόνο σε αυτό το πρόγραμμα περιήγησης.",
+    source_netease_invalid_url: "Εισαγάγετε μια έγκυρη διεύθυνση URL βάσης του NetEase API.",
+    music_source_netease_missing_url: "Το NetEase είναι ενεργοποιημένο, αλλά δεν έχει οριστεί διεύθυνση URL βάσης API στο Source Control.",
+    source_import_title: "Εισαγωγή συνδρομής TVBox / ZY",
+    source_import_url: "URL συνδρομής (προαιρετικό)",
+    source_import_paste: "Ή επικολλήστε εδώ τη συνδρομή JSON",
+    source_import_file: "Φόρτωση αρχείου JSON",
+    source_import_preview: "Προεπισκόπηση",
+    source_import_confirm: "Προσθήκη επιλεγμένων",
+    source_import_done: "Εισαγόμενες {n} πηγές. παράβλεψη {m}.",
+    source_import_limit: "Συμπληρώθηκε το όριο",
+    source_import_unsupported: "Μη υποστηριζόμενος ιστότοπος (JS spider / μη Apple CMS)",
+    source_import_duplicate: "Διπλότυπος ιστότοπος"
 });

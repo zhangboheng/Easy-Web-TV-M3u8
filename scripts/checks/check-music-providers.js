@@ -110,6 +110,18 @@ store.music = 'wymusic';
 check(MP.activeIds().join(',') === 'netease,jamendo,audius',
     'stale saved ids must not disable every music provider');
 delete store.music;
+check(MP.neteaseConfigured() === false, 'empty NetEase API base URL must be reported as unconfigured');
+store['netease-api-base'] = 'https://ne.example';
+check(MP.neteaseConfigured() === true, 'saved NetEase API base URL must be accepted');
+store.music = 'netease';
+delete store['netease-api-base'];
+check(MP.unavailableReason() === 'netease-missing-url',
+    'only NetEase enabled without an API base URL must report the precise reason');
+store['netease-api-base'] = 'https://ne.example';
+check(MP.unavailableReason() === 'no-provider',
+    'configured NetEase must not report a missing-URL failure');
+delete store.music;
+delete store['netease-api-base'];
 check(MP.jamendoConfigured() === false, 'empty Jamendo client id must be reported as unconfigured');
 store['jamendo-client-id'] = 'abc123';
 check(MP.jamendoConfigured() === true, 'saved Jamendo client id must be accepted');

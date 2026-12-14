@@ -238,26 +238,9 @@ function checkAutoLoad() {
 
 // Build API URL with proper format
 function buildApiUrl(link, action, params) {
-    // Handle URLs that already end with .php (no trailing slash needed)
-    var baseUrl;
-    if (link.endsWith('.php')) {
-        baseUrl = link;
-    } else {
-        // Ensure URL ends with / before adding query params
-        baseUrl = link.endsWith('/') ? link : link + '/';
-    }
-    var url = baseUrl + '?ac=' + action;
-    
-    if (params) {
-        for (var key in params) {
-            if (params[key]) {
-                url += '&' + key + '=' + encodeURIComponent(params[key]);
-            }
-        }
-    }
-    
-    // Return the raw API URL; proxy + failover handled by fetchWithProxy().
-    return url;
+    var query = { ac: action };
+    Object.keys(params || {}).forEach(function(key) { query[key] = params[key]; });
+    return buildVodUrl(link, query);
 }
 
 // Rule source helpers: `rule:<id>` entries are config-driven HTML sources.

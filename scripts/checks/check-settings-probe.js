@@ -9,7 +9,7 @@ let ok = true;
 function check(c, m) { if (!c) { console.log('FAIL: ' + m); ok = false; } }
 check(/var SettingsProbe\s*=/.test(src), 'settings-probe.js must define SettingsProbe');
 check(/AbortController/.test(src), 'probe must use a timeout');
-check(/ProxyConfig\.getProxies\(\)/.test(src), 'proxy probe must use the live proxy pool');
+check(/ProxyConfig\.getProxies\(/.test(src), 'proxy probe must use the live proxy pool');
 check(/fetch\(/.test(src) && !/fetchJSONWithProxy/.test(src), 'probe must not depend on apiproxy.js');
 check(/testProxy:\s*testProxy/.test(src) && /testSource:\s*testSource/.test(src), 'probe must expose testProxy/testSource');
 check(/reportFailure/.test(src) && /reportSuccess/.test(src), 'probe must feed the health cache');
@@ -73,6 +73,33 @@ check(/\/js\/settings-probe\.js/.test(fs.readFileSync(path.join(root, 'sw.js'), 
         return ctx2.SettingsProbe.testSource('movie', 'https://example.com/404', 'generic');
     }).then(function (res) {
         check(res.ok === false, 'testSource must reject a non-OK HTTP response');
+
+        // NetEase mode must validate the configured API response and must not
+        // append Apple CMS pagination parameters to the probe URL.
+        const neteaseUrls = [];
+        const ctxNetease = {
+            fetch: function (u) {
+                neteaseUrls.push(u);
+                return Promise.resolve({
+                    ok: true,
+                    text: function () {
+                        return Promise.resolve('{"code":200,"result":{"songs":[]}}');
+                    }
+                });
+            },
+            AbortController: function () { this.signal = {}; this.abort = function () {}; },
+            setTimeout: setTimeout, clearTimeout: clearTimeout, Date: Date, Promise: Promise,
+            ProxyConfig: { getProxies: function () { return []; } }
+        };
+        require('vm').createContext(ctxNetease);
+        require('vm').runInContext(src, ctxNetease);
+        return ctxNetease.SettingsProbe.testSource(
+            'music', 'https://ne.example/search?keywords=test&limit=1', 'netease'
+        ).then(function (neRes) {
+            check(neRes.ok === true, 'testSource(netease) must accept a NetEase JSON payload');
+            check(neteaseUrls.length === 1 && neteaseUrls[0].indexOf('ac=videolist') === -1,
+                'testSource(netease) must probe the exact API URL');
+        });
     });
 })().then(function () {
     console.log('settings probe check: ' + (ok ? 'ALL OK' : 'FAIL'));

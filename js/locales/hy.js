@@ -657,4 +657,18 @@ registerLocale("hy", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API բազային URL",
+    settings_netease_api_base_hint: "Թողեք դատարկ՝ NetEase Cloud Music-ն անջատելու համար: Օգտագործեք ձեր սեփական HTTPS վերջնակետը՝ բացահայտելով /artist/list, /search, /artist/songs և /song/url; այն պահվում է միայն այս բրաուզերում:",
+    source_netease_invalid_url: "Խնդրում ենք մուտքագրել վավեր http(s) NetEase API բազային URL:",
+    music_source_netease_missing_url: "NetEase-ը միացված է, բայց Source Control-ում API-ի բազային URL սահմանված չէ:",
+    source_import_title: "Ներմուծեք TVBox / ZY բաժանորդագրություն",
+    source_import_url: "Բաժանորդագրության URL (ըստ ցանկության)",
+    source_import_paste: "Կամ տեղադրեք JSON բաժանորդագրությունն այստեղ",
+    source_import_file: "Բեռնել JSON ֆայլը",
+    source_import_preview: "Նախադիտում",
+    source_import_confirm: "Ավելացնել ընտրվածը",
+    source_import_done: "Ներմուծված {n} աղբյուրներ; բաց է թողնվել {m}:",
+    source_import_limit: "Սահմանաչափը հասել է",
+    source_import_unsupported: "Չաջակցվող կայք (JS spider / ոչ Apple CMS)",
+    source_import_duplicate: "Կրկնօրինակ կայք"
 });

@@ -162,6 +162,9 @@ const RuleEngine = {
         var request = usesSourceOverride ? {} :
             Object.assign({}, (rule && rule.request) || {}, pageRule.request || {});
         var options = request.headers ? { headers: Object.assign({}, request.headers) } : undefined;
+        // POST rules must only use proxies that relay the body. A legacy rule
+        // can still prefer a prefix via request.proxy; capability filtering
+        // applies to the rest of the failover chain.
         if (request.proxy) {
             options = options || {};
             options.proxy = String(request.proxy);
@@ -172,7 +175,17 @@ const RuleEngine = {
         var body = method === 'GET' ? '' : (request.body ? this.fill(request.body, ctx) : '');
         if (method !== 'GET' || body) {
             options = options || {};
+            options.kind = 'post';
             if (method !== 'GET') options.method = method;
+        }
+        // GET JSON rule pages must not fall back to the text-only Jina reader:
+        // it wraps JSON in Markdown and the decoder only accepts raw JSON.
+        if (!options || !options.kind) {
+            var decode = pageRule.decode || (rule && rule.decode);
+            if (decode === 'json' || decode === 'applecms-vod') {
+                options = options || {};
+                options.kind = 'json';
+            }
         }
         if (body) {
             var headers = Object.assign({}, options.headers || {});

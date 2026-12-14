@@ -16,9 +16,42 @@
 // getProxyPool() is called per request (not once at script load) so a proxy the
 // health cache just demoted - or one the user just added in Settings - takes
 // effect immediately, without a page reload.
-function getProxyPool() {
-    return (typeof ProxyConfig !== 'undefined') ? ProxyConfig.getProxies() : [];
+function getProxyPool(kind) {
+    // Kind filters keep Jina's text wrapper out of JSON, binary and POST paths.
+    return (typeof ProxyConfig !== 'undefined')
+        ? ProxyConfig.getProxies(kind ? { kind: kind } : undefined) : [];
 }
+
+// Build a canonical Apple CMS URL while preserving auth params (token, sign,
+// ...) and stripping caller-controlled query params. Used by the catalogues and
+// the subscription importer so URLs stay shareable.
+function buildVodUrl(base, params) {
+    var raw = String(base === null || base === undefined ? '' : base).trim();
+    if (!raw) return '';
+    try {
+        var u = new URL(raw);
+        if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+        ['ac', 'wd', 'pg', 't', 'ids', 'page'].forEach(function(key) {
+            u.searchParams.delete(key);
+        });
+        if (!/\.php$/i.test(u.pathname) && !/\/$/.test(u.pathname)) u.pathname += '/';
+        Object.keys(params || {}).forEach(function(key) {
+            var value = params[key];
+            if (value !== null && value !== undefined && (value !== '' || key === 'ac')) {
+                u.searchParams.set(key, String(value));
+            }
+        });
+        return u.toString();
+    } catch (e) {
+        var url = raw.replace(/\/$/, '');
+        var parts = [];
+        Object.keys(params || {}).forEach(function(key) {
+            if (params[key]) parts.push(encodeURIComponent(key) + '=' + encodeURIComponent(params[key]));
+        });
+        return url + (url.indexOf('?') === -1 ? '?' : '&') + parts.join('&');
+    }
+}
+
 
 // Hosts documented as CORS=Yes in Downloads/public-apis-master/README.md.
 // These are requested directly first; if that ever fails, the proxy pool below
@@ -62,22 +95,22 @@ function wantsCredentials(url) {
 }
 
 // NetEase Cloud Music API (music-only convenience, see fetchMusicJSON).
-// The host comes from SourceConfig's built-in catalogue (Settings > Source
-// Control shows the same URL), falling back to the constant if that module is
-// not loaded on this page.
+// The base URL is configured by the user in Settings > Source Control > Music.
+// There is intentionally no built-in fallback: public NetEase API mirrors are
+// unreliable and a dead hard-coded host previously disabled the provider.
 function getMusicApiBase() {
     try {
-        if (typeof SourceConfig !== 'undefined') {
-            var builtins = SourceConfig.getBuiltins('music');
-            // The built-in list is drag-sortable now; always use the NetEase
-            // endpoint for the legacy fetchMusicJSON helper, not whichever
-            // provider the user moved to the top.
-            for (var i = 0; i < builtins.length; i++) {
-                if (builtins[i].id === 'netease' && builtins[i].url) return builtins[i].url;
-            }
+        if (typeof SourceConfig !== 'undefined' && SourceConfig.getNeteaseApiBase) {
+            return SourceConfig.getNeteaseApiBase();
         }
     } catch (e) { /* fall through */ }
-    return 'http://iwenwiki.com:3000';
+    try {
+        if (typeof SourceConfig !== 'undefined' && SourceConfig.normalizeNeteaseApiBase) {
+            return SourceConfig.normalizeNeteaseApiBase(
+                window.localStorage.getItem('netease-api-base'));
+        }
+    } catch (e) { /* fall through */ }
+    return '';
 }
 
 // Core: try a direct fetch first for CORS-enabled hosts, then each proxy in
@@ -94,14 +127,14 @@ function tryProxies(url, consume, options) {
     return new Promise(function (resolve, reject) {
         // Snapshot the pool for this request: the sequential attempts index into
         // the list, so it must not change while the failover chain is running.
-        var proxyList = getProxyPool();
+        var proxyList = getProxyPool(options && options.kind);
         var attempts = proxyList.map(function (entry) {
             var prefix = (typeof entry === 'string') ? entry : entry.prefix;
             var target = (entry && entry.raw) ? url : encodeURIComponent(url);
             return { fetchUrl: prefix + target, isDirect: false };
         });
-        // Some rules need a proxy that forwards POST bodies. corsmirror answers
-        // 200 but silently drops them, so a rule can request a known prefix.
+        // A rule can still prefer a specific POST-capable proxy prefix; keep it
+        // first, then fall back to the rest of the (capability-filtered) pool.
         if (options && options.proxy) {
             var preferred = attempts.filter(function (a) {
                 return !a.isDirect && a.fetchUrl.indexOf(options.proxy) === 0;
@@ -110,7 +143,7 @@ function tryProxies(url, consume, options) {
                 return preferred.indexOf(a) === -1;
             }));
         }
-        if (isDirectFetchable(url)) {
+        if (isDirectFetchable(url) || (options && options.direct)) {
             attempts.unshift({ fetchUrl: url, isDirect: true });
         }
         var i = 0;
@@ -185,7 +218,7 @@ function fetchWithProxy(url, options, validator) {
 
 // Generic: fetch any URL through the proxy pool and resolve with parsed JSON.
 function fetchJSONWithProxy(url) {
-    return tryProxies(url, function (response) { return response.json(); });
+    return tryProxies(url, function (response) { return response.json(); }, { kind: 'json' });
 }
 
 // Escape HTML special characters (& < > " ') so untrusted strings (video
@@ -207,17 +240,20 @@ function escapeHtml(text) {
 // Returns the promise as well, because js/music-providers.js consumes it with
 // .then(); the optional callbacks are kept for older callers.
 function fetchMusicJSON(path, onDone, onFail) {
-    var promise = tryProxies(getMusicApiBase() + path, function (response) {
-        return response.json().then(function (data) {
-            // A 200 with {} means the proxy did not reach NetEase. Reject here
-            // so tryProxies moves on to the next proxy instead of handing an
-            // empty object to the adapter and showing no cards.
-            if (!data || typeof data !== 'object' || !Object.keys(data).length) {
-                throw new Error('empty music API payload');
-            }
-            return data;
-        });
-    });
+    var base = getMusicApiBase();
+    var promise = base
+        ? tryProxies(base + path, function (response) {
+            return response.json().then(function (data) {
+                // A 200 with {} means the proxy did not reach NetEase. Reject here
+                // so tryProxies moves on to the next proxy instead of handing an
+                // empty object to the adapter and showing no cards.
+                if (!data || typeof data !== 'object' || !Object.keys(data).length) {
+                    throw new Error('empty music API payload');
+                }
+                return data;
+            });
+        }, { direct: true, kind: 'json' })
+        : Promise.reject(new Error('NetEase API base URL is not configured in Source Control'));
     if (typeof onDone === 'function' || typeof onFail === 'function') {
         promise.then(function (data) { if (typeof onDone === 'function') onDone(data); },
                      function (err) { if (typeof onFail === 'function') onFail(err); });

@@ -657,4 +657,18 @@ registerLocale("tr", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API'si temel URL'si",
+    settings_netease_api_base_hint: "NetEase Cloud Music'i devre dışı bırakmak için boş bırakın. /artist/list, /search, /artist/songs ve /song/url'yi gösteren kendi HTTPS uç noktanızı kullanın; yalnızca bu tarayıcıda saklanır.",
+    source_netease_invalid_url: "Lütfen geçerli bir http(s) NetEase API temel URL'si girin.",
+    music_source_netease_missing_url: "NetEase etkinleştirildi ancak Kaynak Kontrolünde hiçbir API temel URL'si ayarlanmadı.",
+    source_import_title: "TVBox / ZY aboneliğini içe aktar",
+    source_import_url: "Abonelik URL'si (isteğe bağlı)",
+    source_import_paste: "Veya JSON aboneliğini buraya yapıştırın",
+    source_import_file: "JSON dosyasını yükle",
+    source_import_preview: "Önizleme",
+    source_import_confirm: "Seçileni ekle",
+    source_import_done: "{n} kaynak içe aktarıldı; {m} atlandı.",
+    source_import_limit: "Sınıra ulaşıldı",
+    source_import_unsupported: "Desteklenmeyen site (JS örümcek / Apple CMS olmayan)",
+    source_import_duplicate: "Yinelenen site"
 });

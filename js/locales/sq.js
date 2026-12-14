@@ -657,4 +657,18 @@ registerLocale("sq", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL-ja bazë e NetEase API",
+    settings_netease_api_base_hint: "Lëreni bosh për të çaktivizuar NetEase Cloud Music. Përdorni pikën tuaj përfundimtare HTTPS duke ekspozuar /artist/list, /search, /artist/song dhe /song/url; ruhet vetëm në këtë shfletues.",
+    source_netease_invalid_url: "Ju lutemi shkruani një URL bazë të vlefshme http(s) NetEase API.",
+    music_source_netease_missing_url: "NetEase është aktivizuar, por asnjë URL bazë e API-së nuk është vendosur në Kontrollin e Burimit.",
+    source_import_title: "Importoni abonim TVBox / ZY",
+    source_import_url: "URL-ja e abonimit (opsionale)",
+    source_import_paste: "Ose ngjisni abonimin JSON këtu",
+    source_import_file: "Ngarko skedarin JSON",
+    source_import_preview: "Parapamje",
+    source_import_confirm: "Shto të zgjedhurit",
+    source_import_done: "{n} burime të importuara; kapërceu {m}.",
+    source_import_limit: "U arrit kufiri",
+    source_import_unsupported: "Sajt i pambështetur (JS merimangë / jo Apple CMS)",
+    source_import_duplicate: "Faqja e kopjuar"
 });

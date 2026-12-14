@@ -216,24 +216,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Build API URL with proxy
 function buildApiUrl(link, action, params) {
-    var baseUrl;
-    if (link.endsWith('.php')) {
-        baseUrl = link;
-    } else {
-        baseUrl = link.endsWith('/') ? link : link + '/';
-    }
-    var url = baseUrl + '?ac=' + action;
-    
-    if (params) {
-        for (var key in params) {
-            if (params[key]) {
-                url += '&' + key + '=' + encodeURIComponent(params[key]);
-            }
-        }
-    }
-    
-    // Return the raw API URL; proxy + failover handled by fetchWithProxy().
-    return url;
+    var query = { ac: action };
+    Object.keys(params || {}).forEach(function(key) { query[key] = params[key]; });
+    return buildVodUrl(link, query);
 }
 
 // Parse API response

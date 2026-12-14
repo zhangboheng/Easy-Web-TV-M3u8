@@ -657,4 +657,18 @@ registerLocale("tg", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL пойгоҳи NetEase API",
+    settings_netease_api_base_hint: "Барои хомӯш кардани NetEase Cloud Music -ро холӣ гузоред. Нуқтаи ниҳоии HTTPS-и худро барои фош кардани /артист/рӯйхат, /ҷустуҷӯ, /артист/сурудҳо ва /суруд/url истифода баред; он танҳо дар ин браузер нигоҳ дошта мешавад.",
+    source_netease_invalid_url: "Лутфан URL-и асоси http(ҳо) NetEase API-и дурустро ворид кунед.",
+    music_source_netease_missing_url: "NetEase фаъол аст, аммо ҳеҷ URL-и асоси API дар Идоракунии манбаъ муқаррар карда нашудааст.",
+    source_import_title: "Воридоти обунаи TVBox / ZY",
+    source_import_url: "URL-и обуна (ихтиёрӣ)",
+    source_import_paste: "Ё обунаи JSON-ро дар ин ҷо гузоред",
+    source_import_file: "Файли JSON-ро бор кунед",
+    source_import_preview: "Пешнамоиш",
+    source_import_confirm: "Иловаи интихобшуда",
+    source_import_done: "{n} манбаъҳои воридшуда; гузаред {m}.",
+    source_import_limit: "Лимит расид",
+    source_import_unsupported: "Сайти дастгирӣнашаванда (JS spider / ғайри Apple CMS)",
+    source_import_duplicate: "Сайти такрорӣ"
 });

@@ -659,4 +659,18 @@ registerLocale("ja", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API ベース URL",
+    settings_netease_api_base_hint: "NetEase Cloud Music を無効にするには、空のままにします。 /artist/list、/search、/artist/songs、および /song/url を公開する独自の HTTPS エンドポイントを使用します。このブラウザにのみ保存されます。",
+    source_netease_invalid_url: "有効な http(s) NetEase API ベース URL を入力してください。",
+    music_source_netease_missing_url: "NetEase は有効ですが、ソース管理に API ベース URL が設定されていません。",
+    source_import_title: "TVBox / ZY サブスクリプションをインポートする",
+    source_import_url: "購読URL (オプション)",
+    source_import_paste: "または、ここにサブスクリプション JSON を貼り付けます",
+    source_import_file: "JSONファイルをロードする",
+    source_import_preview: "プレビュー",
+    source_import_confirm: "選択したものを追加",
+    source_import_done: "{n} 個のソースをインポートしました。 {m}をスキップしました。",
+    source_import_limit: "限界に達しました",
+    source_import_unsupported: "サポートされていないサイト (JS スパイダー / Apple 以外の CMS)",
+    source_import_duplicate: "重複したサイト"
 });

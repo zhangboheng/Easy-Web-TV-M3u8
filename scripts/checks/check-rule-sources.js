@@ -150,15 +150,17 @@ check(fasyRule.pages.search && fasyRule.pages.search.url.indexOf('{keyword}') !=
       }) && Array.isArray(fasyRule.categories) && fasyRule.categories.length >= 8,
     'shipped FasyNovel rule must define list/detail/content/search, keyword search and categories');
 check(fasyRule.pages.list.decode === 'json' && fasyRule.pages.list.request &&
+      fasyRule.pages.list.request.method === 'POST' &&
       fasyRule.pages.list.request.body.indexOf('id={idCodeNum}') !== -1 &&
-      fasyRule.pages.list.request.proxy === 'https://proxy.corsfix.com/?url=' &&
+      !fasyRule.pages.list.request.proxy &&
       fasyRule.pages.list.fields.id.template.indexOf('{@catename:slug}') !== -1,
-    'shipped FasyNovel rule must use the paginated category API and build book ids from JSON fields');
+    'shipped FasyNovel rule must use the paginated category API without a hard-coded proxy');
 check(fasyRule.pages.detail.decode === 'json' && fasyRule.pages.detail.item === 'list' &&
       fasyRule.pages.detail.jsonCheck && fasyRule.pages.detail.jsonCheck.path === 'status' &&
       fasyRule.pages.detail.request && fasyRule.pages.detail.request.method === 'POST' &&
-      fasyRule.pages.detail.request.body.indexOf('bid={idCodeNum}') !== -1,
-    'shipped FasyNovel rule must read chapters from its POST JSON endpoint');
+      fasyRule.pages.detail.request.body.indexOf('bid={idCodeNum}') !== -1 &&
+      !fasyRule.pages.detail.request.proxy,
+    'shipped FasyNovel rule must read chapters from its POST JSON endpoint without a hard-coded proxy');
 check(fasyRule.pages.content.url.indexOf('{idCodeRaw}') !== -1 &&
       fasyRule.pages.content.url.indexOf('{cidCode}') !== -1,
     'shipped FasyNovel rule must build chapter URLs from the composite book id');
@@ -485,11 +487,12 @@ check(/currentMusicRule/.test(toMusic) && /rule\.categories/.test(toMusic) &&
     'music rules must render configured categories and use their category URLs');
 check(/sourceKind/.test(musicProvidersJs) && !/item\.audio \|\| item\.url/.test(musicProvidersJs),
     'music rule page URLs must not be mistaken for direct audio streams');
-check(/ProxyConfig\.getCustom/.test(musicProvidersJs) && /proxy\.corsfix\.com/.test(musicProvidersJs),
-    'HTTPS rule audio must prefer a custom proxy and fall back to corsfix');
+check(/ProxyConfig\.getProxies/.test(musicProvidersJs) && !/https:\/\/proxy\.corsfix\.com/.test(musicProvidersJs),
+    'HTTPS rule audio must use a binary-capable proxy from the shared config, not a hard-coded fallback');
 check(/setAttribute\('crossorigin', 'anonymous'\)/.test(musicReaderJs) &&
-      /proxy\\.corsfix\\.com/.test(musicReaderJs) && /removeAttribute\('crossorigin'\)/.test(musicReaderJs),
-    'music player must send a browser Origin only to proxies that require it');
+      /getProxies\(\{\s*kind:\s*'binary'\s*\}\)/.test(musicReaderJs) &&
+      /removeAttribute\('crossorigin'\)/.test(musicReaderJs),
+    'music player must send a browser Origin only for configured proxy URLs');
 check(/MusicProviders\.isKnownProvider/.test(musicReaderJs),
     'music favorites must recognise rule provider ids');
 // Genericity: no dead kinds, novel search/pagination, generic JSON pages,
@@ -651,8 +654,14 @@ RuleEngine.page = function (rule, name, ctx) {
     return Promise.resolve([]);
 };
 let customProxies = [];
+const binaryProxy = 'https://cors.luckydesigner.workers.dev/?';
 global.ProxyConfig = {
     getCustom: function () { return customProxies; },
+    getProxies: function (options) {
+        if (!options || options.kind !== 'binary') return [];
+        return customProxies.filter(function (p) { return p && p.enabled && p.url; })
+            .map(function (p) { return p.url; }).concat([binaryProxy]);
+    },
     buildUrl: function (prefix, target) { return prefix + encodeURIComponent(target); }
 };
 window.location = { protocol: 'https:' };
@@ -661,7 +670,7 @@ RuleSources.setEnabled('yuetingba', true);
 RuleSources.setEnabled('audiobooksfree', true);
 const musicProviderId = 'rule:yuetingba';
 const abfMusicProviderId = 'rule:audiobooksfree';
-const expectedAudio = 'https://proxy.corsfix.com/?url=http%3A%2F%2Fexample.com%2Fa.mp3';
+const expectedAudio = binaryProxy + 'http%3A%2F%2Fexample.com%2Fa.mp3';
 const expectedAbfAudio = 'https://mp3.audiobooks.free/dracula/chapter-01.mp3';
 const musicChecks = [
     window.MusicProviders.listArtists({

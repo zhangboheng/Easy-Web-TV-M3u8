@@ -657,4 +657,18 @@ registerLocale("so", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API saldhigga URL",
+    settings_netease_api_base_hint: "Dabo maran si aad u joojiso NetEase Cloud Music. Isticmaal barta dhamaadka HTTPS adiga kuu gaar ah oo kashifaya /farshaxan/liiska, /raadinta, /fanaanka/heesaha iyo /hees/url; waxa lagu kaydiyaa browserkan kaliya.",
+    source_netease_invalid_url: "Fadlan geli http(-yada) NetEase API URL sal ah.",
+    music_source_netease_missing_url: "NetEase waa la dajiyay laakiin ma jiro API saldhigga URL lagu dejiyay Xakamaynta Isha.",
+    source_import_title: "Soo deji TVBox / ZY rukunka",
+    source_import_url: "URL-ku-qorista (ikhtiyaar)",
+    source_import_paste: "Ama halkan ku dheji rukunka JSON",
+    source_import_file: "Soo rar faylka JSON",
+    source_import_preview: "Horudhac",
+    source_import_confirm: "Ku dar la doortay",
+    source_import_done: "Imported {n} sources; skipped {m}.",
+    source_import_limit: "Xadkii la gaaray",
+    source_import_unsupported: "Goobta aan la taageerin (JS caarada / aan Apple CMS ahayn)",
+    source_import_duplicate: "Goobta nuqul ka mid ah"
 });

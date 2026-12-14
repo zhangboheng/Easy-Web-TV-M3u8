@@ -657,4 +657,18 @@ registerLocale("la", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API basi URL",
+    settings_netease_api_base_hint: "Vacua relinquere ut disable NetEase Cloud Music. Utere tuo HTTPS endpuncto exponendo /artificem/list, /search, /artificem/carminum et /carminum/url; tantum in hoc navigatro reponitur.",
+    source_netease_invalid_url: "Please enter the http(s) NetEase API base URL.",
+    music_source_netease_missing_url: "NetEase datur, sed nullum API basi domicilium in Source Control positum est.",
+    source_import_title: "Importare TVBox / ZY subscriptione",
+    source_import_url: "Subscriptio URL (libitum)",
+    source_import_paste: "Vel subscriptio crustulum hic JSON",
+    source_import_file: "Onus JSON file",
+    source_import_preview: "Praevius",
+    source_import_confirm: "Add lectus",
+    source_import_done: "Importari {n} fontes ; omittendum {m}.",
+    source_import_limit: "Terminus pervenit",
+    source_import_unsupported: "Situs sine (JS aranea / non Apple CMS)",
+    source_import_duplicate: "Duplicare situs"
 });

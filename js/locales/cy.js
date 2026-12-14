@@ -657,4 +657,18 @@ registerLocale("cy", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL sylfaen API NetEase",
+    settings_netease_api_base_hint: "Gadewch yn wag i analluogi NetEase Cloud Music. Defnyddiwch eich pwynt gorffen HTTPS eich hun yn datgelu / artist / rhestr, / chwiliad, / artist / caneuon a / cân / url; dim ond yn y porwr hwn y caiff ei storio.",
+    source_netease_invalid_url: "Rhowch URL sylfaen API NetEase dilys http(s).",
+    music_source_netease_missing_url: "Mae NetEase wedi'i alluogi ond nid oes URL sylfaen API wedi'i osod yn Source Control.",
+    source_import_title: "Mewnforio tanysgrifiad TVBox / ZY",
+    source_import_url: "URL tanysgrifiad (dewisol)",
+    source_import_paste: "Neu pastiwch y tanysgrifiad JSON yma",
+    source_import_file: "Llwytho ffeil JSON",
+    source_import_preview: "Rhagolwg",
+    source_import_confirm: "Ychwanegu a ddewiswyd",
+    source_import_done: "{n} ffynonellau wedi'u mewnforio; neidio {m}.",
+    source_import_limit: "Terfyn wedi'i gyrraedd",
+    source_import_unsupported: "Gwefan heb ei chefnogi (JS corryn / CMS nad yw'n Apple)",
+    source_import_duplicate: "Safle dyblyg"
 });

@@ -11,33 +11,33 @@
 
 // Built-in proxy pool (de-duplicated), ordered by measured health.
 //
-// Order rationale (probed with curl + a real browser, see the summary in
-// scripts/checks/check-proxy-config.js):
-//   1. corsmirror  - responds 200 for JSON APIs. Known caveat: it transcodes
-//                    binary bodies as text (U+FFFD), which the download
-//                    scripts detect and skip.
-//   2. corsfix     - responds 200 and forwards binary bodies byte-exact, so it
-//                    is the best choice for ROM/package downloads.
-//   3. luckydesigner - Cloudflare Worker that intermittently answers
-//                    429 "error code: 1027" when its quota is exhausted.
-//   4. cors.lol    - rate limits aggressively ("Rate limit exceeded") and does
-//                    not always send CORS headers.
-//   5. jina reader - returns the original HTML when the x-respond-with: html
-//                    header is sent (injected by apiproxy.js for this prefix).
-//                    Free tier: 20 requests/minute, text responses only.
+// Order rationale (re-probed 2026-12-14):
+//   1. luckydesigner - Cloudflare Worker. Verified to forward JSON, HTML and
+//                      byte-exact binary bodies, and to relay POST bodies. It
+//                      can still answer 429 when its free quota is exhausted,
+//                      so the health cache demotes it after a failure.
+//   2. jina reader  - returns the original HTML when the x-respond-with: html
+//                     header is sent (injected by apiproxy.js for this prefix).
+//                     Text only: it wraps binaries and cannot carry JSON APIs
+//                     reliably, so capability filtering excludes it there.
 //
-// codetabs was removed: it answers 522 (origin handshake timeout) and stalls
-// ~22s before failing, which made every download wait for it.
-//
+// Removed from the defaults: corsmirror (service suspended), corsfix (no active
+// plan), cors.lol (API key required) and codetabs (522 handshake timeouts).
 // The health cache below re-orders this list at runtime so a proxy that just
 // failed is skipped for a while instead of stalling the next request.
 const BUILTIN_PROXIES = [
-    'https://corsmirror.onrender.com/v1/cors?url=',
-    'https://proxy.corsfix.com/?url=',
     'https://cors.luckydesigner.workers.dev/?',
-    'https://api.cors.lol/?url=',
     'https://r.jina.ai/'
 ];
+
+// Capability tags used to keep text-transcoding proxies away from JSON, binary
+// downloads and POST requests. Custom proxies are treated as capable of
+// everything: the user knows their own worker and can disable/remove it if it
+// cannot handle a given payload.
+const PROXY_CAPABILITIES = {
+    'https://cors.luckydesigner.workers.dev/?': ['generic', 'json', 'binary', 'text', 'post'],
+    'https://r.jina.ai/': ['text']
+};
 
 // localStorage key for the user-defined order of built-in proxies (URL list).
 const BUILTIN_ORDER_KEY = 'ewtv-proxy-builtin-order';
@@ -220,9 +220,9 @@ const ProxyConfig = {
     },
 
     // Record a success: the proxy is healthy again, drop its record - but never
-    // a corruption record. Corsmirror, for example, answers JSON with 200 and
-    // still transcodes binary bodies, so a later successful JSON call must not
-    // re-enable it for downloads (that would defeat the 30min cooldown the
+    // a corruption record. A text-transcoding proxy can answer JSON with 200 and
+    // still mangle binary bodies, so a later successful JSON call must not
+    // re-enable it for downloads (that would defeat the long cooldown the
     // download scripts rely on).
     reportSuccess: function(url) {
         if (!url) return;
@@ -276,7 +276,12 @@ const ProxyConfig = {
     // Custom (enabled) proxies first so users can override the built-ins.
     // Proxies inside their cooldown window are moved to the end, so a known-bad
     // proxy cannot stall the request that would otherwise succeed immediately.
-    getProxies: function() {
+    // Custom proxies are treated as capable of everything unless they match a
+    // known built-in URL (e.g. a user re-adds Jina), whose tags still apply.
+    // Built-ins are filtered by PROXY_CAPABILITIES, so Jina's text wrapper is
+    // never handed to response.json(), a binary downloader or a POST rule.
+    getProxies: function(options) {
+        var kind = options && (options.kind || options.capability);
         var custom = this.getCustom()
             .filter(function(item) { return item && item.enabled && item.url; })
             .map(function(item) { return item.url; });
@@ -284,7 +289,9 @@ const ProxyConfig = {
         // reorder performed in Settings takes effect on the very next fetch.
         var builtinUrls = this.getBuiltins().map(function(item) { return item.url; });
         var pool = custom.concat(builtinUrls).filter(function(url, i, arr) {
-            return arr.indexOf(url) === i; // de-duplicate
+            return arr.indexOf(url) === i &&
+                (!kind || !PROXY_CAPABILITIES[url] ||
+                    PROXY_CAPABILITIES[url].indexOf(kind) !== -1);
         });
         var now = Date.now();
         var self = this;
@@ -381,5 +388,9 @@ if (typeof window !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { ProxyConfig: ProxyConfig, BUILTIN_PROXIES: BUILTIN_PROXIES };
+    module.exports = {
+        ProxyConfig: ProxyConfig,
+        BUILTIN_PROXIES: BUILTIN_PROXIES,
+        PROXY_CAPABILITIES: PROXY_CAPABILITIES
+    };
 }

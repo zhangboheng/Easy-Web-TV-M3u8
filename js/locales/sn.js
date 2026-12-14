@@ -657,4 +657,18 @@ registerLocale("sn", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API base URL",
+    settings_netease_api_base_hint: "Siya isina chinhu kudzima NetEase Cloud Music. Shandisa yako wega HTTPS endpoint kufumura /artist/list, /search, /artist/nziyo uye /song/url; inochengetwa mubrowser ino chete.",
+    source_netease_invalid_url: "Ndapota isa http(s) yeNetEase API base URL inoshanda.",
+    music_source_netease_missing_url: "NetEase inogoneswa asi hapana API base URL yakaiswa mu Source Control.",
+    source_import_title: "Ngenisa TVBox / ZY kunyoreswa",
+    source_import_url: "Kunyoresa URL (sarudzo)",
+    source_import_paste: "Kana kubatidza kunyorera JSON pano",
+    source_import_file: "Rodha JSON faira",
+    source_import_preview: "Preview",
+    source_import_confirm: "Wedzera zvakasarudzwa",
+    source_import_done: "Zvakabva kunze kwenyika {n}; svetuka {m}.",
+    source_import_limit: "Muganho wasvika",
+    source_import_unsupported: "Nzvimbo isina kutsigirwa (JS spider / isiri Apple CMS)",
+    source_import_duplicate: "Duplicate saiti"
 });

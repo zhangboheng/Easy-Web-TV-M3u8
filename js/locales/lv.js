@@ -657,4 +657,18 @@ registerLocale("lv", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API bāzes URL",
+    settings_netease_api_base_hint: "Atstājiet tukšu, lai atspējotu NetEase Cloud Music. Izmantojiet savu HTTPS galapunktu, atklājot /artist/list, /search, /artist/songs un /song/url; tas tiek saglabāts tikai šajā pārlūkprogrammā.",
+    source_netease_invalid_url: "Lūdzu, ievadiet derīgu http(-s) NetEase API bāzes URL.",
+    music_source_netease_missing_url: "NetEase ir iespējots, bet avota vadīklā nav iestatīts API bāzes URL.",
+    source_import_title: "Importējiet TVBox / ZY abonementu",
+    source_import_url: "Abonementa URL (neobligāti)",
+    source_import_paste: "Vai ielīmējiet abonementu JSON šeit",
+    source_import_file: "Ielādējiet JSON failu",
+    source_import_preview: "Priekšskatījums",
+    source_import_confirm: "Pievienot atlasīto",
+    source_import_done: "Importēti {n} avoti; izlaists {m}.",
+    source_import_limit: "Sasniegts limits",
+    source_import_unsupported: "Neatbalstīta vietne (JS spider / kas nav Apple CMS)",
+    source_import_duplicate: "Vietnes dublikāts"
 });

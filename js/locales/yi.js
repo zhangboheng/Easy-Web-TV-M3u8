@@ -657,4 +657,18 @@ registerLocale("yi", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API באַזע URL",
+    settings_netease_api_base_hint: "לאָזן ליידיק צו דיסייבאַל NetEase קלאָוד מוזיק. ניצן דיין אייגענע הטטפּס ענדפּוינט יקספּאָוזינג / קינסטלער / רשימה, / זוכן, / קינסטלער / לידער און / ליד / URL; עס איז סטאָרד בלויז אין דעם בלעטערער.",
+    source_netease_invalid_url: "ביטע אַרייַן אַ גילטיק http(s) NetEase API באַזע URL.",
+    music_source_netease_missing_url: "NetEase איז ענייבאַלד אָבער קיין API באַזע URL איז באַשטימט אין מקור קאָנטראָל.",
+    source_import_title: "אַרייַנפיר TVBox / ZY אַבאָנעמענט",
+    source_import_url: "אַבאָנעמענט URL (אַפּשאַנאַל)",
+    source_import_paste: "אָדער פּאַפּ אַבאָנעמענט JSON דאָ",
+    source_import_file: "לאָדן די JSON טעקע",
+    source_import_preview: "פאָרויסיקע ווייַזונג",
+    source_import_confirm: "לייג אויסגעקליבן",
+    source_import_done: "ימפּאָרטיד {n} קוואלן; איבערגעהיפּערט {m}.",
+    source_import_limit: "לימיט ריטשט",
+    source_import_unsupported: "אַנסופּפּאָרטעד פּלאַץ (JS שפּין / ניט עפּל קמס)",
+    source_import_duplicate: "דופּליקאַט פּלאַץ"
 });

@@ -657,4 +657,18 @@ registerLocale("kn", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API ಮೂಲ URL",
+    settings_netease_api_base_hint: "NetEase Cloud Music ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲು ಖಾಲಿ ಬಿಡಿ. ನಿಮ್ಮ ಸ್ವಂತ HTTPS ಎಂಡ್‌ಪಾಯಿಂಟ್ ಅನ್ನು ಬಹಿರಂಗಪಡಿಸುವ / ಕಲಾವಿದ/ಪಟ್ಟಿ, /ಹುಡುಕಾಟ, /ಕಲಾವಿದ/ಹಾಡುಗಳು ಮತ್ತು /ಹಾಡು/url ಬಳಸಿ; ಇದನ್ನು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಸಂಗ್ರಹಿಸಲಾಗಿದೆ.",
+    source_netease_invalid_url: "ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ http(ಗಳು) NetEase API ಮೂಲ URL ಅನ್ನು ನಮೂದಿಸಿ.",
+    music_source_netease_missing_url: "NetEase ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ ಆದರೆ ಮೂಲ ನಿಯಂತ್ರಣದಲ್ಲಿ ಯಾವುದೇ API ಬೇಸ್ URL ಅನ್ನು ಹೊಂದಿಸಲಾಗಿಲ್ಲ.",
+    source_import_title: "TVBox / ZY ಚಂದಾದಾರಿಕೆಯನ್ನು ಆಮದು ಮಾಡಿ",
+    source_import_url: "ಚಂದಾದಾರಿಕೆ URL (ಐಚ್ಛಿಕ)",
+    source_import_paste: "ಅಥವಾ ಚಂದಾದಾರಿಕೆ JSON ಅನ್ನು ಇಲ್ಲಿ ಅಂಟಿಸಿ",
+    source_import_file: "JSON ಫೈಲ್ ಅನ್ನು ಲೋಡ್ ಮಾಡಿ",
+    source_import_preview: "ಪೂರ್ವವೀಕ್ಷಣೆ",
+    source_import_confirm: "ಆಯ್ಕೆಮಾಡಿದ ಸೇರಿಸಿ",
+    source_import_done: "ಆಮದು ಮಾಡಿದ {n} ಮೂಲಗಳು; {m} ಸ್ಕಿಪ್ ಮಾಡಲಾಗಿದೆ.",
+    source_import_limit: "ಮಿತಿಯನ್ನು ತಲುಪಿದೆ",
+    source_import_unsupported: "ಬೆಂಬಲವಿಲ್ಲದ ಸೈಟ್ (JS ಸ್ಪೈಡರ್ / ಆಪಲ್ ಅಲ್ಲದ CMS)",
+    source_import_duplicate: "ನಕಲಿ ಸೈಟ್"
 });

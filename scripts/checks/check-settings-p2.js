@@ -224,6 +224,11 @@ const langHandler = (js.match(/ewtv:language-applied[\s\S]*?\n        \}\);/) ||
 check(/id="proxy-health-summary"/.test(html) &&
       !/id="proxy-health-summary"[^>]*data-i18n=/.test(html),
     '#proxy-health-summary must not carry data-i18n (it reports live cooldown state)');
+check(html.indexOf('data-i18n="settings_proxy_title"') !== -1 &&
+      html.indexOf('id="proxy-health-summary"') > html.indexOf('data-i18n="settings_proxy_title"') &&
+      html.indexOf('id="proxy-health-summary"') < html.indexOf('data-i18n="settings_proxy_builtin"'),
+    'Proxy Health must sit inside the Proxy Settings section, before the built-in proxy list');
+
 check(/refreshStorageStats\(\)/.test(langHandler),
     'a language switch must rebuild the storage counters');
 check(/renderHealthSummary/.test(langHandler),

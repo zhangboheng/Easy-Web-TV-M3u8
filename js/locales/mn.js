@@ -657,4 +657,18 @@ registerLocale("mn", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API үндсэн URL",
+    settings_netease_api_base_hint: "NetEase Cloud Music-ийг идэвхгүй болгохын тулд хоосон орхино уу. Өөрийн HTTPS төгсгөлийн цэгийг ашиглан /уран бүтээлч/жагсаалт, /хайлт, /уран бүтээлч/дуу болон /дуу/url; Энэ нь зөвхөн энэ хөтөч дээр хадгалагдана.",
+    source_netease_invalid_url: "Хүчинтэй http(үүд) NetEase API URL-г оруулна уу.",
+    music_source_netease_missing_url: "NetEase идэвхжсэн боловч Source Control-д API үндсэн URL-г тохируулаагүй байна.",
+    source_import_title: "TVBox / ZY захиалгыг импортлох",
+    source_import_url: "Захиалгын URL (заавал биш)",
+    source_import_paste: "Эсвэл JSON захиалгыг энд буулгана уу",
+    source_import_file: "JSON файлыг ачаална уу",
+    source_import_preview: "Урьдчилан үзэх",
+    source_import_confirm: "Сонгосон нэмэх",
+    source_import_done: "Импортолсон {n} эх сурвалж; {m} алгассан.",
+    source_import_limit: "Хязгаарт хүрсэн",
+    source_import_unsupported: "Дэмжигдээгүй сайт (JS аалз / Apple-ийн бус CMS)",
+    source_import_duplicate: "Давхардсан сайт"
 });

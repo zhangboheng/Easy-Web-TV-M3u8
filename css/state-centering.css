@@ -1,0 +1,95 @@
+/* Shared centering for module loading icons and empty/no-result states.
+   Loaded after each page's inline styles so the rules win without changing
+   the page-specific card layouts. */
+
+/* TV / Radio: the items grid already has a viewport-height and a positioning
+   context; place the empty state in its middle instead of the first cell. */
+.items-grid > .no-results {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Game / Music artist grids: give the empty grid a height, then centre the
+   state. Card rows stay top-aligned because the grids use align-content:start. */
+.game-grid,
+.music-main-content .artist-grid {
+    position: relative;
+    min-height: 100%;
+}
+
+.game-grid > .no-results,
+.artist-grid > .no-results {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Podcast: local and online search empty states fill the remaining panel and
+   centre their icon/message inside it. */
+.podcast-grid {
+    position: relative;
+}
+
+.podcast-grid > .podcast-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    margin: 0;
+    text-align: center;
+}
+
+#podcast > .podcast-empty {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Comprehensive / Adult / Novel / Manga: states injected into the card grid or
+   the sidebar category list are centred in that container, even when a stale
+   has-results class is still present. */
+.category-list {
+    position: relative;
+}
+
+.content-grid > .loading-state,
+.content-grid > .empty-state,
+.category-list > .loading-state,
+.category-list > .empty-state {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+}
+
+.content-grid.has-results:has(> .loading-state),
+.content-grid.has-results:has(> .empty-state) {
+    position: relative;
+}

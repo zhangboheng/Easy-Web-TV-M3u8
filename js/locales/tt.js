@@ -657,4 +657,18 @@ registerLocale("tt", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API базасы URL",
+    settings_netease_api_base_hint: "NetEase Cloud Music-ны сүндерү өчен буш калдырыгыз. HTзегезнең HTTPS ахыргы ноктасын кулланыгыз / артист / исемлек, / эзләү, / артист / җырлар һәм / җыр / url; ул бу браузерда гына саклана.",
+    source_netease_invalid_url: "Зинһар, дөрес http (лар) NetEase API база URL кертегез.",
+    music_source_netease_missing_url: "NetEase кушылган, ләкин чыганак контролендә бернинди API база URL куелмаган.",
+    source_import_title: "TVBox / ZY язылу",
+    source_import_url: "Подписка URL (өстәмә)",
+    source_import_paste: "Яисә JSON язылуын монда ябыштырыгыз",
+    source_import_file: "JSON файлын йөкләү",
+    source_import_preview: "Алдан карау",
+    source_import_confirm: "Сайланганны өстәгез",
+    source_import_done: "Импортланган {n} чыганаклар; {m}.",
+    source_import_limit: "Чик җитте",
+    source_import_unsupported: "Ярдәм ителмәгән сайт (JS үрмәкүч / Apple CMS булмаган)",
+    source_import_duplicate: "Күчермә сайт"
 });

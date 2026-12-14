@@ -309,8 +309,7 @@ function loadCategories(link) {
         });
         return;
     }
-    var baseUrl = link.endsWith('/') ? link : link + '/';
-    var apiUrl = baseUrl + '?ac=&pg=1';
+    var apiUrl = buildVodUrl(link, { ac: '', pg: 1 });
     
     document.getElementById('categoryList').innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><span>' + tcT('loadingCats') + '</span></div>';
     
@@ -404,10 +403,7 @@ function loadVideos(link, category, page, force) {
         return;
     }
     
-    var baseUrl = link.endsWith('/') ? link : link + '/';
-    var apiUrl = category
-        ? baseUrl + '?ac=videolist&t=' + category + '&pg=' + page
-        : baseUrl + '?ac=videolist&pg=' + page;
+    var apiUrl = buildVodUrl(link, { ac: 'videolist', t: category, pg: page });
     fetchJSONWithProxy(apiUrl)
         .then(function(data) {
             if (seq !== videoRequestSeq) return; // stale: a newer request took over
@@ -821,8 +817,7 @@ function searchVideos(link, term, page, force) {
         return;
     }
     
-    var baseUrl = link.endsWith('/') ? link : link + '/';
-    var apiUrl = baseUrl + '?ac=videolist&wd=' + encodeURIComponent(term) + '&pg=' + (page || 1);
+    var apiUrl = buildVodUrl(link, { ac: 'videolist', wd: term, pg: page || 1 });
     
     fetchJSONWithProxy(apiUrl)
         .then(function(data) {

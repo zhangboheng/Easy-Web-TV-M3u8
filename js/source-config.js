@@ -44,7 +44,7 @@ const BUILTIN_SOURCES = {
         { id: 'xkcd', name: 'xkcd Comics', url: 'https://xkcd.com' }
     ],
     music: [
-        { id: 'netease', name: 'NetEase Cloud Music', url: 'http://iwenwiki.com:3000' },
+        { id: 'netease', name: 'NetEase Cloud Music' },
         { id: 'jamendo', name: 'Jamendo (client ID required)', url: 'https://api.jamendo.com/v3.0' },
         { id: 'audius', name: 'Audius', url: 'https://discoveryprovider.audius.co/v1' }
     ],
@@ -66,6 +66,7 @@ const BUILTIN_SOURCES = {
 const SourceConfig = {
     KEY: 'ewtv-custom-sources',
     BUILTIN_ORDER_KEY: 'ewtv-builtin-source-order',
+    NETEASE_API_KEY: 'netease-api-base',
     TYPES: ['movie', 'porn', 'youtube', 'tv'],
 
     // Built-in sources keep their ids but their order follows the user's
@@ -204,6 +205,93 @@ const SourceConfig = {
     },
 
     // Enabled custom sources of a type, for the consumer pages.
+    normalizeVodApi: function(url) {
+        var raw = String(url === null || url === undefined ? '' : url).trim();
+        if (!raw) return '';
+        try {
+            var u = new URL(raw);
+            if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+            // Keep manually added XML endpoints consistent with imported ones.
+            u.pathname = u.pathname.replace(/(^|\/)at\/xml(?=\/|$)/i, '$1at/json');
+            ['ac', 'wd', 'pg', 't', 'ids', 'page'].forEach(function(key) {
+                u.searchParams.delete(key);
+            });
+            if (!/\.php$/i.test(u.pathname) && !/\/$/.test(u.pathname)) u.pathname += '/';
+            return u.toString();
+        } catch (e) {
+            return '';
+        }
+    },
+
+    vodApiKey: function(url) {
+        var normalized = this.normalizeVodApi(url);
+        if (!normalized) return String(url || '').trim();
+        return normalized;
+    },
+
+    // TV subscriptions carry direct M3U/M3U8 URLs. Unlike VOD APIs they must
+    // keep every query parameter (some providers use `t`, `ac` or `pg` too).
+    normalizeTvApi: function(url) {
+        var raw = String(url === null || url === undefined ? '' : url).trim();
+        if (!raw) return '';
+        try {
+            var u = new URL(raw);
+            if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+            return u.toString();
+        } catch (e) {
+            return '';
+        }
+    },
+
+    sourceKey: function(type, url) {
+        return type === 'tv'
+            ? (this.normalizeTvApi(url) || String(url || '').trim())
+            : this.vodApiKey(url);
+    },
+
+    // Import a batch of subscription candidates. VOD sites use the canonical
+    // Apple CMS URL so `?ac=videolist&pg=1` is recognised and refreshed instead
+    // of duplicated; TV playlists keep their original query string.
+    addMany: function(type, candidates) {
+        if (this.TYPES.indexOf(type) === -1) return { added: 0, updated: 0, total: 0 };
+        var self = this;
+        var list = this.get(type);
+        var byKey = {};
+        list.forEach(function(s) {
+            var key = self.sourceKey(type, s.url);
+            if (key) byKey[key] = s;
+        });
+        var added = 0;
+        var updated = 0;
+        (candidates || []).forEach(function(candidate) {
+            var normalize = type === 'tv' ? self.normalizeTvApi : self.normalizeVodApi;
+            var url = normalize.call(self, candidate && candidate.url);
+            if (!url) return;
+            var key = self.sourceKey(type, url);
+            var existing = byKey[key];
+            var name = String(candidate.name || '').trim() || new URL(url).hostname;
+            if (existing) {
+                existing.name = name;
+                existing.url = url;
+                if (candidate.kind) existing.kind = candidate.kind;
+                updated += 1;
+            } else {
+                var source = {
+                    id: 'custom-' + Date.now() + '-' + Math.floor(Math.random() * 1000) + '-' + added,
+                    name: name,
+                    url: url,
+                    enabled: true
+                };
+                if (candidate.kind) source.kind = candidate.kind;
+                list.push(source);
+                byKey[key] = source;
+                added += 1;
+            }
+        });
+        if (added || updated) this.save(type, list);
+        return { added: added, updated: updated, total: list.length };
+    },
+
     getEnabled: function(type) {
         return this.get(type).filter(function(item) {
             return item && item.enabled && item.url;
@@ -215,6 +303,45 @@ const SourceConfig = {
         try {
             var u = new URL(String(url));
             return (u.protocol === 'https:' || u.protocol === 'http:');
+        } catch (e) {
+            return false;
+        }
+    },
+
+    // NetEase Cloud Music API base URL. Unlike Jamendo/Audius, NetEase has no
+    // stable official CORS API, so the user supplies a self-hosted compatible
+    // endpoint in Source Control. Stored separately from the source catalogue
+    // so reordering/enable checkboxes never overwrite it.
+    normalizeNeteaseApiBase: function(url) {
+        var value = String(url === null || url === undefined ? '' : url).trim();
+        if (!value) return '';
+        try {
+            var u = new URL(value);
+            if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+        } catch (e) {
+            return '';
+        }
+        return value.replace(/\/+$/, '');
+    },
+
+    isValidNeteaseApiBase: function(url) {
+        return !!this.normalizeNeteaseApiBase(url);
+    },
+
+    getNeteaseApiBase: function() {
+        try {
+            return this.normalizeNeteaseApiBase(window.localStorage.getItem(this.NETEASE_API_KEY));
+        } catch (e) {
+            return '';
+        }
+    },
+
+    saveNeteaseApiBase: function(url) {
+        var normalized = this.normalizeNeteaseApiBase(url);
+        try {
+            if (normalized) window.localStorage.setItem(this.NETEASE_API_KEY, normalized);
+            else window.localStorage.removeItem(this.NETEASE_API_KEY);
+            return true;
         } catch (e) {
             return false;
         }

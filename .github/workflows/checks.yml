@@ -30,6 +30,9 @@ jobs:
         run: node scripts/checks/check-player-shell.js
       - name: Player immersion
         run: node scripts/checks/check-player-immersive.js
+      - name: Player toolbar title overflow
+        run: node scripts/checks/check-player-toolbar.js
+
       - name: Sidebar toggle styling
         run: node scripts/checks/check-sidebar-toggle.js
       - name: Fullscreen fallback
@@ -42,8 +45,15 @@ jobs:
         run: node scripts/checks/check-podcast-list.js
       - name: Podcast discovery settings
         run: node scripts/checks/check-podcast-discovery.js
+      - name: Loading and empty states
+        run: node scripts/checks/check-state-centering.js
+      - name: Manga reader gallery
+        run: node scripts/checks/check-manga-reader.js
+
       - name: Music providers
         run: node scripts/checks/check-music-providers.js
+      - name: TVBox / ZY subscription import
+        run: node scripts/checks/check-source-importer.js
       - name: Version consistency
         run: node scripts/checks/check-version.js
       - name: Proxy config

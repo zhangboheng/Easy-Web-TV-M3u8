@@ -657,4 +657,18 @@ registerLocale("ur", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API بیس URL",
+    settings_netease_api_base_hint: "NetEase کلاؤڈ میوزک کو غیر فعال کرنے کے لیے خالی چھوڑ دیں۔ /artist/list، /search، /artist/songs اور /song/url کو ظاہر کرنے کے لیے اپنا HTTPS اینڈ پوائنٹ استعمال کریں۔ یہ صرف اس براؤزر میں محفوظ ہے۔",
+    source_netease_invalid_url: "براہ کرم ایک درست http(s) NetEase API بیس URL درج کریں۔",
+    music_source_netease_missing_url: "NetEase فعال ہے لیکن سورس کنٹرول میں کوئی API بیس URL سیٹ نہیں ہے۔",
+    source_import_title: "TVBox / ZY سبسکرپشن درآمد کریں۔",
+    source_import_url: "سبسکرپشن URL (اختیاری)",
+    source_import_paste: "یا سبسکرپشن JSON کو یہاں پیسٹ کریں۔",
+    source_import_file: "JSON فائل لوڈ کریں۔",
+    source_import_preview: "پیش نظارہ",
+    source_import_confirm: "منتخب شامل کریں۔",
+    source_import_done: "درآمد شدہ {n} ذرائع؛ چھوڑ دیا {m}۔",
+    source_import_limit: "حد ہو گئی۔",
+    source_import_unsupported: "غیر تعاون یافتہ سائٹ (JS spider / non Apple CMS)",
+    source_import_duplicate: "ڈپلیکیٹ سائٹ"
 });

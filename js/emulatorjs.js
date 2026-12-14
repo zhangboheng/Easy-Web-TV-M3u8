@@ -6,8 +6,8 @@
 // Get translated text
 // Apply translations
 // CORS proxy chain from the unified ProxyConfig (Settings > Proxy Settings).
-// Built-ins include corsmirror which mangles binary bodies; the
-// hasBinaryCorruption() check below skips it automatically during downloads.
+// Built-ins are capability-filtered; a custom proxy can still mangle binary
+// bodies, so the hasBinaryCorruption() check below skips it during downloads.
 //
 // getProxyPool() is called per request instead of once at load, so a proxy the
 // health cache just demoted - or one the user just added in Settings - takes
@@ -86,8 +86,8 @@ function hasBinaryCorruption(blob, target) {
 // Cache Storage for downloaded ROMs: avoids re-downloading (and re-proxying)
 // the same game. Especially valuable for archive.org sources, which have no
 // CORS headers and depend entirely on public proxies.
-// v2: discard v1 caches that may hold ROMs corrupted by the removed
-// corsmirror proxy (U+FFFD transcoding bug)
+// v2: discard v1 caches that may hold ROMs corrupted by earlier text-transcoding
+// proxies (U+FFFD bug)
 var ROM_CACHE_NAME = 'ewtv-rom-cache-v2';
 
 function cacheGetRom(url) {

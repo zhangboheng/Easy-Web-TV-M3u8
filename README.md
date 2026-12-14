@@ -6,7 +6,7 @@
 [![Forks](https://img.shields.io/github/forks/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/network/members)
 [![Stars](https://img.shields.io/github/stars/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/stargazers)
 [![License](https://img.shields.io/github/license/zhangboheng/Easy-Web-TV-M3u8)](https://github.com/zhangboheng/Easy-Web-TV-M3u8/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-8.7.2-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
+[![Version](https://img.shields.io/badge/version-8.7.3-green)](https://github.com/zhangboheng/Easy-Web-TV-M3u8)
 
 An all-in-one web entertainment platform to watch TV, movies, series, anime, shows, listen to music and radio, read novels and manga, and play games - all in one place.
 
@@ -43,7 +43,7 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 - Search and watch movies, series, animes, and shows
 - Multiple source options
 - **Source selection dialog** with language badges (EN/CN), an archive.org classic-movies source (public-domain films) and Chinese CMS sources; reopen it anytime from the source dropdown
-- **YouTube channels**: two built-in channels (Blender, Blender Studio) are listed with their official RSS URLs under Settings → Source Control → 📺 YouTube; add any other channel's `videos.xml?channel_id=...` RSS feed there too, then pick a channel in Theater to load its latest ~15 videos live from RSS (fetched through the configurable CORS proxy pool, played via YouTube's official youtube-nocookie iframe; no video is downloaded or stored)
+- **Subscription import**: Settings → Source Control → 📡 TV / 🎬 Movie / 🔞 Adult can load a TVBox or ZY Player JSON subscription by URL, paste or file. TV imports direct M3U/M3U8 URLs from `lives`/`urls`; VOD `sites` are skipped there and imported only under Movie/Adult. Only Apple CMS `provide/vod` endpoints are imported (up to 2000 sites; `at/xml/` endpoints are normalised to `at/json/`, and auth query params such as `token` are preserved); JS spiders, `csp_*` adapters and other API shapes are shown as skipped and are never executed. TVBox `ext` playback hints are ignored, not treated as spiders. URL import tries direct fetch, then JSON proxies, then text proxies (unwrapping Jina-style wrappers). Preview and deselect sites before confirming
 - Favorites; online viewing history is available from the clock button or Settings → Viewing History
 - 🎮 **Player controls**: playback speed (0.5x–2x), ±10s skip buttons around the progress bar, keyboard shortcuts (Space = play/pause, ←/→ = seek ±10s), plus Video.js built-ins (F fullscreen, M mute); mobile-friendly control bar
 - 🧘 **Focus mode**: TV, Theater, Radio, Music and Adult players share an `I` shortcut / toolbar button that hides the sidebar and toolbar, fades idle controls and gives audio a larger now-playing stage; press `I` or `Esc` (or the × button) to exit
@@ -51,7 +51,7 @@ An all-in-one web entertainment platform to watch TV, movies, series, anime, sho
 
 ### 🎵 Music & Radio
 - Search and listen to music
-- Online music sources are configurable under Settings → Source Control → 🎵 Music: NetEase Cloud Music (existing API), Jamendo (requires your own free `client_id`, stored only in this browser; leave empty to disable), and Audius (keyless). Drag the provider rows to set failover order
+- Online music sources are configurable under Settings → Source Control → 🎵 Music: NetEase Cloud Music uses your own compatible API base URL (unconfigured = disabled), Jamendo (requires your own free `client_id`, stored only in this browser; leave empty to disable), and Audius (keyless). Drag the provider rows to set failover order
 - Jamendo tracks are Creative Commons licensed and show their license in the player; Audius content is artist-uploaded, so rights vary by track. Local music files, podcast discovery and RSS/OPML subscriptions are unaffected
 - Browse and play podcasts with cover art and titles
 - Podcast episode list with search and playback controls
@@ -309,7 +309,7 @@ Eight rules ship inside the app and show up in Settings → Rule Sources, but st
 - **177pica** (`pica177`, kind `comic`, adult) - adult picture comics with paginated categories and keyword search; stays hidden until Sensitive Content is unlocked.
 - **MangaTown** (`mangatown`, kind `comic`) - English manga readable in the manga reader, with paginated Latest/Hot/Completed categories and keyword search; chapter lists and page images come from the site's static HTML.
 - **FasyNovel** (`fasynovel`, kind `novel`) - English novels readable in the novel reader, with sidebar categories (All/Contemporary Romance/Historical Romance/Fantasy Romance/Xuanhuan/LGBT/Werewolf & Vampire/Others/Original/Werewolf) and keyword search. Its paginated book list and chapter list are POST JSON endpoints; chapter text is read from the site's static HTML.
-- **悦听吧有声小说** (`yuetingba`, kind `music`) - Chinese audiobooks playable in the Music player: paginated latest books, keyword search and all chapter pages loaded 200 at a time (the site uses offsets `/0`, `/200`, `/400`...). Catalogue and API pages use the site's HTTPS endpoint, so they work on HTTPS deployments such as GitHub Pages. The chapter audio API still returns a plain-text `http://` MP3 URL from a separate host; HTTP pages play it directly, while HTTPS pages require a binary-safe custom HTTPS proxy configured in **Proxy Settings** (the built-in `corsfix` fallback may reject this IP/port stream). Search results are books; opening one loads its chapters, and playing a result uses its first chapter.
+- **悦听吧有声小说** (`yuetingba`, kind `music`) - Chinese audiobooks playable in the Music player: paginated latest books, keyword search and all chapter pages loaded 200 at a time (the site uses offsets `/0`, `/200`, `/400`...). Catalogue and API pages use the site's HTTPS endpoint, so they work on HTTPS deployments such as GitHub Pages. The chapter audio API still returns a plain-text `http://` MP3 URL from a separate host; HTTP pages play it directly, while HTTPS pages use the binary-capable proxy from **Proxy Settings** (custom entries first, then the remaining built-in). Search results are books; opening one loads its chapters, and playing a result uses its first chapter.
 - **Loyal Books** (`loyalbooks`, kind `music`) - public-domain English audiobooks from LibriVox/archive.org, browsable through Top 100, genre and language categories. Each book's chapter list is decoded from the page's JavaScript playlist; chapters stream directly over HTTPS from archive.org without a proxy. Search is intentionally omitted: the site uses a Google CSE widget and disallows `/search/` in `robots.txt`.
 - **Audiobooks.free** (`audiobooksfree`, kind `music`) - public-domain English audiobooks browsable through 40 author categories, paginated library lists and keyword search. Book pages expose every chapter as static HTML with a direct HTTPS MP3 URL, so playback needs no proxy; search results are books and opening one loads its chapters.
 
@@ -360,7 +360,7 @@ This is a **frontend-only static app**: there is no backend that can relay reque
 
 1. **Direct fetch first** for known CORS-enabled hosts: `api.github.com`, `archive.org`, `itunes.apple.com`, `api.jamendo.com`, `discoveryprovider.audius.co`, `poetrydb.org`, `bible-api.com`.
 2. If the direct fetch fails, the app retries through the shared pool in **Settings → Proxy Settings**.
-3. **Custom proxies are tried first**, then built-in public proxies. A failed proxy is cooled down automatically so it cannot stall every later request.
+3. **Custom proxies are tried first**, then built-in public proxies. A failed proxy is cooled down automatically so it cannot stall every later request. Built-ins are capability-tagged: `cors.luckydesigner.workers.dev` handles JSON / HTML / binary / POST; `r.jina.ai` is text-only and is skipped for JSON, downloads and POST rules. Retired defaults (corsmirror, corsfix, cors.lol, codetabs) are no longer tried.
 
 ### What to put in “Custom proxies”
 

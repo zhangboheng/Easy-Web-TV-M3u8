@@ -657,4 +657,18 @@ registerLocale("th", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL ฐาน NetEase API",
+    settings_netease_api_base_hint: "เว้นว่างไว้เพื่อปิดใช้งาน NetEase Cloud Music ใช้จุดสิ้นสุด HTTPS ของคุณเองเพื่อเปิดเผย /artist/list, /search, /artist/songs และ /song/url; มันถูกเก็บไว้ในเบราว์เซอร์นี้เท่านั้น",
+    source_netease_invalid_url: "โปรดป้อน URL ฐาน http(s) NetEase API ที่ถูกต้อง",
+    music_source_netease_missing_url: "เปิดใช้งาน NetEase แล้ว แต่ไม่มีการตั้งค่า URL ฐาน API ใน Source Control",
+    source_import_title: "นำเข้าการสมัครสมาชิก TVBox / ZY",
+    source_import_url: "URL การสมัครสมาชิก (ไม่บังคับ)",
+    source_import_paste: "หรือวาง JSON การสมัครสมาชิกที่นี่",
+    source_import_file: "โหลดไฟล์ JSON",
+    source_import_preview: "ดูตัวอย่าง",
+    source_import_confirm: "เพิ่มที่เลือกแล้ว",
+    source_import_done: "นำเข้า {n} แหล่งที่มา; ข้าม {m}",
+    source_import_limit: "ถึงขีดจำกัดแล้ว",
+    source_import_unsupported: "ไซต์ที่ไม่รองรับ (JS Spider / ไม่ใช่ Apple CMS)",
+    source_import_duplicate: "ไซต์ที่ซ้ำกัน"
 });

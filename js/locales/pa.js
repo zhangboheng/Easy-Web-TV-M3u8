@@ -657,4 +657,18 @@ registerLocale("pa", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API ਅਧਾਰ URL",
+    settings_netease_api_base_hint: "NetEase ਕਲਾਉਡ ਸੰਗੀਤ ਨੂੰ ਅਯੋਗ ਕਰਨ ਲਈ ਖਾਲੀ ਛੱਡੋ। /artist/list, /search, /artist/songs ਅਤੇ /song/url ਨੂੰ ਐਕਸਪੋਜ਼ ਕਰਨ ਵਾਲੇ ਆਪਣੇ ਖੁਦ ਦੇ HTTPS ਐਂਡਪੁਆਇੰਟ ਦੀ ਵਰਤੋਂ ਕਰੋ; ਇਹ ਸਿਰਫ਼ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸਟੋਰ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।",
+    source_netease_invalid_url: "ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਵੈਧ http(s) NetEase API ਅਧਾਰ URL ਦਾਖਲ ਕਰੋ।",
+    music_source_netease_missing_url: "NetEase ਸਮਰਥਿਤ ਹੈ ਪਰ ਸਰੋਤ ਨਿਯੰਤਰਣ ਵਿੱਚ ਕੋਈ API ਅਧਾਰ URL ਸੈੱਟ ਨਹੀਂ ਕੀਤਾ ਗਿਆ ਹੈ।",
+    source_import_title: "TVBox / ZY ਗਾਹਕੀ ਆਯਾਤ ਕਰੋ",
+    source_import_url: "ਗਾਹਕੀ URL (ਵਿਕਲਪਿਕ)",
+    source_import_paste: "ਜਾਂ ਗਾਹਕੀ JSON ਨੂੰ ਇੱਥੇ ਪੇਸਟ ਕਰੋ",
+    source_import_file: "JSON ਫ਼ਾਈਲ ਲੋਡ ਕਰੋ",
+    source_import_preview: "ਝਲਕ",
+    source_import_confirm: "ਚੁਣਿਆ ਸ਼ਾਮਲ ਕਰੋ",
+    source_import_done: "ਆਯਾਤ {n} ਸਰੋਤ; ਛੱਡਿਆ {m}।",
+    source_import_limit: "ਹੱਦ ਹੋ ਗਈ",
+    source_import_unsupported: "ਅਸਮਰਥਿਤ ਸਾਈਟ (JS ਸਪਾਈਡਰ / ਗੈਰ Apple CMS)",
+    source_import_duplicate: "ਡੁਪਲੀਕੇਟ ਸਾਈਟ"
 });

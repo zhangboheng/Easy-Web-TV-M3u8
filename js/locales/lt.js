@@ -657,4 +657,18 @@ registerLocale("lt", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API bazinis URL",
+    settings_netease_api_base_hint: "Palikite tuščią, kad išjungtumėte „NetEase Cloud Music“. Naudokite savo HTTPS galinį tašką, atskleidžiantį /artist/list, /search, /artist/songs ir /song/url; jis saugomas tik šioje naršyklėje.",
+    source_netease_invalid_url: "Įveskite tinkamą http (-ius) NetEase API bazinį URL.",
+    music_source_netease_missing_url: "„NetEase“ įjungta, bet šaltinio valdyme nenustatytas joks API bazinis URL.",
+    source_import_title: "Importuokite TVBox / ZY prenumeratą",
+    source_import_url: "Prenumeratos URL (neprivaloma)",
+    source_import_paste: "Arba įklijuokite prenumeratos JSON čia",
+    source_import_file: "Įkelti JSON failą",
+    source_import_preview: "Peržiūra",
+    source_import_confirm: "Pridėti pasirinktą",
+    source_import_done: "Importuoti {n} šaltiniai; praleistas {m}.",
+    source_import_limit: "Pasiektas limitas",
+    source_import_unsupported: "Nepalaikoma svetainė (JS spider / ne Apple TVS)",
+    source_import_duplicate: "Pasikartoja svetainė"
 });

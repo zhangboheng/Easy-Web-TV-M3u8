@@ -452,8 +452,7 @@ function loadRuleVideo(ruleId, videoId) {
 }
 
 function loadVideoData(linkUrl, videoId) {
-    var baseUrl = linkUrl.endsWith('/') ? linkUrl : linkUrl + '/';
-    var apiUrl = baseUrl + '?ac=videolist&ids=' + videoId;
+    var apiUrl = buildVodUrl(linkUrl, { ac: 'videolist', ids: videoId });
     
     fetchJSONWithProxy(apiUrl)
         .then(function(data) {

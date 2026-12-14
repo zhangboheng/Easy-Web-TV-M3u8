@@ -659,4 +659,18 @@ registerLocale("fr", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL de base de l'API NetEase",
+    settings_netease_api_base_hint: "Laissez vide pour désactiver NetEase Cloud Music. Utilisez votre propre point de terminaison HTTPS exposant /artist/list, /search, /artist/songs et /song/url ; il est stocké uniquement dans ce navigateur.",
+    source_netease_invalid_url: "Veuillez saisir une URL de base de l'API NetEase http(s) valide.",
+    music_source_netease_missing_url: "NetEase est activé mais aucune URL de base d'API n'est définie dans le contrôle de code source.",
+    source_import_title: "Importer un abonnement TVBox / ZY",
+    source_import_url: "URL d'abonnement (facultatif)",
+    source_import_paste: "Ou collez le JSON d'abonnement ici",
+    source_import_file: "Charger le fichier JSON",
+    source_import_preview: "Aperçu",
+    source_import_confirm: "Ajouter la sélection",
+    source_import_done: "Sources {n} importées ; sauté {m}.",
+    source_import_limit: "Limite atteinte",
+    source_import_unsupported: "Site non pris en charge (JS spider / non Apple CMS)",
+    source_import_duplicate: "Site en double"
 });

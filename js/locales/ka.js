@@ -657,4 +657,18 @@ registerLocale("ka", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API საბაზისო URL",
+    settings_netease_api_base_hint: "დატოვეთ ცარიელი, რათა გამორთოთ NetEase Cloud Music. გამოიყენეთ თქვენი საკუთარი HTTPS საბოლოო წერტილი /artist/list, /search, /artist/სიმღერები და /song/url; ის ინახება მხოლოდ ამ ბრაუზერში.",
+    source_netease_invalid_url: "გთხოვთ, შეიყვანოთ სწორი http(s) NetEase API საბაზისო URL.",
+    music_source_netease_missing_url: "NetEase ჩართულია, მაგრამ წყაროს კონტროლში API საბაზისო URL არ არის დაყენებული.",
+    source_import_title: "TVBox / ZY გამოწერის იმპორტი",
+    source_import_url: "გამოწერის URL (არასავალდებულო)",
+    source_import_paste: "ან აქ ჩასვით JSON გამოწერა",
+    source_import_file: "JSON ფაილის ჩატვირთვა",
+    source_import_preview: "გადახედვა",
+    source_import_confirm: "დაამატეთ არჩეული",
+    source_import_done: "იმპორტირებული {n} წყარო; გამოტოვებულია {m}.",
+    source_import_limit: "ლიმიტი მიღწეულია",
+    source_import_unsupported: "მხარდაუჭერელი საიტი (JS spider / არა Apple CMS)",
+    source_import_duplicate: "საიტის დუბლიკატი"
 });

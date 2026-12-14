@@ -657,4 +657,18 @@ registerLocale("sd", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API بنيادي URL",
+    settings_netease_api_base_hint: "NetEase Cloud Music کي غير فعال ڪرڻ لاءِ خالي ڇڏي ڏيو. /artist/list، /search، /artist/songs ۽ /song/url کي ظاهر ڪرڻ لاءِ پنھنجو پنھنجو HTTPS آخري پوائنٽ استعمال ڪريو؛ اهو صرف هن برائوزر ۾ ذخيرو ٿيل آهي.",
+    source_netease_invalid_url: "مھرباني ڪري ھڪ صحيح http(s) NetEase API بنيادي URL داخل ڪريو.",
+    music_source_netease_missing_url: "NetEase فعال آهي پر ڪو به API بنيادي URL مقرر نه آهي ماخذ ڪنٽرول ۾.",
+    source_import_title: "درآمد ڪريو TVBox / ZY رڪنيت",
+    source_import_url: "سبسڪرپشن URL (اختياري)",
+    source_import_paste: "يا پيسٽ ڪريو رڪنيت JSON هتي",
+    source_import_file: "JSON فائل لوڊ ڪريو",
+    source_import_preview: "ڏيکاءُ",
+    source_import_confirm: "منتخب ٿيل شامل ڪريو",
+    source_import_done: "درآمد ٿيل {n} ذريعن؛ ڇڏيو ويو {m}.",
+    source_import_limit: "حد ٿي وئي",
+    source_import_unsupported: "اڻ سڌريل سائيٽ (JS اسپائڊر / غير ايپل سي ايم ايس)",
+    source_import_duplicate: "نقل واري سائيٽ"
 });

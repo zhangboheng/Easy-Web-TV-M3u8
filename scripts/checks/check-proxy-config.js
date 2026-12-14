@@ -11,20 +11,37 @@ function read(rel) { return fs.readFileSync(rel, 'utf8'); }
 
 const config = read('js/proxy-config.js');
 check(/const BUILTIN_PROXIES\s*=\s*\[/.test(config), 'proxy-config.js must define BUILTIN_PROXIES');
-check(/getProxies:\s*function/.test(config), 'ProxyConfig must expose getProxies()');
+check(/getProxies:\s*function\(options\)/.test(config), 'ProxyConfig.getProxies() must accept capability options');
 check(/getBuiltins:\s*function/.test(config), 'ProxyConfig must expose getBuiltins()');
 check(/ProxyConfig\s*=\s*\{/.test(config) && /module\.exports/.test(config), 'ProxyConfig global/export missing');
-// De-duplicated built-ins: 5 known proxies, each once.
+// De-duplicated built-ins: one generic/binary/POST proxy plus one text-only
+// reader. Dead public endpoints were removed after the 2026-12-14 audit.
 const builtinBlock = config.split('const BUILTIN_PROXIES')[1].split('];')[0];
 const urls = builtinBlock.match(/https:\/\/[^']+/g) || [];
-check(urls.length === 5, 'built-in pool should contain 5 proxies, found ' + urls.length);
+check(urls.length === 2, 'built-in pool should contain 2 proxies, found ' + urls.length);
 check(new Set(urls).size === urls.length, 'built-in pool must be de-duplicated');
-// Health-ordered pool: corsmirror first (JSON APIs), corsfix second (the only
-// proxy that forwards binary bodies byte-exact), then the two rate-limited ones.
-check(urls[0].indexOf('corsmirror') !== -1, 'first built-in must be corsmirror, found ' + urls[0]);
-check(urls[1].indexOf('proxy.corsfix.com') !== -1, 'second built-in must be corsfix, found ' + urls[1]);
-// codetabs was removed: it answers 522 and stalls ~22s before failing.
-check(!/codetabs/.test(builtinBlock), 'codetabs must not be in the built-in pool');
+check(urls[0].indexOf('luckydesigner') !== -1, 'first built-in must be the generic proxy, found ' + urls[0]);
+check(urls[1] === 'https://r.jina.ai/', 'second built-in must be Jina Reader, found ' + urls[1]);
+check(!/https:\/\/[^'\"]*(cors\.lol|corsfix|corsmirror|codetabs)/.test(builtinBlock),
+      'built-in pool must not contain retired proxy URLs');
+// Capability tags must keep Jina out of JSON, binary and POST paths.
+const capsBlock = config.split('const PROXY_CAPABILITIES')[1].split('};')[0];
+check(/'binary'/.test(capsBlock) && /'post'/.test(capsBlock),
+      'capability map must tag generic and POST/binary support');
+check(/'https:\/\/r\.jina\.ai\/'\s*:\s*\[\s*'text'\s*\]/.test(capsBlock),
+      'Jina must be tagged as text-only');
+
+check(/kind:\s*'json'/.test(read('js/apiproxy.js')),
+      'JSON fetches must request the json-capable proxy pool');
+check(/options\.kind\s*=\s*'post'/.test(read('js/rule-engine.js')),
+      'POST rule pages must request the post-capable proxy pool');
+check(/decode === 'json'[\s\S]{0,180}options\.kind\s*=\s*'json'/.test(read('js/rule-engine.js')),
+      'GET JSON rule pages must request the json-capable proxy pool');
+
+check(/getProxies\(\{\s*kind:\s*'binary'\s*\}\)/.test(read('js/music-providers.js')),
+      'HTTPS rule audio must request the binary-capable proxy pool');
+check(/function\s+getProxyPool\s*\(\s*kind\s*\)/.test(read('js/apiproxy.js')),
+      'apiproxy must pass the capability kind into ProxyConfig');
 
 // Health cache: failures are remembered locally and demoted for a cooldown.
 check(/reportFailure:\s*function/.test(config), 'ProxyConfig must expose reportFailure()');
@@ -42,7 +59,7 @@ const consumers = [
 ];
 consumers.forEach(function(rel) {
   const src = read(rel);
-  check(/ProxyConfig\.getProxies\(\)/.test(src), rel + ' must use ProxyConfig.getProxies()');
+  check(/ProxyConfig\.getProxies\(/.test(src), rel + ' must use ProxyConfig.getProxies()');
   // No hard-coded proxy endpoints may remain in consumer code.
   check(!/https:\/\/[^'\"]*(cors\.lol|luckydesigner|codetabs|corsmirror|corsfix|allorigins|corsproxy\.io)/.test(src),
         rel + ' still hard-codes a proxy URL');
@@ -50,9 +67,9 @@ consumers.forEach(function(rel) {
 
 // Binary-corruption detectors must feed the health cache, otherwise a proxy
 // that mangles downloads keeps being retried. Every consumer that downloads
-// binary payloads needs one, because the unified pool leads with a proxy known
-// to transcode binary bodies as text. They must report the URL they fetched
-// (not a shared "last proxy" slot) so concurrent downloads stay attributable.
+// binary payloads needs one, because a custom proxy can still transcode bodies.
+// They must report the URL they fetched (not a shared "last proxy" slot) so
+// concurrent downloads stay attributable.
 ['js/emulatorjs.js', 'js/todos.js', 'js/toflash.js', 'js/tov86.js', 'js/towasm4.js'].forEach(function(rel) {
   const src = read(rel);
   check(/function hasBinaryCorruption\(blob, target\)/.test(src),
@@ -97,12 +114,27 @@ PC17.saveCustom([]);
 check(/reorder:\s*function\(ids\)/.test(config), 'ProxyConfig must expose reorder()');
 
 // --- 18. built-in proxies can be reordered and feed the live pool ----------
-PC17.reorderBuiltins(['builtin-2', 'builtin-0']);
-check(PC17.getBuiltins().map(function (x) { return x.id; }).join(',') === 'builtin-2,builtin-0,builtin-1,builtin-3,builtin-4',
+PC17.reorderBuiltins(['builtin-1', 'builtin-0']);
+check(PC17.getBuiltins().map(function (x) { return x.id; }).join(',') === 'builtin-1,builtin-0',
       'ProxyConfig.reorderBuiltins() must persist built-in order, omitted ones appended');
-check(PC17.getProxies().slice(0, 2).join(',') === [urls[2], urls[0]].join(','),
+check(PC17.getProxies().slice(0, 2).join(',') === [urls[1], urls[0]].join(','),
       'getProxies() must follow the reordered built-in order');
 PC17.reorderBuiltins([]); // reset to default
+
+// Capability filtering: Jina must not be offered to JSON / binary / POST paths.
+check(PC17.getProxies({ kind: 'json' }).join(',') !== PC17.getProxies().join(','),
+      'getProxies({kind:json}) must filter out text-only built-ins');
+check(PC17.getProxies({ kind: 'binary' }).indexOf('https://r.jina.ai/') === -1,
+      'getProxies({kind:binary}) must exclude Jina');
+check(PC17.getProxies({ kind: 'post' }).indexOf('https://r.jina.ai/') === -1,
+      'getProxies({kind:post}) must exclude Jina');
+check(PC17.getProxies({ kind: 'text' }).indexOf('https://r.jina.ai/') !== -1,
+      'getProxies({kind:text}) must keep Jina for HTML rule pages');
+// The same tags apply if a user re-adds a known built-in as a custom entry.
+PC17.saveCustom([{ id: 'jina-copy', name: 'Jina', url: 'https://r.jina.ai/', enabled: true }]);
+check(PC17.getProxies({ kind: 'binary' }).indexOf('https://r.jina.ai/') === -1,
+      'a user-added Jina entry must still be excluded from binary downloads');
+PC17.saveCustom([]);
 
 console.log('proxy config check: ' + (ok ? 'ALL OK' : 'FAIL'));
 process.exit(ok ? 0 : 1);

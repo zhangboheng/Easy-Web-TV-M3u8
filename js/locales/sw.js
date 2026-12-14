@@ -657,4 +657,18 @@ registerLocale("sw", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API msingi URL",
+    settings_netease_api_base_hint: "Acha tupu ili kuzima Muziki wa Wingu wa NetEase. Tumia sehemu yako ya mwisho ya HTTPS kufichua /artist/list, /search, /artist/nyimbo na /song/url; imehifadhiwa kwenye kivinjari hiki pekee.",
+    source_netease_invalid_url: "Tafadhali weka URL sahihi ya msingi ya API ya NetEase ya http.",
+    music_source_netease_missing_url: "NetEase imewashwa lakini hakuna URL ya msingi ya API iliyowekwa katika Udhibiti wa Chanzo.",
+    source_import_title: "Ingiza usajili wa TVBox / ZY",
+    source_import_url: "URL ya Usajili (si lazima)",
+    source_import_paste: "Au bandika usajili wa JSON hapa",
+    source_import_file: "Pakia faili ya JSON",
+    source_import_preview: "Hakiki",
+    source_import_confirm: "Ongeza iliyochaguliwa",
+    source_import_done: "Vyanzo {n} vilivyoletwa; ruka {m}.",
+    source_import_limit: "Kikomo kimefikiwa",
+    source_import_unsupported: "Tovuti isiyotumika (JS buibui / isiyo ya Apple CMS)",
+    source_import_duplicate: "Rudufu tovuti"
 });

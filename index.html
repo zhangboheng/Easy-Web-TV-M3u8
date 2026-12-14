@@ -40,6 +40,7 @@
     <script src="js/apiproxy.js"></script>
     <script src="js/version.js"></script>
     <script src="js/source-config.js"></script>
+    <script src="js/source-importer.js"></script>
     <script src="js/rule-sources.js?rule-fix=3"></script>
     <script src="js/rule-engine.js?rule-fix=3"></script>
     <script src="js/ai-rule-generator.js"></script>
@@ -307,6 +308,11 @@
                         </div>
                     </div>
 
+                    <div class="proxy-section-title" data-i18n="settings_proxy_title">Proxy Settings</div>
+                    <div class="proxy-intro" data-i18n="settings_proxy_desc">
+                        These CORS proxies are used by every online source. Built-in proxies are read-only; add your own below. Your proxies are tried first, then the built-ins as fallback.
+                    </div>
+
                     <div class="settings-item">
                         <div>
                             <div class="item-label" data-i18n="settings_proxy_health_label">Proxy Health</div>
@@ -321,11 +327,6 @@
                             <button class="settings-btn" id="proxy-health-reorder-btn" data-i18n="settings_proxy_health_reorder">Reorder</button>
                             <button class="settings-btn" id="proxy-health-reset-btn" data-i18n="settings_proxy_health_reset">Reset</button>
                         </div>
-                    </div>
-
-                    <div class="proxy-section-title" data-i18n="settings_proxy_title">Proxy Settings</div>
-                    <div class="proxy-intro" data-i18n="settings_proxy_desc">
-                        These CORS proxies are used by every online source. Built-in proxies are read-only; add your own below. Your proxies are tried first, then the built-ins as fallback.
                     </div>
 
                     <div class="proxy-section-title proxy-subtitle" data-i18n="settings_proxy_builtin">Built-in proxies (read-only)</div>
@@ -473,7 +474,7 @@
                         </div>
                         <div class="item-control">
                             <button type="button" id="version-history-btn" class="settings-version version-history-btn" aria-haspopup="dialog" title="View version history">
-                                <span id="app-version">8.7.2</span>
+                                <span id="app-version">8.7.3</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                             </button>
                         </div>

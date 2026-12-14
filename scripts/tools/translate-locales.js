@@ -256,9 +256,14 @@ const MODULE_KEYS = [
     'play_failed_stations', 'play_failed_songs', 'play_failed_video', 'play_failed_video_data', 'play_no_episodes_feed', 'play_no_episodes_available',
     'source_type_podcast', 'settings_podcast_options_title', 'settings_podcast_country',
     'settings_podcast_country_auto', 'settings_podcast_limit', 'music_discover_disabled',
-    'settings_music_options_title', 'settings_jamendo_client_id',
+    'settings_music_options_title', 'settings_netease_api_base',
+    'settings_netease_api_base_hint', 'source_netease_invalid_url',
+    'source_import_title', 'source_import_url', 'source_import_paste', 'source_import_file',
+    'source_import_preview', 'source_import_confirm', 'source_import_done', 'source_import_limit',
+    'source_import_unsupported', 'source_import_duplicate',
+    'settings_jamendo_client_id',
     'settings_jamendo_client_id_hint', 'music_source_unavailable',
-    'music_source_jamendo_missing_key', 'music_license'
+    'music_source_jamendo_missing_key', 'music_source_netease_missing_url', 'music_license'
 ];
 
 const KEYS = [

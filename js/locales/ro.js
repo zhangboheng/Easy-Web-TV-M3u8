@@ -657,4 +657,18 @@ registerLocale("ro", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "Adresa URL de bază a API-ului NetEase",
+    settings_netease_api_base_hint: "Lăsați gol pentru a dezactiva NetEase Cloud Music. Utilizați propriul punct final HTTPS expunând /artist/list, /search, /artist/songs și /song/url; este stocat doar în acest browser.",
+    source_netease_invalid_url: "Vă rugăm să introduceți o adresă URL de bază a API-ului NetEase http(e) validă.",
+    music_source_netease_missing_url: "NetEase este activat, dar nu este setată nicio adresă URL de bază API în Controlul sursei.",
+    source_import_title: "Importă abonament TVBox / ZY",
+    source_import_url: "Adresa URL a abonamentului (opțional)",
+    source_import_paste: "Sau inserați abonamentul JSON aici",
+    source_import_file: "Încărcați fișierul JSON",
+    source_import_preview: "Previzualizare",
+    source_import_confirm: "Adăugați selectat",
+    source_import_done: "{n} surse importate; a omis {m}.",
+    source_import_limit: "Limita atinsa",
+    source_import_unsupported: "Site neacceptat (JS spider/non Apple CMS)",
+    source_import_duplicate: "Site duplicat"
 });

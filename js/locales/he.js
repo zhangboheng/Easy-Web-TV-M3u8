@@ -657,4 +657,18 @@ registerLocale("he", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "כתובת האתר הבסיסית של NetEase API",
+    settings_netease_api_base_hint: "השאר ריק כדי להשבית את NetEase Cloud Music. השתמש בנקודת קצה HTTPS משלך החושפת /artist/list, /search, /artist/songs ו-/song/url; זה מאוחסן רק בדפדפן זה.",
+    source_netease_invalid_url: "אנא הזן כתובת URL בסיסית של בסיס http(s) של NetEase API.",
+    music_source_netease_missing_url: "NetEase מופעלת אך לא מוגדרת כתובת URL בסיסית של API בבקרת המקור.",
+    source_import_title: "ייבוא מנוי TVBox / ZY",
+    source_import_url: "כתובת אתר של מנוי (אופציונלי)",
+    source_import_paste: "או הדבק כאן JSON מנוי",
+    source_import_file: "טען קובץ JSON",
+    source_import_preview: "תצוגה מקדימה",
+    source_import_confirm: "הוסף נבחרים",
+    source_import_done: "{n} מקורות מיובאים; דילג על {m}.",
+    source_import_limit: "הגבול הגיע",
+    source_import_unsupported: "אתר לא נתמך (JS spider / לא Apple CMS)",
+    source_import_duplicate: "אתר כפול"
 });

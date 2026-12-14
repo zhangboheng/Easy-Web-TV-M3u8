@@ -657,4 +657,18 @@ registerLocale("co", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL di basa di l'API NetEase",
+    settings_netease_api_base_hint: "Lasciate viotu per disattivà NetEase Cloud Music. Aduprate u vostru propiu endpoint HTTPS chì espone /artist/list, /search, /artist/songs è /song/url; hè guardatu solu in stu navigatore.",
+    source_netease_invalid_url: "Per piacè inserite un URL di basa di l'API NetEase http(s) validu.",
+    music_source_netease_missing_url: "NetEase hè attivatu ma nisun URL di basa di l'API hè stabilitu in u Controlu di Source.",
+    source_import_title: "Import TVBox / abbonamentu ZY",
+    source_import_url: "URL di sottoscrizione (opzionale)",
+    source_import_paste: "O incolla l'abbonamentu JSON quì",
+    source_import_file: "Caricà u schedariu JSON",
+    source_import_preview: "Anteprima",
+    source_import_confirm: "Aghjunghjite selezziunate",
+    source_import_done: "{n} fonti impurtati; saltatu {m}.",
+    source_import_limit: "Limitu righjuntu",
+    source_import_unsupported: "Situ micca supportatu (JS spider / non Apple CMS)",
+    source_import_duplicate: "Duplicate u situ"
 });

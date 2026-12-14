@@ -657,4 +657,18 @@ registerLocale("tk", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API esasy URL",
+    settings_netease_api_base_hint: "NetEase Cloud Music-i öçürmek üçin boş goýuň. Öz HTTPS ahyrky nokadyňyzy açýan / aýdymçy / sanaw, / gözleg, / aýdymçy / aýdym we / aýdym / url ulanyň; diňe şu brauzerde saklanýar.",
+    source_netease_invalid_url: "Dogry http (lar) NetEase API esasy URL giriziň.",
+    music_source_netease_missing_url: "NetEase açyk, ýöne çeşme dolandyryşynda hiç hili API esasy URL gurulmady.",
+    source_import_title: "TVBox / ZY abunalygyny import ediň",
+    source_import_url: "Abunalyk URL (islege görä)",
+    source_import_paste: "Ora-da JSON abuna ýazgyny şu ýere goýuň",
+    source_import_file: "JSON faýly ýükläň",
+    source_import_preview: "Öňünden syn",
+    source_import_confirm: "Saýlananlary goşuň",
+    source_import_done: "Import edilen {n} çeşmeler; bökdi {m}.",
+    source_import_limit: "Çäk ýetdi",
+    source_import_unsupported: "Goldaw berilmeýän sahypa (JS möý / Apple CMS däl)",
+    source_import_duplicate: "Sahypany köpeltmek"
 });

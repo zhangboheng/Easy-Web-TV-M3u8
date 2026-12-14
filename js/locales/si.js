@@ -657,4 +657,18 @@ registerLocale("si", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API පදනම් URL",
+    settings_netease_api_base_hint: "NetEase Cloud Music අබල කිරීමට හිස්ව තබන්න. /artist/list, /search, /artist/songs සහ /song/url නිරාවරණය කිරීම සඳහා ඔබේම HTTPS අන්ත ලක්ෂ්‍යය භාවිතා කරන්න; එය ගබඩා කර ඇත්තේ මෙම බ්‍රවුසරයේ පමණි.",
+    source_netease_invalid_url: "කරුණාකර වලංගු http(s) NetEase API මූලික URL එකක් ඇතුළු කරන්න.",
+    music_source_netease_missing_url: "NetEase සබල කර ඇති නමුත් මූලාශ්‍ර පාලනය තුළ API පදනම් URL එකක් සකසා නැත.",
+    source_import_title: "TVBox / ZY දායකත්වය ආයාත කරන්න",
+    source_import_url: "දායකත්ව URL (විකල්ප)",
+    source_import_paste: "නැතහොත් දායකත්වය JSON මෙහි අලවන්න",
+    source_import_file: "JSON ගොනුව පූරණය කරන්න",
+    source_import_preview: "පෙරදසුන",
+    source_import_confirm: "තෝරාගත් එකතු කරන්න",
+    source_import_done: "ආයාත කළ {n} මූලාශ්‍ර; {m} මඟ හැරිය.",
+    source_import_limit: "සීමාව ළඟා විය",
+    source_import_unsupported: "සහාය නොදක්වන අඩවිය (JS spider / Apple නොවන CMS)",
+    source_import_duplicate: "අනුපිටපත් අඩවිය"
 });

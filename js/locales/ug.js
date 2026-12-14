@@ -657,4 +657,18 @@ registerLocale("ug", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API ئاساسى URL",
+    settings_netease_api_base_hint: "NetEase بۇلۇت مۇزىكىسىنى ئىناۋەتسىز قىلىش ئۈچۈن بوش قويۇڭ. ئۆزىڭىزنىڭ HTTPS ئاخىرقى نۇقتىسىنى ئاشكارىلاش / سەنئەتكار / تىزىملىك ​​، / ئىزدەش ، / سەنئەتكار / ناخشا ۋە / ناخشا / url نى ئىشلىتىڭ. ئۇ پەقەت بۇ توركۆرگۈچتە ساقلىنىدۇ.",
+    source_netease_invalid_url: "ئىناۋەتلىك http (لار) NetEase API ئاساسى URL نى كىرگۈزۈڭ.",
+    music_source_netease_missing_url: "NetEase قوزغىتىلغان ، ئەمما مەنبە كونترولدا API ئاساسى URL يوق.",
+    source_import_title: "TVBox / ZY مۇشتەرىلىكىنى ئەكىرىڭ",
+    source_import_url: "مۇشتەرىلىك URL (ئىختىيارى)",
+    source_import_paste: "ياكى مۇشتەرى JSON نى بۇ يەرگە چاپلاڭ",
+    source_import_file: "JSON ھۆججىتىنى يۈكلەڭ",
+    source_import_preview: "ئالدىن كۆرۈش",
+    source_import_confirm: "تاللانغاننى قوشۇڭ",
+    source_import_done: "ئىمپورت قىلىنغان {n} مەنبە; skip {m}.",
+    source_import_limit: "چەكلىمىگە يەتتى",
+    source_import_unsupported: "قوللىمايدىغان تور بېكەت (JS ئۆمۈچۈك / ئالما CMS ئەمەس)",
+    source_import_duplicate: "كۆپەيتىلگەن بېكەت"
 });

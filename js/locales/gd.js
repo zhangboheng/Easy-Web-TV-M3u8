@@ -657,4 +657,18 @@ registerLocale("gd", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL bunaiteach API NetEase",
+    settings_netease_api_base_hint: "Fàg falamh gus NetEase Cloud Music a dhì-cheadachadh. Cleachd an ceann-uidhe HTTPS agad fhèin a’ nochdadh / neach-ealain / liosta, / search, / neach-ealain / òrain agus / òran / url; tha e air a stòradh sa bhrobhsair seo a-mhàin.",
+    source_netease_invalid_url: "Feuch an cuir thu a-steach URL bunaiteach API NetEase http(s) dligheach.",
+    music_source_netease_missing_url: "Tha NetEase air a chomasachadh ach chan eil URL bunaiteach API air a shuidheachadh ann an Smachd Stòr.",
+    source_import_title: "Cuir a-steach ballrachd TVBox / ZY",
+    source_import_url: "URL an fho-sgrìobhaidh (roghainneil)",
+    source_import_paste: "No cuir a-steach an fho-sgrìobhadh JSON an seo",
+    source_import_file: "Luchdaich faidhle JSON",
+    source_import_preview: "Ro-shealladh",
+    source_import_confirm: "Cuir ris a chaidh a thaghadh",
+    source_import_done: "{n} stòran air an toirt a-steach; leum {m}.",
+    source_import_limit: "Ràinig a’ chrìoch",
+    source_import_unsupported: "Làrach gun taic (JS damhan-allaidh / neo Apple CMS)",
+    source_import_duplicate: "Làrach-lìn dùblaichte"
 });

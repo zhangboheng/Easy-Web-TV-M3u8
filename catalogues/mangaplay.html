@@ -445,6 +445,7 @@
         .manga-page:hover {
             transform: scale(1.02);
         }
+
         
         .manga-page.loading {
             display: flex;
@@ -928,6 +929,8 @@
             display: none !important;
         }
     </style>
+    <link rel="stylesheet" href="../css/player-toolbar.css" />
+
     <link rel="stylesheet" href="../css/player-shell.css" />
     <script src="../js/background-manager.js"></script>
     <link rel="stylesheet" href="../css/sidebar-toggle.css" />
@@ -983,6 +986,9 @@
                 </div>
                 
                 <div class="toolbar-right">
+                    <div class="toolbar-btn" id="galleryBackBtn" title="Back to all pages" data-i18n-title="aria_back" style="display: none;">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
                     <div class="page-info" id="pageInfo">
                         <i class="fas fa-image"></i>
                         <span id="pageText">Page 0 / 0</span>

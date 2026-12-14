@@ -657,4 +657,18 @@ registerLocale("ga", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL bonn API NetEase",
+    settings_netease_api_base_hint: "Fág folamh chun NetEase Cloud Music a dhíchumasú. Úsáid do chríochphointe HTTPS féin ag nochtadh /ealaíontóir/liosta, /cuardach, /ealaíontóir/amhráin agus /song/url; ní stóráiltear é ach sa bhrabhsálaí seo.",
+    source_netease_invalid_url: "Cuir isteach bun-URL API NetEase http(s) bailí.",
+    music_source_netease_missing_url: "Tá NetEase cumasaithe ach níl aon URL bonn API socraithe sa Rialú Foinse.",
+    source_import_title: "Iompórtáil síntiús TVBox / ZY",
+    source_import_url: "URL an tsíntiúis (roghnach)",
+    source_import_paste: "Nó greamaigh an síntiús JSON anseo",
+    source_import_file: "Luchtaigh an comhad JSON",
+    source_import_preview: "Réamhamharc",
+    source_import_confirm: "Cuir roghnaithe leis",
+    source_import_done: "Foinsí {n} iompórtáilte; skip {m}.",
+    source_import_limit: "Teorainn bainte amach",
+    source_import_unsupported: "Suíomh nach dtacaítear leis (JS spider / CMS neamh-Apple)",
+    source_import_duplicate: "Suíomh dúblach"
 });

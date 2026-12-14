@@ -2619,6 +2619,65 @@ button.stylebtn:active {
     border-color: #c41f37;
 }
 
+/* TVBox / ZY subscription import (Movie / Porn source control). */
+.source-import-form {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.04);
+}
+[data-theme="dark"] .source-import-form { background: rgba(255, 255, 255, 0.06); }
+.source-import-form .settings-input,
+.source-import-form .settings-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 8px 0;
+}
+.source-import-form .settings-textarea {
+    min-height: 70px;
+    resize: vertical;
+    font-family: inherit;
+}
+.source-import-list {
+    max-height: 240px;
+    overflow-y: auto;
+    margin: 8px 0;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.24);
+    color: rgba(255, 255, 255, 0.9);
+}
+.source-import-list[hidden],
+.source-import-form button[hidden] { display: none !important; }
+.source-import-row {
+    display: grid;
+    grid-template-columns: 24px minmax(90px, 1fr) minmax(0, 2fr) auto;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.source-import-row:hover { background: rgba(255, 255, 255, 0.06); }
+.source-import-row:last-child { border-bottom: 0; }
+.source-import-row input[type="checkbox"] { accent-color: #e02346; }
+.source-import-name { color: #fff; font-weight: 600; }
+.source-import-url {
+    color: rgba(255, 255, 255, 0.64);
+    font-family: monospace;
+    overflow-wrap: anywhere;
+}
+.source-import-row.skipped { grid-template-columns: minmax(90px, 1fr) minmax(0, 2fr) auto; }
+.source-import-row.skipped .source-import-name { color: #ff9aa9; }
+.source-import-reason { color: #ff9aa9; font-weight: 500; overflow-wrap: anywhere; }
+.source-import-empty {
+    padding: 12px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+
 .source-options .proxy-empty {
     display: flex;
     align-items: center;
@@ -3049,7 +3108,8 @@ button.stylebtn:active {
     gap: 8px;
 }
 
-.settings-input {
+.settings-input,
+.settings-textarea {
     background: #333;
     border: 1px solid #555;
     color: #fff;
@@ -3062,7 +3122,13 @@ button.stylebtn:active {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.settings-input:focus {
+.settings-input::placeholder,
+.settings-textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.settings-input:focus,
+.settings-textarea:focus {
     border-color: #a3001b;
     box-shadow: 0 0 0 2px rgba(163, 0, 27, 0.3);
 }

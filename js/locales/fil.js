@@ -657,4 +657,18 @@ registerLocale("fil", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API base URL",
+    settings_netease_api_base_hint: "Iwanang walang laman upang i-disable ang NetEase Cloud Music. Gamitin ang iyong sariling HTTPS endpoint na naglalantad ng /artist/list, /search, /artist/songs at /song/url; ito ay nakaimbak lamang sa browser na ito.",
+    source_netease_invalid_url: "Mangyaring magpasok ng wastong http(s) NetEase API base URL.",
+    music_source_netease_missing_url: "Naka-enable ang NetEase ngunit walang API base URL ang nakatakda sa Source Control.",
+    source_import_title: "Mag-import ng TVBox / ZY na subscription",
+    source_import_url: "URL ng Subscription (opsyonal)",
+    source_import_paste: "O i-paste ang subscription JSON dito",
+    source_import_file: "I-load ang JSON file",
+    source_import_preview: "Silipin",
+    source_import_confirm: "Idagdag ang napili",
+    source_import_done: "Mga na-import na {n} source; nilaktawan {m}.",
+    source_import_limit: "Naabot na ang limitasyon",
+    source_import_unsupported: "Hindi sinusuportahang site (JS spider / hindi Apple CMS)",
+    source_import_duplicate: "Dobleng site"
 });

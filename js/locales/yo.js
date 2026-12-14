@@ -657,4 +657,18 @@ registerLocale("yo", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API ipilẹ URL",
+    settings_netease_api_base_hint: "Fi silẹ ni ofo lati mu NetEase Cloud Music ṣiṣẹ. Lo aaye ipari HTTPS tirẹ ti n ṣafihan / olorin / atokọ, / wa, / olorin / awọn orin ati / orin / url; o wa ni ipamọ nikan ni ẹrọ aṣawakiri yii.",
+    source_netease_invalid_url: "Jọwọ tẹ http(s) NetEase API URL ti o wulo sii.",
+    music_source_netease_missing_url: "NetEase ti ṣiṣẹ ṣugbọn ko si URL ipilẹ API ti a ṣeto ni Iṣakoso Orisun.",
+    source_import_title: "Gbe wọle TVBox / ZY alabapin",
+    source_import_url: "URL alabapin (aṣayan)",
+    source_import_paste: "Tabi lẹẹmọ ṣiṣe alabapin JSON nibi",
+    source_import_file: "Kojọpọ faili JSON",
+    source_import_preview: "Awotẹlẹ",
+    source_import_confirm: "Ṣafikun ti o yan",
+    source_import_done: "Awọn orisun {n} ti a ko wọle; fo {m}.",
+    source_import_limit: "Opin ti de",
+    source_import_unsupported: "Aaye ti ko ni atilẹyin (S Spider / kii ṣe Apple CMS)",
+    source_import_duplicate: "Àdáwòkọ ojula"
 });

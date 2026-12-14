@@ -657,4 +657,18 @@ registerLocale("ca", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL base de l'API NetEase",
+    settings_netease_api_base_hint: "Deixa en blanc per desactivar NetEase Cloud Music. Utilitzeu el vostre propi punt final HTTPS exposant /artist/list, /search, /artist/songs i /song/url; només s'emmagatzema en aquest navegador.",
+    source_netease_invalid_url: "Introduïu una URL base de l'API de NetEase http(s) vàlida.",
+    music_source_netease_missing_url: "NetEase està habilitat, però no s'ha establert cap URL base de l'API al control de fonts.",
+    source_import_title: "Importa la subscripció TVBox / ZY",
+    source_import_url: "URL de subscripció (opcional)",
+    source_import_paste: "O enganxeu la subscripció JSON aquí",
+    source_import_file: "Carregueu el fitxer JSON",
+    source_import_preview: "Vista prèvia",
+    source_import_confirm: "Afegeix seleccionats",
+    source_import_done: "{n} fonts importades; saltat {m}.",
+    source_import_limit: "S'ha arribat al límit",
+    source_import_unsupported: "Lloc no compatible (aranya JS / CMS no Apple)",
+    source_import_duplicate: "Lloc duplicat"
 });

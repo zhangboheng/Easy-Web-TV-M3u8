@@ -657,4 +657,18 @@ registerLocale("ku", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "URL-ya bingehîn a NetEase API",
+    settings_netease_api_base_hint: "Ji bo neçalakkirina NetEase Cloud Music vala bihêlin. Xala dawiya HTTPS-ya xwe bikar bînin ku /hunermend/lîste, /lêgerîn, /hunermend/stran û /stran/url; ew tenê di vê gerokê de tê hilanîn.",
+    source_netease_invalid_url: "Ji kerema xwe navnîşek bingehîn a http(s) NetEase API-ya bingehîn binivîse.",
+    music_source_netease_missing_url: "NetEase çalak e lê tu URL-ya bingehîn a API-yê di Kontrola Çavkaniyê de nehatiye danîn.",
+    source_import_title: "Abonetiya TVBox / ZY derxînin",
+    source_import_url: "URLa abonetiyê (vebijarkî)",
+    source_import_paste: "An jî abonetiya JSON li vir bixin",
+    source_import_file: "Pelê JSON barkirin",
+    source_import_preview: "Pêşdîtin",
+    source_import_confirm: "Hilbijartî zêde bike",
+    source_import_done: "Jêderên {n} yên îthalkirî; {m} derbas bû.",
+    source_import_limit: "Sînor gihîştiye",
+    source_import_unsupported: "Malpera ne piştgirî (JS spider / CMS ne Apple)",
+    source_import_duplicate: "Malpera dubare"
 });

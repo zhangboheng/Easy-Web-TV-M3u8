@@ -657,4 +657,18 @@ registerLocale("haw", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "HKH kahua API NetEase",
+    settings_netease_api_base_hint: "E waiho hakahaka no ka hoopau i ka NetEase Cloud Music. E hoʻohana i kāu kiko hope HTTPS e hōʻike ana i /artist/list, /search, /artist/songs and /song/url; mālama ʻia ma kēia polokalamu kele pūnaewele.",
+    source_netease_invalid_url: "E ʻoluʻolu e hoʻokomo i kahi http(s) NetEase API kumu URL.",
+    music_source_netease_missing_url: "Hoʻohana ʻia ʻo NetEase akā ʻaʻohe URL kumu API i hoʻonohonoho ʻia i ka Mana Mana.",
+    source_import_title: "Hoʻokomo i ka inoa inoa TVBox / ZY",
+    source_import_url: "URL kau inoa (koe)",
+    source_import_paste: "A i ʻole e hoʻopaʻa inoa iā JSON ma aneʻi",
+    source_import_file: "E hoʻouka i ka faila JSON",
+    source_import_preview: "Nāmua",
+    source_import_confirm: "Hoʻohui i koho ʻia",
+    source_import_done: "Nā kumu {n} i lawe ʻia mai; lele {m}.",
+    source_import_limit: "Ua hiki i ka palena",
+    source_import_unsupported: "Paena i kākoʻo ʻole ʻia (JS spider / non Apple CMS)",
+    source_import_duplicate: "Paena lua"
 });

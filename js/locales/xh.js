@@ -657,4 +657,18 @@ registerLocale("xh", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "Isiseko se-URL ye-NetEase API",
+    settings_netease_api_base_hint: "Shiya ingenanto ukuze uvale iNetEase Cloud Music. Sebenzisa eyakho i-HTTPS endpoint eveza / artist/list, / search, / artist/ngoma and / song/url; igcinwa kuphela kulo mkhangeli zincwadi.",
+    source_netease_invalid_url: "Nceda ngenisa http(s) esebenzayo NetEase API base URL.",
+    music_source_netease_missing_url: "I-NetEase yenziwe yasebenza kodwa akukho siseko se-URL se-URL esisetwe kuLawulo lweMthombo.",
+    source_import_title: "Ngenisa iTVBox / ZY umrhumo",
+    source_import_url: "Umrhumo we-URL (uyazikhethela)",
+    source_import_paste: "Okanye uncamathisele umrhumo we-JSON apha",
+    source_import_file: "Layisha ifayile yeJSON",
+    source_import_preview: "Jonga kwangaphambili",
+    source_import_confirm: "Yongeza ekhethiweyo",
+    source_import_done: "Imithombo {n} ethathwe ngaphandle; utsibe {m}.",
+    source_import_limit: "Kufikelelwe kumda",
+    source_import_unsupported: "Indawo engaxhaswanga (JS spider / non Apple CMS)",
+    source_import_duplicate: "Isayithi ephindwe kabini"
 });

@@ -1,10 +1,10 @@
 /**
  * Easy Web TV - Main Application
  * Native JavaScript (No jQuery)
- * @version 8.7.2
+ * @version 8.7.3
  */
 
-// Keep the visible version badge in sync with js/version.js (v8.7.2).
+// Keep the visible version badge in sync with js/version.js (v8.7.3).
 document.addEventListener('DOMContentLoaded', function () {
     var el = document.getElementById('app-version');
     if (el && window.EWTV_VERSION) el.textContent = window.EWTV_VERSION;
@@ -1233,6 +1233,7 @@ const SourceSettings = {
     PODCAST_LIMITS: [10, 25, 50, 100, 200],
     // In-memory probe results per type -> id. Not persisted; re-checked on visit.
     _testResults: {},
+    _importResults: {},
 
     render: function() {
         if (typeof SourceConfig === 'undefined') return;
@@ -1305,9 +1306,28 @@ const SourceSettings = {
             }
 
             if (type === 'music') {
+                var neteaseBase = (typeof SourceConfig.getNeteaseApiBase === 'function')
+                    ? SourceConfig.getNeteaseApiBase()
+                    : (window.localStorage.getItem('netease-api-base') || '');
+                var neteaseBadge = self.testBadge((self._testResults.music || {})['builtin:netease']);
                 html += '<div class="proxy-section-title proxy-subtitle">' +
                     self.escape(ProxySettings.t('settings_music_options_title', 'Online music sources')) + '</div>';
                 html += '<div class="music-settings">';
+                html += '<div class="settings-item music-setting">' +
+                    '<label class="item-label" for="netease-api-base-input">' +
+                        self.escape(ProxySettings.t('settings_netease_api_base', 'NetEase API base URL')) +
+                        neteaseBadge +
+                    '</label>' +
+                    '<div class="item-control">' +
+                        '<input type="url" id="netease-api-base-input" class="settings-input" spellcheck="false" ' +
+                        'placeholder="https://your-netease-api.example.com" maxlength="300" value="' +
+                        self.escape(neteaseBase) + '">' +
+                    '</div>' +
+                    '<div class="setting-description">' +
+                        self.escape(ProxySettings.t('settings_netease_api_base_hint',
+                            'Leave empty to disable NetEase Cloud Music. Use your own HTTPS endpoint exposing /artist/list, /search, /artist/songs and /song/url; it is stored only in this browser.')) +
+                    '</div>' +
+                '</div>';
                 html += '<div class="settings-item music-setting">' +
                     '<label class="item-label" for="jamendo-client-id-input">' +
                         self.escape(ProxySettings.t('settings_jamendo_client_id', 'Jamendo client ID')) +
@@ -1364,10 +1384,68 @@ const SourceSettings = {
                     '</div>' +
                     '<div id="custom-source-error-' + type + '" class="proxy-error" role="alert"></div>' +
                 '</div>';
+                if (type === 'movie' || type === 'porn' || type === 'tv') {
+                    var t = function(key, fallback) { return self.escape(ProxySettings.t(key, fallback)); };
+                    html += '<div class="source-import-form">' +
+                        '<div class="proxy-section-title proxy-subtitle">' + t('source_import_title', 'Import TVBox / ZY subscription') + '</div>' +
+                        '<input type="url" id="source-import-url-' + type + '" class="settings-input" placeholder="' + t('source_import_url', 'Subscription URL (optional)') + '" spellcheck="false">' +
+                        '<div class="proxy-form-actions">' +
+                            '<button type="button" class="settings-btn" id="source-import-preview-' + type + '">' + t('source_import_preview', 'Preview') + '</button>' +
+                            '<button type="button" class="settings-btn" id="source-import-load-' + type + '">' + t('source_import_file', 'Load JSON file') + '</button>' +
+                            '<input type="file" id="source-import-file-' + type + '" accept=".json,application/json" hidden>' +
+                        '</div>' +
+                        '<textarea id="source-import-json-' + type + '" class="settings-textarea" rows="3" placeholder="' + t('source_import_paste', 'Or paste subscription JSON here') + '" spellcheck="false"></textarea>' +
+                        '<div id="source-import-list-' + type + '" class="source-import-list" hidden></div>' +
+                        '<div class="proxy-form-actions">' +
+                            '<button type="button" class="settings-btn" id="source-import-confirm-' + type + '" hidden>' + t('source_import_confirm', 'Add selected') + '</button>' +
+                        '</div>' +
+                    '</div>';
+                }
             }
             container.innerHTML = html;
         });
     },
+
+    importReason: function(reason) {
+        if (reason === 'empty-subscription') return ProxySettings.t('source_custom_empty', 'No custom sources yet.');
+        if (reason === 'invalid-url' || reason === 'invalid-json') {
+            return ProxySettings.t('source_import_invalid', 'Invalid URL or JSON');
+        }
+        if (reason === 'limit-exceeded') return ProxySettings.t('source_import_limit', 'Limit reached');
+        if (reason === 'duplicate') return ProxySettings.t('source_import_duplicate', 'Duplicate site');
+        return ProxySettings.t('source_import_unsupported', 'Unsupported site (JS spider / non Apple CMS)');
+    },
+
+    renderImportPreview: function(type, text, sourceUrl) {
+        var self = this;
+        var listEl = DOM.$('#source-import-list-' + type);
+        var confirmBtn = DOM.$('#source-import-confirm-' + type);
+        if (!listEl || typeof SourceImporter === 'undefined') return;
+        var parsed = type === 'tv'
+            ? SourceImporter.parseTvSubscription(text, sourceUrl)
+            : SourceImporter.parseSubscription(text);
+        this._importResults[type] = parsed;
+        var html = '';
+        parsed.sites.forEach(function(site, i) {
+            html += '<label class="source-import-row">' +
+                '<input type="checkbox" data-import-index="' + i + '" checked>' +
+                '<span class="source-import-name">' + self.escape(site.name) + '</span>' +
+                '<span class="source-import-url">' + self.escape(site.url) + '</span></label>';
+        });
+        parsed.skipped.forEach(function(item) {
+            html += '<div class="source-import-row skipped">' +
+                '<span class="source-import-name">' + self.escape(item.name || '-') + '</span>' +
+                '<span class="source-import-url">' + self.escape(String(item.api || '').slice(0, 120)) + '</span>' +
+                '<span class="source-import-reason">' + self.escape(self.importReason(item.reason)) + '</span></div>';
+        });
+        if (!html) html = '<div class="source-import-empty">' +
+            self.escape(this.importReason('empty-subscription')) + '</div>';
+        listEl.innerHTML = html;
+        listEl.hidden = false;
+        if (confirmBtn) confirmBtn.hidden = parsed.sites.length === 0;
+    },
+
+
 
     escape: function(text) {
         return ProxySettings.escapeHtml(text);
@@ -1403,6 +1481,54 @@ const SourceSettings = {
             var container = DOM.$('.source-options[data-source-type="' + type + '"]');
             if (!container) return;
             container.addEventListener('click', function(e) {
+                if (type === 'movie' || type === 'porn' || type === 'tv') {
+                    var loadBtn = e.target.closest('#source-import-load-' + type);
+                    if (loadBtn) {
+                        var fileEl = DOM.$('#source-import-file-' + type);
+                        if (fileEl) fileEl.click();
+                        return;
+                    }
+                    var previewBtn = e.target.closest('#source-import-preview-' + type);
+                    if (previewBtn) {
+                        var urlElForImport = DOM.$('#source-import-url-' + type);
+                        var jsonEl = DOM.$('#source-import-json-' + type);
+                        var subUrl = String(urlElForImport && urlElForImport.value || '').trim();
+                        if (subUrl) {
+                            previewBtn.disabled = true;
+                            SettingsProbe.fetchSubscription(subUrl).then(function(text) {
+                                if (jsonEl) jsonEl.value = text;
+                                self.renderImportPreview(type, text, subUrl);
+                            }).catch(function() {
+                                ErrorToast.show(ProxySettings.t('source_import_invalid', 'Invalid URL or JSON'));
+                            }).then(function() { previewBtn.disabled = false; });
+                        } else {
+                            self.renderImportPreview(type, jsonEl && jsonEl.value || '');
+                        }
+                        return;
+                    }
+                    var confirmBtn = e.target.closest('#source-import-confirm-' + type);
+                    if (confirmBtn) {
+                        var parsed = self._importResults[type];
+                        var listEl = DOM.$('#source-import-list-' + type);
+                        if (!parsed || !listEl) return;
+                        var checked = [].map.call(
+                            listEl.querySelectorAll('input[data-import-index]:checked'),
+                            function(el) { return Number(el.getAttribute('data-import-index')); }
+                        );
+                        var candidates = checked.map(function(i) { return parsed.sites[i]; })
+                            .filter(function(x) { return !!x; });
+                        var skipped = parsed.skipped.length + (parsed.sites.length - candidates.length);
+                        var result = SourceConfig.addMany(type, candidates);
+                        var msg = ProxySettings.t('source_import_done', 'Imported {n} sources; skipped {m}.')
+                            .replace('{n}', result.added + result.updated)
+                            .replace('{m}', skipped);
+                        ErrorToast.show(msg);
+                        self.render();
+                        SettingsModal.loadSavedSources();
+                        return;
+                    }
+                }
+
                 var addBtn = e.target.closest('#custom-source-add-' + type);
                 if (addBtn) {
                     var nameEl = DOM.$('#custom-source-name-' + type);
@@ -1450,7 +1576,7 @@ const SourceSettings = {
                     // Buttons inside the <label> must not toggle the checkbox.
                     e.preventDefault();
                     var builtin = SourceConfig.getBuiltins(type).filter(function(x) { return x.id === id; })[0];
-                    if (!builtin || !builtin.url) return;
+                    if (!builtin) return;
                     if (act === 'builtin-toggle') {
                         var cb = itemEl.querySelector('input[type="checkbox"]');
                         if (!cb) return;
@@ -1470,6 +1596,21 @@ const SourceSettings = {
                         return;
                     }
                     if (act !== 'builtin-test') return;
+                    var testUrl = builtin.url;
+                    if (type === 'music' && id === 'netease') {
+                        var neteaseInputEl = DOM.$('#netease-api-base-input');
+                        testUrl = (typeof SourceConfig.normalizeNeteaseApiBase === 'function')
+                            ? SourceConfig.normalizeNeteaseApiBase(neteaseInputEl && neteaseInputEl.value)
+                            : String(neteaseInputEl && neteaseInputEl.value || '').trim().replace(/\/+$/, '');
+                        if (!testUrl) {
+                            self._testResults[type] = self._testResults[type] || {};
+                            self._testResults[type]['builtin:' + id] = { ok: false, ms: 0 };
+                            self.render();
+                            SettingsModal.loadSavedSources();
+                            return;
+                        }
+                    }
+                    if (!testUrl) return;
                     btn.disabled = true;
                     var builtinNameEl = itemEl.querySelector('.proxy-item-name');
                     if (builtinNameEl) {
@@ -1479,7 +1620,10 @@ const SourceSettings = {
                         builtinNameEl.appendChild(buildingBadge);
                     }
                     if (typeof SettingsProbe === 'undefined') { btn.disabled = false; return; }
-                    SettingsProbe.testSource(type, builtin.url, 'generic').then(function(res) {
+                    var probe = (type === 'music' && id === 'netease')
+                        ? SettingsProbe.testSource(type, testUrl + '/search?keywords=test&limit=1', 'netease')
+                        : SettingsProbe.testSource(type, testUrl, 'generic');
+                    probe.then(function(res) {
                         self._testResults[type] = self._testResults[type] || {};
                         self._testResults[type]['builtin:' + id] = res;
                         self.render();
@@ -1516,7 +1660,8 @@ const SourceSettings = {
                         nameElForBadge.appendChild(testingBadge);
                     }
                     if (typeof SettingsProbe === 'undefined') { btn.disabled = false; return; }
-                    SettingsProbe.testSource(type, source.url).then(function(res) {
+                    var probeMode = (type === 'movie' || type === 'porn') ? 'applecms' : undefined;
+                    SettingsProbe.testSource(type, source.url, probeMode).then(function(res) {
                         self._testResults[type] = self._testResults[type] || {};
                         self._testResults[type][id] = res;
                         self.render();
@@ -1536,6 +1681,29 @@ const SourceSettings = {
                 self.render();
                 SettingsModal.loadSavedSources();
             });
+
+            if (type === 'movie' || type === 'porn' || type === 'tv') {
+                container.addEventListener('change', function(e) {
+                    if (!e.target.matches('#source-import-file-' + type)) return;
+                    var file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    // Clear the picker so selecting the same file again still
+                    // fires `change` and refreshes the preview.
+                    e.target.value = '';
+                    function useText(text) {
+                        var jsonEl = DOM.$('#source-import-json-' + type);
+                        if (jsonEl) jsonEl.value = text;
+                        self.renderImportPreview(type, text);
+                    }
+                    if (typeof file.text === 'function') file.text().then(useText);
+                    else {
+                        var reader = new FileReader();
+                        reader.onload = function() { useText(String(reader.result || '')); };
+                        reader.readAsText(file);
+                    }
+                });
+            }
+
 
             // Drag-to-reorder for both built-in and custom sources of this tab.
             // Bind on the STATIC .source-options container: render() rebuilds the
@@ -2267,12 +2435,19 @@ const SettingsModal = {
                     if (countryEl) countryEl.value = window.localStorage.getItem('podcast-country') || '';
                     if (limitEl) limitEl.value = window.localStorage.getItem('podcast-limit') || '50';
                 }
-                if (type === 'music') {
-                    var jamendoEl = DOM.$('#jamendo-client-id-input');
-                    if (jamendoEl) jamendoEl.value = window.localStorage.getItem('jamendo-client-id') || '';
-                }
             }
         });
+        // Music credentials are independent of which built-in providers are
+        // checked, so restore them even when no provider selection was saved.
+        if (typeof SourceConfig !== 'undefined' && SourceConfig.getNeteaseApiBase) {
+            var neteaseEl = DOM.$('#netease-api-base-input');
+            if (neteaseEl) neteaseEl.value = SourceConfig.getNeteaseApiBase();
+        } else {
+            var neteaseElFallback = DOM.$('#netease-api-base-input');
+            if (neteaseElFallback) neteaseElFallback.value = window.localStorage.getItem('netease-api-base') || '';
+        }
+        var jamendoEl = DOM.$('#jamendo-client-id-input');
+        if (jamendoEl) jamendoEl.value = window.localStorage.getItem('jamendo-client-id') || '';
     },
     
     saveSources: function() {
@@ -2306,7 +2481,32 @@ const SettingsModal = {
         var jamendoInput = DOM.$('#jamendo-client-id-input');
         if (jamendoInput) window.localStorage.setItem('jamendo-client-id', (jamendoInput.value || '').trim());
 
-        if (hasError) {
+        var neteaseInput = DOM.$('#netease-api-base-input');
+        var invalidNetease = false;
+        if (neteaseInput) {
+            var neteaseValue = (neteaseInput.value || '').trim();
+            if (neteaseValue && typeof SourceConfig !== 'undefined' &&
+                SourceConfig.isValidNeteaseApiBase &&
+                !SourceConfig.isValidNeteaseApiBase(neteaseValue)) {
+                invalidNetease = true;
+                hasError = true;
+                // Reject the bad input without overwriting the saved value: put
+                // the previous valid base back immediately after the warning.
+                neteaseInput.value = (typeof SourceConfig !== 'undefined' &&
+                    SourceConfig.getNeteaseApiBase)
+                    ? SourceConfig.getNeteaseApiBase()
+                    : (window.localStorage.getItem('netease-api-base') || '');
+            } else if (typeof SourceConfig !== 'undefined' && SourceConfig.saveNeteaseApiBase) {
+                SourceConfig.saveNeteaseApiBase(neteaseValue);
+            } else {
+                window.localStorage.setItem('netease-api-base', neteaseValue.replace(/\/+$/, ''));
+            }
+        }
+
+        if (invalidNetease) {
+            ErrorToast.show(ProxySettings.t('source_netease_invalid_url',
+                'Please enter a valid http(s) NetEase API base URL.'), 3000);
+        } else if (hasError) {
             ErrorToast.show(ProxySettings.t('source_save_need_one', 'Please select at least one source for each category'), 3000);
         } else {
             ErrorToast.show(ProxySettings.t('source_saved', 'Sources saved successfully!'), 2000);
@@ -2781,7 +2981,7 @@ const SettingsModal = {
             try {
                 var payload = {
                     app: 'easy-web-tv',
-                    version: (window.EWTV_VERSION || '8.7.2'),
+                    version: (window.EWTV_VERSION || '8.7.3'),
                     exportedAt: new Date().toISOString(),
                     data: data,
                     localMedia: localMedia

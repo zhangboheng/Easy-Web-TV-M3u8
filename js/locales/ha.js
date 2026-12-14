@@ -657,4 +657,18 @@ registerLocale("ha", {
     play_next_up: "Up next",
     play_next_episode: "Next episode",
     play_queue: "Queue",
+    settings_netease_api_base: "NetEase API tushe URL",
+    settings_netease_api_base_hint: "Bar komai don kashe NetEase Cloud Music. Yi amfani da naku ƙarshen ƙarshen HTTPS yana fallasa /artist/list, /search, /artist/ songs and / song/url; ana adana shi ne kawai a cikin wannan burauzar.",
+    source_netease_invalid_url: "Da fatan za a shigar da ingantaccen URL (s) NetEase API tushe.",
+    music_source_netease_missing_url: "An kunna NetEase amma ba a saita URL tushe na API a cikin Ikon Tushen.",
+    source_import_title: "Shigo da biyan kuɗin TVBox/ZY",
+    source_import_url: "URL ɗin biyan kuɗi (na zaɓi)",
+    source_import_paste: "Ko manna biyan kuɗi JSON nan",
+    source_import_file: "Load da fayil JSON",
+    source_import_preview: "Dubawa",
+    source_import_confirm: "Ƙara zaba",
+    source_import_done: "Ana shigo da maɓuɓɓuka {n}; tsallake {m}.",
+    source_import_limit: "An kai iyaka",
+    source_import_unsupported: "Wurin da ba a goyan bayan (JS gizo-gizo / ba Apple CMS)",
+    source_import_duplicate: "Kwafi site"
 });
