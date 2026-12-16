@@ -541,5 +541,14 @@ registerGameLocale("eu", {
     "hotlink_loading_slow": "Oraindik kargatzen. Itxaron apur bat gehiago",
     "hotlink_upstream_unavailable": "Orri ofiziala luzeegia ari da hartzen edo baliteke erabilgarri ez egotea",
     "hotlink_retry": "Saiatu berriro",
-    "hotlink_upstream_hint": "Jokoa hutsik geratzen bada, erabili Berriz saiatu botoia berriro kargatzeko."
+    "hotlink_upstream_hint": "Jokoa hutsik geratzen bada, erabili Berriz saiatu botoia berriro kargatzeko.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS emuladorea",
+    "game_3ds_demo_desc": "Exekutatu Nintendo 3DS jokoak eta homebrew zure arakatzailean GAEMBOY 3DS Web-ekin (GPL-3.0-edo berriagoa; Azahar-ek WebAssembly-n konpilatuta, hotlink bidez txertatuta web-aplikazio ofizialerako). Bi pantailak, ukipen-kontrolak eta WebGL2 errendatzea emulatzen dira langile batean.",
+    "game_3ds_demo_hint": "Ez dago jokorik, BIOS, firmware edo gakorik. Emuladorearen barruan, gehitu zure deszifratutako kartutxoen zabortegiak edo homebrew; fitxategiak lokalean irakurtzen dira eta inoiz ez dira kargatzen. Mahaigaineko Chrome/Edge gomendatzen da; mugikorra esperimentala da.",
+    "game_3ds_loading": "GEMBOY 3DS abiarazten, itxaron mesedez...",
+    "game_3ds_loading_tip": "Emuladorea bere ostalari gunetik kargatzen du eta zerbitzu-langile bat erregistratzen du isolatzeko; lehen abiarazteak denbora pixka bat iraun dezake",
+    "game_3ds_controls_hint1": "Erabili pantailako pantaila bikoitzak eta ukipen-kontrolak sagua/ukituarekin, edo teklatua eta gamepadarekin emuladorearen barruan klik egin ondoren",
+    "game_3ds_controls_hint2": "Erabili Gehitu jokoa emuladorearen barruan deszifratutako .3ds/.cci/.cxi/.app dump edo homebrew .3dsx/.elf fitxategi bat inportatzeko; gordetzen eta egoerak nabigatzailean geratzen dira",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendoren pantaila bikoitzeko eskuko telefonoa (2011-2020). Emulazioa GAEMBOY 3DS Web bidez (GPL-3.0-edo geroago), Azahar WebAssembly ataka WebGL2 errendatzearekin eta SharedArrayBufferrekin; Nintendorekin afiliatuta edo babestuta ez dagoena.",
 });

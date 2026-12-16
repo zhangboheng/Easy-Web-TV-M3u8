@@ -541,5 +541,14 @@ registerGameLocale("am", {
     "hotlink_loading_slow": "አሁንም በመጫን ላይ - እባክዎን ትንሽ ረዘም ላለ ጊዜ ይጠብቁ",
     "hotlink_upstream_unavailable": "ኦፊሴላዊው ገጽ በጣም ረጅም ጊዜ እየወሰደ ነው ወይም ላይገኝ ይችላል።",
     "hotlink_retry": "እንደገና ይሞክሩ",
-    "hotlink_upstream_hint": "ጨዋታው ባዶ ሆኖ የሚቆይ ከሆነ እንደገና ለመጫን እንደገና ይሞክሩ የሚለውን ቁልፍ ይጠቀሙ።"
+    "hotlink_upstream_hint": "ጨዋታው ባዶ ሆኖ የሚቆይ ከሆነ እንደገና ለመጫን እንደገና ይሞክሩ የሚለውን ቁልፍ ይጠቀሙ።",
+    "game_3ds_page_title": "ኔንቲዶ 3DS",
+    "game_3ds_demo_title": "ኔንቲዶ 3DS emulator",
+    "game_3ds_demo_desc": "በGAEMBOY 3DS ድር (GPL-3.0-ወይ-በኋላ፤ አዛሃር ወደ ዌብአሴምብሊ የተጠናቀረ፣ በሆትሊንክ ወደ ይፋዊው የድር መተግበሪያ የተካተተ) የ Nintendo 3DS ጨዋታዎችን በአሳሽዎ ያሂዱ። ሁለቱም ስክሪኖች፣ የንክኪ መቆጣጠሪያዎች እና WebGL2 አተረጓጎም በሠራተኛ ውስጥ ተመስለዋል።",
+    "game_3ds_demo_hint": "ምንም ጨዋታዎች፣ BIOS፣ firmware ወይም ቁልፎች አልተጣመሩም። በ emulator ውስጥ የራስዎን ዲክሪፕት የተደረጉ የካርትሪጅ ማጠራቀሚያዎችን ወይም የቤት ውስጥ መጥረቢያዎችን ይጨምሩ; ፋይሎች በአገር ውስጥ ይነበባሉ እና በጭራሽ አይሰቀሉም። ዴስክቶፕ Chrome/ Edge ይመከራል; ሞባይል ሙከራ ነው።",
+    "game_3ds_loading": "GAEMBOY 3DSን በመጀመር ላይ፣ እባክህ ጠብቅ...",
+    "game_3ds_loading_tip": "የ emulator ከአስተናጋጅ ጣቢያ ይጭናል እና ተገልለው አንድ አገልግሎት ሠራተኛ ይመዘግባል; መጀመሪያ ማስጀመር ትንሽ ጊዜ ሊወስድ ይችላል።",
+    "game_3ds_controls_hint1": "ኢምዩላይተሩን ውስጥ ጠቅ ካደረጉ በኋላ የማያ ገጽ ላይ ባለሁለት ስክሪን እና የንክኪ መቆጣጠሪያዎችን በመዳፊት/በንክኪ ወይም በቁልፍ ሰሌዳ እና በጨዋታ ሰሌዳ ይጠቀሙ።",
+    "game_3ds_controls_hint2": "ዲክሪፕት የተደረገ .3ds/.cci/.cxi/.app dump ወይም homebrew .3dsx/.elf ፋይል ለማስመጣት በ emulator ውስጥ አክል ጨዋታን ተጠቀም። ያስቀምጣል እና ግዛቶች በአሳሹ ውስጥ ይቆያሉ",
+    "game_3ds_about_hint": "ኔንቲዶ 3DS፡ የኒንቲዶ ባለሁለት ስክሪን በእጅ የሚያዝ (2011-2020)። በGAEMBOY 3DS ድር (GPL-3.0-ወይ-በኋላ)፣ የAzahar WebAssembly ወደብ በWebGL2 አተረጓጎም እና SharedArrayBuffer; ከኔንቲዶ ጋር ያልተገናኘ ወይም ያልተደገፈ።",
 });

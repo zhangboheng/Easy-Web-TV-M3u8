@@ -411,13 +411,29 @@ check(/fetchWithProxy/.test(toComp) && /function fetchYouTubeRss/.test(toComp),
 check(/function loadYouTubeRssVideo/.test(comp) && /yt-rss:/.test(comp),
     'comprehensive.js has no YouTube RSS playback branch');
 check(/getEnabled\('youtube'\)/.test(toComp), 'Theater does not merge user-added YouTube channel sources');
+// The rule loader must keep the loading placeholder until its request settles.
+const theaterRuleLoader = (toComp.match(/function loadRuleVideos\([\s\S]*?\n}/) || [''])[0];
+const theaterRulePreRequest = theaterRuleLoader.split('request.then')[0];
+check(!/contentGrid'\)\.innerHTML = ''/.test(theaterRulePreRequest),
+    'Theater rule loader must not clear the Loading state before the request settles');
+check(/request\.then[\s\S]*?contentGrid'\)\.innerHTML = ''/.test(theaterRuleLoader),
+    'Theater rule loader must replace the Loading state when results arrive');
 check(/Blender Foundation Open Movies/.test(readme), 'README has no Blender open movies credit');
-// Theater source-picker copy is now in the shared 96-locale dictionary; the
-// static checks validate key parity in check-language-selector.js.
-check(/function tcT\(key\) \{ return ewtvT\(key\); \}/.test(toComp),
-    'Theater must read UI strings from the shared dictionary');
-check(/data-tc="dlgDesc"/.test(read('routes/comprehensive.html')),
-    'Theater source dialog copy must use shared keys');
+// Theater source selection is handled by Settings > Source Control, like the
+// other module pages; the private first-visit picker must stay removed.
+const theaterHtml = read('routes/comprehensive.html');
+check(!/sourceDialogOverlay|source-dialog|__edit__|movieDialogSeen/.test(theaterHtml + toComp),
+    'Theater must not reintroduce the private source picker dialog');
+const removedTcKeys = [
+    'tc_dialog_title', 'tc_dialog_desc', 'tc_dialog_confirm', 'tc_dialog_skip',
+    'tc_lang_zh', 'tc_lang_en', 'tc_need_source', 'tc_edit_sources'
+];
+const dictSources = [read('js/translations.js'), read('scripts/tools/translate-locales.js')].concat(
+    fs.readdirSync(path.join(root, 'js', 'locales'))
+        .filter((f) => f.endsWith('.js'))
+        .map((f) => read('js/locales/' + f)));
+check(removedTcKeys.every((k) => dictSources.every((s) => s.indexOf(k + ':') === -1)),
+    'removed Theater source-dialog translation keys must stay deleted');
 
 // Recomp cards must label a real platform, not repeat the game title.
 const recompCards = games.filter((g) => g.category === 'recomp');
@@ -1105,8 +1121,8 @@ check(/setAttribute\('aria-current'/.test(togame),
 
 // 16. Game detail i18n migration guards (96-locale unification).
 const i18nPairs = JSON.parse(i18nPairsRaw);
-check(i18nPairs.length === 31,
-    'i18n-pairs.json must contain all 31 game detail pairs, found ' + i18nPairs.length);
+check(i18nPairs.length === 32,
+    'i18n-pairs.json must contain all 32 game detail pairs, found ' + i18nPairs.length);
 i18nPairs.forEach(function (pair) {
     const jsRel = pair[0];
     const htmlRel = pair[1];
@@ -1218,6 +1234,63 @@ check(hotlinkPages.some((p) => p.route === 'routes/chip8.html' && p.frameId === 
     'hotlink-pages.json has no Chip8.js page entry');
 check(hotlinkPages.some((p) => p.route === 'routes/vectrex.html' && p.frameId === 'vectrexFrame' && p.script === 'js/tovectrex.js'),
     'hotlink-pages.json has no Vectrex Phosphor page entry');
+
+// Nintendo 3DS hotlink: GAEMBOY 3DS Web / Azahar (GPL-3.0-or-later). The page
+// must stay NON-isolated: the upstream coi-sw.js supplies COOP/COEP/CORP inside
+// the iframe, while a COEP parent would block the cross-origin document.
+const gaemboy3dsJs = maybeRead('js/togaemboy3ds.js');
+const gaemboy3dsHtml = maybeRead('routes/gaemboy3ds.html');
+const gaemboy3dsCard = games.filter((g) => g.name === 'Nintendo 3DS Emulator');
+check(gaemboy3dsCard.length === 1, 'expected exactly one Nintendo 3DS Emulator card, found ' + gaemboy3dsCard.length);
+check(gaemboy3dsCard.length === 1 && gaemboy3dsCard[0].id === 253, 'Nintendo 3DS card should use id 253');
+check(gaemboy3dsCard.length === 1 && gaemboy3dsCard[0].platform === '3DS', 'Nintendo 3DS platform is wrong');
+check(gaemboy3dsCard.length === 1 && gaemboy3dsCard[0].category === 'emulator', 'Nintendo 3DS is not in the emulator category');
+check(gaemboy3dsCard.length === 1 && gaemboy3dsCard[0].image === 'https://opengraph.githubassets.com/1/DomenicoGonnelli/gaemboy-3ds-web',
+    'Nintendo 3DS card image is wrong');
+check(gaemboy3dsCard.length === 1 && gaemboy3dsCard[0].url === '../routes/gaemboy3ds.html', 'Nintendo 3DS route is wrong');
+check(gaemboy3dsCard.length === 1 && /^https:\/\//.test(gaemboy3dsCard[0].image) &&
+      !/\.svg(?:\?|$)/.test(gaemboy3dsCard[0].image),
+    'Nintendo 3DS card image must be a remote non-SVG URL');
+check(/GAEMBOY3DS_BASE\s*=\s*'https:\/\/domenicogonnelli\.github\.io\/gaemboy-3ds-web\/'/.test(gaemboy3dsJs),
+    'togaemboy3ds.js has no official GAEMBOY3DS_BASE');
+check(!/HotlinkPlayer\.ensureIsolated\(/.test(gaemboy3dsJs) && !/crossOriginIsolated/.test(gaemboy3dsJs) &&
+      sw.indexOf("'/routes/gaemboy3ds.html'") === -1,
+    'Nintendo 3DS page must stay non-isolated and let the upstream self-isolate');
+check(/newTabUrl: GAEMBOY3DS_BASE/.test(gaemboy3dsJs) && /link\.href = GAEMBOY3DS_BASE/.test(gaemboy3dsJs),
+    'togaemboy3ds.js new-tab link does not use the official build');
+check(/game\.html\?category=emulator/.test(gaemboy3dsJs),
+    'Nintendo 3DS player does not return to category=emulator');
+check(/href="https:\/\/domenicogonnelli\.github\.io\/gaemboy-3ds-web\/"/.test(gaemboy3dsHtml),
+    'gaemboy3ds.html static new-tab link is not the official build');
+check(/open in a new tab/i.test(gaemboy3dsHtml), 'Nintendo 3DS player page lacks static new-tab guidance');
+check(/data-i18n="game_browserport_open_in_new_tab"/.test(gaemboy3dsHtml),
+    'Nintendo 3DS new-tab link must use the shared translated label');
+check(/allow="[^"]*fullscreen/.test(gaemboy3dsHtml) && !/allowfullscreen/.test(gaemboy3dsHtml),
+    'Nintendo 3DS iframe needs fullscreen permission without redundant allowfullscreen');
+check(i18nPairsRaw.indexOf('js/togaemboy3ds.js') !== -1 &&
+      i18nPairsRaw.indexOf('routes/gaemboy3ds.html') !== -1,
+    'i18n pairs miss the Nintendo 3DS page');
+check(gameManifest.pages.some((p) => p.slug === 'gaemboy3ds' && p.html === 'routes/gaemboy3ds.html'),
+    'game-i18n-manifest.json has no gaemboy3ds entry');
+const gaemboy3dsEntry = gameManifest.pages.find((p) => p.slug === 'gaemboy3ds');
+if (gaemboy3dsEntry) {
+    Object.keys(gaemboy3dsEntry.keys).forEach(function (role) {
+        const key = gaemboy3dsEntry.keys[role];
+        check(key in gameEn, 'gaemboy3ds uses i18n key missing from gameTranslations.en: ' + key);
+    });
+}
+localeFiles.forEach(function (file) {
+    const src = maybeRead('js/game-locales/' + file);
+    check(src.indexOf('"game_3ds_page_title"') !== -1 && src.indexOf('"game_3ds_about_hint"') !== -1,
+        file + ' has no Nintendo 3DS i18n fallback keys');
+});
+check(readme.indexOf('| Emulator | Nintendo 3DS (GAEMBOY 3DS Web, GPL-3.0-or-later; BYO decrypted dump/homebrew) |') !== -1,
+    'README platform table has no Nintendo 3DS row');
+check(readme.indexOf('[GAEMBOY 3DS Web](https://github.com/DomenicoGonnelli/gaemboy-3ds-web)') !== -1,
+    'README has no GAEMBOY 3DS Web credit');
+check(hotlinkPages.some((p) => p.route === 'routes/gaemboy3ds.html' &&
+      p.frameId === 'gaemboy3dsFrame' && p.script === 'js/togaemboy3ds.js' && p.isolated === false),
+    'hotlink-pages.json has no non-isolated Nintendo 3DS page entry');
 
 // Eight module pages render cards in a grid whose container keeps a viewport
 // height. With few search hits, grid's default `align-content: stretch` turns

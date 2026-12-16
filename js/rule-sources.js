@@ -13,8 +13,9 @@ const RuleSources = {
     KEY: 'ewtv-rule-sources',
     KINDS: ['comic', 'novel', 'video', 'music', 'adult'],
     VERSION: 1,
-    // Shipped rules. They show up in Settings → Rule Sources but stay disabled
-    // until the user enables one, so nothing is fetched or scraped by default.
+    // Shipped rules. They show up in Settings → Rule Sources. Most stay
+    // disabled until the user enables them; a built-in can opt into enabled
+    // while the Sensitive Content gate still controls adult availability.
     BUILTIN_RULES: [
         {
             version: 1,
@@ -67,6 +68,74 @@ const RuleSources = {
                 { id: '33', name: '日韩综艺', url: 'https://ikunzyapi.com/api.php/provide/vod/?ac=videolist&t=33&pg={page:1}' },
                 { id: '35', name: '国产动漫', url: 'https://ikunzyapi.com/api.php/provide/vod/?ac=videolist&t=35&pg={page:1}' },
                 { id: '37', name: '日本动漫', url: 'https://ikunzyapi.com/api.php/provide/vod/?ac=videolist&t=37&pg={page:1}' }
+            ]
+        },
+        {
+            version: 1,
+            id: 'vivytv',
+            name: 'vivyTV',
+            kind: 'video',
+            baseUrl: 'https://vivyv.com',
+            adult: false,
+            enabled: false,
+            // CYC's own API rejects cross-site browser requests. Jina's raw
+            // text mode returns the JSON unchanged and is already in the
+            // text proxy pool.
+            request: {
+                kind: 'text',
+                proxy: 'https://r.jina.ai/',
+                headers: { 'x-respond-with': 'text' }
+            },
+            pages: {
+                list: {
+                    url: 'https://vivyv.com/cyc-proxy?path=%2Fapi%2Fvideos%3Fzone_id%3D1%26page%3D{page:1}%26limit%3D24',
+                    item: 'data.list',
+                    decode: 'json',
+                    fields: {
+                        id: 'video_id',
+                        title: 'title',
+                        cover: 'cover_url'
+                    },
+                    jsonCheck: { path: 'code', equals: 0 }
+                },
+                detail: {
+                    url: 'https://vivyv.com/cyc-proxy?path=%2Fapi%2Fvideos%2F{idCode}%2Fsections%3Fplayer_code%3Dcychub%26page%3D1%26page_size%3D50',
+                    item: 'data.list',
+                    decode: 'json',
+                    fields: {
+                        id: 'id',
+                        title: 'title'
+                    },
+                    jsonCheck: { path: 'code', equals: 0 }
+                },
+                content: {
+                    url: 'https://vivyv.com/cyc-proxy?path=%2Fapi%2Fv2%2Fsections%2F{cidCode}%2Fplay-url',
+                    item: 'data',
+                    decode: 'json',
+                    asObject: true,
+                    fields: {
+                        url: 'url'
+                    },
+                    jsonCheck: { path: 'code', equals: 0 },
+                    request: { cacheBust: true }
+                },
+                search: {
+                    url: 'https://vivyv.com/cyc-proxy?path=%2Fapi%2Fvideos%2Fsearch%3Fq%3D{keyword}%26page%3D{page:1}%26page_size%3D20',
+                    item: 'data.list',
+                    decode: 'json',
+                    fields: {
+                        id: 'video_id',
+                        title: 'title',
+                        cover: 'cover_url'
+                    },
+                    jsonCheck: { path: 'code', equals: 0 }
+                }
+            },
+            categories: [
+                { id: '1', name: 'TV番组', url: 'https://vivyv.com/cyc-proxy?path=%2Fapi%2Fvideos%3Fzone_id%3D1%26page%3D{page:1}%26limit%3D24' },
+                { id: '2', name: '剧场番组', url: 'https://vivyv.com/cyc-proxy?path=%2Fapi%2Fvideos%3Fzone_id%3D2%26page%3D{page:1}%26limit%3D24' },
+                { id: 'rank1', name: 'TV排行榜', url: 'https://vivyv.com/cyc-proxy?path=%2Fapi%2Frankings%2F1%2Fvideos%3Fpage%3D{page:1}%26page_size%3D24' },
+                { id: 'rank2', name: '剧场排行榜', url: 'https://vivyv.com/cyc-proxy?path=%2Fapi%2Frankings%2F2%2Fvideos%3Fpage%3D{page:1}%26page_size%3D24' }
             ]
         },
         {
@@ -169,6 +238,121 @@ const RuleSources = {
                 { id: 'cg-jp', name: '全彩CG(日文)', url: 'https://www.177pica.com/html/category/cg/cg-jp/page/{page:1}/' },
                 { id: 'cg-no', name: '全彩CG(純圖)', url: 'https://www.177pica.com/html/category/cg/cg-no/page/{page:1}/' }
             ]
+        },
+        {
+            version: 1,
+            id: 'xvideos',
+            name: 'XVideos',
+            kind: 'adult',
+            baseUrl: 'https://www.xvideos.com',
+            adult: true,
+            enabled: true,
+            pages: {
+                list: {
+                    url: 'https://www.xvideos.com/new/{page:1}',
+                    item: '.thumb-block',
+                    fields: {
+                        id: {
+                            selector: '.thumb-under p a',
+                            function: 'attr',
+                            param: 'href',
+                            regex: 'video\\.([A-Za-z0-9]+)',
+                            replacement: '$1'
+                        },
+                        title: {
+                            selector: '.thumb-under p a',
+                            function: 'attr',
+                            param: 'title',
+                            trim: true
+                        },
+                        url: {
+                            selector: '.thumb-under p a',
+                            function: 'attr',
+                            param: 'href',
+                            absoluteUrl: true
+                        },
+                        cover: {
+                            selector: '.thumb img',
+                            function: 'attr',
+                            param: 'data-src,src',
+                            absoluteUrl: true
+                        }
+                    }
+                },
+                search: {
+                    url: 'https://www.xvideos.com/?k={keyword}&p={page:1}',
+                    item: '.thumb-block',
+                    fields: {
+                        id: {
+                            selector: '.thumb-under p a',
+                            function: 'attr',
+                            param: 'href',
+                            regex: 'video\\.([A-Za-z0-9]+)',
+                            replacement: '$1'
+                        },
+                        title: {
+                            selector: '.thumb-under p a',
+                            function: 'attr',
+                            param: 'title',
+                            trim: true
+                        },
+                        url: {
+                            selector: '.thumb-under p a',
+                            function: 'attr',
+                            param: 'href',
+                            absoluteUrl: true
+                        },
+                        cover: {
+                            selector: '.thumb img',
+                            function: 'attr',
+                            param: 'data-src,src',
+                            absoluteUrl: true
+                        }
+                    }
+                },
+                detail: {
+                    url: 'https://www.xvideos.com/video.{idCode}/_',
+                    item: 'html',
+                    fields: {
+                        id: {
+                            selector: 'meta[property="og:url"]',
+                            function: 'attr',
+                            param: 'content',
+                            regex: 'video\\.([A-Za-z0-9]+)',
+                            replacement: '$1'
+                        },
+                        title: {
+                            selector: 'meta[property="og:title"]',
+                            function: 'attr',
+                            param: 'content',
+                            trim: true
+                        }
+                    }
+                },
+                content: {
+                    url: 'https://www.xvideos.com/video.{idCode}/_',
+                    item: 'html',
+                    fields: {
+                        url: {
+                            selector: 'this',
+                            function: 'html',
+                            regex: "setVideoUrlHigh\\('([^']+)'\\)",
+                            replacement: '$1'
+                        }
+                    }
+                }
+            },
+            categories: [
+                { id: 'new', name: 'New', url: 'https://www.xvideos.com/new/{page:1}' },
+                { id: 'best', name: 'Best', url: 'https://www.xvideos.com/best/{page:1}' },
+                { id: 'hot', name: 'Hot', url: 'https://www.xvideos.com/hot/{page:1}' }
+            ],
+            request: {
+                headers: {
+                    Referer: 'https://www.xvideos.com/',
+                    'User-Agent': 'Mozilla/5.0'
+                }
+            }
         },
         {
             version: 1,
@@ -561,15 +745,18 @@ const RuleSources = {
         } catch (e) { return {}; }
     },
 
-    // Shipped rules minus the ones the user deleted, with the user's enabled
-    // flag merged on top of the built-in default (disabled).
+    // Shipped rules minus the ones the user deleted, with an explicit user
+    // toggle overriding the rule's built-in default.
     builtinList: function() {
         var deleted = this.builtinDeleted();
         var enabled = this.builtinEnabled();
         return this.BUILTIN_RULES
             .filter(function(rule) { return deleted.indexOf(rule.id) === -1; })
             .map(function(rule) {
-                return Object.assign({}, rule, { enabled: !!enabled[rule.id] });
+                var override = enabled[rule.id];
+                return Object.assign({}, rule, {
+                    enabled: override === undefined ? !!rule.enabled : !!override
+                });
             });
     },
 
@@ -708,6 +895,9 @@ const RuleSources = {
                 errors.push('pages.' + name + '.jsonCheck: object with a path is required');
             }
         }
+        if (page.asObject !== undefined && typeof page.asObject !== 'boolean') {
+            errors.push('pages.' + name + '.asObject: must be a boolean');
+        }
         if (page.request !== undefined) {
             if (!page.request || typeof page.request !== 'object' || Array.isArray(page.request)) {
                 errors.push('pages.' + name + '.request: must be an object');
@@ -724,6 +914,13 @@ const RuleSources = {
                 }
                 if (page.request.proxy !== undefined && typeof page.request.proxy !== 'string') {
                     errors.push('pages.' + name + '.request.proxy must be a string');
+                }
+                if (page.request.kind !== undefined &&
+                    ['text', 'json', 'post'].indexOf(String(page.request.kind)) === -1) {
+                    errors.push('pages.' + name + '.request.kind must be text, json or post');
+                }
+                if (page.request.cacheBust !== undefined && typeof page.request.cacheBust !== 'boolean') {
+                    errors.push('pages.' + name + '.request.cacheBust must be a boolean');
                 }
                 if (page.request.headers !== undefined) {
                     var headers = page.request.headers;
@@ -809,6 +1006,13 @@ const RuleSources = {
                 }
                 if (rule.request.proxy !== undefined && typeof rule.request.proxy !== 'string') {
                     errors.push('request.proxy must be a string');
+                }
+                if (rule.request.kind !== undefined &&
+                    ['text', 'json', 'post'].indexOf(String(rule.request.kind)) === -1) {
+                    errors.push('request.kind must be text, json or post');
+                }
+                if (rule.request.cacheBust !== undefined && typeof rule.request.cacheBust !== 'boolean') {
+                    errors.push('request.cacheBust must be a boolean');
                 }
                 if (rule.request.headers !== undefined) {
                     var headers = rule.request.headers;
@@ -910,13 +1114,18 @@ const RuleSources = {
         return JSON.stringify(id ? this.get(id) : this.list(), null, 2);
     },
 
+    // Shared with the Settings UI so the adult filter/badge follows exactly
+    // the same gate as module source dropdowns.
+    adultVisible: function() {
+        try {
+            return window.localStorage.getItem('adult') === 'open' &&
+                window.localStorage.getItem('bannedcountries') !== 'true';
+        } catch (e) { return false; }
+    },
+
     // Consumers filter by kind, enabled state and the existing adult gate.
     getEnabled: function(kind) {
-        var adultOpen = false;
-        try {
-            adultOpen = window.localStorage.getItem('adult') === 'open' &&
-                window.localStorage.getItem('bannedcountries') !== 'true';
-        } catch (e) { /* blocked storage: hide adult rules */ }
+        var adultOpen = this.adultVisible();
         return this.list().filter(function(rule) {
             if (!rule.enabled) return false;
             if (kind && rule.kind !== kind) return false;

@@ -3,7 +3,7 @@
 // after a CORS re-fetch confirms a real 2xx (an opaque no-cors 404 looks like
 // status 0 and would suppress the card's Games-icon onerror fallback).
 // Cache name is kept in sync with js/version.js by check-version.js.
-const CACHE_NAME = 'easy-web-tv-v8.7.3';
+const CACHE_NAME = 'easy-web-tv-v8.7.4';
 
 // Cross-origin-isolated generic Web Game pages are served through this same-origin
 // proxy so COEP require-corp does not block their documents. Both upstreams opt
@@ -53,6 +53,7 @@ const PRECACHE_ASSETS = [
   '/css/style.css',
   '/css/main.css',
   '/css/player-toolbar.css',
+  '/css/module-header.css',
 
   '/js/index.js',
   '/js/background-manager.js',

@@ -159,8 +159,17 @@ const RuleEngine = {
         // Rule-wide request settings can be overridden per page. A JSON chapter
         // index, for example, needs a POST body while list/content stay GET.
         // A sourceUrl override for search must not inherit the list page body.
-        var request = usesSourceOverride ? {} :
-            Object.assign({}, (rule && rule.request) || {}, pageRule.request || {});
+        // Category/search URL overrides replace the page URL, not the rule's
+        // proxy/header policy. Only a page-level POST body or method must be
+        // dropped so the replacement URL stays a plain GET.
+        var request = Object.assign({}, (rule && rule.request) || {});
+        if (usesSourceOverride) {
+            delete request.body;
+            delete request.method;
+            delete request.contentType;
+        } else {
+            Object.assign(request, pageRule.request || {});
+        }
         var options = request.headers ? { headers: Object.assign({}, request.headers) } : undefined;
         // POST rules must only use proxies that relay the body. A legacy rule
         // can still prefer a prefix via request.proxy; capability filtering
@@ -178,6 +187,13 @@ const RuleEngine = {
             options.kind = 'post';
             if (method !== 'GET') options.method = method;
         }
+        // A rule can pin a proxy capability. CYC-style APIs are only readable
+        // through Jina's raw text mode, which lives in the text pool; POST is
+        // still forced to the body-capable pool above.
+        if (method === 'GET' && request.kind && ['text', 'json', 'post'].indexOf(String(request.kind)) !== -1) {
+            options = options || {};
+            options.kind = String(request.kind);
+        }
         // GET JSON rule pages must not fall back to the text-only Jina reader:
         // it wraps JSON in Markdown and the decoder only accepts raw JSON.
         if (!options || !options.kind) {
@@ -186,6 +202,13 @@ const RuleEngine = {
                 options = options || {};
                 options.kind = 'json';
             }
+        }
+        // Signed play URLs must not be served from a proxy cache. Browsers
+        // cannot add a timestamp to the target itself, so let the proxy layer
+        // vary its outer URL instead.
+        if (method === 'GET' && request.cacheBust === true) {
+            options = options || {};
+            options.cacheBust = Date.now();
         }
         if (body) {
             var headers = Object.assign({}, options.headers || {});
@@ -263,6 +286,10 @@ const RuleEngine = {
         String(pageRule.item || '').split('.').forEach(function(key) {
             if (key) node = (node && typeof node === 'object') ? node[key] : undefined;
         });
+        // Some JSON endpoints return a single object (e.g. a signed play URL)
+        // instead of an array. `asObject` wraps that object without breaking
+        // the shared field extractors.
+        if (pageRule.asObject && node && typeof node === 'object' && !Array.isArray(node)) node = [node];
         if (!Array.isArray(node)) return [];
         var fields = pageRule.fields || {};
         var self = this;

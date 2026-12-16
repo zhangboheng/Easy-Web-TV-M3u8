@@ -541,5 +541,14 @@ registerGameLocale("lo", {
     "hotlink_loading_slow": "ຍັງໂຫຼດຢູ່ - ກະລຸນາລໍຖ້າອີກໜ້ອຍໜຶ່ງ",
     "hotlink_upstream_unavailable": "ໜ້າທາງການໃຊ້ເວລາດົນເກີນໄປ ຫຼືອາດຈະບໍ່ມີຢູ່",
     "hotlink_retry": "ລອງໃໝ່",
-    "hotlink_upstream_hint": "ຖ້າເກມຢູ່ຫວ່າງເປົ່າ, ໃຫ້ໃຊ້ປຸ່ມ Retry ເພື່ອໂຫຼດມັນຄືນໃໝ່."
+    "hotlink_upstream_hint": "ຖ້າເກມຢູ່ຫວ່າງເປົ່າ, ໃຫ້ໃຊ້ປຸ່ມ Retry ເພື່ອໂຫຼດມັນຄືນໃໝ່.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "ເຄື່ອງຈຳລອງ Nintendo 3DS",
+    "game_3ds_demo_desc": "ແລ່ນເກມ Nintendo 3DS ແລະ homebrew ໃນບຼາວເຊີຂອງທ່ານດ້ວຍ GAEMBOY 3DS Web (GPL-3.0-ຫຼືຫຼັງຈາກນັ້ນ; Azahar compiled to WebAssembly, embedded by hotlink to the official web app). ທັງສອງໜ້າຈໍ, ການຄວບຄຸມການສໍາພັດ ແລະການສະແດງຜົນ WebGL2 ແມ່ນເຮັດຕາມຕົວຜູ້ເຮັດວຽກ.",
+    "game_3ds_demo_hint": "ບໍ່ມີເກມ, BIOS, ເຟີມແວ ຫຼືກະແຈຖືກມັດໄວ້. ພາຍໃນ emulator, ຕື່ມການ decrypted cartridges ຂອງທ່ານເອງຫຼື homebrew; ໄຟລ໌ຖືກອ່ານຢູ່ໃນເຄື່ອງ ແລະບໍ່ເຄີຍອັບໂຫຼດ. Desktop Chrome/Edge ແມ່ນແນະນໍາ; ມືຖືເປັນການທົດລອງ.",
+    "game_3ds_loading": "ກຳລັງເລີ່ມ GAEMBOY 3DS, ກະລຸນາລໍຖ້າ...",
+    "game_3ds_loading_tip": "emulator ໂຫຼດຈາກເວັບໄຊທ໌ໂຮດຂອງຕົນແລະລົງທະບຽນພະນັກງານບໍລິການສໍາລັບການໂດດດ່ຽວ; ການເປີດຕົວຄັ້ງທໍາອິດສາມາດໃຊ້ເວລາໃນຂະນະທີ່",
+    "game_3ds_controls_hint1": "ໃຊ້ໜ້າຈໍຄູ່ເທິງໜ້າຈໍ ແລະການຄວບຄຸມການສຳພັດດ້ວຍເມົ້າ/ສຳຜັດ, ຫຼືແປ້ນພິມ ແລະແຜ່ນເກມຫຼັງຈາກຄລິກພາຍໃນຕົວຈຳລອງ.",
+    "game_3ds_controls_hint2": "ໃຊ້ Add game ພາຍໃນຕົວຈຳລອງເພື່ອນຳເຂົ້າໄຟລ໌ .3ds/.cci/.cxi/.app dump ຫຼື homebrew .3dsx/.elf; ບັນທຶກແລະລັດຢູ່ໃນຕົວທ່ອງເວັບ",
+    "game_3ds_about_hint": "Nintendo 3DS: ມືຖືສອງໜ້າຈໍຂອງ Nintendo (2011-2020). emulation ຜ່ານ GAEMBOY 3DS Web (GPL-3.0-ຫຼືຕໍ່ມາ), ເປັນພອດ Azahar WebAssembly ທີ່ມີ WebGL2 rendering ແລະ SharedArrayBuffer; ບໍ່ກ່ຽວຂ້ອງກັບ ຫຼືຮັບຮອງໂດຍ Nintendo.",
 });

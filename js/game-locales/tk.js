@@ -541,5 +541,14 @@ registerGameLocale("tk", {
     "hotlink_loading_slow": "Entegem ýükleýär - biraz garaşyň",
     "hotlink_upstream_unavailable": "Resmi sahypa gaty uzaga çekýär ýa-da elýeterli däl bolup biler",
     "hotlink_retry": "Gaýtadan synanyşyň",
-    "hotlink_upstream_hint": "Oýun boş dursa, täzeden ýüklemek üçin gaýtadan synanyş düwmesini ulanyň."
+    "hotlink_upstream_hint": "Oýun boş dursa, täzeden ýüklemek üçin gaýtadan synanyş düwmesini ulanyň.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS emulyator",
+    "game_3ds_demo_desc": "GAEMBOY 3DS Web (GPL-3.0-ýa-da soňraky; Azahar resmi web programmasyna hotlink tarapyndan ýerleşdirilen WebAssemble-e düzüldi) bilen Nintendo 3DS oýunlaryny we brauzeriňizde öý işlerini işlediň. Iki ekran, duýgur dolandyryş we WebGL2 şekillendiriş işçide şekillendirilýär.",
+    "game_3ds_demo_hint": "Hiç bir oýun, BIOS, programma üpjünçiligi ýa-da düwmeler birikdirilmedi. Emulýatoryň içinde öz şifrlenen kartrij zibillerini ýa-da öý enjamyny goşuň; faýllar ýerli okalýar we hiç haçan ýüklenmeýär. Desktop Chrome / Edge maslahat berilýär; ykjam eksperimental.",
+    "game_3ds_loading": "GAEMBOY 3DS-den başlap, garaşyň ...",
+    "game_3ds_loading_tip": "Emulýator kabul edýän ýerinden ýükleýär we izolýasiýa üçin hyzmat işgäri bellige alýar; ilkinji uçuryş biraz wagt alyp biler",
+    "game_3ds_controls_hint1": "Emulýatoryň içine basanyňyzdan soň ekranda goşa ekranlary we sensor dolandyryşlaryny syçanjygyň / degmegiň ýa-da klawiaturanyň we oýun oýnunyň kömegi bilen ulanyň",
+    "game_3ds_controls_hint2": "Şifrlenen .3ds / .cci / .cxi / .app zibili ýa-da öý işgäri .3dsx / .elf faýly import etmek üçin emulýatoryň içinde oýun goşuň. tygşytlaýar we ştatlar brauzerde galýar",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo-nyň goşa ekranly el göterijisi (2011-2020). GAEMBOY 3DS Web (GPL-3.0-ýa-da has soňraky), WebGL2 hödürleýän we SharedArrayBuffer bilen Azahar WebAssemble porty arkaly emulýasiýa; bilen baglanyşykly däl ýa-da Nintendo tarapyndan goldanylmaýar.",
 });

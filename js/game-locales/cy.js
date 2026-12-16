@@ -541,5 +541,14 @@ registerGameLocale("cy", {
     "hotlink_loading_slow": "Dal i lwytho - arhoswch ychydig yn hirach",
     "hotlink_upstream_unavailable": "Mae'r dudalen swyddogol yn cymryd gormod o amser neu efallai na fydd ar gael",
     "hotlink_retry": "Ceisiwch eto",
-    "hotlink_upstream_hint": "Os yw'r gêm yn aros yn wag, defnyddiwch y botwm Retry i'w hail-lwytho."
+    "hotlink_upstream_hint": "Os yw'r gêm yn aros yn wag, defnyddiwch y botwm Retry i'w hail-lwytho.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Efelychydd Nintendo 3DS",
+    "game_3ds_demo_desc": "Rhedeg gemau Nintendo 3DS a brew cartref yn eich porwr gyda GAEMBOY 3DS Web (GPL-3.0-neu-yn ddiweddarach; Azahar a luniwyd i WebAssembly, wedi'i fewnosod gan hotlink i'r app gwe swyddogol). Mae'r ddwy sgrin, rheolyddion cyffwrdd a rendrad WebGL2 yn cael eu hefelychu mewn gweithiwr.",
+    "game_3ds_demo_hint": "Nid oes unrhyw gemau, BIOS, firmware nac allweddi wedi'u bwndelu. Y tu mewn i'r efelychydd, ychwanegwch eich tomenni cetris neu fragu cartref eich hun; mae ffeiliau'n cael eu darllen yn lleol a byth yn cael eu huwchlwytho. Argymhellir Desktop Chrome/Edge; symudol yn arbrofol.",
+    "game_3ds_loading": "Gan ddechrau GAEMBOY 3DS, arhoswch...",
+    "game_3ds_loading_tip": "Mae'r efelychydd yn llwytho o'i safle gwesteiwr ac yn cofrestru gweithiwr gwasanaeth ar gyfer ynysu; gall y lansiad cyntaf gymryd peth amser",
+    "game_3ds_controls_hint1": "Defnyddiwch y sgriniau deuol ar y sgrin a rheolyddion cyffwrdd gyda llygoden/cyffwrdd, neu fysellfwrdd a gamepad ar ôl clicio y tu mewn i'r efelychydd",
+    "game_3ds_controls_hint2": "Defnyddiwch Ychwanegu gêm y tu mewn i'r efelychydd i fewnforio dymp .3ds/.cci/.cxi/.app neu ffeil homebrew .3dsx/.elf; arbed a gwladwriaethau yn aros yn y porwr",
+    "game_3ds_about_hint": "Nintendo 3DS: Llaw sgrin ddeuol Nintendo (2011-2020). Efelychiad trwy GAEMBOY 3DS Web (GPL-3.0-neu-yn-ddiweddarach), porthladd Azahar WebAssembly gyda rendro WebGL2 a SharedArrayBuffer; heb fod yn gysylltiedig â neu wedi'i gymeradwyo gan Nintendo.",
 });

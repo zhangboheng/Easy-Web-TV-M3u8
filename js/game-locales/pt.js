@@ -541,5 +541,14 @@ registerGameLocale("pt", {
     "hotlink_loading_slow": "Ainda carregando. Aguarde um pouco mais",
     "hotlink_upstream_unavailable": "A página oficial está demorando muito ou pode estar indisponível",
     "hotlink_retry": "Tentar novamente",
-    "hotlink_upstream_hint": "Se o jogo permanecer em branco, use o botão Tentar novamente para recarregá-lo."
+    "hotlink_upstream_hint": "Se o jogo permanecer em branco, use o botão Tentar novamente para recarregá-lo.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulador Nintendo 3DS",
+    "game_3ds_demo_desc": "Execute jogos Nintendo 3DS e homebrew em seu navegador com GAEMBOY 3DS Web (GPL-3.0 ou posterior; Azahar compilado para WebAssembly, incorporado por hotlink para o aplicativo web oficial). Ambas as telas, controles de toque e renderização WebGL2 são emulados em um trabalhador.",
+    "game_3ds_demo_hint": "Nenhum jogo, BIOS, firmware ou chave está incluído. Dentro do emulador, adicione seus próprios dumps de cartucho descriptografados ou homebrew; os arquivos são lidos localmente e nunca carregados. Desktop Chrome/Edge é recomendado; o celular é experimental.",
+    "game_3ds_loading": "Iniciando o GAEMBOY 3DS, aguarde...",
+    "game_3ds_loading_tip": "O emulador é carregado a partir do site host e registra um service worker para isolamento; o primeiro lançamento pode demorar um pouco",
+    "game_3ds_controls_hint1": "Use as telas duplas na tela e os controles de toque com mouse/toque ou teclado e gamepad após clicar dentro do emulador",
+    "game_3ds_controls_hint2": "Use Adicionar jogo dentro do emulador para importar um dump .3ds/.cci/.cxi/.app descriptografado ou um arquivo homebrew .3dsx/.elf; salva e estados permanecem no navegador",
+    "game_3ds_about_hint": "Nintendo 3DS: portátil de tela dupla da Nintendo (2011-2020). Emulação via GAEMBOY 3DS Web (GPL-3.0 ou posterior), uma porta Azahar WebAssembly com renderização WebGL2 e SharedArrayBuffer; não afiliado ou endossado pela Nintendo.",
 });

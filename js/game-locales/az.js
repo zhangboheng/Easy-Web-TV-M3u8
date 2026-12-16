@@ -541,5 +541,14 @@ registerGameLocale("az", {
     "hotlink_loading_slow": "Hələ də yüklənir - bir az daha gözləyin",
     "hotlink_upstream_unavailable": "Rəsmi səhifə çox uzun çəkir və ya əlçatan olmaya bilər",
     "hotlink_retry": "Yenidən cəhd edin",
-    "hotlink_upstream_hint": "Oyun boş qalsa, onu yenidən yükləmək üçün Yenidən cəhd et düyməsini istifadə edin."
+    "hotlink_upstream_hint": "Oyun boş qalsa, onu yenidən yükləmək üçün Yenidən cəhd et düyməsini istifadə edin.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS emulyatoru",
+    "game_3ds_demo_desc": "Nintendo 3DS oyunlarını və GAEMBOY 3DS Web (GPL-3.0 və ya daha sonrakı versiyalar; Azahar WebAssembly-də tərtib edilib, rəsmi veb tətbiqinə qaynar keçidlə daxil edilib) ilə brauzerinizdə Nintendo 3DS oyunlarını və homebrew-u işə salın. Hər iki ekran, toxunma idarəetmələri və WebGL2 göstərilməsi işçidə təqlid edilir.",
+    "game_3ds_demo_hint": "Heç bir oyun, BIOS, proqram təminatı və ya düymələr yığılmır. Emulatorun içərisinə öz deşifrə edilmiş patron zibillərini və ya homebrew əlavə edin; fayllar yerli olaraq oxunur və heç vaxt yüklənmir. Masaüstü Chrome/Edge tövsiyə olunur; mobil eksperimentaldır.",
+    "game_3ds_loading": "GAEMBOY 3DS başlayır, zəhmət olmasa gözləyin...",
+    "game_3ds_loading_tip": "Emulator öz host saytından yükləyir və təcrid üçün xidmət işçisini qeyd edir; ilk işə salınması bir müddət çəkə bilər",
+    "game_3ds_controls_hint1": "Emulator daxilində kliklədikdən sonra siçan/toxunma və ya klaviatura və gamepad ilə ekrandakı ikili ekranlardan və toxunma idarəetmələrindən istifadə edin",
+    "game_3ds_controls_hint2": "Şifrəsi açılmış .3ds/.cci/.cxi/.app dump və ya homebrew .3dsx/.elf faylını idxal etmək üçün emulyator daxilində Oyun əlavə et istifadə edin; saxlayır və dövlətlər brauzerdə qalır",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo-nun iki ekranlı əl cihazı (2011-2020). GAEMBOY 3DS Web (GPL-3.0 və ya daha sonrakı), WebGL2 göstərilməsi və SharedArrayBuffer ilə Azahar WebAssembly portu vasitəsilə emulyasiya; Nintendo ilə əlaqəli deyil və ya onu təsdiqləmir.",
 });

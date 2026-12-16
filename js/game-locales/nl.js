@@ -541,5 +541,14 @@ registerGameLocale("nl", {
     "hotlink_loading_slow": "Nog aan het laden. Wacht nog even",
     "hotlink_upstream_unavailable": "De officiële pagina duurt te lang of is mogelijk niet beschikbaar",
     "hotlink_retry": "Opnieuw proberen",
-    "hotlink_upstream_hint": "Als het spel leeg blijft, gebruik dan de knop Opnieuw proberen om het opnieuw te laden."
+    "hotlink_upstream_hint": "Als het spel leeg blijft, gebruik dan de knop Opnieuw proberen om het opnieuw te laden.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS-emulator",
+    "game_3ds_demo_desc": "Speel Nintendo 3DS-games en homebrew in je browser met GAEMBOY 3DS Web (GPL-3.0 of hoger; Azahar gecompileerd naar WebAssembly, ingebed via hotlink naar de officiële webapp). Beide schermen, aanraakbedieningen en WebGL2-rendering worden in een werker geëmuleerd.",
+    "game_3ds_demo_hint": "Er zijn geen games, BIOS, firmware of sleutels gebundeld. Voeg in de emulator uw eigen gedecodeerde cartridgedumps of homebrew toe; bestanden worden lokaal gelezen en nooit geüpload. Desktop Chrome/Edge wordt aanbevolen; mobiel is experimenteel.",
+    "game_3ds_loading": "GAEMBOY 3DS starten, even geduld a.u.b....",
+    "game_3ds_loading_tip": "De emulator laadt vanaf de hostsite en registreert een servicemedewerker voor isolatie; de eerste lancering kan een tijdje duren",
+    "game_3ds_controls_hint1": "Gebruik de dubbele schermen op het scherm en aanraakbediening met muis/aanraking, of toetsenbord en gamepad nadat je in de emulator hebt geklikt",
+    "game_3ds_controls_hint2": "Gebruik Game toevoegen in de emulator om een gedecodeerde .3ds/.cci/.cxi/.app-dump of een zelfgemaakt .3dsx/.elf-bestand te importeren; opgeslagen en statussen blijven in de browser",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo's handheld met twee schermen (2011-2020). Emulatie via GAEMBOY 3DS Web (GPL-3.0 of hoger), een Azahar WebAssembly-poort met WebGL2-rendering en SharedArrayBuffer; niet gelieerd aan of goedgekeurd door Nintendo.",
 });

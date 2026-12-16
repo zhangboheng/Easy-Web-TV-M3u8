@@ -541,5 +541,14 @@ registerGameLocale("sn", {
     "hotlink_loading_slow": "Ichiri kurodha - ndapota imbomira zvishoma",
     "hotlink_upstream_unavailable": "Peji yepamutemo iri kutora nguva yakareba kana kuti inogona kunge isiri kuwanikwa",
     "hotlink_retry": "Edza zvakare",
-    "hotlink_upstream_hint": "Kana mutambo ukaramba usina chinhu, shandisa bhatani reEdzazve kuurodha."
+    "hotlink_upstream_hint": "Kana mutambo ukaramba usina chinhu, shandisa bhatani reEdzazve kuurodha.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulator yeNintendo 3DS",
+    "game_3ds_demo_desc": "Mhanya mitambo yeNintendo 3DS uye bhurawuza repamba mubrowser yako neGAEMBOY 3DS Web (GPL-3.0-kana-pashure; Azahar yakaunganidzwa kuWebAssembly, yakamisikidzwa nehotlink kune yepamutemo web app). Ese masikirini, kubata zvidhinha uye WebGL2 kupa zvinoteedzerwa mumushandi.",
+    "game_3ds_demo_hint": "Hapana mitambo, BIOS, firmware kana makiyi akaunganidzwa. Mukati meemulator, wedzera yako yakadhiropiwa katuriji dumps kana homebrew; mafaira anoverengwa munharaunda uye haana kumboiswa. Desktop Chrome / Edge inokurudzirwa; mobile ndeyekuedza.",
+    "game_3ds_loading": "Kutanga GAEMBOY 3DS, ndapota mira...",
+    "game_3ds_loading_tip": "Iyo emulator inotakura kubva kune yayo saiti uye inonyoresa mushandi webasa kuti azviparadzanise; kutanga kwekutanga kunogona kutora nguva",
+    "game_3ds_controls_hint1": "Shandisa iyo-pa-screen mbiri mbiri uye kubata zvidhinha nembeva/kubata, kana keyboard uye gamepad mushure mekudzvanya mukati meemulator.",
+    "game_3ds_controls_hint2": "Shandisa Wedzera game mukati meemulator kuti utore kunze .3ds/.cci/.cxi/.app dump yakabviswa kana homebrew .3dsx/.elf faira; inochengetedza uye inoti gara mubrowser",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo's dual-screen handheld (2011-2020). Emulation kuburikidza neGAEMBOY 3DS Web (GPL-3.0-kana-pashure), Azahar WebAssembly port ine WebGL2 rendering uye SharedArrayBuffer; isina hukama kana kutsigirwa naNintendo.",
 });

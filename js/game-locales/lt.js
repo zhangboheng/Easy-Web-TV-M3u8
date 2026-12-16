@@ -541,5 +541,14 @@ registerGameLocale("lt", {
     "hotlink_loading_slow": "Vis dar įkeliama – palaukite dar šiek tiek",
     "hotlink_upstream_unavailable": "Oficialus puslapis užtrunka per ilgai arba gali būti nepasiekiamas",
     "hotlink_retry": "Bandykite dar kartą",
-    "hotlink_upstream_hint": "Jei žaidimas lieka tuščias, naudokite mygtuką Bandyti iš naujo, kad jį įkeltumėte iš naujo."
+    "hotlink_upstream_hint": "Jei žaidimas lieka tuščias, naudokite mygtuką Bandyti iš naujo, kad jį įkeltumėte iš naujo.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS emuliatorius",
+    "game_3ds_demo_desc": "Paleiskite „Nintendo 3DS“ žaidimus ir „Homebrew“ savo naršyklėje naudodami „GAEMBOY 3DS Web“ (GPL-3.0 arba naujesnė versija; „Azahar“ sukompiliuota į „WebAssembly“, įterpta karštąja nuoroda į oficialią žiniatinklio programą). Abu ekranai, jutikliniai valdikliai ir WebGL2 atvaizdavimas yra emuliuojami darbuotojui.",
+    "game_3ds_demo_hint": "Nėra žaidimų, BIOS, programinės įrangos ar raktų. Emuliatoriaus viduje pridėkite savo iššifruotų kasečių sąvartynus arba namų ruošinį; failai skaitomi vietoje ir niekada neįkeliami. Rekomenduojama staliniams kompiuteriams skirta „Chrome“ / „Edge“; mobilusis yra eksperimentinis.",
+    "game_3ds_loading": "Paleidžiama GAEMBOY 3DS, palaukite...",
+    "game_3ds_loading_tip": "Emuliatorius įkeliamas iš pagrindinės svetainės ir užregistruoja aptarnavimo darbuotoją, kad būtų izoliuotas; pirmasis paleidimas gali užtrukti",
+    "game_3ds_controls_hint1": "Spustelėję emuliatoriaus viduje naudokite dvigubus ekranus ir jutiklinius valdiklius su pele / lietimu arba klaviatūra ir žaidimų pultu",
+    "game_3ds_controls_hint2": "Naudokite Pridėti žaidimą emuliatoriuje, kad importuotumėte iššifruotą .3ds/.cci/.cxi/.app dump arba homebrew .3dsx/.elf failą; išsaugo ir būsenos lieka naršyklėje",
+    "game_3ds_about_hint": "„Nintendo 3DS“: „Nintendo“ dviejų ekranų delninis kompiuteris (2011–2020 m.). Emuliacija per GAEMBOY 3DS Web (GPL-3.0 arba naujesnė versija), Azahar WebAssembly prievadą su WebGL2 atvaizdavimu ir SharedArrayBuffer; nesusijęs su „Nintendo“ arba jo nepatvirtintas.",
 });

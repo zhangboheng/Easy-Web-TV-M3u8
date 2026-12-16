@@ -541,5 +541,14 @@ registerGameLocale("cs", {
     "hotlink_loading_slow": "Stále se načítá – počkejte prosím chvíli",
     "hotlink_upstream_unavailable": "Oficiální stránka trvá příliš dlouho nebo může být nedostupná",
     "hotlink_retry": "Zkuste to znovu",
-    "hotlink_upstream_hint": "Pokud hra zůstane prázdná, pomocí tlačítka Opakovat ji znovu načtěte."
+    "hotlink_upstream_hint": "Pokud hra zůstane prázdná, pomocí tlačítka Opakovat ji znovu načtěte.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulátor Nintendo 3DS",
+    "game_3ds_demo_desc": "Spusťte hry Nintendo 3DS a homebrew ve svém prohlížeči pomocí GAEMBOY 3DS Web (GPL-3.0 nebo novější; Azahar zkompilovaný do WebAssembly, vložený hotlinkem na oficiální webovou aplikaci). Obě obrazovky, dotykové ovládání a vykreslování WebGL2 jsou emulovány v pracovním prostředí.",
+    "game_3ds_demo_hint": "Nejsou přibaleny žádné hry, BIOS, firmware ani klíče. Uvnitř emulátoru přidejte své vlastní dešifrované výpisy kazet nebo homebrew; soubory se čtou lokálně a nikdy se neodesílají. Doporučuje se desktopový Chrome/Edge; mobil je experimentální.",
+    "game_3ds_loading": "Spouští se GAEMBOY 3DS, čekejte prosím...",
+    "game_3ds_loading_tip": "Emulátor se načte ze svého hostitelského webu a zaregistruje servisního pracovníka pro izolaci; první spuštění může chvíli trvat",
+    "game_3ds_controls_hint1": "Po kliknutí do emulátoru použijte dvě obrazovky na obrazovce a dotykové ovládání pomocí myši/dotyku nebo klávesnice a gamepadu",
+    "game_3ds_controls_hint2": "Pomocí Přidat hru v emulátoru importujte dešifrovaný soubor .3ds/.cci/.cxi/.app nebo homebrew soubor .3dsx/.elf; uloží a stavy zůstanou v prohlížeči",
+    "game_3ds_about_hint": "Nintendo 3DS: Ruční počítač Nintendo s duální obrazovkou (2011-2020). Emulace přes GAEMBOY 3DS Web (GPL-3.0 nebo novější), port Azahar WebAssembly s vykreslováním WebGL2 a SharedArrayBuffer; nejsou přidruženy ani podporovány společností Nintendo.",
 });

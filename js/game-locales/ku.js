@@ -541,5 +541,14 @@ registerGameLocale("ku", {
     "hotlink_loading_slow": "Hîn jî tê barkirin - ji kerema xwe hinekî din bisekinin",
     "hotlink_upstream_unavailable": "Rûpela fermî pir dirêj digire an jî dibe ku ne berdest be",
     "hotlink_retry": "Ji nû ve biceribîne",
-    "hotlink_upstream_hint": "Ger lîstik vala bimîne, bişkojka Ji nû ve biceribîne bikar bînin da ku wê ji nû ve dakêşin."
+    "hotlink_upstream_hint": "Ger lîstik vala bimîne, bişkojka Ji nû ve biceribîne bikar bînin da ku wê ji nû ve dakêşin.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulatorê Nintendo 3DS",
+    "game_3ds_demo_desc": "Lîstikên Nintendo 3DS-ê bi GAEMBOY 3DS Web-ê (GPL-3.0-an-patir; Azahar li WebAssembly hatî berhev kirin, ji hêla hotlink ve bi sepana webê ya fermî ve hatî vegirtin) di geroka xwe de bimeşînin û malê xwe bişopînin. Her du ekran, kontrolên destikê û pêşkêşkirina WebGL2 di xebatkarek de têne nimûne.",
+    "game_3ds_demo_hint": "Ti lîstik, BIOS, firmware an kilît nayên berhev kirin. Di hundurê emulatorê de, qulikên xweya cerjorên deşîfrekirî an jî malê xwe zêde bikin; pelên herêmî têne xwendin û qet nayên barkirin. Sermaseya Chrome/Edge tê pêşniyar kirin; mobîl ceribandin e.",
+    "game_3ds_loading": "GAEMBOY 3DS dest pê dike, ji kerema xwe li bendê bin...",
+    "game_3ds_loading_tip": "Emûlator ji malpera xweya mêvandar bar dike û xebatkarek karûbarê ji bo veqetandinê tomar dike; destpêkirina yekem dikare demek dirêj bike",
+    "game_3ds_controls_hint1": "Piştî ku hûn di hundurê emulatorê de bitikînin, ekranên dualî yên li ser ekranê û kontrolên destikê bi mişk/destê, an klavyeyê û lîstikê bikar bînin.",
+    "game_3ds_controls_hint2": "Lîstika lê zêde bike di hundurê emulatorê de bikar bînin da ku pelek .3ds/.cci/.cxi/.app deşîfrekirî an pelek homebrew .3dsx/.elf derxînin; tomar dike û dewlet di gerokê de dimîne",
+    "game_3ds_about_hint": "Nintendo 3DS: Destê du-ekrana Nintendo (2011-2020). Emulation bi rêya GAEMBOY 3DS Web (GPL-3.0-an-paşê), portek Azahar WebAssembly bi rendering WebGL2 û SharedArrayBuffer; Ne girêdayî ye an ji hêla Nintendo ve hatî pejirandin.",
 });

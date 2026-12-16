@@ -541,5 +541,14 @@ registerGameLocale("la", {
     "hotlink_loading_slow": "Adhuc onerantium - placet expectare paulo diutius",
     "hotlink_upstream_unavailable": "Publica pagina nimis longum est vel ut unavailable",
     "hotlink_retry": "Retry",
-    "hotlink_upstream_hint": "Si ludus blank remanet, utere Retry puga reload illud."
+    "hotlink_upstream_hint": "Si ludus blank remanet, utere Retry puga reload illud.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS aemulator",
+    "game_3ds_demo_desc": "Currite Nintendo 3DS lusus et homebrew in navigatro tuo cum GAEMBOY 3DS Interreti (GPL-3.0-vel-poster; Azahar ad WebAssembly compilatus, ab hotlink ad interreti officialis infixus). Ambae tegumenta, controllata tactus et WebGL2 redditio, laboranti aemulantur.",
+    "game_3ds_demo_hint": "Nulli ludi, BIOS, firmware vel claves fasciculi sunt. Intus emulator, decrypta cartridge dumps vel homebrew adde tuum; files localiter leguntur et numquam uploaded. Desktop Chrome/Edge commendatur; mobile experimentum est.",
+    "game_3ds_loading": "Satus GAEMBOY 3DS, Obsecro...",
+    "game_3ds_loading_tip": "Emulator onera ex situ suo hospite ac registris servitii operantis solitudo est; Primum Lorem potest accipere dum",
+    "game_3ds_controls_hint1": "Dual screens in screen utere et tactus controllata cum muris/tactu, vel claviaturae et gamepado strepitando intra aemulatorem",
+    "game_3ds_controls_hint2": "Utere ludum addere intra aemulatorem importare decryptam .3ds/.cci/.cxi/.app dump aut fasciculum homebrew .3dsx/.elf; salvet ac civitatibus manere in pasco",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo in manubrio duali (2011-2020). Aemulatio per GAEMBOY 3DS Telam (GPL-3.0-vel-later), Azahar WebAssembly portum cum WebGL2 reddens et SharedArrayBuffer; non foederata aut munita Nintendo.",
 });

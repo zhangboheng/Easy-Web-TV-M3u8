@@ -541,5 +541,14 @@ registerGameLocale("sl", {
     "hotlink_loading_slow": "Nalaganje še poteka - počakajte še malo",
     "hotlink_upstream_unavailable": "Uradna stran traja predolgo ali morda ni na voljo",
     "hotlink_retry": "Poskusite znova",
-    "hotlink_upstream_hint": "Če igra ostane prazna, uporabite gumb Poskusi znova, da jo znova naložite."
+    "hotlink_upstream_hint": "Če igra ostane prazna, uporabite gumb Poskusi znova, da jo znova naložite.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulator Nintendo 3DS",
+    "game_3ds_demo_desc": "Z GAEMBOY 3DS Web (GPL-3.0 ali novejšim; Azahar preveden v WebAssembly, vdelan z vročo povezavo do uradne spletne aplikacije) v brskalniku izvajajte igre Nintendo 3DS in homebrew. Oba zaslona, ​​kontrolniki na dotik in upodabljanje WebGL2 so emulirani v delavcu.",
+    "game_3ds_demo_hint": "Priložene niso nobene igre, BIOS, vdelana programska oprema ali ključi. Znotraj emulatorja dodajte lastne dešifrirane izpise kartuš ali homebrew; datoteke se berejo lokalno in se nikoli ne naložijo. Priporočen je namizni Chrome/Edge; mobilna naprava je eksperimentalna.",
+    "game_3ds_loading": "Zagon GAEMBOY 3DS, počakajte ...",
+    "game_3ds_loading_tip": "Emulator se naloži s svojega gostiteljskega mesta in registrira storitvenega delavca za izolacijo; prvi zagon lahko traja nekaj časa",
+    "game_3ds_controls_hint1": "Uporabite dvojne zaslone na zaslonu in kontrole na dotik z miško/dotikom ali tipkovnico in igralno ploščo po kliku znotraj emulatorja",
+    "game_3ds_controls_hint2": "Uporabite Dodaj igro znotraj emulatorja za uvoz dešifrirane datoteke .3ds/.cci/.cxi/.app ali domače datoteke .3dsx/.elf; shrani in stanja ostanejo v brskalniku",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendov dlančnik z dvojnim zaslonom (2011–2020). Emulacija prek GAEMBOY 3DS Web (GPL-3.0 ali novejši), vrata Azahar WebAssembly z upodabljanjem WebGL2 in SharedArrayBuffer; ni povezan z Nintendom ali ga podpira.",
 });

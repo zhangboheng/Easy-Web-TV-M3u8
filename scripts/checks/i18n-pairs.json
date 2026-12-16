@@ -122,5 +122,9 @@
   [
     "js/tovectrex.js",
     "routes/vectrex.html"
+  ],
+  [
+    "js/togaemboy3ds.js",
+    "routes/gaemboy3ds.html"
   ]
 ]

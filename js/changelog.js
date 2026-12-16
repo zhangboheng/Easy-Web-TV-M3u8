@@ -1,8 +1,10 @@
-// Version history for the About dialog and the version-history modal (v8.7.3).
+// Version history for the About dialog and the version-history modal (v8.7.4).
 // One "[YYYY-MM-DD] <text>" string per release, newest first. Rendered by
 // js/index.js and validated by scripts/checks/check-settings-p2.js, so the list
 // cannot drift from js/version.js or grow duplicate releases.
 window.EWTV_CHANGELOG = [
+    "[2026-12-16] V8.7.4 Localize the GAEMBOY 3DS Web page in all 95 game languages, harden rule-driven video and Theater loading, add the official 3DS hot-link card, improve shared module headers, and simplify the README",
+
     "[2026-12-14] V8.7.3 Add TVBox/ZY subscription import for Apple CMS VOD and direct M3U TV sources, move proxy health into Proxy Settings, fix manga all-pages navigation and long playback toolbar titles, and harden source, settings and proxy validation",
 
     "[2026-12-12] V8.7.2 Add unified immersive player controls and focus mode across TV, Comprehensive, Radio, Music and Adult players, add ambient artwork, now-playing/queue cues and consistent keyboard shortcuts, and fix the Video.js hover-time tooltip, queue handle geometry and focus transition timing",

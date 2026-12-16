@@ -541,5 +541,14 @@ registerGameLocale("it", {
     "hotlink_loading_slow": "Caricamento in corso: attendi ancora un po'",
     "hotlink_upstream_unavailable": "La pagina ufficiale sta impiegando troppo tempo o potrebbe non essere disponibile",
     "hotlink_retry": "Riprova",
-    "hotlink_upstream_hint": "Se il gioco rimane vuoto, utilizza il pulsante Riprova per ricaricarlo."
+    "hotlink_upstream_hint": "Se il gioco rimane vuoto, utilizza il pulsante Riprova per ricaricarlo.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulatore Nintendo 3DS",
+    "game_3ds_demo_desc": "Esegui giochi per Nintendo 3DS e homebrew nel tuo browser con GAEMBOY 3DS Web (GPL-3.0 o successiva; Azahar compilato su WebAssembly, incorporato tramite hotlink all'app web ufficiale). Entrambi gli schermi, i controlli touch e il rendering WebGL2 sono emulati in un lavoratore.",
+    "game_3ds_demo_hint": "Nessun gioco, BIOS, firmware o chiave è in bundle. All'interno dell'emulatore, aggiungi i tuoi dump di cartucce decrittografati o homebrew; i file vengono letti localmente e mai caricati. Si consiglia Chrome/Edge per desktop; il cellulare è sperimentale.",
+    "game_3ds_loading": "Avvio di GAEMBOY 3DS, attendere...",
+    "game_3ds_loading_tip": "L'emulatore viene caricato dal proprio sito host e registra un lavoratore del servizio per l'isolamento; il primo avvio può richiedere del tempo",
+    "game_3ds_controls_hint1": "Utilizza i doppi schermi sullo schermo e i controlli touch con mouse/touch o tastiera e gamepad dopo aver fatto clic all'interno dell'emulatore",
+    "game_3ds_controls_hint2": "Utilizza Aggiungi gioco all'interno dell'emulatore per importare un dump .3ds/.cci/.cxi/.app decodificato o un file homebrew .3dsx/.elf; i salvataggi e gli stati rimangono nel browser",
+    "game_3ds_about_hint": "Nintendo 3DS: il palmare a doppio schermo di Nintendo (2011-2020). Emulazione tramite GAEMBOY 3DS Web (GPL-3.0-o successivo), un port Azahar WebAssembly con rendering WebGL2 e SharedArrayBuffer; non affiliato o approvato da Nintendo.",
 });

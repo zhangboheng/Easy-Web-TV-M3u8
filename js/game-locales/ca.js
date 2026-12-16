@@ -541,5 +541,14 @@ registerGameLocale("ca", {
     "hotlink_loading_slow": "Encara s'està carregant; espereu una mica més",
     "hotlink_upstream_unavailable": "La pàgina oficial està trigant massa o és possible que no estigui disponible",
     "hotlink_retry": "Torna-ho a provar",
-    "hotlink_upstream_hint": "Si el joc es queda en blanc, fes servir el botó Reintentar per tornar-lo a carregar."
+    "hotlink_upstream_hint": "Si el joc es queda en blanc, fes servir el botó Reintentar per tornar-lo a carregar.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulador de Nintendo 3DS",
+    "game_3ds_demo_desc": "Executeu jocs de Nintendo 3DS i feu homebrew al vostre navegador amb GAEMBOY 3DS Web (GPL-3.0 o posterior; Azahar compilat a WebAssembly, incrustat mitjançant un enllaç directe a l'aplicació web oficial). Ambdues pantalles, controls tàctils i renderització WebGL2 s'emulen en un treballador.",
+    "game_3ds_demo_hint": "No s'inclouen jocs, BIOS, firmware ni claus. Dins de l'emulador, afegiu els vostres propis abocaments de cartutxos desxifrats o homebrew; els fitxers es llegeixen localment i mai es pengen. Es recomana Chrome/Edge d'escriptori; el mòbil és experimental.",
+    "game_3ds_loading": "S'està iniciant GEMBOY 3DS, espereu...",
+    "game_3ds_loading_tip": "L'emulador es carrega des del seu lloc amfitrió i registra un treballador del servei per aïllar-lo; el primer llançament pot trigar una estona",
+    "game_3ds_controls_hint1": "Utilitzeu les pantalles duals a la pantalla i els controls tàctils amb el ratolí/tàctil o el teclat i el control de joc després de fer clic dins de l'emulador",
+    "game_3ds_controls_hint2": "Utilitzeu Afegeix un joc dins de l'emulador per importar un desxifrat .3ds/.cci/.cxi/.app o un fitxer homebrew .3dsx/.elf; desa i els estats romanen al navegador",
+    "game_3ds_about_hint": "Nintendo 3DS: portàtil de doble pantalla de Nintendo (2011-2020). Emulació mitjançant GAEMBOY 3DS Web (GPL-3.0-o posterior), un port Azahar WebAssembly amb renderització WebGL2 i SharedArrayBuffer; no està afiliat ni avalat per Nintendo.",
 });

@@ -223,5 +223,14 @@
     "resolver": { "type": "const", "name": "Z2RS_BASE" },
     "newTabResolver": { "type": "const", "name": "Z2RS_BASE" },
     "isolated": false
+  },
+  {
+    "route": "routes/gaemboy3ds.html",
+    "script": "js/togaemboy3ds.js",
+    "frameId": "gaemboy3dsFrame",
+    "overlayId": "loadingOverlay",
+    "resolver": { "type": "const", "name": "GAEMBOY3DS_BASE" },
+    "newTabResolver": { "type": "const", "name": "GAEMBOY3DS_BASE" },
+    "isolated": false
   }
 ]

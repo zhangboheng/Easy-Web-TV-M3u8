@@ -541,5 +541,14 @@ registerGameLocale("ha", {
     "hotlink_loading_slow": "Har yanzu ana lodawa - da fatan za a jira ɗan lokaci kaɗan",
     "hotlink_upstream_unavailable": "Shafin hukuma yana ɗaukar tsayi da yawa ko ƙila ba shi samuwa",
     "hotlink_retry": "Sake gwadawa",
-    "hotlink_upstream_hint": "Idan wasan ya tsaya babu komai, yi amfani da maɓallin Sake gwadawa don sake loda shi."
+    "hotlink_upstream_hint": "Idan wasan ya tsaya babu komai, yi amfani da maɓallin Sake gwadawa don sake loda shi.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS emulator",
+    "game_3ds_demo_desc": "Gudanar da wasannin Nintendo 3DS da gida a cikin burauzar ku tare da GAEMBOY 3DS Yanar Gizo (GPL-3.0-ko-daga baya; Azahar da aka haɗa zuwa WebAssembly, haɗa ta hotlink zuwa aikace-aikacen gidan yanar gizon hukuma). Dukkanin allo, sarrafa taɓawa da ma'anar WebGL2 ana yin koyi da su a cikin ma'aikaci.",
+    "game_3ds_demo_hint": "Babu wasanni, BIOS, firmware ko maɓalli da aka haɗa. A cikin abin koyi, ƙara jujjuyawar harsashin ku ko na gida; ana karanta fayiloli a gida kuma ba a taɓa ɗora su ba. Ana ba da shawarar Desktop Chrome/Edge; wayar hannu gwaji ne.",
+    "game_3ds_loading": "Fara GAEMBOY 3DS, da fatan za a jira...",
+    "game_3ds_loading_tip": "Mai kwaikwayi yana ɗaukar kaya daga rukunin yanar gizon sa kuma yana yin rijistar ma'aikacin sabis don keɓewa; ƙaddamar da farko na iya ɗaukar ɗan lokaci",
+    "game_3ds_controls_hint1": "Yi amfani da fuska biyu akan allo da ikon taɓawa tare da linzamin kwamfuta / taɓawa, ko madannai da gamepad bayan danna cikin emulator.",
+    "game_3ds_controls_hint2": "Yi amfani da Ƙara wasa a cikin abin koyi don shigo da ɓarnar .3ds/.cci/.cxi/.app juji ko fayil ɗin gida .3dsx/.elf; yana ajiyewa kuma jihohi suna zama a cikin mai lilo",
+    "game_3ds_about_hint": "Nintendo 3DS: Hannun allo biyu na Nintendo (2011-2020). Kwaikwayi ta hanyar Gidan Yanar Gizon GAEMBOY 3DS (GPL-3.0-ko-daga baya), tashar tashar Azahar WebAssembly tare da ma'anar WebGL2 da SharedArrayBuffer; ba shi da alaƙa da ko amincewa ta Nintendo.",
 });

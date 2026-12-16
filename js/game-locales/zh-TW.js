@@ -541,5 +541,14 @@ registerGameLocale("zh-TW", {
     "hotlink_loading_slow": "仍在加載 - 請稍等",
     "hotlink_upstream_unavailable": "官方頁面耗時太長或可能無法訪問",
     "hotlink_retry": "重試",
-    "hotlink_upstream_hint": "如果遊戲保持空白，請使用「重試」按鈕重新載入。"
+    "hotlink_upstream_hint": "如果遊戲保持空白，請使用「重試」按鈕重新載入。",
+    "game_3ds_page_title": "任天堂 3DS",
+    "game_3ds_demo_title": "任天堂 3DS 模擬器",
+    "game_3ds_demo_desc": "使用 GAEMBOY 3DS Web（GPL-3.0 或更高版本；Azahar 編譯為 WebAssembly，透過熱連結嵌入到官方 Web 應用程式）在瀏覽器中執行 Nintendo 3DS 遊戲和自製程式。螢幕、觸控控制和 WebGL2 渲染均在 Worker 中進行模擬。",
+    "game_3ds_demo_hint": "不捆綁任何遊戲、BIOS、韌體或金鑰。在模擬器內，添加您自己解密的盒式轉儲或自製程式；檔案在本機讀取，從不上傳。推薦桌面版Chrome/Edge；行動是實驗性的。",
+    "game_3ds_loading": "正在啟動 GAEMBOY 3DS，請稍候...",
+    "game_3ds_loading_tip": "模擬器從其主機網站載入並註冊 Service Worker 以進行隔離；首次啟動可能需要一段時間",
+    "game_3ds_controls_hint1": "在模擬器內點擊後，使用滑鼠/觸控或鍵盤和遊戲手把來使用螢幕雙螢幕和觸控控制",
+    "game_3ds_controls_hint2": "使用模擬器內的「新增遊戲」匯入解密的 .3ds/.cci/.cxi/.app 轉儲或自製 .3dsx/.elf 檔案；儲存並狀態保留在瀏覽器中",
+    "game_3ds_about_hint": "任天堂 3DS：任天堂的雙螢幕掌上電腦（2011-2020 年）。透過 GAEMBOY 3DS Web（GPL-3.0 或更高版本）進行仿真，這是一個具有 WebGL2 渲染和 SharedArrayBuffer 的 Azahar WebAssembly 端口；不隸屬於任天堂，也不受任天堂認可。",
 });

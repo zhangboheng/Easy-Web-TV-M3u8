@@ -273,6 +273,18 @@ var games = [
         image: 'https://raw.githubusercontent.com/cretz/vitaslop/main/projects/vitaslop-web/web/icon.svg',
         url: '../routes/vita.html'
     },
+    // Nintendo 3DS emulator (GAEMBOY 3DS Web / Azahar, GPL-3.0-or-later):
+    // embedded by hotlink to the author's official hosted web app. The host
+    // page stays non-isolated; the upstream registers its own isolation worker.
+    // Bring your own decrypted dump or homebrew inside the emulator UI.
+    {
+        id: 253,
+        name: 'Nintendo 3DS Emulator',
+        platform: '3DS',
+        category: 'emulator',
+        image: 'https://opengraph.githubassets.com/1/DomenicoGonnelli/gaemboy-3ds-web',
+        url: '../routes/gaemboy3ds.html'
+    },
     {
         id: 44,
         name: 'ZX Spectrum Emulator',

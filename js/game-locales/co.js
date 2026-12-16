@@ -541,5 +541,14 @@ registerGameLocale("co", {
     "hotlink_loading_slow": "Sempre in carica - per piacè aspettate un pocu di più",
     "hotlink_upstream_unavailable": "A pagina ufficiale pigghia troppu longa o pò esse indisponibile",
     "hotlink_retry": "Riprova",
-    "hotlink_upstream_hint": "Se u ghjocu resta in biancu, utilizate u buttone Retry per ricaricà."
+    "hotlink_upstream_hint": "Se u ghjocu resta in biancu, utilizate u buttone Retry per ricaricà.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulatore Nintendo 3DS",
+    "game_3ds_demo_desc": "Eseguite ghjochi Nintendo 3DS è homebrew in u vostru navigatore cù GAEMBOY 3DS Web (GPL-3.0-o-più tardi; Azahar compilatu à WebAssembly, integratu da hotlink à l'app web ufficiale). I dui schermi, i cuntrolli tattili è u rendering WebGL2 sò emulati in un travagliadore.",
+    "game_3ds_demo_hint": "Nisun ghjocu, BIOS, firmware o chjave sò bundle. Dentru l'emulatore, aghjunghje i vostri propri cartucce decifrate o homebrew; i fugliali sò letti in u locu è mai caricati. Desktop Chrome / Edge hè cunsigliatu; mobile hè sperimentale.",
+    "game_3ds_loading": "Accuminciandu GAEMBOY 3DS, per piacè aspettate...",
+    "game_3ds_loading_tip": "L'emulatore carica da u so situ d'ospiti è registra un servitore di serviziu per l'isulazione; u primu lanciu pò piglià un pocu tempu",
+    "game_3ds_controls_hint1": "Aduprate i schermi duali nantu à u screnu è i cuntrolli di u toccu cù u mouse / toccu, o u teclatu è u gamepad dopu à cliccà in l'emulatore.",
+    "game_3ds_controls_hint2": "Aduprate Add game in l'emulatore per impurtà un dump decriptatu .3ds/.cci/.cxi/.app o un schedariu homebrew .3dsx/.elf; salvate è stati stanu in u navigatore",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo portatile à doppia schermu (2011-2020). Emulazione via GAEMBOY 3DS Web (GPL-3.0-or-later), un portu Azahar WebAssembly cù WebGL2 rendering è SharedArrayBuffer; micca affiliatu o appruvatu da Nintendo.",
 });

@@ -541,5 +541,14 @@ registerGameLocale("da", {
     "hotlink_loading_slow": "Indlæser stadig - vent venligst lidt længere",
     "hotlink_upstream_unavailable": "Den officielle side tager for lang tid eller kan være utilgængelig",
     "hotlink_retry": "Prøv igen",
-    "hotlink_upstream_hint": "Hvis spillet forbliver tomt, skal du bruge knappen Prøv igen for at genindlæse det."
+    "hotlink_upstream_hint": "Hvis spillet forbliver tomt, skal du bruge knappen Prøv igen for at genindlæse det.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS emulator",
+    "game_3ds_demo_desc": "Kør Nintendo 3DS-spil og homebrew i din browser med GAEMBOY 3DS Web (GPL-3.0-eller-senere; Azahar kompileret til WebAssembly, indlejret via hotlink til den officielle webapp). Begge skærme, berøringskontroller og WebGL2-gengivelse emuleres i en arbejder.",
+    "game_3ds_demo_hint": "Ingen spil, BIOS, firmware eller nøgler er bundtet. Inde i emulatoren skal du tilføje dine egne dekrypterede patrondumps eller hjemmebrygning; filer læses lokalt og uploades aldrig. Desktop Chrome/Edge anbefales; mobil er eksperimentel.",
+    "game_3ds_loading": "Starter GAEMBOY 3DS, vent venligst...",
+    "game_3ds_loading_tip": "Emulatoren indlæser fra sin værtsside og registrerer en servicearbejder til isolering; første lancering kan tage et stykke tid",
+    "game_3ds_controls_hint1": "Brug de to skærme på skærmen og berøringskontroller med mus/berøring eller tastatur og gamepad efter at have klikket inde i emulatoren",
+    "game_3ds_controls_hint2": "Brug Tilføj spil inde i emulatoren til at importere en dekrypteret .3ds/.cci/.cxi/.app-dump eller en homebrew .3dsx/.elf-fil; gemmer og tilstande bliver i browseren",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendos håndholdte med to skærme (2011-2020). Emulering via GAEMBOY 3DS Web (GPL-3.0-eller-later), en Azahar WebAssembly-port med WebGL2-gengivelse og SharedArrayBuffer; ikke tilknyttet eller godkendt af Nintendo.",
 });

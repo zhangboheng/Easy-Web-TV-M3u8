@@ -541,5 +541,14 @@ registerGameLocale("bs", {
     "hotlink_loading_slow": "Još uvijek se učitava - pričekajte još malo",
     "hotlink_upstream_unavailable": "Zvanična stranica traje predugo ili je možda nedostupna",
     "hotlink_retry": "Pokušajte ponovo",
-    "hotlink_upstream_hint": "Ako igra ostane prazna, koristite dugme Pokušaj ponovo da je ponovo učitate."
+    "hotlink_upstream_hint": "Ako igra ostane prazna, koristite dugme Pokušaj ponovo da je ponovo učitate.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS emulator",
+    "game_3ds_demo_desc": "Pokrenite Nintendo 3DS igre i homebrew u svom pretraživaču pomoću GAEMBOY 3DS Weba (GPL-3.0 ili noviji; Azahar kompajliran u WebAssembly, ugrađen hotlinkom u zvaničnu web aplikaciju). Oba ekrana, kontrole na dodir i WebGL2 renderiranje su emulirani u radniku.",
+    "game_3ds_demo_hint": "Nema igara, BIOS-a, firmvera ili ključeva u paketu. Unutar emulatora dodajte vlastite dešifrirane ispise kertridža ili homebrew; datoteke se čitaju lokalno i nikada se ne postavljaju. Preporučuje se Desktop Chrome/Edge; mobilni je eksperimentalni.",
+    "game_3ds_loading": "Pokretanje GAEMBOY 3DS, sačekajte...",
+    "game_3ds_loading_tip": "Emulator se učitava sa svoje host lokacije i registruje servisera za izolaciju; prvo pokretanje može potrajati",
+    "game_3ds_controls_hint1": "Koristite dvostruke ekrane na ekranu i dodirne kontrole s mišem/dodirom ili tastaturom i gamepadom nakon što kliknete unutar emulatora",
+    "game_3ds_controls_hint2": "Koristite Add game unutar emulatora da uvezete dešifrovani .3ds/.cci/.cxi/.app dump ili homebrew .3dsx/.elf fajl; čuva i stanja ostaje u pretraživaču",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo ručni uređaj s dva ekrana (2011-2020). Emulacija preko GAEMBOY 3DS Weba (GPL-3.0 ili noviji), Azahar WebAssembly porta sa WebGL2 renderiranjem i SharedArrayBuffer; nisu povezani ili podržani od strane Nintenda.",
 });

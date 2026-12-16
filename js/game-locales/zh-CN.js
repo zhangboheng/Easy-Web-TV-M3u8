@@ -541,5 +541,14 @@ registerGameLocale("zh-CN", {
     "hotlink_loading_slow": "加载较慢，请再等一会儿",
     "hotlink_upstream_unavailable": "官方页面加载超时或暂时不可用",
     "hotlink_retry": "重试",
-    "hotlink_upstream_hint": "若游戏持续空白，请点击重试重新加载。"
+    "hotlink_upstream_hint": "若游戏持续空白，请点击重试重新加载。",
+    "game_3ds_page_title": "任天堂 3DS",
+    "game_3ds_demo_title": "任天堂 3DS 模拟器",
+    "game_3ds_demo_desc": "使用 GAEMBOY 3DS Web（GPL-3.0 或更高版本；Azahar 编译为 WebAssembly，通过热链接嵌入官方 Web 应用）在浏览器中运行 Nintendo 3DS 游戏和自制软件。双屏、触控操作和 WebGL2 渲染均在 Web Worker 中模拟。",
+    "game_3ds_demo_hint": "不捆绑任何游戏、BIOS、固件或密钥。请在模拟器内添加自己合法解密的卡带转储或自制软件；文件仅在本地读取，不会上传。推荐使用桌面版 Chrome/Edge；移动端仍处于实验阶段。",
+    "game_3ds_loading": "正在启动 GAEMBOY 3DS，请稍候...",
+    "game_3ds_loading_tip": "模拟器从其托管站点加载，并注册 Service Worker 以实现隔离；首次启动可能需要一些时间",
+    "game_3ds_controls_hint1": "在模拟器内点击后，可用鼠标/触摸操作双屏与触控控件，也可用键盘和手柄操作",
+    "game_3ds_controls_hint2": "先在模拟器内选择“添加游戏”，导入已解密的 .3ds/.cci/.cxi/.app 转储或自制软件 .3dsx/.elf 文件；存档和即时存档保存在浏览器中",
+    "game_3ds_about_hint": "任天堂 3DS：任天堂于 2011-2020 年推出的双屏掌上游戏机。由 GAEMBOY 3DS Web（GPL-3.0 或更高版本）提供模拟，它是支持 WebGL2 渲染和 SharedArrayBuffer 的 Azahar WebAssembly 移植版；与任天堂无关联，也未获其背书。",
 });

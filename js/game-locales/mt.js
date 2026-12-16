@@ -541,5 +541,14 @@ registerGameLocale("mt", {
     "hotlink_loading_slow": "Għadu qed tagħbija - jekk jogħġbok stenna ftit aktar",
     "hotlink_upstream_unavailable": "Il-paġna uffiċjali qed tieħu wisq żmien jew tista' ma tkunx disponibbli",
     "hotlink_retry": "Ipprova mill-ġdid",
-    "hotlink_upstream_hint": "Jekk il-logħba tibqa' vojta, uża l-buttuna Erġa' pprova biex terġa' tgħabbiha."
+    "hotlink_upstream_hint": "Jekk il-logħba tibqa' vojta, uża l-buttuna Erġa' pprova biex terġa' tgħabbiha.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulatur Nintendo 3DS",
+    "game_3ds_demo_desc": "Mexxi logħob Nintendo 3DS u homebrew fil-browser tiegħek b'GAEMBOY 3DS Web (GPL-3.0-jew aktar tard; Azahar miġbura ma' WebAssembly, inkorporat permezz ta' hotlink għall-app web uffiċjali). Iż-żewġ skrins, kontrolli tal-mess u r-rendiment tal-WebGL2 huma imitati f'ħaddiem.",
+    "game_3ds_demo_hint": "L-ebda logħob, BIOS, firmware jew ċwievet ma huma miġbura. Ġewwa l-emulator, żid il-miżbliet tal-iskartoċċ decrypted tiegħek jew homebrew; fajls jinqraw lokalment u qatt ma jittellgħu. Desktop Chrome/Edge huwa rakkomandat; mobbli huwa sperimentali.",
+    "game_3ds_loading": "Nibdew GEMBOY 3DS, jekk jogħġbok stenna...",
+    "game_3ds_loading_tip": "L-emulatur jgħabbi mis-sit ospitanti tiegħu u jirreġistra ħaddiem tas-servizz għall-iżolament; l-ewwel tnedija tista 'tieħu ftit żmien",
+    "game_3ds_controls_hint1": "Uża l-iskrins doppji fuq l-iskrin u l-kontrolli tal-mess bil-maws/mess, jew it-tastiera u l-gamepad wara li tikklikkja ġewwa l-emulatur",
+    "game_3ds_controls_hint2": "Uża Żid logħba ġewwa l-emulator biex timporta decrypted .3ds/.cci/.cxi/.app dump jew homebrew .3dsx/.elf file; jiffranka u l-istati jibqgħu fil-browser",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo's dual-screen handheld (2011-2020). Emulazzjoni permezz tal-GAEMBOY 3DS Web (GPL-3.0-or-later), port Azahar WebAssembly b'rendi WebGL2 u SharedArrayBuffer; mhux affiljat ma' jew approvat minn Nintendo.",
 });

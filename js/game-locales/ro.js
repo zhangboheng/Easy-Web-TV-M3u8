@@ -541,5 +541,14 @@ registerGameLocale("ro", {
     "hotlink_loading_slow": "Încă se încarcă - vă rugăm să așteptați încă puțin",
     "hotlink_upstream_unavailable": "Pagina oficială durează prea mult sau poate fi indisponibilă",
     "hotlink_retry": "Reîncercați",
-    "hotlink_upstream_hint": "Dacă jocul rămâne gol, folosiți butonul Reîncercați pentru a-l reîncărca."
+    "hotlink_upstream_hint": "Dacă jocul rămâne gol, folosiți butonul Reîncercați pentru a-l reîncărca.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulator Nintendo 3DS",
+    "game_3ds_demo_desc": "Rulați jocuri Nintendo 3DS și homebrew în browser-ul dvs. cu GAEMBOY 3DS Web (GPL-3.0 sau o versiune ulterioară; Azahar compilat în WebAssembly, încorporat prin hotlink către aplicația web oficială). Ambele ecrane, comenzile tactile și redarea WebGL2 sunt emulate într-un lucrător.",
+    "game_3ds_demo_hint": "Nu sunt incluse jocuri, BIOS, firmware sau chei. În interiorul emulatorului, adăugați propriile depozite de cartuș decriptate sau homebrew; fișierele sunt citite local și nu sunt încărcate niciodată. Desktop Chrome/Edge este recomandat; mobilul este experimental.",
+    "game_3ds_loading": "Începând GAEMBOY 3DS, așteptați...",
+    "game_3ds_loading_tip": "Emulatorul se încarcă de pe site-ul său gazdă și înregistrează un lucrător de service pentru izolare; prima lansare poate dura ceva timp",
+    "game_3ds_controls_hint1": "Utilizați ecranele duble de pe ecran și comenzile tactile cu mouse-ul/touch sau tastatura și gamepad după ce faceți clic în interiorul emulatorului",
+    "game_3ds_controls_hint2": "Utilizați Adăugați joc în interiorul emulatorului pentru a importa un fișier decriptat .3ds/.cci/.cxi/.app sau un fișier homebrew .3dsx/.elf; salvările și stările rămân în browser",
+    "game_3ds_about_hint": "Nintendo 3DS: dispozitivul portabil Nintendo cu ecran dublu (2011-2020). Emulare prin GAEMBOY 3DS Web (GPL-3.0-sau mai târziu), un port Azahar WebAssembly cu redare WebGL2 și SharedArrayBuffer; nu este afiliat sau susținut de Nintendo.",
 });

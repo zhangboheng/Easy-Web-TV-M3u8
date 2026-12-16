@@ -541,5 +541,14 @@ registerGameLocale("sv", {
     "hotlink_loading_slow": "Laddar fortfarande - vänta lite längre",
     "hotlink_upstream_unavailable": "Den officiella sidan tar för lång tid eller kan vara otillgänglig",
     "hotlink_retry": "Försök igen",
-    "hotlink_upstream_hint": "Om spelet förblir tomt, använd knappen Försök igen för att ladda om det."
+    "hotlink_upstream_hint": "Om spelet förblir tomt, använd knappen Försök igen för att ladda om det.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS emulator",
+    "game_3ds_demo_desc": "Kör Nintendo 3DS-spel och homebrew i din webbläsare med GAEMBOY 3DS Web (GPL-3.0 eller senare; Azahar kompilerad till WebAssembly, inbäddad via hotlink till den officiella webbappen). Båda skärmarna, pekkontrollerna och WebGL2-renderingen emuleras i en arbetare.",
+    "game_3ds_demo_hint": "Inga spel, BIOS, firmware eller nycklar medföljer. Inuti emulatorn, lägg till dina egna dekrypterade patrondumpar eller hembryggning; filer läses lokalt och laddas aldrig upp. Desktop Chrome/Edge rekommenderas; mobil är experimentell.",
+    "game_3ds_loading": "Startar GAEMBOY 3DS, vänta...",
+    "game_3ds_loading_tip": "Emulatorn laddas från sin värdplats och registrerar en servicearbetare för isolering; första lanseringen kan ta ett tag",
+    "game_3ds_controls_hint1": "Använd de dubbla skärmarna på skärmen och pekkontrollerna med mus/touch, eller tangentbord och gamepad efter att ha klickat inuti emulatorn",
+    "game_3ds_controls_hint2": "Använd Lägg till spel i emulatorn för att importera en dekrypterad .3ds/.cci/.cxi/.app-dump eller en homebrew .3dsx/.elf-fil; sparar och tillstånd stannar i webbläsaren",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendos handdator med dubbla skärmar (2011-2020). Emulering via GAEMBOY 3DS Web (GPL-3.0 eller senare), en Azahar WebAssembly-port med WebGL2-rendering och SharedArrayBuffer; inte ansluten till eller godkänd av Nintendo.",
 });

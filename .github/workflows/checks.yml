@@ -32,6 +32,8 @@ jobs:
         run: node scripts/checks/check-player-immersive.js
       - name: Player toolbar title overflow
         run: node scripts/checks/check-player-toolbar.js
+      - name: Module list header controls
+        run: node scripts/checks/check-module-header.js
 
       - name: Sidebar toggle styling
         run: node scripts/checks/check-sidebar-toggle.js
@@ -72,6 +74,8 @@ jobs:
         run: node scripts/checks/check-settings-data.js
       - name: Rule-driven sources
         run: node scripts/checks/check-rule-sources.js
+      - name: vivyTV CYC rule source
+        run: node scripts/checks/check-vivytv-rule.js
       - name: Return navigation
         run: node scripts/checks/check-return-nav.js
       - name: Shared media history

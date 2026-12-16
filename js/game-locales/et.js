@@ -541,5 +541,14 @@ registerGameLocale("et", {
     "hotlink_loading_slow": "Laadimine ikka veel – palun oodake veel veidi",
     "hotlink_upstream_unavailable": "Ametlik leht võtab liiga kaua aega või ei pruugi olla saadaval",
     "hotlink_retry": "Proovi uuesti",
-    "hotlink_upstream_hint": "Kui mäng jääb tühjaks, kasutage selle uuesti laadimiseks nuppu Proovi uuesti."
+    "hotlink_upstream_hint": "Kui mäng jääb tühjaks, kasutage selle uuesti laadimiseks nuppu Proovi uuesti.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS emulaator",
+    "game_3ds_demo_desc": "Käivitage Nintendo 3DS-i mänge ja kodupruulimist oma brauseris GAEMBOY 3DS Webiga (GPL-3.0 või uuem; Azahar on kompileeritud WebAssemblysse, manustatud ametliku veebirakenduse kiirlingiga). Mõlemad ekraanid, puutetundlikud juhtnupud ja WebGL2 renderdus on töötajas emuleeritud.",
+    "game_3ds_demo_hint": "Ühtegi mängu, BIOS-i, püsivara ega võtmeid pole komplektis. Lisage emulaatorisse oma dekrüpteeritud kassettide prügikastid või kodupruulimine; faile loetakse kohapeal ja neid ei laadita kunagi üles. Soovitatav on töölaua Chrome/Edge; mobiil on eksperimentaalne.",
+    "game_3ds_loading": "GAEMBOY 3DS käivitamine, palun oodake...",
+    "game_3ds_loading_tip": "Emulaator laadib oma hostsaidilt ja registreerib teenindustöötaja isoleerimiseks; esimene käivitamine võib veidi aega võtta",
+    "game_3ds_controls_hint1": "Kasutage pärast emulaatoris klõpsamist ekraanil kuvatavaid topeltekraane ja puutetundlikke juhtnuppe hiire/puute abil või klaviatuuri ja mängupuldiga",
+    "game_3ds_controls_hint2": "Kasutage emulaatoris mängu Lisa mäng, et importida dekrüpteeritud .3ds/.cci/.cxi/.app dump või homebrew .3dsx/.elf fail; salvestab ja olekud jäävad brauserisse",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo kahe ekraaniga pihuarvuti (2011–2020). Emuleerimine GAEMBOY 3DS Web (GPL-3.0 või uuem), Azahar WebAssembly pordi kaudu koos WebGL2 renderdamise ja SharedArrayBufferiga; ei ole Nintendoga seotud ega kinnitatud.",
 });

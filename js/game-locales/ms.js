@@ -541,5 +541,14 @@ registerGameLocale("ms", {
     "hotlink_loading_slow": "Masih memuatkan - sila tunggu sedikit lagi",
     "hotlink_upstream_unavailable": "Halaman rasmi mengambil masa terlalu lama atau mungkin tidak tersedia",
     "hotlink_retry": "Cuba semula",
-    "hotlink_upstream_hint": "Jika permainan kekal kosong, gunakan butang Cuba Semula untuk memuatkan semula."
+    "hotlink_upstream_hint": "Jika permainan kekal kosong, gunakan butang Cuba Semula untuk memuatkan semula.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulator Nintendo 3DS",
+    "game_3ds_demo_desc": "Jalankan permainan Nintendo 3DS dan buatan sendiri dalam penyemak imbas anda dengan GAEMBOY 3DS Web (GPL-3.0-atau-kemudian; Azahar disusun ke WebAssembly, dibenamkan melalui pautan panas ke apl web rasmi). Kedua-dua skrin, kawalan sentuh dan pemaparan WebGL2 dicontohi dalam pekerja.",
+    "game_3ds_demo_hint": "Tiada permainan, BIOS, perisian tegar atau kunci digabungkan. Di dalam emulator, tambahkan tempat pembuangan kartrij anda yang dinyahsulitkan atau buatan sendiri; fail dibaca secara tempatan dan tidak pernah dimuat naik. Chrome/Edge Desktop disyorkan; mudah alih adalah percubaan.",
+    "game_3ds_loading": "Memulakan GAEMBOY 3DS, sila tunggu...",
+    "game_3ds_loading_tip": "Emulator memuatkan dari tapak hosnya dan mendaftarkan pekerja perkhidmatan untuk diasingkan; pelancaran pertama boleh mengambil sedikit masa",
+    "game_3ds_controls_hint1": "Gunakan dwi skrin dan kawalan sentuh pada skrin dengan tetikus/sentuh, atau papan kekunci dan pad permainan selepas mengklik di dalam emulator",
+    "game_3ds_controls_hint2": "Gunakan Tambah permainan di dalam emulator untuk mengimport longgokan .3ds/.cci/.cxi/.app yang dinyahsulit atau fail .3dsx/.elf buatan sendiri; menyimpan dan menyatakan kekal dalam penyemak imbas",
+    "game_3ds_about_hint": "Nintendo 3DS: Pegang tangan dwi-skrin Nintendo (2011-2020). Emulasi melalui Web GAEMBOY 3DS (GPL-3.0-atau lebih baru), port Azahar WebAssembly dengan pemaparan WebGL2 dan SharedArrayBuffer; tidak bergabung dengan atau disokong oleh Nintendo.",
 });

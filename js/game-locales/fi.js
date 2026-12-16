@@ -541,5 +541,14 @@ registerGameLocale("fi", {
     "hotlink_loading_slow": "Ladataan edelleen - odota hetki",
     "hotlink_upstream_unavailable": "Virallinen sivu kestää liian kauan tai se ei ehkä ole käytettävissä",
     "hotlink_retry": "Yritä uudelleen",
-    "hotlink_upstream_hint": "Jos peli jää tyhjäksi, lataa se uudelleen käyttämällä Yritä uudelleen -painiketta."
+    "hotlink_upstream_hint": "Jos peli jää tyhjäksi, lataa se uudelleen käyttämällä Yritä uudelleen -painiketta.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS -emulaattori",
+    "game_3ds_demo_desc": "Suorita Nintendo 3DS -pelejä ja homebrew selaimessasi GAEMBOY 3DS Webin avulla (GPL-3.0 tai uudempi; Azahar käännetty WebAssemblyyn, upotettu hotlinkillä viralliseen verkkosovellukseen). Molemmat näytöt, kosketusohjaimet ja WebGL2-renderöinti emuloidaan työntekijässä.",
+    "game_3ds_demo_hint": "Mukana ei ole pelejä, BIOSia, laiteohjelmistoa tai avaimia. Lisää emulaattorin sisälle omat salatut kasettien kaatopaikat tai homebrew; tiedostot luetaan paikallisesti, eikä niitä koskaan ladata. Desktop Chrome/Edge on suositeltavaa; mobiili on kokeellinen.",
+    "game_3ds_loading": "Käynnistetään GAEMBOY 3DS, odota...",
+    "game_3ds_loading_tip": "Emulaattori latautuu isäntäsivustostaan ja rekisteröi palvelutyöntekijän eristämistä varten; ensimmäinen käynnistys voi kestää hetken",
+    "game_3ds_controls_hint1": "Käytä näytön kaksoisnäyttöjä ja kosketusohjaimia hiirellä/kosketuksella tai näppäimistöllä ja peliohjaimella, kun olet napsauttanut emulaattorin sisällä",
+    "game_3ds_controls_hint2": "Käytä Lisää peli emulaattorissa tuodaksesi salauksen purettu .3ds/.cci/.cxi/.app vedos tai homebrew .3dsx/.elf -tiedosto; tallentaa ja tilat pysyvät selaimessa",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendon kahden näytön kämmenlaite (2011-2020). Emulointi GAEMBOY 3DS Webin (GPL-3.0 tai uudempi) kautta, Azahar WebAssembly -portti WebGL2-renderöinnillä ja SharedArrayBufferilla; ei ole sidoksissa Nintendoon tai ole sen tukema.",
 });

@@ -541,5 +541,14 @@ registerGameLocale("fy", {
     "hotlink_loading_slow": "Noch laden - wachtsje asjebleaft in bytsje langer",
     "hotlink_upstream_unavailable": "De offisjele side duorret te lang of kin net beskikber wêze",
     "hotlink_retry": "Opnij besykje",
-    "hotlink_upstream_hint": "As it spultsje leech bliuwt, brûk dan de knop Op 'e nij om it opnij te laden."
+    "hotlink_upstream_hint": "As it spultsje leech bliuwt, brûk dan de knop Op 'e nij om it opnij te laden.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS-emulator",
+    "game_3ds_demo_desc": "Run Nintendo 3DS spultsjes en homebrew yn jo blêder mei GAEMBOY 3DS Web (GPL-3.0-of-later; Azahar kompilearre nei WebAssembly, ynbêde troch hotlink nei de offisjele web app). Beide skermen, touchkontrôles en WebGL2-rendering wurde emulearre yn in arbeider.",
+    "game_3ds_demo_hint": "Gjin spultsjes, BIOS, firmware of kaaien wurde bondele. Foegje binnen de emulator jo eigen ûntsifere cartridge-dumps of homebrew ta; bestannen wurde lokaal lêzen en nea upload. Desktop Chrome / Edge wurdt oanrikkemandearre; mobyl is eksperiminteel.",
+    "game_3ds_loading": "GAEMBOY 3DS begjinne, wachtsje asjebleaft ...",
+    "game_3ds_loading_tip": "De emulator laden fan syn hostside en registrearret in tsjinstarbeider foar isolaasje; earste lansearring kin efkes duorje",
+    "game_3ds_controls_hint1": "Brûk de dûbele skermen op it skerm en touchkontrôles mei mûs/touch, as toetseboerd en gamepad nei it klikken yn 'e emulator",
+    "game_3ds_controls_hint2": "Brûk Add game binnen de emulator te ymportearjen in decrypted .3ds/.cci/.cxi/.app dump of in homebrew .3dsx/.elf triem; bewarret en steaten bliuwe yn 'e browser",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo's dual-screen handheld (2011-2020). Emulaasje fia GAEMBOY 3DS Web (GPL-3.0-of-later), in Azahar WebAssembly haven mei WebGL2 rendering en SharedArrayBuffer; net oansletten by of ûnderskreaun troch Nintendo.",
 });

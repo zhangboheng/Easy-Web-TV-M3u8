@@ -541,5 +541,14 @@ registerGameLocale("es", {
     "hotlink_loading_slow": "La carga va lenta: espera un poco más",
     "hotlink_upstream_unavailable": "La página oficial tarda demasiado o no está disponible temporalmente",
     "hotlink_retry": "Reintentar",
-    "hotlink_upstream_hint": "Si el juego sigue en blanco, usa el botón Reintentar para volver a cargarlo."
+    "hotlink_upstream_hint": "Si el juego sigue en blanco, usa el botón Reintentar para volver a cargarlo.",
+    "game_3ds_page_title": "nintendo 3ds",
+    "game_3ds_demo_title": "Emulador de Nintendo 3DS",
+    "game_3ds_demo_desc": "Ejecute juegos de Nintendo 3DS y homebrew en su navegador con GAEMBOY 3DS Web (GPL-3.0 o posterior; Azahar compilado en WebAssembly, integrado mediante enlace directo a la aplicación web oficial). Ambas pantallas, controles táctiles y renderizado WebGL2 se emula en un trabajador.",
+    "game_3ds_demo_hint": "No se incluyen juegos, BIOS, firmware ni claves. Dentro del emulador, agregue sus propios volcados de cartuchos descifrados o cerveza casera; Los archivos se leen localmente y nunca se cargan. Se recomienda Chrome/Edge de escritorio; El móvil es experimental.",
+    "game_3ds_loading": "Iniciando GAEMBOY 3DS, espere...",
+    "game_3ds_loading_tip": "El emulador se carga desde su sitio host y registra un trabajador de servicio para su aislamiento; El primer lanzamiento puede tardar un poco.",
+    "game_3ds_controls_hint1": "Utilice las pantallas duales en pantalla y los controles táctiles con el mouse/táctil, o el teclado y el gamepad después de hacer clic dentro del emulador.",
+    "game_3ds_controls_hint2": "Utilice Agregar juego dentro del emulador para importar un volcado .3ds/.cci/.cxi/.app descifrado o un archivo casero .3dsx/.elf; Los guardados y los estados permanecen en el navegador.",
+    "game_3ds_about_hint": "Nintendo 3DS: la computadora de mano de doble pantalla de Nintendo (2011-2020). Emulación a través de GAEMBOY 3DS Web (GPL-3.0 o posterior), un puerto Azahar WebAssembly con renderizado WebGL2 y SharedArrayBuffer; no afiliado ni respaldado por Nintendo.",
 });

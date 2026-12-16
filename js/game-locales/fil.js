@@ -541,5 +541,14 @@ registerGameLocale("fil", {
     "hotlink_loading_slow": "Naglo-load pa rin - mangyaring maghintay ng kaunti pa",
     "hotlink_upstream_unavailable": "Masyadong matagal ang opisyal na page o maaaring hindi available",
     "hotlink_retry": "Subukan muli",
-    "hotlink_upstream_hint": "Kung mananatiling blangko ang laro, gamitin ang Retry button para i-reload ito."
+    "hotlink_upstream_hint": "Kung mananatiling blangko ang laro, gamitin ang Retry button para i-reload ito.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulator ng Nintendo 3DS",
+    "game_3ds_demo_desc": "Magpatakbo ng mga laro ng Nintendo 3DS at homebrew sa iyong browser gamit ang GAEMBOY 3DS Web (GPL-3.0-o-later; Azahar compiled sa WebAssembly, na naka-embed ng hotlink sa opisyal na web app). Parehong screen, touch control at WebGL2 rendering ay ginagaya sa isang manggagawa.",
+    "game_3ds_demo_hint": "Walang mga laro, BIOS, firmware o mga susi ang naka-bundle. Sa loob ng emulator, idagdag ang iyong sariling decrypted cartridge dumps o homebrew; lokal na binabasa ang mga file at hindi na-upload. Inirerekomenda ang Desktop Chrome/Edge; pang-eksperimentong ang mobile.",
+    "game_3ds_loading": "Simula sa GAEMBOY 3DS, mangyaring maghintay...",
+    "game_3ds_loading_tip": "Naglo-load ang emulator mula sa host site nito at nagrerehistro ng isang service worker para sa paghihiwalay; maaaring magtagal ang unang paglulunsad",
+    "game_3ds_controls_hint1": "Gamitin ang on-screen na dalawahang screen at mga kontrol sa pagpindot gamit ang mouse/touch, o keyboard at gamepad pagkatapos mag-click sa loob ng emulator",
+    "game_3ds_controls_hint2": "Gamitin ang Add game sa loob ng emulator para mag-import ng naka-decrypt na .3ds/.cci/.cxi/.app dump o isang homebrew .3dsx/.elf file; save at states manatili sa browser",
+    "game_3ds_about_hint": "Nintendo 3DS: Ang dual-screen na handheld ng Nintendo (2011-2020). Emulation sa pamamagitan ng GAEMBOY 3DS Web (GPL-3.0-o-later), isang Azahar WebAssembly port na may WebGL2 rendering at SharedArrayBuffer; hindi kaakibat o itinataguyod ng Nintendo.",
 });

@@ -541,5 +541,14 @@ registerGameLocale("ko", {
     "hotlink_loading_slow": "로딩이 느립니다. 조금 더 기다려 주세요",
     "hotlink_upstream_unavailable": "공식 페이지 응답이 지연되거나 일시적으로 사용할 수 없습니다",
     "hotlink_retry": "다시 시도",
-    "hotlink_upstream_hint": "게임이 계속 비어 있으면 다시 시도 버튼으로 다시 불러오세요."
+    "hotlink_upstream_hint": "게임이 계속 비어 있으면 다시 시도 버튼으로 다시 불러오세요.",
+    "game_3ds_page_title": "닌텐도 3DS",
+    "game_3ds_demo_title": "닌텐도 3DS 에뮬레이터",
+    "game_3ds_demo_desc": "GAEMBOY 3DS Web(GPL-3.0 이상, Azahar는 WebAssembly로 컴파일되고 공식 웹 앱에 대한 핫링크로 포함됨)을 사용하여 브라우저에서 Nintendo 3DS 게임과 홈브류를 실행하세요. 화면, 터치 컨트롤 및 WebGL2 렌더링은 모두 작업자에서 에뮬레이션됩니다.",
+    "game_3ds_demo_hint": "게임, BIOS, 펌웨어 또는 키가 번들로 제공되지 않습니다. 에뮬레이터 내부에 자신만의 해독된 카트리지 덤프 또는 홈브류를 추가하세요. 파일은 로컬에서 읽혀지며 업로드되지 않습니다. 데스크톱 Chrome/Edge를 권장합니다. 모바일은 실험적입니다.",
+    "game_3ds_loading": "GAEMBOY 3DS를 시작하는 중입니다. 잠시 기다려 주십시오...",
+    "game_3ds_loading_tip": "에뮬레이터는 호스트 사이트에서 로드되고 격리를 위해 서비스 워커를 등록합니다. 첫 번째 실행에는 시간이 걸릴 수 있습니다.",
+    "game_3ds_controls_hint1": "에뮬레이터 내부를 클릭한 후 마우스/터치 또는 키보드 및 게임 패드를 사용하여 화면 듀얼 스크린 및 터치 컨트롤을 사용하세요.",
+    "game_3ds_controls_hint2": "에뮬레이터 내에서 게임 추가를 사용하여 해독된 .3ds/.cci/.cxi/.app 덤프 또는 홈브루 .3dsx/.elf 파일을 가져옵니다. 저장 및 상태는 브라우저에 유지됩니다.",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo의 듀얼 스크린 휴대용 게임기(2011-2020). WebGL2 렌더링 및 SharedArrayBuffer가 포함된 Azahar WebAssembly 포트인 GAEMBOY 3DS 웹(GPL-3.0 이상)을 통한 에뮬레이션 Nintendo와 제휴하거나 보증하지 않습니다.",
 });

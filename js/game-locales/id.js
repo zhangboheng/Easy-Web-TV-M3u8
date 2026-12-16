@@ -541,5 +541,14 @@ registerGameLocale("id", {
     "hotlink_loading_slow": "Masih memuat - harap tunggu sebentar lagi",
     "hotlink_upstream_unavailable": "Halaman resmi memakan waktu terlalu lama atau mungkin tidak tersedia",
     "hotlink_retry": "Coba lagi",
-    "hotlink_upstream_hint": "Jika permainan tetap kosong, gunakan tombol Coba Lagi untuk memuat ulang."
+    "hotlink_upstream_hint": "Jika permainan tetap kosong, gunakan tombol Coba Lagi untuk memuat ulang.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulator Nintendo 3DS",
+    "game_3ds_demo_desc": "Jalankan game Nintendo 3DS dan homebrew di browser Anda dengan GAEMBOY 3DS Web (GPL-3.0-atau-yang lebih baru; Azahar dikompilasi ke WebAssembly, disematkan melalui hotlink ke aplikasi web resmi). Kedua layar, kontrol sentuh, dan rendering WebGL2 ditiru dalam sebuah pekerja.",
+    "game_3ds_demo_hint": "Tidak ada game, BIOS, firmware, atau kunci yang disertakan. Di dalam emulator, tambahkan dump kartrid atau homebrew Anda yang telah didekripsi; file dibaca secara lokal dan tidak pernah diunggah. Desktop Chrome/Edge direkomendasikan; seluler bersifat eksperimental.",
+    "game_3ds_loading": "Memulai GAEMBOY 3DS, harap tunggu...",
+    "game_3ds_loading_tip": "Emulator memuat dari situs hostnya dan mendaftarkan pekerja layanan untuk isolasi; peluncuran pertama bisa memakan waktu cukup lama",
+    "game_3ds_controls_hint1": "Gunakan layar ganda di layar dan kontrol sentuh dengan mouse/sentuh, atau keyboard dan gamepad setelah mengklik di dalam emulator",
+    "game_3ds_controls_hint2": "Gunakan Tambahkan game di dalam emulator untuk mengimpor dump .3ds/.cci/.cxi/.app yang didekripsi atau file .3dsx/.elf buatan sendiri; menyimpan dan menyatakan tetap berada di browser",
+    "game_3ds_about_hint": "Nintendo 3DS: perangkat genggam layar ganda Nintendo (2011-2020). Emulasi melalui GAEMBOY 3DS Web (GPL-3.0-atau-yang lebih baru), port Azahar WebAssembly dengan rendering WebGL2 dan SharedArrayBuffer; tidak berafiliasi atau didukung oleh Nintendo.",
 });

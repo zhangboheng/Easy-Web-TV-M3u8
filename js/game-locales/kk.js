@@ -541,5 +541,14 @@ registerGameLocale("kk", {
     "hotlink_loading_slow": "Әлі жүктелуде - сәл күте тұрыңыз",
     "hotlink_upstream_unavailable": "Ресми бет тым ұзақ немесе қолжетімсіз болуы мүмкін",
     "hotlink_retry": "Қайталап көріңіз",
-    "hotlink_upstream_hint": "If the game stays blank, use the Retry button to reload it."
+    "hotlink_upstream_hint": "If the game stays blank, use the Retry button to reload it.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS эмуляторы",
+    "game_3ds_demo_desc": "GAEMBOY 3DS Web (GPL-3.0 немесе одан кейінгі нұсқасы; Azahar WebAssembly жүйесінде құрастырылған, ресми веб-бағдарламаға ыстық сілтеме арқылы ендірілген) браузеріңізде Nintendo 3DS ойындарын және homebrew ойындарын іске қосыңыз. Экранның екеуі де, сенсорлық басқару элементтері және WebGL2 көрсетуі жұмысшыда эмуляцияланған.",
+    "game_3ds_demo_hint": "Ешбір ойындар, BIOS, микробағдарлама немесе кілттер жиынтықта жоқ. Эмулятордың ішіне өзіңіздің шифры шешілген картридж қоқыстарын немесе homebrew қосыңыз; файлдар жергілікті түрде оқылады және ешқашан жүктеп салынбайды. Desktop Chrome/Edge ұсынылады; мобильді құрылғы эксперименталды болып табылады.",
+    "game_3ds_loading": "GAEMBOY 3DS іске қосылып жатыр, күте тұрыңыз...",
+    "game_3ds_loading_tip": "Эмулятор хост сайтынан жүктейді және оқшаулау үшін қызмет көрсетуші қызметкерді тіркейді; бірінші іске қосу біраз уақыт алуы мүмкін",
+    "game_3ds_controls_hint1": "Экрандағы қос экранды және сенсорлық басқару элементтерін эмуляторды басқаннан кейін тінтуір/сенсор немесе пернетақта мен геймпад арқылы пайдаланыңыз.",
+    "game_3ds_controls_hint2": "Шифры шешілген .3ds/.cci/.cxi/.app демпін немесе homebrew .3dsx/.elf файлын импорттау үшін эмулятор ішіндегі ойынды қосу пайдаланыңыз; сақтайды және күйлер браузерде қалады",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo қос экранды қол құрылғысы (2011-2020). GAEMBOY 3DS Web (GPL-3.0 немесе кейінгі нұсқасы), WebGL2 көрсетуі және SharedArrayBuffer бар Azahar WebAssembly порты арқылы эмуляция; Nintendo-мен байланысы жоқ немесе оны мақұлдамайды.",
 });

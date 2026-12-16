@@ -1,10 +1,10 @@
 /**
  * Easy Web TV - Main Application
  * Native JavaScript (No jQuery)
- * @version 8.7.3
+ * @version 8.7.4
  */
 
-// Keep the visible version badge in sync with js/version.js (v8.7.3).
+// Keep the visible version badge in sync with js/version.js (v8.7.4).
 document.addEventListener('DOMContentLoaded', function () {
     var el = document.getElementById('app-version');
     if (el && window.EWTV_VERSION) el.textContent = window.EWTV_VERSION;
@@ -2097,6 +2097,11 @@ const SettingsModal = {
         // Row visibility can change with this toggle (porn rows live on the Source
         // page), so the badges are recomputed rather than assumed static.
         this.updateNavBadges();
+        // Rule Sources exposes its own adult filter and badge; keep both in
+        // lockstep with the same Sensitive Content gate.
+        if (typeof RuleSettingsUI !== 'undefined' && RuleSettingsUI.refreshAdultVisibility) {
+            RuleSettingsUI.refreshAdultVisibility();
+        }
     },
 
     // Reflect the locally stored custom background in the Appearance preview.
@@ -2981,7 +2986,7 @@ const SettingsModal = {
             try {
                 var payload = {
                     app: 'easy-web-tv',
-                    version: (window.EWTV_VERSION || '8.7.3'),
+                    version: (window.EWTV_VERSION || '8.7.4'),
                     exportedAt: new Date().toISOString(),
                     data: data,
                     localMedia: localMedia

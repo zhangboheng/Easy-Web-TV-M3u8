@@ -959,6 +959,31 @@
         "playing": "game_palm_playing",
         "fullscreen": "game_palm_fullscreen"
       }
+    },
+    {
+      "js": "js/togaemboy3ds.js",
+      "html": "routes/gaemboy3ds.html",
+      "slug": "gaemboy3ds",
+      "keys": {
+        "pageTitle": "game_3ds_page_title",
+        "reset": "game_palm_reset",
+        "tabDemo": "game_palm_tab_demo",
+        "demoTitle": "game_3ds_demo_title",
+        "demoDesc": "game_3ds_demo_desc",
+        "demoHint": "game_3ds_demo_hint",
+        "demoOpen": "game_palm_demo_open",
+        "loading": "game_3ds_loading",
+        "loadingTip": "game_3ds_loading_tip",
+        "instructions": "game_palm_instructions",
+        "controlsTitle": "game_palm_controls_title",
+        "controlsHint1": "game_3ds_controls_hint1",
+        "controlsHint2": "game_3ds_controls_hint2",
+        "aboutTitle": "game_ra2_about_title",
+        "aboutHint": "game_3ds_about_hint",
+        "playing": "game_palm_playing",
+        "fullscreen": "game_palm_fullscreen",
+        "openInNewTab": "game_browserport_open_in_new_tab"
+      }
     }
   ],
   "hotlink": {

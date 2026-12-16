@@ -541,5 +541,14 @@ registerGameLocale("vi", {
     "hotlink_loading_slow": "Vẫn đang tải - vui lòng đợi thêm một lát",
     "hotlink_upstream_unavailable": "Trang chính thức mất quá nhiều thời gian hoặc có thể không có sẵn",
     "hotlink_retry": "Thử lại",
-    "hotlink_upstream_hint": "Nếu trò chơi vẫn trống, hãy sử dụng nút Thử lại để tải lại."
+    "hotlink_upstream_hint": "Nếu trò chơi vẫn trống, hãy sử dụng nút Thử lại để tải lại.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Trình giả lập Nintendo 3DS",
+    "game_3ds_demo_desc": "Chạy các trò chơi Nintendo 3DS và homebrew trong trình duyệt của bạn với GAEMBOY 3DS Web (GPL-3.0 trở lên; Azahar được biên dịch thành WebAssembly, được nhúng bằng liên kết nóng tới ứng dụng web chính thức). Cả màn hình, điều khiển cảm ứng và hiển thị WebGL2 đều được mô phỏng trong một trình chạy.",
+    "game_3ds_demo_hint": "Không có trò chơi, BIOS, chương trình cơ sở hoặc khóa nào được đóng gói. Bên trong trình mô phỏng, thêm các kết xuất hộp mực được giải mã hoặc homebrew của riêng bạn; các tập tin được đọc cục bộ và không bao giờ được tải lên. Nên sử dụng Chrome/Edge dành cho máy tính để bàn; điện thoại di động là thử nghiệm.",
+    "game_3ds_loading": "Đang khởi động GAEMBOY 3DS, vui lòng đợi...",
+    "game_3ds_loading_tip": "Trình mô phỏng tải từ trang chủ của nó và đăng ký một nhân viên dịch vụ để cách ly; lần khởi chạy đầu tiên có thể mất một lúc",
+    "game_3ds_controls_hint1": "Sử dụng màn hình kép trên màn hình và điều khiển cảm ứng bằng chuột/chạm hoặc bàn phím và gamepad sau khi nhấp vào bên trong trình mô phỏng",
+    "game_3ds_controls_hint2": "Sử dụng Thêm trò chơi bên trong trình mô phỏng để nhập kết xuất .3ds/.cci/.cxi/.app đã được giải mã hoặc tệp homebrew .3dsx/.elf; lưu và trạng thái ở lại trong trình duyệt",
+    "game_3ds_about_hint": "Nintendo 3DS: Máy cầm tay màn hình kép của Nintendo (2011-2020). Mô phỏng qua GAEMBOY 3DS Web (GPL-3.0 trở lên), cổng Azahar WebAssugging với kết xuất WebGL2 và SharedArrayBuffer; không liên kết với hoặc xác nhận bởi Nintendo.",
 });

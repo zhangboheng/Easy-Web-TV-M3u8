@@ -541,5 +541,14 @@ registerGameLocale("ja", {
     "hotlink_loading_slow": "読み込みが遅いです。しばらくお待ちください",
     "hotlink_upstream_unavailable": "公式ページの読み込みがタイムアウトしたか、利用できないようです",
     "hotlink_retry": "再試行",
-    "hotlink_upstream_hint": "ゲームが空白のままの場合は、再試行ボタンで読み込み直してください。"
+    "hotlink_upstream_hint": "ゲームが空白のままの場合は、再試行ボタンで読み込み直してください。",
+    "game_3ds_page_title": "ニンテンドー3DS",
+    "game_3ds_demo_title": "ニンテンドー3DSエミュレータ",
+    "game_3ds_demo_desc": "GAEMBOY 3DS Web (GPL-3.0 以降、Azahar は WebAssembly にコンパイルされ、公式 Web アプリへのホットリンクによって埋め込まれています) を使用して、ブラウザーで Nintendo 3DS ゲームと自作を実行します。両方の画面、タッチ コントロール、WebGL2 レンダリングがワーカーでエミュレートされます。",
+    "game_3ds_demo_hint": "ゲーム、BIOS、ファームウェア、キーはバンドルされていません。エミュレータ内に、独自の復号化されたカートリッジ ダンプまたは自作を追加します。ファイルはローカルで読み取られ、アップロードされることはありません。デスクトップの Chrome/Edge を推奨します。モバイルは実験的なものです。",
+    "game_3ds_loading": "GAEMBOY 3DS を起動中です、しばらくお待ちください...",
+    "game_3ds_loading_tip": "エミュレータはホスト サイトからロードされ、分離のために Service Worker を登録します。最初の起動には時間がかかる場合があります",
+    "game_3ds_controls_hint1": "エミュレータ内をクリックした後、マウス/タッチ、またはキーボードとゲームパッドを使用して、オンスクリーンのデュアル スクリーンとタッチ コントロールを使用します。",
+    "game_3ds_controls_hint2": "エミュレータ内で [ゲームの追加] を使用して、復号化された .3ds/.cci/.cxi/.app ダンプまたは自作の .3dsx/.elf ファイルをインポートします。保存して状態がブラウザに残る",
+    "game_3ds_about_hint": "Nintendo 3DS: 任天堂のデュアルスクリーン携帯型ゲーム機 (2011 ～ 2020)。 GAEMBOY 3DS Web (GPL-3.0 以降)、WebGL2 レンダリングと SharedArrayBuffer を備えた Azahar WebAssembly ポートによるエミュレーション。任天堂と提携または承認されていません。",
 });

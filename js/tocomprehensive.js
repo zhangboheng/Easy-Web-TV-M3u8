@@ -112,7 +112,9 @@ function showLoading(show, isSearch) {
         } else if (pageNum > 1) {
             document.getElementById('loadMoreIndicator').style.display = '';
         } else {
-            document.getElementById('contentGrid').innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><span>' + tcT('loadingVids') + '</span></div>';
+            // Source switch/rule reload: clear the old cards before showing Loading.
+            document.getElementById('contentGrid').innerHTML =
+                '<div class="loading-state"><i class="fas fa-spinner"></i><span>' + tcT('loadingVids') + '</span></div>';
         }
     } else {
         document.getElementById('loadMoreIndicator').style.display = 'none';
@@ -160,7 +162,6 @@ function loadRuleVideos(rule, category, page, seq) {
         return;
     }
     if ((page || 1) === 1) {
-        document.getElementById('contentGrid').innerHTML = '';
         noMoreData = false;
     }
     // Search overrides categories; categories override the plain list page.
@@ -184,6 +185,10 @@ function loadRuleVideos(rule, category, page, seq) {
     }
     request.then(function(items) {
         if (seq !== videoRequestSeq) return;
+        if ((page || 1) === 1) {
+            // Replace the loading placeholder only after the request settles.
+            document.getElementById('contentGrid').innerHTML = '';
+        }
         if (!items.length) {
             // Only show the empty state on page 1; an exhausted pagination
             // must keep already-rendered cards.
@@ -374,14 +379,11 @@ function loadVideos(link, category, page, force) {
     isLoading = true;
     if ((page || 1) === 1) noMoreData = false;
     
-    if (page === 1) {
-        showLoading(true, false);
-    } else {
-        showLoading(true, false);
-    }
+    // Detect the source first so rule/stale-request handling can branch below.
+    var rule = currentRuleSource();
+    showLoading(true, false);
     
     // rule-driven HTML source
-    var rule = currentRuleSource();
     if (rule) {
         loadRuleVideos(rule, category, page, seq);
         return;
@@ -891,70 +893,6 @@ function checkAutoLoad() {
     }
 }
 
-// ============================== Source picker dialog ==============================
-// Shown on first visit so users consciously pick their sources (and see which
-// are Chinese-language) instead of landing directly on Chinese content.
-function initSourceDialog() {
-    var overlay = document.getElementById('sourceDialogOverlay');
-    if (!overlay) return;
-
-    var list = document.getElementById('sourceDialogList');
-    list.innerHTML = '';
-    Object.keys(movieSources).forEach(function (id) {
-        var src = movieSources[id];
-        var item = document.createElement('div');
-        item.className = 'source-dialog-item checked';
-        item.dataset.id = id;
-        item.innerHTML = '<input type="checkbox" checked>' +
-            '<span class="src-name">' + escapeHtml(src.name) + '</span>' +
-            '<span class="lang-badge ' + src.lang + '">' + (src.lang === 'zh' ? tcT('langZh') : tcT('langEn')) + '</span>';
-        item.addEventListener('click', function (e) {
-            if (e.target.tagName === 'INPUT') {
-                item.classList.toggle('checked', e.target.checked);
-                return;
-            }
-            var cb = item.querySelector('input');
-            cb.checked = !cb.checked;
-            item.classList.toggle('checked', cb.checked);
-        });
-        list.appendChild(item);
-    });
-
-    // Apply translations for the static dialog texts
-    overlay.querySelectorAll('[data-tc]').forEach(function (el) {
-        el.textContent = tcT(el.dataset.tc);
-    });
-
-    document.getElementById('sourceDialogConfirm').addEventListener('click', function () {
-        var picked = [];
-        list.querySelectorAll('.source-dialog-item.checked').forEach(function (item) {
-            picked.push(item.dataset.id);
-        });
-        if (picked.length === 0) {
-            showToast(tcT('needSource'), 'error');
-            return;
-        }
-        localStorage.setItem('movie', picked.join(','));
-        localStorage.setItem('movieDialogSeen', '1');
-        overlay.classList.add('hidden');
-        initSourceSelect();
-        currentLink = document.getElementById('sourceSelect').value;
-        currentCategory = '';
-        pageNum = 1;
-        document.getElementById('searchInput').value = '';
-        loadCategories(currentLink);
-        loadVideos(currentLink, '', 1, true);
-    });
-
-    document.getElementById('sourceDialogSkip').addEventListener('click', function () {
-        localStorage.setItem('movieDialogSeen', '1');
-        overlay.classList.add('hidden');
-        // keep whatever initSourceSelect already loaded
-    });
-
-    overlay.classList.remove('hidden');
-}
-
 function initSourceSelect() {
     var savedSources = localStorage.getItem('movie');
     var sourceSelect = document.getElementById('sourceSelect');
@@ -1033,14 +971,7 @@ function initSourceSelect() {
         youtubeOpt.textContent = 'YouTube';
         sourceSelect.appendChild(youtubeOpt);
     }
-    
-    // Entry point to reopen the source picker dialog
-    var editOpt = document.createElement('option');
-    editOpt.value = '__edit__';
-    editOpt.textContent = tcT('editSources');
-    sourceSelect.appendChild(editOpt);
 }
-
 
 // Map a stage failure reason to its localized message key.
 function stageStatusKey(stage) {
@@ -1146,11 +1077,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // Set initial source
     currentLink = document.getElementById('sourceSelect').value;
     
-    // Show the source picker on first visit (after the grid has something to show)
-    if (!localStorage.getItem('movieDialogSeen')) {
-        initSourceDialog();
-    }
-    
     // Load initial data
     loadCategories(currentLink);
     loadVideos(currentLink, '', 1);
@@ -1171,15 +1097,6 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Source select change
     document.getElementById('sourceSelect').addEventListener('change', function() {
-        // "Edit sources..." reopens the picker dialog instead of switching content
-        if (this.value === '__edit__') {
-            var sel = this;
-            initSourceDialog();
-            // restore the previous selection so the grid isn't affected
-            var opts = [...sel.options].filter(function(o) { return o.value !== '__edit__'; });
-            if (opts.length > 0) sel.value = opts[0].value;
-            return;
-        }
         currentLink = this.value;
         currentCategory = '';
         pageNum = 1;

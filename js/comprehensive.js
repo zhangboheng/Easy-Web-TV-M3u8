@@ -612,14 +612,14 @@ function playEpisode(index) {
             }).then(function(items) {
                 var stream = (items || []).map(function(item) {
                     return item.url || item.href || item.link || '';
-                }).find(function(value) { return /(?:\.m3u8|\.mp4)(?:\?|$)/i.test(value); });
+                }).find(function(value) { return /(?:\.m3u8|\.mp4|\.mp3)(?:\?|$)/i.test(value); });
                 if (!stream) throw new Error('No playable stream found');
                 // The rewritten playlist is a blob URL, so the .m3u8 sniffing
                 // below can no longer tell HLS from a plain file. Remember the
                 // stream type here and reuse it on the recursive playEpisode().
                 var streamType = /\.m3u8(?:\?|$)/i.test(stream)
                     ? 'application/x-mpegURL'
-                    : 'video/mp4';
+                    : (/\.mp3(?:\?|$)/i.test(stream) ? 'audio/mpeg' : 'video/mp4');
                 return resolveRuleStream(stream).then(function(playable) {
                     links[index] = playable;
                     meta.type = streamType;
@@ -669,7 +669,8 @@ function playEpisode(index) {
     // Rule sources hand back a blob URL, so use the type captured while the
     // stream was resolved instead of sniffing the (blob) URL suffix.
     var meta = (isRuleVideoSource() && videoRuleEpisodes[index]) || null;
-    var type = url.toLowerCase().indexOf('.m3u8') > -1 ? 'application/x-mpegURL' : 'video/mp4';
+    var type = url.toLowerCase().indexOf('.m3u8') > -1 ? 'application/x-mpegURL'
+        : (/\.mp3(?:\?|$)/i.test(url) ? 'audio/mpeg' : 'video/mp4');
     if (meta && meta.type) type = meta.type;
     player.src({
         src: url,

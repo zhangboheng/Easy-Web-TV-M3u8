@@ -185,11 +185,10 @@ const keysFilter = keysArg ? keysArg.slice(7).split(',').filter(Boolean) : null;
 // Keys added after the initial backfill, plus every static label migrated to
 // the shared dictionary from the modules' former private 8-language tables.
 const MODULE_KEYS = [
-    'tc_dialog_title', 'tc_dialog_desc', 'tc_dialog_confirm', 'tc_dialog_skip',
-    'tc_lang_zh', 'tc_lang_en', 'tc_latest', 'tc_loading_categories',
+    'tc_latest', 'tc_loading_categories',
     'tc_loading_videos', 'tc_no_videos', 'tc_fail_categories', 'tc_fail_videos',
-    'tc_search_failed', 'tc_searching', 'tc_no_results', 'tc_need_source',
-    'tc_edit_sources', 'tc_search_placeholder', 'tc_unknown', 'tc_tab_online',
+    'tc_search_failed', 'tc_searching', 'tc_no_results',
+    'tc_search_placeholder', 'tc_unknown', 'tc_tab_online',
     'tc_tab_local', 'tc_local_title', 'tc_local_desc', 'tc_no_video_files',
     'local_tab_online', 'local_tab_local', 'local_choose_folder', 'local_choose_files',
     'local_pick_files', 'local_pick_folder', 'local_restore_folder', 'local_choosing_files',

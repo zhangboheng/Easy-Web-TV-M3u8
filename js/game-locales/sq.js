@@ -541,5 +541,14 @@ registerGameLocale("sq", {
     "hotlink_loading_slow": "Ende po ngarkohet - ju lutemi prisni edhe pak",
     "hotlink_upstream_unavailable": "Faqja zyrtare po zgjat shumë ose mund të jetë e padisponueshme",
     "hotlink_retry": "Provo sërish",
-    "hotlink_upstream_hint": "Nëse loja mbetet bosh, përdorni butonin Riprovoni për ta ringarkuar atë."
+    "hotlink_upstream_hint": "Nëse loja mbetet bosh, përdorni butonin Riprovoni për ta ringarkuar atë.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulator Nintendo 3DS",
+    "game_3ds_demo_desc": "Ekzekutoni lojërat Nintendo 3DS dhe riprodhoni në shfletuesin tuaj me GAEMBOY 3DS Web (GPL-3.0-ose më vonë; Azahar i përpiluar në WebAssembly, i integruar nga lidhja kryesore në aplikacionin zyrtar të uebit). Të dy ekranet, kontrollet me prekje dhe interpretimi i WebGL2 imitohen në një punëtor.",
+    "game_3ds_demo_hint": "Nuk ka lojëra, BIOS, firmware ose çelësa të paketuara. Brenda emulatorit, shtoni deshifrimet tuaja të deshifruara të fishekëve ose prodhimet shtëpiake; skedarët lexohen në nivel lokal dhe nuk ngarkohen kurrë. Desktop Chrome/Edge rekomandohet; celulari është eksperimental.",
+    "game_3ds_loading": "Duke filluar GAEMBOY 3DS, ju lutemi prisni...",
+    "game_3ds_loading_tip": "Emulatori ngarkon nga faqja e tij pritëse dhe regjistron një punonjës shërbimi për izolim; nisja e parë mund të marrë pak kohë",
+    "game_3ds_controls_hint1": "Përdorni ekranet e dyfishtë në ekran dhe kontrollet me prekje me miun/prekjen, ose tastierën dhe tastierën e lojës pasi të klikoni brenda emulatorit",
+    "game_3ds_controls_hint2": "Përdorni \"Shto lojën\" brenda emulatorit për të importuar një skedar të deshifruar .3ds/.cci/.cxi/.app ose një skedar homebrew .3dsx/.elf; kursen dhe gjendjet qëndrojnë në shfletues",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo dore me ekran të dyfishtë (2011-2020). Emulation nëpërmjet GAEMBOY 3DS Web (GPL-3.0-ose më vonë), një port Azahar WebAssembly me rendering WebGL2 dhe SharedArrayBuffer; nuk është i lidhur me ose i miratuar nga Nintendo.",
 });

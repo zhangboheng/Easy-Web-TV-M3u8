@@ -541,5 +541,14 @@ registerGameLocale("ga", {
     "hotlink_loading_slow": "Fós luchtú - le do thoil fanacht beagán níos faide",
     "hotlink_upstream_unavailable": "Tá an leathanach oifigiúil ag glacadh ró-fhada nó seans nach bhfuil sé ar fáil",
     "hotlink_retry": "Bain triail eile as",
-    "hotlink_upstream_hint": "Má fhanann an cluiche folamh, úsáid an cnaipe Atriail chun é a athlódáil."
+    "hotlink_upstream_hint": "Má fhanann an cluiche folamh, úsáid an cnaipe Atriail chun é a athlódáil.",
+    "game_3ds_page_title": "Cluiche Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3ds aithriseoir",
+    "game_3ds_demo_desc": "Rith cluichí Nintendo 3DS agus grúdlann baile i do bhrabhsálaí le GAEMBOY 3DS Web (GPL-3.0-nó-níos déanaí; tiomsaíodh Azahar chuig WebAssembly, leabaithe ag hotlink chuig an aip gréasáin oifigiúil). Déantar aithris ar an dá scáileán, ar rialuithe tadhaill agus ar rindreáil WebGL2 in oibrí.",
+    "game_3ds_demo_hint": "Níl aon cluichí, BIOS, firmware nó eochracha cuachta. Taobh istigh den aithriseoir, cuir do dhumpaí cartúis díchriptithe féin nó do ghrúdlann baile; léitear comhaid go háitiúil agus ní uaslódáiltear iad riamh. Moltar Deasc Chrome/Edge; Tá soghluaiste turgnamhach.",
+    "game_3ds_loading": "Ag tosú GAEMBOY 3DS, fan go fóill...",
+    "game_3ds_loading_tip": "Lódálann an t-aithriseoir óna shuíomh óstach agus cláraíonn sé oibrí seirbhíse lena leithlisiú; is féidir go dtógfaidh an chéad seoladh tamall",
+    "game_3ds_controls_hint1": "Úsáid na scáileáin dhúbailte ar an scáileán agus na rialtáin tadhaill le luch/dteagmháil, nó méarchlár agus gamepad tar éis duit cliceáil laistigh den aithriseoir",
+    "game_3ds_controls_hint2": "Úsáid Cuir cluiche taobh istigh den aithriseoir chun dumpáil díchriptithe .3ds/.cci/.cxi/.app nó comhad homebrew .3dsx/.elf a allmhairiú; sábhálann agus fanann stáit sa bhrabhsálaí",
+    "game_3ds_about_hint": "Nintendo 3DS: ríomhaire boise dé-scáileáin Nintendo (2011-2020). Aithriseoireacht trí GAEMBOY 3DS Web (GPL-3.0-nó-níos déanaí), calafort Azahar WebAssembly le rindreáil WebGL2 agus SharedArrayBuffer; nach bhfuil cleamhnaithe le nó formhuinithe ag Nintendo.",
 });

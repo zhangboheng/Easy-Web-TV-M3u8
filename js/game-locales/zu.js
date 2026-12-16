@@ -541,5 +541,14 @@ registerGameLocale("zu", {
     "hotlink_loading_slow": "Isalayisha - sicela ulinde isikhashana",
     "hotlink_upstream_unavailable": "Ikhasi elisemthethweni lithatha isikhathi eside kakhulu noma kungenzeka lingatholakali",
     "hotlink_retry": "Zama futhi",
-    "hotlink_upstream_hint": "Uma igeyimu ihlala ingenalutho, sebenzisa inkinobho ethi Zama kabusha ukuze uyilayishe kabusha."
+    "hotlink_upstream_hint": "Uma igeyimu ihlala ingenalutho, sebenzisa inkinobho ethi Zama kabusha ukuze uyilayishe kabusha.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "I-Nintendo 3DS Emulator",
+    "game_3ds_demo_desc": "Qalisa imidlalo ye-Nintendo 3DS kanye ne-homebrew esipheqululini sakho nge-GAEMBOY 3DS Web (GPL-3.0-noma-kamuva; i-Azahar ehlanganiswe ku-WebAssembly, eshumekwe nge-hotlink ohlelweni lokusebenza olusemthethweni lwewebhu). Zombili izikrini, izilawuli zokuthinta kanye nokunikezelwa kwe-WebGL2 kulingiswe esisebenzini.",
+    "game_3ds_demo_hint": "Ayikho imidlalo, i-BIOS, i-firmware noma okhiye abaqoqiwe. Ngaphakathi kwe-emulator, engeza eyakho indawo yokulahla i-cartridge engafihliwe noma i-homebrew; amafayela afundwa endaweni futhi awalayishwa. Ideskithophu ye-Chrome/Edge iyanconywa; iselula iyahlolwa.",
+    "game_3ds_loading": "Iqala i-GAEMBOY 3DS, sicela ulinde...",
+    "game_3ds_loading_tip": "I-emulator ilayisha kusuka kusizinda sayo bese ibhalisa isisebenzi sesevisi ukuze sihlukaniswe sodwa; ukuqala kokuqala kungathatha isikhathi",
+    "game_3ds_controls_hint1": "Sebenzisa izikrini ezikabili ezikusikrini nezilawuli zokuthinta ngegundane/ngokuthinta, noma ikhibhodi nephedi yegeyimu ngemva kokuchofoza ngaphakathi kwesifanisi.",
+    "game_3ds_controls_hint2": "Sebenzisa okuthi Engeza igeyimu ngaphakathi kwesifanisi ukuze ungenise ifayela lokulahlwa le-.3ds/.cci/.cxi/.app elisuswe ukubethela noma ifayela le-homebrew .3dsx/.elf; igcina futhi ithi ukuhlala kusiphequluli",
+    "game_3ds_about_hint": "I-Nintendo 3DS: I-Nintendo's dual-screen handheld (2011-2020). Ukulingisa nge-GAEMBOY 3DS Web (GPL-3.0-noma-kamuva), imbobo ye-Azahar WebAssembly enokunikezela nge-WebGL2 kanye ne-SharedArrayBuffer; ayixhunyanisiwe noma ivunyelwe iNintendo.",
 });

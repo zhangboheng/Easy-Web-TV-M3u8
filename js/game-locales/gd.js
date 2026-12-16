@@ -541,5 +541,14 @@ registerGameLocale("gd", {
     "hotlink_loading_slow": "Fhathast a’ luchdachadh - fuirich beagan nas fhaide",
     "hotlink_upstream_unavailable": "Tha an duilleag oifigeil a’ toirt ro fhada no dh’ fhaodadh nach eil i ri fhaighinn",
     "hotlink_retry": "Feuch a-rithist",
-    "hotlink_upstream_hint": "Ma dh’fhanas an geama falamh, cleachd am putan Retry gus ath-luchdachadh."
+    "hotlink_upstream_hint": "Ma dh’fhanas an geama falamh, cleachd am putan Retry gus ath-luchdachadh.",
+    "game_3ds_page_title": "Nintendo 3ds",
+    "game_3ds_demo_title": "Emulator Nintendo 3DS",
+    "game_3ds_demo_desc": "Ruith geamannan Nintendo 3DS agus brew dachaigh sa bhrobhsair agad le GAEMBOY 3DS Web (GPL-3.0-no nas fhaide air adhart; chuir Azahar ri chèile gu WebAssembly, freumhaichte le hotlink chun app lìn oifigeil). Tha an dà scrion, smachdan suathaidh agus cuibhreann WebGL2 air an aithris ann an neach-obrach.",
+    "game_3ds_demo_hint": "Chan eil geamannan, BIOS, firmware no iuchraichean air am pasgadh. Taobh a-staigh an emuladair, cuir na dumps cartridge neo-chrioptaichte agad fhèin no brew dachaigh; thèid faidhlichean a leughadh gu h-ionadail agus cha tèid an luchdachadh suas gu bràth. Thathas a’ moladh Desktop Chrome/Edge; tha gluasadach deuchainneach.",
+    "game_3ds_loading": "A’ tòiseachadh GAEMBOY 3DS, feuch an fuirich thu ...",
+    "game_3ds_loading_tip": "Bidh an emuladair a’ luchdachadh bhon làrach aoigheachd aige agus a’ clàradh neach-obrach seirbheis airson aonaranachd; faodaidh a’ chiad fhoillseachadh beagan ùine a thoirt",
+    "game_3ds_controls_hint1": "Cleachd na scrionaichean dùbailte air-sgrion agus smachdan suathaidh le luchag / suathadh, no meur-chlàr agus gamepad às deidh dhut briogadh taobh a-staigh an emuladair",
+    "game_3ds_controls_hint2": "Cleachd Cuir geama ris taobh a-staigh an emuladair gus dump .3ds/.cci/.cxi/.app neo-chrioptaichte no faidhle homebrew .3dsx/.elf a thoirt a-steach; sàbhaladh agus stàitean fuireach sa bhrobhsair",
+    "game_3ds_about_hint": "Nintendo 3DS: inneal-làimhe dà-sgrion Nintendo (2011-2020). Emulation tro GAEMBOY 3DS Web (GPL-3.0-no nas fhaide air adhart), port Azahar WebAssembly le WebGL2 a’ toirt seachad agus SharedArrayBuffer; gun a bhith ceangailte ri no air aontachadh le Nintendo.",
 });

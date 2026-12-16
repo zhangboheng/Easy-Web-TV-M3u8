@@ -541,5 +541,14 @@ registerGameLocale("gl", {
     "hotlink_loading_slow": "Aínda se está cargando. Agarde un pouco máis",
     "hotlink_upstream_unavailable": "A páxina oficial está tardando demasiado ou é posible que non estea dispoñible",
     "hotlink_retry": "Volve tentar",
-    "hotlink_upstream_hint": "Se o xogo queda en branco, usa o botón Retry para recargalo."
+    "hotlink_upstream_hint": "Se o xogo queda en branco, usa o botón Retry para recargalo.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulador de Nintendo 3DS",
+    "game_3ds_demo_desc": "Executa xogos de Nintendo 3DS e elabora o homebrew no teu navegador con GAEMBOY 3DS Web (GPL-3.0 ou posterior; Azahar compilado en WebAssembly, integrado mediante enlace directo á aplicación web oficial). Ambas as pantallas, os controis táctiles e a representación WebGL2 emúlanse nun traballador.",
+    "game_3ds_demo_hint": "Non se inclúen xogos, BIOS, firmware ou chaves. Dentro do emulador, engade os teus propios cartuchos descifrados ou homebrew; Os ficheiros lense localmente e nunca se cargan. Recoméndase Desktop Chrome/Edge; o móbil é experimental.",
+    "game_3ds_loading": "Iniciando GEMBOY 3DS, agarda...",
+    "game_3ds_loading_tip": "O emulador carga desde o seu sitio host e rexistra un traballador do servizo para o illamento; o primeiro lanzamento pode levar un tempo",
+    "game_3ds_controls_hint1": "Use as pantallas dobres en pantalla e os controis táctiles co rato/toque ou o teclado e o gamepad despois de facer clic dentro do emulador",
+    "game_3ds_controls_hint2": "Use Engadir xogo dentro do emulador para importar un descifrado .3ds/.cci/.cxi/.app ou un ficheiro homebrew .3dsx/.elf; garda e os estados permanecen no navegador",
+    "game_3ds_about_hint": "Nintendo 3DS: dispositivo portátil de pantalla dual de Nintendo (2011-2020). Emulación mediante GAEMBOY 3DS Web (GPL-3.0-ou posterior), un porto Azahar WebAssembly con renderizado WebGL2 e SharedArrayBuffer; non está afiliado nin avalado por Nintendo.",
 });

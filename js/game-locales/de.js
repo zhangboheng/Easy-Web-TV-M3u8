@@ -541,5 +541,14 @@ registerGameLocale("de", {
     "hotlink_loading_slow": "Laden dauert länger - bitte warten Sie noch etwas",
     "hotlink_upstream_unavailable": "Die offizielle Seite antwortet nicht oder ist vorübergehend nicht verfügbar",
     "hotlink_retry": "Erneut versuchen",
-    "hotlink_upstream_hint": "Wenn das Spiel leer bleibt, klicken Sie auf „Erneut versuchen“, um es neu zu laden."
+    "hotlink_upstream_hint": "Wenn das Spiel leer bleibt, klicken Sie auf „Erneut versuchen“, um es neu zu laden.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS-Emulator",
+    "game_3ds_demo_desc": "Führen Sie Nintendo 3DS-Spiele und Homebrew in Ihrem Browser mit GAEMBOY 3DS Web (GPL-3.0 oder höher; Azahar kompiliert zu WebAssembly, eingebettet durch Hotlink zur offiziellen Web-App) aus. Sowohl Bildschirme als auch Touch-Steuerung und WebGL2-Rendering werden in einem Worker emuliert.",
+    "game_3ds_demo_hint": "Es sind keine Spiele, BIOS, Firmware oder Schlüssel im Paket enthalten. Fügen Sie im Emulator Ihre eigenen entschlüsselten Kassetten-Dumps oder Homebrew hinzu; Dateien werden lokal gelesen und niemals hochgeladen. Desktop Chrome/Edge wird empfohlen; Mobil ist experimentell.",
+    "game_3ds_loading": "GAEMBOY 3DS wird gestartet, bitte warten...",
+    "game_3ds_loading_tip": "Der Emulator lädt von seiner Host-Site und registriert einen Service-Worker zur Isolierung; Der erste Start kann eine Weile dauern",
+    "game_3ds_controls_hint1": "Verwenden Sie die Doppelbildschirme auf dem Bildschirm und die Touch-Steuerung mit Maus/Touch oder Tastatur und Gamepad, nachdem Sie in den Emulator geklickt haben",
+    "game_3ds_controls_hint2": "Verwenden Sie „Spiel hinzufügen“ im Emulator, um einen entschlüsselten .3ds/.cci/.cxi/.app-Dump oder eine Homebrew-.3dsx/.elf-Datei zu importieren; Speicherungen und Zustände bleiben im Browser",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendos Dual-Screen-Handheld (2011–2020). Emulation über GAEMBOY 3DS Web (GPL-3.0 oder höher), einen Azahar WebAssembly-Port mit WebGL2-Rendering und SharedArrayBuffer; nicht mit Nintendo verbunden oder von Nintendo unterstützt.",
 });

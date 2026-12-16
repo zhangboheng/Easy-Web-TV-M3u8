@@ -541,5 +541,14 @@ registerGameLocale("yo", {
     "hotlink_loading_slow": "Ṣi ikojọpọ - jọwọ duro diẹ diẹ sii",
     "hotlink_upstream_unavailable": "Oju-iwe osise n gba gun ju tabi o le ma si",
     "hotlink_retry": "Tun gbiyanju",
-    "hotlink_upstream_hint": "Ti ere naa ba wa ni ofifo, lo bọtini Tun gbiyanju lati tun gbee si."
+    "hotlink_upstream_hint": "Ti ere naa ba wa ni ofifo, lo bọtini Tun gbiyanju lati tun gbee si.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS emulator",
+    "game_3ds_demo_desc": "Ṣiṣe awọn ere Nintendo 3DS ati homebrew ninu ẹrọ aṣawakiri rẹ pẹlu GAEMBOY 3DS Wẹẹbu (GPL-3.0-tabi-nigbamii; Azahar ṣe akopọ si WebAssembly, ti a fi sinu nipasẹ hotlink si ohun elo wẹẹbu osise). Awọn iboju mejeeji, awọn idari ifọwọkan ati ṣiṣe WebGL2 jẹ apẹẹrẹ ninu oṣiṣẹ kan.",
+    "game_3ds_demo_hint": "Ko si awọn ere, BIOS, famuwia tabi awọn bọtini ti wa ni idapọ. Inu awọn emulator, fi ara rẹ decrypted katiriji idalenu tabi homebrew; Awọn faili ti wa ni ka ni agbegbe ati ki o ko po si. Ojú-iṣẹ Chrome / Edge ni iṣeduro; mobile jẹ esiperimenta.",
+    "game_3ds_loading": "Bibẹrẹ GAEMBOY 3DS, jọwọ duro...",
+    "game_3ds_loading_tip": "Awọn emulator awọn ẹru lati aaye agbalejo rẹ ati forukọsilẹ oṣiṣẹ iṣẹ kan fun ipinya; akọkọ ifilole le gba a nigba ti",
+    "game_3ds_controls_hint1": "Lo awọn iboju meji loju iboju ati awọn idari ifọwọkan pẹlu Asin/ifọwọkan, tabi keyboard ati paadi ere lẹhin tite inu emulator",
+    "game_3ds_controls_hint2": "Lo Fikun ere inu emulator lati gbe decrypted .3ds/.cci/.cxi/.app idalenu tabi homebrew .3dsx/.elf faili; fipamọ ati awọn ipinlẹ duro ni ẹrọ aṣawakiri",
+    "game_3ds_about_hint": "Nintendo 3DS: Amusowo iboju meji ti Nintendo (2011-2020). Emulation nipasẹ GAEMBOY 3DS Web (GPL-3.0-tabi-nigbamii), ohun Azahar WebAssembly ibudo pẹlu WebGL2 Rendering ati SharedArrayBuffer; ko to somọ pẹlu tabi ofi nipasẹ Nintendo.",
 });

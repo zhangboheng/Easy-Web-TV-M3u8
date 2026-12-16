@@ -541,5 +541,14 @@ registerGameLocale("lv", {
     "hotlink_loading_slow": "Joprojām notiek ielāde — lūdzu, uzgaidiet nedaudz ilgāk",
     "hotlink_upstream_unavailable": "Oficiālā lapa aizņem pārāk ilgu laiku vai var nebūt pieejama",
     "hotlink_retry": "Mēģiniet vēlreiz",
-    "hotlink_upstream_hint": "Ja spēle paliek tukša, izmantojiet pogu Mēģināt vēlreiz, lai to atkārtoti ielādētu."
+    "hotlink_upstream_hint": "Ja spēle paliek tukša, izmantojiet pogu Mēģināt vēlreiz, lai to atkārtoti ielādētu.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS emulators",
+    "game_3ds_demo_desc": "Palaidiet Nintendo 3DS spēles un Homebrew savā pārlūkprogrammā, izmantojot GAEMBOY 3DS Web (GPL-3.0 vai jaunāka versija; Azahar kompilēts WebAssembly, iegults ar karsto saiti uz oficiālo tīmekļa lietotni). Darbiniekā tiek emulēti abi ekrāni, skārienvadības un WebGL2 renderēšana.",
+    "game_3ds_demo_hint": "Nav pievienotas spēles, BIOS, programmaparatūra vai atslēgas. Emulatora iekšpusē pievienojiet savu atšifrēto kasetņu izgāztuvi vai homebrew; faili tiek lasīti lokāli un nekad netiek augšupielādēti. Ieteicams lietot galddatoru Chrome/Edge; mobilais ir eksperimentāls.",
+    "game_3ds_loading": "Tiek palaists GAEMBOY 3DS, lūdzu, uzgaidiet...",
+    "game_3ds_loading_tip": "Emulators tiek ielādēts no resursdatora vietnes un reģistrē servisa darbinieku izolācijai; pirmā palaišana var aizņemt kādu laiku",
+    "game_3ds_controls_hint1": "Izmantojiet ekrānā redzamos dubultos ekrānus un skārienvadības ar peli/skārienu vai tastatūru un spēļu paneli pēc noklikšķināšanas emulatorā",
+    "game_3ds_controls_hint2": "Emulatorā izmantojiet iespēju Pievienot spēli, lai importētu atšifrētu .3ds/.cci/.cxi/.app dump vai homebrew .3dsx/.elf failu; saglabā un stāvokļi paliek pārlūkprogrammā",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo divu ekrānu rokas ierīce (2011-2020). Emulācija, izmantojot GAEMBOY 3DS Web (GPL-3.0 vai jaunāku), Azahar WebAssembly portu ar WebGL2 renderēšanu un SharedArrayBuffer; nav saistīts ar Nintendo vai to nav apstiprinājis.",
 });

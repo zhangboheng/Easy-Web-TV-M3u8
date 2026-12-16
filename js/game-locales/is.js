@@ -541,5 +541,14 @@ registerGameLocale("is", {
     "hotlink_loading_slow": "Enn að hlaða - vinsamlegast bíddu aðeins lengur",
     "hotlink_upstream_unavailable": "Opinber síða tekur of langan tíma eða gæti verið óaðgengileg",
     "hotlink_retry": "Reyndu aftur",
-    "hotlink_upstream_hint": "Ef leikurinn er auður skaltu nota hnappinn Reyna aftur til að endurhlaða hann."
+    "hotlink_upstream_hint": "Ef leikurinn er auður skaltu nota hnappinn Reyna aftur til að endurhlaða hann.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS keppinautur",
+    "game_3ds_demo_desc": "Keyrðu Nintendo 3DS leiki og heimabruggaðu í vafranum þínum með GAEMBOY 3DS Web (GPL-3.0-eða síðar; Azahar sett saman í WebAssembly, felld inn með hotlink í opinbera vefforritið). Bæði skjáir, snertistýringar og WebGL2 flutningur eru líkt eftir í starfsmanni.",
+    "game_3ds_demo_hint": "Engir leikir, BIOS, vélbúnaðar eða lyklar fylgja með. Inni í keppinautnum skaltu bæta við eigin afkóðuðu skothylki eða heimabrugg; skrár eru lesnar á staðnum og aldrei hlaðið upp. Mælt er með Chrome/Edge fyrir tölvu; farsíma er tilraunastarfsemi.",
+    "game_3ds_loading": "Byrjar GAEMBOY 3DS, vinsamlegast bíddu...",
+    "game_3ds_loading_tip": "Hermirinn hleður af hýsingarsíðu sinni og skráir þjónustustarfsmann til einangrunar; fyrsta gangsetning getur tekið smá stund",
+    "game_3ds_controls_hint1": "Notaðu tvöfalda skjái á skjánum og snertistýringar með mús/snertingu, eða lyklaborði og spilaborði eftir að hafa smellt inn í keppinautinn",
+    "game_3ds_controls_hint2": "Notaðu Bæta við leik inni í keppinautnum til að flytja inn afkóðaða .3ds/.cci/.cxi/.app dump eða heimabruggað .3dsx/.elf skrá; vistar og ástand haldast í vafranum",
+    "game_3ds_about_hint": "Nintendo 3DS: Tveggja skjár handtölva frá Nintendo (2011-2020). Eftirlíking í gegnum GAEMBOY 3DS Web (GPL-3.0-eða síðar), Azahar WebAssembly tengi með WebGL2 flutningi og SharedArrayBuffer; ekki tengt eða samþykkt af Nintendo.",
 });

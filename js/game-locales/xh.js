@@ -541,5 +541,14 @@ registerGameLocale("xh", {
     "hotlink_loading_slow": "Isalayisha - nceda ulinde ixesha elide",
     "hotlink_upstream_unavailable": "Iphepha elisemthethweni lithatha ixesha elide kakhulu okanye lisenokungafumaneki",
     "hotlink_retry": "Zama kwakhona",
-    "hotlink_upstream_hint": "Ukuba umdlalo uhlala ungenanto, sebenzisa iqhosha elithi Phinda uzame ukuwulayisha kwakhona."
+    "hotlink_upstream_hint": "Ukuba umdlalo uhlala ungenanto, sebenzisa iqhosha elithi Phinda uzame ukuwulayisha kwakhona.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "I-emulator yeNintendo 3DS",
+    "game_3ds_demo_desc": "Qhuba imidlalo yeNintendo 3DS kunye ne-homebrew kwibhrawuza yakho nge-GAEMBOY 3DS Web (GPL-3.0-okanye-kamva; i-Azahar ihlanganiswe kwiWebAssembly, ifakwe kwi-hotlink kwi-app esemthethweni yewebhu). Zombini izikrini, ulawulo lokuthintela kunye nonikezelo lweWebGL2 luxeliswa kumsebenzi.",
+    "game_3ds_demo_hint": "Akukho midlalo, i-BIOS, i-firmware okanye izitshixo zihlanganisiwe. Ngaphakathi kwe-emulator, yongeza eyakho indawo yokulahla i-cartridge efihliweyo okanye i-homebrew; iifayile zifundwa ekuhlaleni kwaye azilayishwa. I-Desktop Chrome/Edge iyacetyiswa; iselula iyalingwa.",
+    "game_3ds_loading": "Iqala ngeGAEMBOY 3DS, nceda ulinde...",
+    "game_3ds_loading_tip": "I-emulator ilayisha kwindawo yayo yokusingatha kwaye ibhalisa umsebenzi wenkonzo ukuba abe yedwa; ukuqaliswa kokuqala kungathatha ixesha",
+    "game_3ds_controls_hint1": "Sebenzisa izikrini ezimbini ezikwisikrini kunye nokulawula ukuchukumisa ngemouse / touch, okanye ikhibhodi kunye nephedi yomdlalo emva kokucofa ngaphakathi kwi-emulator.",
+    "game_3ds_controls_hint2": "Sebenzisa Yongeza umdlalo ngaphakathi kwesilinganisi ukungenisa ngaphandle ifayile efihliweyo .3ds/.cci/.cxi/.app okanye ifayile yasekhaya .3dsx/.elf; igcina kwaye ithi hlala kwibhrawuza",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo kaThixo kabini-screen ephathwayo (2011-2020). Ukulinganisa nge-GAEMBOY 3DS Web (GPL-3.0-okanye-kamva), i-Azahar WebAssembly port ene-WebGL2 yokunikezelwa kunye ne-SharedArrayBuffer; ayidityaniswanga okanye ivunywe nguNintendo.",
 });

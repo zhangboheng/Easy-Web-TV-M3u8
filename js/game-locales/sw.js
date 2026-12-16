@@ -541,5 +541,14 @@ registerGameLocale("sw", {
     "hotlink_loading_slow": "Bado inapakia - tafadhali subiri kidogo",
     "hotlink_upstream_unavailable": "Ukurasa rasmi unachukua muda mrefu sana au unaweza kuwa haupatikani",
     "hotlink_retry": "Jaribu tena",
-    "hotlink_upstream_hint": "Ikiwa mchezo utakaa mtupu, tumia kitufe cha Jaribu tena ili uupakie upya."
+    "hotlink_upstream_hint": "Ikiwa mchezo utakaa mtupu, tumia kitufe cha Jaribu tena ili uupakie upya.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulator ya Nintendo 3DS",
+    "game_3ds_demo_desc": "Endesha michezo ya Nintendo 3DS na toleo la nyumbani kwenye kivinjari chako ukitumia GAEMBOY 3DS Web (GPL-3.0-au-baadaye; Azahar iliyokusanywa kwa WebAssembly, iliyopachikwa kwa hotlink kwa programu rasmi ya wavuti). Skrini zote mbili, vidhibiti vya mguso na uonyeshaji wa WebGL2 huigwa kwa mfanyakazi.",
+    "game_3ds_demo_hint": "Hakuna michezo, BIOS, firmware au funguo zilizounganishwa. Ndani ya emulator, ongeza dampo zako za katuni zilizosimbwa au pombe ya nyumbani; faili zinasomwa ndani na hazijapakiwa. Desktop Chrome/Edge inapendekezwa; simu ni ya majaribio.",
+    "game_3ds_loading": "Inaanza GAEMBOY 3DS, tafadhali subiri...",
+    "game_3ds_loading_tip": "Emulator hupakia kutoka kwa tovuti ya mwenyeji wake na husajili mfanyakazi wa huduma kwa kutengwa; uzinduzi wa kwanza unaweza kuchukua muda",
+    "game_3ds_controls_hint1": "Tumia skrini mbili za skrini na vidhibiti vya kugusa na kipanya/mguso, au kibodi na kipadi cha michezo baada ya kubofya ndani ya kiigaji.",
+    "game_3ds_controls_hint2": "Tumia Ongeza mchezo ndani ya emulator ili kuleta dampo lililosimbwa la .3ds/.cci/.cxi/.app au faili ya homebrew .3dsx/.elf; huokoa na hali kukaa kwenye kivinjari",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo's dual-screen handheld (2011-2020). Uigaji kupitia Wavuti wa GAEMBOY 3DS (GPL-3.0-au-baadaye), bandari ya Azahar WebAssembly yenye uwasilishaji wa WebGL2 na SharedArrayBuffer; haihusiani na au kuidhinishwa na Nintendo.",
 });

@@ -126,6 +126,25 @@ check(picaRule.pages.content && picaRule.pages.content.url.indexOf('{page:1}') !
     'shipped 177pica rule must define a paginated content page');
 check(RuleSources.getEnabled('comic').every(function(r) { return r.id !== 'pica177'; }),
     'the adult 177pica rule must stay hidden while the adult gate is closed');
+const xvRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'xvideos'; });
+check(xvRule && xvRule.kind === 'adult' && xvRule.adult === true && xvRule.enabled === true,
+    'shipped XVideos rule must be an enabled adult video source');
+const xvValidated = RuleSources.validate(xvRule);
+check(xvValidated.ok, 'shipped XVideos rule must validate: ' + xvValidated.errors.join('; '));
+check(RuleSources.get('xvideos') && RuleSources.get('xvideos').enabled === true,
+    'XVideos must be enabled by default while other built-ins stay off');
+check(['list', 'search', 'detail', 'content'].every(function(name) {
+        return xvRule.pages[name] && Object.keys(xvRule.pages[name].fields || {}).length;
+    }) && Array.isArray(xvRule.categories) && xvRule.categories.length >= 3 &&
+      xvRule.categories.every(function(cat) { return cat.url.indexOf('{page:1}') !== -1; }) &&
+      xvRule.pages.content.fields.url && xvRule.pages.content.fields.url.selector === 'this' &&
+      xvRule.pages.content.fields.url.function === 'html' &&
+      xvRule.pages.content.fields.url.regex.indexOf('setVideoUrlHigh') !== -1,
+    'shipped XVideos rule must define paginated list/search/detail/content and categories');
+check(xvRule.request && xvRule.request.headers && xvRule.request.headers.Referer === 'https://www.xvideos.com/',
+    'shipped XVideos rule must send its Referer header');
+check(RuleSources.getEnabled('adult').length === 0,
+    'enabled XVideos must still stay hidden while the adult gate is closed');
 const mtRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'mangatown'; });
 check(mtRule && mtRule.enabled === false && mtRule.adult === false && mtRule.kind === 'comic',
     'shipped MangaTown rule must be a general manga source that is disabled by default');
@@ -619,6 +638,34 @@ window.localStorage.setItem('ewtv-rule-sources', JSON.stringify({
 check(RuleSources.get('legacyStored').kind === 'comic',
     'legacy gallery rules in local storage must load as comic');
 window.localStorage.removeItem('ewtv-rule-sources');
+
+// The Rule Sources UI must follow the same Sensitive Content gate as source dropdowns.
+window.localStorage.removeItem('adult');
+window.localStorage.removeItem('bannedcountries');
+check(RuleSources.adultVisible() === false, 'adult rules are hidden while Sensitive Content is closed');
+window.localStorage.setItem('adult', 'open');
+check(RuleSources.adultVisible() === true, 'adult rules are visible while Sensitive Content is open');
+check(RuleSources.getEnabled('adult').some(function(r) { return r.id === 'xvideos'; }),
+    'enabled XVideos rule must appear once Sensitive Content is unlocked');
+window.localStorage.setItem('bannedcountries', 'true');
+check(RuleSources.adultVisible() === false, 'adult rules stay hidden in banned countries');
+check(!RuleSources.getEnabled('adult').some(function(r) { return r.id === 'xvideos'; }),
+    'XVideos must stay hidden in banned countries even when adult=open');
+window.localStorage.removeItem('bannedcountries');
+window.localStorage.removeItem('adult');
+
+const ruleUiSource = fs.readFileSync(path.join(root, 'js', 'rule-settings-ui.js'), 'utf8');
+check(/adultVisible/.test(ruleUiSource), 'Rule Settings UI must read the shared adult gate');
+check(/kind === 'adult' && !adultVisible\) return/.test(ruleUiSource),
+    'adult option must be omitted from rule type dropdown/tabs while the gate is closed');
+check(/rule\.adult && adultVisible/.test(ruleUiSource),
+    'adult badge must be omitted from My rule sources while the gate is closed');
+check(/refreshAdultVisibility/.test(ruleUiSource),
+    'Rule Settings UI must expose a refresh hook for the sensitive toggle');
+check(/RuleSettingsUI\.refreshAdultVisibility/.test(fs.readFileSync(path.join(root, 'js', 'index.js'), 'utf8')),
+    'Sensitive Content toggle must refresh Rule Sources visibility');
+check(/adultVisible\(\)/.test(fs.readFileSync(path.join(root, 'js', 'rule-sources.js'), 'utf8')),
+    'getEnabled must share the adultVisible gate');
 
 check(/check-rule-sources\.js/.test(workflow), 'CI must run check-rule-sources.js');
 

@@ -541,5 +541,14 @@ registerGameLocale("af", {
     "hotlink_loading_slow": "Laai steeds - wag asseblief 'n bietjie langer",
     "hotlink_upstream_unavailable": "Die amptelike bladsy neem te lank of is dalk nie beskikbaar nie",
     "hotlink_retry": "Probeer weer",
-    "hotlink_upstream_hint": "As die speletjie leeg bly, gebruik die Herprobeer-knoppie om dit te herlaai."
+    "hotlink_upstream_hint": "As die speletjie leeg bly, gebruik die Herprobeer-knoppie om dit te herlaai.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS-emulator",
+    "game_3ds_demo_desc": "Begin Nintendo 3DS-speletjies en brou tuis in jou blaaier met GAEMBOY 3DS Web (GPL-3.0-of-later; Azahar saamgestel na WebAssembly, ingebed deur 'n hotlink na die amptelike webtoepassing). Beide skerms, raakkontroles en WebGL2-weergawe word in 'n werker nageboots.",
+    "game_3ds_demo_hint": "Geen speletjies, BIOS, firmware of sleutels word saamgevoeg nie. Binne die emulator, voeg jou eie gedekripteerde patroonstortings of homebrew by; lêers word plaaslik gelees en nooit opgelaai nie. Desktop Chrome/Edge word aanbeveel; selfoon is eksperimenteel.",
+    "game_3ds_loading": "Begin GAEMBOY 3DS, wag asseblief...",
+    "game_3ds_loading_tip": "Die emulator laai vanaf sy gasheerwebwerf en registreer 'n dienswerker vir isolasie; eerste bekendstelling kan 'n rukkie neem",
+    "game_3ds_controls_hint1": "Gebruik die dubbele skerms op die skerm en raakkontroles met muis/aanraking, of sleutelbord en gamepad nadat jy binne die emulator geklik het",
+    "game_3ds_controls_hint2": "Gebruik Voeg speletjie by in die emulator om 'n gedekripteerde .3ds/.cci/.cxi/.app-storting of 'n homebrew .3dsx/.elf-lêer in te voer; stoor en state bly in die blaaier",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo se dubbelskerm-handskerm (2011-2020). Emulasie via GAEMBOY 3DS Web (GPL-3.0-of-later), 'n Azahar WebAssembly-poort met WebGL2-weergawe en SharedArrayBuffer; nie geaffilieer met of onderskryf deur Nintendo nie.",
 });

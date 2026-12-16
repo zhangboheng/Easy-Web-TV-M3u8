@@ -1,0 +1,46 @@
+/* Shared module list header layout: a long source/sort dropdown label must
+   not grow wide enough to squeeze the search field, especially on mobile.
+   Loaded after each page's inline styles so these bounds win. */
+.header-right,
+.tv-header-right {
+    min-width: 0;
+}
+
+.header-right > .search-box,
+.tv-header-right > .search-container {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.header-right > .search-box input,
+.tv-header-right > .search-container input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.header-right select,
+.tv-header-right select {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 768px) {
+    .header-right,
+    .tv-header-right {
+        gap: 8px;
+        flex-wrap: nowrap;
+    }
+
+    .header-right select,
+    .tv-header-right select {
+        max-width: 40vw;
+    }
+}

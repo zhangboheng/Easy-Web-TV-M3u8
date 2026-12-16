@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <title>Nintendo 3DS Player - Easy Web TV</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="author" content="Zhang Boheng">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/emulatorjs.css">
+    <style>
+        .gaemboy3ds-wrapper { position: relative; max-width: 1024px; margin: 0 auto; background: #000; }
+        .gaemboy3ds-wrapper iframe { display: block; width: 100%; height: min(78vh, 600px); border: 2px solid rgba(102,170,255,0.4); border-radius: 10px; background: #05060a; }
+        .gaemboy3ds-wrapper iframe:fullscreen { width: 100vw; height: 100vh; border: none; border-radius: 0; background: #000; }
+    </style>
+    <script src="../js/background-manager.js"></script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-left">
+            <div class="header-btn" id="backBtn" title="Back"><i class="fas fa-arrow-left"></i></div>
+            <div class="header-title">
+                <i class="fas fa-gamepad"></i>
+                <span id="pageTitle" data-i18n="game_3ds_page_title">Nintendo 3DS</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-action-btn" id="fullscreenBtn" style="display: none;"><i class="fas fa-expand"></i><span data-i18n="game_palm_fullscreen">Fullscreen</span></div>
+            <div class="header-action-btn" id="resetBtn" style="display: none;"><i class="fas fa-redo"></i><span data-i18n="game_palm_reset">Reset</span></div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="upload-section" id="uploadSection">
+            <div class="upload-tabs">
+                <div class="upload-tab active" id="tabDemo" data-tab="demo"><i class="fas fa-globe"></i><span data-i18n="game_palm_tab_demo">Emulator</span></div>
+            </div>
+
+            <div class="search-box" id="demoBox">
+                <div class="upload-icon"><i class="fas fa-gamepad"></i></div>
+                <h2 class="upload-title" data-i18n="game_3ds_demo_title">Nintendo 3DS Emulator</h2>
+                <p class="upload-desc" data-i18n="game_3ds_demo_desc">Run Nintendo 3DS games and homebrew in your browser with GAEMBOY 3DS Web (GPL-3.0-or-later; Azahar compiled to WebAssembly, embedded by hotlink to the official web app). Both screens, touch controls and WebGL2 rendering are emulated in a worker.</p>
+                <button class="upload-btn" id="demoOpenBtn" style="margin: 10px auto;"><i class="fas fa-play"></i><span data-i18n="game_palm_demo_open">Launch Emulator</span></button>
+                <p class="upload-desc" style="margin-top:14px;"><i class="fas fa-info-circle"></i><span data-i18n="game_3ds_demo_hint">No games, BIOS, firmware or keys are bundled. Inside the emulator, add your own decrypted cartridge dumps or homebrew; files are read locally and never uploaded. Desktop Chrome/Edge is recommended; mobile is experimental.</span></p>
+                <a class="upload-desc" id="demoOpenNewTab" data-i18n="game_browserport_open_in_new_tab" href="https://domenicogonnelli.github.io/gaemboy-3ds-web/" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;color:#66aaff;text-decoration:underline;">Open in a new tab ↗</a>
+            </div>
+
+            <div class="instructions-panel" id="instructionsPanel">
+                <div class="instructions-header" id="instructionsHeader">
+                    <h3 class="instructions-title"><i class="fas fa-info-circle"></i><span data-i18n="game_palm_instructions">Instructions</span></h3>
+                    <i class="fas fa-chevron-down instructions-toggle" id="instructionsToggle"></i>
+                </div>
+                <div class="instructions-content" id="instructionsContent">
+                    <div class="instruction-card">
+                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="game_palm_controls_title">Controls</span></h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> <span data-i18n="game_3ds_controls_hint1">Use the on-screen dual screens and touch controls with mouse/touch, or keyboard and gamepad after clicking inside the emulator</span></li>
+                            <li><i class="fas fa-upload"></i> <span data-i18n="game_3ds_controls_hint2">Use Add game inside the emulator to import a decrypted .3ds/.cci/.cxi/.app dump or a homebrew .3dsx/.elf file; saves and states stay in the browser</span></li>
+                        </ul>
+                    </div>
+                    <div class="instruction-card">
+                        <h4><i class="fas fa-bolt"></i> <span data-i18n="game_ra2_about_title">About</span></h4>
+                        <ul>
+                            <li><i class="fas fa-info-circle"></i> <span data-i18n="game_3ds_about_hint">Nintendo 3DS: Nintendo's dual-screen handheld (2011-2020). Emulation via GAEMBOY 3DS Web (GPL-3.0-or-later), an Azahar WebAssembly port with WebGL2 rendering and SharedArrayBuffer; not affiliated with or endorsed by Nintendo.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="emulator-section" id="playerSection">
+            <div class="gaemboy3ds-wrapper" id="gaemboy3dsWrapper">
+                <iframe id="gaemboy3dsFrame" title="Nintendo 3DS emulator" allow="fullscreen; autoplay; gamepad"></iframe>
+                <div class="loading-overlay hidden" id="loadingOverlay">
+                    <div class="loading-spinner"></div>
+                    <div class="loading-text">
+                        <span data-i18n="game_3ds_loading">Starting GAEMBOY 3DS, please wait...</span>
+                        <small data-i18n="game_3ds_loading_tip">The emulator loads from its host site and registers a service worker for isolation; first launch can take a while</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast hidden" id="toast"><i class="fas fa-info-circle"></i><span id="toastMessage"></span></div>
+
+    <script src="../js/translations.js"></script>
+    <script src="../js/game-translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/game-i18n.js"></script>
+    <script src="../js/hotlink-player.js"></script>
+    <script src="../js/fullscreen-fallback.js"></script>
+    <script src="../js/togaemboy3ds.js"></script>
+</body>
+
+</html>

@@ -105,6 +105,8 @@ const RuleSettingsUI = {
         if (!container || typeof RuleSources === 'undefined') return;
         var self = this;
         var rules = RuleSources.list();
+        var adultVisible = typeof RuleSources.adultVisible === 'function' && RuleSources.adultVisible();
+        if (!adultVisible && this._kindFilter === 'adult') this._kindFilter = 'all';
         var kindFilter = this.KIND_FILTERS.indexOf(this._kindFilter) !== -1 ? this._kindFilter : 'all';
         var shown = kindFilter === 'all'
             ? rules
@@ -118,7 +120,9 @@ const RuleSettingsUI = {
         var disable = this.t('settings_proxy_disable', 'Disable');
         var aiCfg = (typeof AIConfig !== 'undefined') ? AIConfig.get() : null;
         var aiReady = !!(aiCfg && aiCfg.enabled && AIConfig.isConfigured());
-        var kinds = ['comic', 'novel', 'video', 'music', 'adult'].map(function(kind) {
+        var kinds = ['comic', 'novel', 'video', 'music', 'adult'].filter(function(kind) {
+            return kind !== 'adult' || adultVisible;
+        }).map(function(kind) {
             var label = self.kindLabel(kind);
             return '<option value="' + kind + '"' + (kind === 'comic' ? ' selected' : '') + '>' +
                 self.escape(label) + '</option>';
@@ -172,6 +176,7 @@ const RuleSettingsUI = {
         html += '<div class="source-type-selector rule-kind-selector" role="tablist" aria-label="' +
             this.escape(this.t('settings_ai_rule_kind', 'Rule type')) + '">';
         this.KIND_FILTERS.forEach(function(kind) {
+            if (kind === 'adult' && !adultVisible) return;
             var label = kind === 'all'
                 ? self.t('rule_all_items', 'All items')
                 : self.kindLabel(kind);
@@ -186,7 +191,7 @@ const RuleSettingsUI = {
             shown.forEach(function(rule) {
                 var badge = rule.enabled ? '' : ' <span class="rule-disabled">' +
                     this.escape(this.t('rule_disabled', 'Disabled')) + '</span>';
-                var adult = rule.adult ? ' <span class="rule-adult">🔞</span>' : '';
+                var adult = rule.adult && adultVisible ? ' <span class="rule-adult">🔞</span>' : '';
                 html += '<div class="proxy-item rule-source-item" data-id="' + this.escape(rule.id) + '">' +
                     '<div class="proxy-item-body">' +
                         '<div class="proxy-item-name">' + this.escape(rule.name) + adult + badge + '</div>' +
@@ -224,6 +229,14 @@ const RuleSettingsUI = {
         } else if (this._aiMessage) {
             this.retranslateMessage();
         }
+    },
+
+    // Sensitive Content can be switched while the Settings dialog is open.
+    // Re-render the panel so the adult filter/tab and rule badges follow it.
+    refreshAdultVisibility: function() {
+        if (typeof document === 'undefined') return;
+        var container = document.getElementById('rule-sources-container');
+        if (container) this.render(container);
     },
 
     message: function(text, ok) {

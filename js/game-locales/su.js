@@ -541,5 +541,14 @@ registerGameLocale("su", {
     "hotlink_loading_slow": "Masih ngamuat - mangga antosan sakedik deui",
     "hotlink_upstream_unavailable": "Kaca resmi lila teuing atawa bisa jadi teu sadia",
     "hotlink_retry": "Coba deui",
-    "hotlink_upstream_hint": "Upami kaulinan tetep kosong, paké tombol Coba deui pikeun ngamuat deui."
+    "hotlink_upstream_hint": "Upami kaulinan tetep kosong, paké tombol Coba deui pikeun ngamuat deui.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS émulator",
+    "game_3ds_demo_desc": "Jalankeun kaulinan Nintendo 3DS sareng homebrew dina panyungsi anjeun sareng GAEMBOY 3DS Web (GPL-3.0-atanapi-engké; Azahar disusun kana WebAssembly, dipasang ku hotlink kana aplikasi wéb resmi). Duanana layar, kadali touch jeung WebGL2 Rendering nu emulated di worker a.",
+    "game_3ds_demo_hint": "Taya kaulinan, mios, firmware atanapi kenop nu dibuntel. Jero émulator, tambahkeun dumps cartridge decrypted sorangan atawa homebrew; file dibaca sacara lokal sareng henteu kantos diunggah. Desktop Chrome / Tepi disarankeun; mobile téh ékspériméntal.",
+    "game_3ds_loading": "Ngamimitian GAEMBOY 3DS, mangga antosan...",
+    "game_3ds_loading_tip": "Émulator ngamuat tina situs host na sareng ngadaptarkeun pagawe jasa pikeun ngasingkeun; peluncuran munggaran tiasa nyandak sababaraha waktos",
+    "game_3ds_controls_hint1": "Anggo layar ganda dina layar sareng kadali rampa ku beurit/rampa, atanapi keyboard sareng gamepad saatos ngaklik di jero émulator.",
+    "game_3ds_controls_hint2": "Paké Tambahkeun kaulinan jero émulator pikeun ngimpor a decrypted .3ds / .cci / .cxi / .app dump atanapi homebrew .3dsx / .elf file; nyimpen jeung kaayaan tetep dina browser nu",
+    "game_3ds_about_hint": "Nintendo 3DS: handheld layar ganda Nintendo (2011-2020). Emulation via GAEMBOY 3DS Web (GPL-3.0-atawa-engké), hiji port Azahar WebAssembly kalawan WebGL2 Rendering na SharedArrayBuffer; teu gawe bareng atawa endorsed ku Nintendo.",
 });

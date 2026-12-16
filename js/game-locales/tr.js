@@ -541,5 +541,14 @@ registerGameLocale("tr", {
     "hotlink_loading_slow": "Hala yükleniyor - lütfen biraz daha bekleyin",
     "hotlink_upstream_unavailable": "Resmi sayfa çok uzun sürüyor veya kullanılamıyor olabilir",
     "hotlink_retry": "Yeniden dene",
-    "hotlink_upstream_hint": "Oyun boş kalırsa yeniden yüklemek için Yeniden Dene düğmesini kullanın."
+    "hotlink_upstream_hint": "Oyun boş kalırsa yeniden yüklemek için Yeniden Dene düğmesini kullanın.",
+    "game_3ds_page_title": "Nintendo3DS",
+    "game_3ds_demo_title": "Nintendo 3DS Emülatörü",
+    "game_3ds_demo_desc": "GAEMBOY 3DS Web (GPL-3.0 veya üstü; Azahar, WebAssembly'ye derlenmiş, resmi web uygulamasına erişim bağlantısıyla katıştırılmış) ile tarayıcınızda Nintendo 3DS oyunlarını ve homebrew'u çalıştırın. Hem ekranlar, dokunmatik kontroller hem de WebGL2 oluşturma bir çalışanda taklit edilir.",
+    "game_3ds_demo_hint": "Hiçbir oyun, BIOS, ürün yazılımı veya anahtar pakete dahil değildir. Emülatörün içine kendi şifresi çözülmüş kartuş dökümlerinizi veya ev yapımı biranızı ekleyin; dosyalar yerel olarak okunur ve hiçbir zaman yüklenmez. Masaüstü Chrome/Edge önerilir; mobil deneyseldir.",
+    "game_3ds_loading": "GAEMBOY 3DS başlatılıyor, lütfen bekleyin...",
+    "game_3ds_loading_tip": "Emülatör, ana bilgisayar sitesinden yüklenir ve izolasyon için bir hizmet çalışanını kaydeder; ilk lansman biraz zaman alabilir",
+    "game_3ds_controls_hint1": "Emülatörün içine tıkladıktan sonra ekrandaki çift ekranı ve dokunmatik kontrolleri fare/dokunmatik veya klavye ve gamepad ile kullanın",
+    "game_3ds_controls_hint2": "Şifresi çözülmüş bir .3ds/.cci/.cxi/.app dökümünü veya bir homebrew .3dsx/.elf dosyasını içe aktarmak için emülatörün içindeki Oyun ekle'yi kullanın; kaydeder ve durumlar tarayıcıda kalır",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo'nun çift ekranlı el bilgisayarı (2011-2020). GAEMBOY 3DS Web (GPL-3.0 veya üzeri), WebGL2 oluşturma ve SharedArrayBuffer özellikli bir Azahar WebAssembly bağlantı noktası aracılığıyla emülasyon; Nintendo'ya bağlı değildir veya Nintendo tarafından desteklenmemektedir.",
 });

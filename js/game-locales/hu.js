@@ -541,5 +541,14 @@ registerGameLocale("hu", {
     "hotlink_loading_slow": "Még mindig folyamatban van – kérjük, várjon még egy kicsit",
     "hotlink_upstream_unavailable": "A hivatalos oldal túl sokáig tart, vagy esetleg nem érhető el",
     "hotlink_retry": "Próbálja újra",
-    "hotlink_upstream_hint": "Ha a játék üres marad, használja az Újra gombra az újratöltéshez."
+    "hotlink_upstream_hint": "Ha a játék üres marad, használja az Újra gombra az újratöltéshez.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS emulátor",
+    "game_3ds_demo_desc": "Futtasson Nintendo 3DS játékokat és homebrew-t a böngészőjében a GAEMBOY 3DS Web segítségével (GPL-3.0 vagy újabb; Azahar a WebAssembly-re fordítva, a hivatalos webalkalmazáshoz mutató hotlink beágyazott). Mindkét képernyő, az érintésvezérlők és a WebGL2-megjelenítés emulálva van egy dolgozóban.",
+    "game_3ds_demo_hint": "Nincsenek játékok, BIOS, firmware vagy kulcsok csomagban. Az emulátor belsejében adja hozzá a saját, visszafejtett kazetta-lerakókat vagy homebrew-t; a fájlokat helyben olvassa be, és soha nem tölti fel. Asztali Chrome/Edge ajánlott; a mobil kísérleti jellegű.",
+    "game_3ds_loading": "A GAEMBOY 3DS elindítása, kérjük, várjon...",
+    "game_3ds_loading_tip": "Az emulátor betöltődik a gazdagép helyéről, és regisztrál egy szervizmunkást az elkülönítéshez; az első indítás eltarthat egy ideig",
+    "game_3ds_controls_hint1": "Használja a képernyőn megjelenő kettős képernyőket és az egérrel/érintővel, illetve a billentyűzettel és a játékvezérlővel rendelkező érintővezérlőket, miután az emulátor belsejébe kattintott",
+    "game_3ds_controls_hint2": "Az emulátoron belüli Játék hozzáadása funkcióval dekódolt .3ds/.cci/.cxi/.app dump vagy homebrew .3dsx/.elf fájl importálható; mentések és állapotok a böngészőben maradnak",
+    "game_3ds_about_hint": "Nintendo 3DS: A Nintendo kétképernyős kéziszámítógépe (2011-2020). Emuláció a GAEMBOY 3DS Weben (GPL-3.0 vagy újabb), egy Azahar WebAssembly porton keresztül WebGL2 rendereléssel és SharedArrayBufferrel; nem áll kapcsolatban a Nintendóval, és nem támogatja azt.",
 });

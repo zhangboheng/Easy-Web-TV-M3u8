@@ -541,5 +541,14 @@ registerGameLocale("so", {
     "hotlink_loading_slow": "Wali waa soo shubanaysaa - fadlan sug in yar ka dheer",
     "hotlink_upstream_unavailable": "Bogga rasmiga ah wuxuu qaadanayaa waqti aad u dheer ama waxaa laga yaabaa inaan la heli karin",
     "hotlink_retry": "Isku day",
-    "hotlink_upstream_hint": "Haddii ciyaartu ay bannaan tahay, isticmaal badhanka Dib-u-dejinta si aad dib ugu soo dejiso."
+    "hotlink_upstream_hint": "Haddii ciyaartu ay bannaan tahay, isticmaal badhanka Dib-u-dejinta si aad dib ugu soo dejiso.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS emulator",
+    "game_3ds_demo_desc": "Ku socodsii ciyaaraha Nintendo 3DS iyo biraawsarkaaga GAEMBOY 3DS Webka (GPL-3.0-ama ka dib; Azahar oo lagu soo ururiyey WebAssembly, oo ay ku lifaaqan tahay hotlink ee abka shabakadda rasmiga ah). Labada shaashad, kontaroolada taabashada iyo samaynta WebGL2 ayaa lagu dayday shaqaalaha.",
+    "game_3ds_demo_hint": "Ma jiro ciyaaro, BIOS, firmware ama furayaal isku xidhan. Gudaha emulator-ka, ku dar qashin qubka kartoonadaada decrypted ama homebrew; faylasha waxaa lagu akhriyaa gudaha oo aan waligood la soo gelin Desktop Chrome/Edge ayaa lagula talinayaa; mobilku waa tijaabo.",
+    "game_3ds_loading": "Bilaabida GAEMBOY 3DS, fadlan sug...",
+    "game_3ds_loading_tip": "Ku dayashada ayaa ka soo qaada goobta ay martida u tahay oo ka diwaangeliyay shaqaalaha adeegga go'doominta; bilowga hore waxay qaadan kartaa wakhti",
+    "game_3ds_controls_hint1": "Isticmaal labada shaashadood ee shaashadda iyo kontaroolada taabashada jiirka/taabashada, ama kiiboodhka iyo gamepad ka dib markaad gujiso gudaha emulator-ka",
+    "game_3ds_controls_hint2": "Isticmaal ku dar ciyaarta gudaha emulator-ka si aad u soo dejiso .3ds/.cci/.cxi/.app qashin-qubka ama feylka homebrew .3dsx/.elf; kaydiya oo goboladu waxay ku jiraan browserka",
+    "game_3ds_about_hint": "Nintendo 3DS: Laba-shaashadda gacanta ee Nintendo (2011-2020). Ku dayashada iyada oo loo marayo GAEMBOY 3DS Web (GPL-3.0-ama-ka dambe), deked Azahar WebAssembly ah oo leh samaynta WebGL2 iyo SharedArrayBuffer; aan ku xidhnayn ama taageersanayn Nintendo.",
 });

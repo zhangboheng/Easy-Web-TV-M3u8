@@ -541,5 +541,14 @@ registerGameLocale("st", {
     "hotlink_loading_slow": "E ntse e sebetsa - ka kopo ema hanyane",
     "hotlink_upstream_unavailable": "Leqephe la semmuso le nka nako e telele haholo kapa mohlomong ha le fumanehe",
     "hotlink_retry": "Leka hape",
-    "hotlink_upstream_hint": "Haeba papali e lula e se na letho, sebelisa konopo ea Leka hape ho e kenya hape."
+    "hotlink_upstream_hint": "Haeba papali e lula e se na letho, sebelisa konopo ea Leka hape ho e kenya hape.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Emulator ea Nintendo 3DS",
+    "game_3ds_demo_desc": "Matha lipapali tsa Nintendo 3DS le sebatli sa lapeng ho sebatli sa hau ka GAEMBOY 3DS Web (GPL-3.0-kapa hamorao; Azahar e hlophisitsoeng ho WebAssembly, e kenyellelitsoeng hotlink ho sesebelisoa sa semmuso sa webo). Lits'oants'o ka bobeli, taolo ea ho ama le phepelo ea WebGL2 li etsisoa ho mosebeletsi.",
+    "game_3ds_demo_hint": "Ha ho lipapali, BIOS, firmware kapa linotlolo tse kopantsoeng. Ka har'a emulator, eketsa lithōle tsa hau tsa \"cartridge\" kapa \"brew\" ea lapeng; lifaele li baloa sebakeng sa heno 'me ha ho mohla li kentsoeng. Desktop Chrome / Edge e khothaletsoa; mobile ke liteko.",
+    "game_3ds_loading": "E qala ka GAEMBOY 3DS, ka kopo ema...",
+    "game_3ds_loading_tip": "The emulator meroalo ho tswa ho moamoheli saeteng le ngodisa mosebetsi mosebeletsi bakeng sa ho itšehla thajana; tlhahiso ea pele e ka nka nako",
+    "game_3ds_controls_hint1": "Sebelisa li-skrini tse peli tse skrineng le li-control tsa ho ama ka toeba/touch, kapa keyboard le gamepad ka mor'a ho tobetsa ka har'a emulator.",
+    "game_3ds_controls_hint2": "Sebelisa Eketsa papali ka har'a emulator ho kenya faele e hlakotsoeng ea .3ds/.cci/.cxi/.app kapa faele ea homebrew .3dsx/.elf; boloka le linaha lula sebatli",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendo's dual-screen handheld (2011-2020). Emulation ka GAEMBOY 3DS Web (GPL-3.0-kapa-hamorao), boema-kepe ba Azahar WebAssembly e nang le tlhahiso ea WebGL2 le SharedArrayBuffer; ha e kopane kapa e amohetsoe ke Nintendo.",
 });

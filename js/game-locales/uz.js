@@ -541,5 +541,14 @@ registerGameLocale("uz", {
     "hotlink_loading_slow": "Hali ham yuklanmoqda - biroz kuting",
     "hotlink_upstream_unavailable": "Rasmiy sahifa juda uzoq davom etmoqda yoki mavjud bo'lmasligi mumkin",
     "hotlink_retry": "Qayta urinish",
-    "hotlink_upstream_hint": "Agar o'yin bo'sh qolsa, uni qayta yuklash uchun Qayta urinish tugmasidan foydalaning."
+    "hotlink_upstream_hint": "Agar o'yin bo'sh qolsa, uni qayta yuklash uchun Qayta urinish tugmasidan foydalaning.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Nintendo 3DS emulyatori",
+    "game_3ds_demo_desc": "Brauzeringizda GAEMBOY 3DS Web (GPL-3.0 yoki undan keyingi versiya; Azahar WebAssembly-da tuzilgan, rasmiy veb-ilovaga hotlink orqali kiritilgan) brauzeringizda Nintendo 3DS o‘yinlarini va homebrew-ni ishga tushiring. Ikkala ekran, sensorli boshqaruv va WebGL2 renderlash ham ishchiga taqlid qilinadi.",
+    "game_3ds_demo_hint": "Hech qanday o'yinlar, BIOS, proshivka yoki kalitlar to'plamda yo'q. Emulator ichida o'zingizning shifrlangan kartridjlar yoki homebrew qo'shing; fayllar mahalliy sifatida o'qiladi va hech qachon yuklanmaydi. Desktop Chrome/Edge tavsiya etiladi; mobil eksperimental.",
+    "game_3ds_loading": "GAEMBOY 3DS ishga tushmoqda, kuting...",
+    "game_3ds_loading_tip": "Emulator o'zining xost saytidan yuklaydi va xizmat ko'rsatuvchi xodimni izolyatsiya uchun ro'yxatdan o'tkazadi; birinchi ishga tushirish biroz vaqt olishi mumkin",
+    "game_3ds_controls_hint1": "Emulator ichiga bosgandan so'ng sichqoncha/sensorli yoki klaviatura va geympad yordamida ekrandagi ikkita ekran va sensorli boshqaruvlardan foydalaning.",
+    "game_3ds_controls_hint2": "Shifrlangan .3ds/.cci/.cxi/.app dump yoki homebrew .3dsx/.elf faylini import qilish uchun emulyator ichida oʻyin qoʻshishdan foydalaning; saqlaydi va holatlar brauzerda qoladi",
+    "game_3ds_about_hint": "Nintendo 3DS: Nintendoning qo'sh ekranli qo'l qurilmasi (2011-2020). GAEMBOY 3DS Web (GPL-3.0 yoki keyingisi), WebGL2 renderlash va SharedArrayBuffer bilan Azahar WebAssembly porti orqali emulyatsiya; bilan bog'liq emas yoki Nintendo tomonidan tasdiqlanmagan.",
 });

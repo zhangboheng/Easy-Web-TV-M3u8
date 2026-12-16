@@ -34,7 +34,7 @@ const PAGES = [
 const REQUIRED_KEYS = {
     'routes/tv.html': ['shortcuts_tv', 'tv_subtitle', 'filter_countries', 'filter_languages', 'filter_category', 'tv_search_placeholder'],
     'routes/radio.html': ['shortcuts_radio', 'radio_subtitle', 'filter_countries', 'filter_languages', 'filter_category', 'radio_search_placeholder'],
-    'routes/comprehensive.html': ['tabOnline', 'dlgTitle'],
+    'routes/comprehensive.html': ['tabOnline'],
     'routes/novel.html': ['tabOnline', 'localTitle'],
     'routes/manga.html': ['tabOnline', 'localTitle'],
     'routes/music.html': ['tabPodcast', 'localTitle'],

@@ -154,8 +154,11 @@ function tryProxies(url, consume, options) {
             }
             var current = attempts[i++];
             var fetchUrl = current.fetchUrl;
-            if (options && options.cacheBust && !current.isDirect && fetchUrl.indexOf('?') !== -1) {
-                fetchUrl += '&_nc=' + encodeURIComponent(String(options.cacheBust));
+            if (options && options.cacheBust && !current.isDirect) {
+                // Prefix-style readers such as r.jina.ai keep the target URL in
+                // the path, so add the cache key to the outer URL either way.
+                fetchUrl += (fetchUrl.indexOf('?') === -1 ? '?_nc=' : '&_nc=') +
+                    encodeURIComponent(String(options.cacheBust));
             }
             var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
             var timeout = current.isDirect ? REQUEST_TIMEOUT_MS : PROXY_TIMEOUT_MS;
@@ -176,7 +179,12 @@ function tryProxies(url, consume, options) {
                         merged[k] = fetchOptions.headers[k];
                     });
                 }
-                merged['x-respond-with'] = 'html';
+                // Rules can opt into Jina's raw text mode. Only default to HTML
+                // when the caller has not chosen a response format itself.
+                var hasRespondWith = Object.keys(merged).some(function(k) {
+                    return k.toLowerCase() === 'x-respond-with';
+                });
+                if (!hasRespondWith) merged['x-respond-with'] = 'html';
                 fetchOptions.headers = merged;
             }
             if (current.isDirect && wantsCredentials(url)) {

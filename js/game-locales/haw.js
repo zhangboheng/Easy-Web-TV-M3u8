@@ -541,5 +541,14 @@ registerGameLocale("haw", {
     "hotlink_loading_slow": "Ke hoʻouka ʻia nei - e kali liʻiliʻi",
     "hotlink_upstream_unavailable": "Ke lōʻihi loa nei ka ʻaoʻao kūhelu a i ʻole hiki ke loaʻa",
     "hotlink_retry": "E hoao hou",
-    "hotlink_upstream_hint": "Inā paʻa ka pāʻani, e hoʻohana i ke pihi E ho'āʻo hou e hoʻouka hou."
+    "hotlink_upstream_hint": "Inā paʻa ka pāʻani, e hoʻohana i ke pihi E ho'āʻo hou e hoʻouka hou.",
+    "game_3ds_page_title": "Nintendo 3DS",
+    "game_3ds_demo_title": "Mea Hoʻohālike Nintendo 3DS",
+    "game_3ds_demo_desc": "E holo i nā pāʻani Nintendo 3DS a me ka homebrew ma kāu polokalamu kele pūnaewele me GAEMBOY 3DS Web (GPL-3.0-a-ma hope paha; ʻO Azahar i hōʻuluʻulu ʻia i WebAssembly, i hoʻokomo ʻia e hotlink i ka polokalamu pūnaewele mana). Hoʻohālike ʻia nā pale ʻelua, nā mana hoʻopā a me ka hoʻolilo WebGL2 i kahi mea hana.",
+    "game_3ds_demo_hint": "ʻAʻohe pāʻani, BIOS, firmware a i ʻole nā ​​kī. I loko o ka emulator, hoʻohui i kāu mau pahu pahu decrypted a i ʻole homebrew; heluhelu ʻia nā faila ma ka ʻāina a ʻaʻole i hoʻouka ʻia. Paipai ʻia ʻo Chrome/Edge Desktop; He hoʻokolohua ka mobile.",
+    "game_3ds_loading": "E hoʻomaka ana i ka GAEMBOY 3DS, e ʻoluʻolu e kali...",
+    "game_3ds_loading_tip": "Hoʻouka ka emulator mai kona kahua hoʻokipa a hoʻopaʻa inoa i kahi limahana lawelawe no ka kaʻawale; hiki i ka hoʻomaka mua ke lawe i kekahi manawa",
+    "game_3ds_controls_hint1": "E hoʻohana i nā pale ʻelua ma ka ʻaoʻao a me nā mana hoʻopā me ka ʻiole/pā, a i ʻole ka papa keyboard a me ka gamepad ma hope o ke kaomi ʻana i loko o ka emulator",
+    "game_3ds_controls_hint2": "E hoʻohana i ka pāʻani Hoʻohui i loko o ka emulator e hoʻokomo i kahi .3ds/.cci/.cxi/.app dump i decrypted a i ʻole kahi faila homebrew .3dsx/.elf; mālama a noho i ka polokalamu kele pūnaewele",
+    "game_3ds_about_hint": "Nintendo 3DS: ʻO ka paʻa lima pālua ʻelua o Nintendo (2011-2020). Emulation ma o GAEMBOY 3DS Web (GPL-3.0-a-ma hope paha), kahi awa ʻo Azahar WebAssembly me ka hoʻopuka WebGL2 a me SharedArrayBuffer; ʻaʻole pili a ʻae ʻia e Nintendo.",
 });
