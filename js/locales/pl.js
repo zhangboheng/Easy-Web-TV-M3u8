@@ -662,5 +662,8 @@ registerLocale("pl", {
     source_import_done: "Importowane źródła: {n}; pominięty {m}.",
     source_import_limit: "Limit osiągnięty",
     source_import_unsupported: "Nieobsługiwana witryna (JS spider / CMS inny niż Apple)",
-    source_import_duplicate: "Zduplikowana witryna"
+    source_import_duplicate: "Zduplikowana witryna",
+    rule_restore_title: "Przywróć domyślne reguły",
+    rule_restore_msg: "Usunąć wszystkie reguły niestandardowe i zresetować reguły wbudowane do wartości domyślnych? Tego nie można cofnąć.",
+    rule_restore_done: "Przywrócono domyślne reguły"
 });

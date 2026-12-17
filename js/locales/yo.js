@@ -662,5 +662,8 @@ registerLocale("yo", {
     source_import_done: "Awọn orisun {n} ti a ko wọle; fo {m}.",
     source_import_limit: "Opin ti de",
     source_import_unsupported: "Aaye ti ko ni atilẹyin (S Spider / kii ṣe Apple CMS)",
-    source_import_duplicate: "Àdáwòkọ ojula"
+    source_import_duplicate: "Àdáwòkọ ojula",
+    rule_restore_title: "Pada awọn ofin aiyipada pada",
+    rule_restore_msg: "Yọ gbogbo awọn ofin aṣa kuro ki o tun awọn ofin ti a ṣe sinu rẹ si awọn aṣiṣe wọn bi? Eyi ko le ṣe atunṣe.",
+    rule_restore_done: "Awọn ofin aiyipada pada"
 });

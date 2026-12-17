@@ -217,9 +217,10 @@ const RuleSettingsUI = {
         }
         html += '</div>';
         html += '<div class="rule-actions">' +
+            '<button type="button" class="settings-btn" data-act="restore-defaults">' +
+                this.escape(this.t('settings_bg_reset', 'Restore Default')) + '</button>' +
             '<button type="button" class="settings-btn" data-act="add">' + this.escape(add) + '</button>' +
             '</div>';
-        html += '<div id="rule-source-message" class="rule-status" role="alert"></div>';
         html += '</section>';
         container.innerHTML = html;
         this.renderAiLog();
@@ -237,13 +238,6 @@ const RuleSettingsUI = {
         if (typeof document === 'undefined') return;
         var container = document.getElementById('rule-sources-container');
         if (container) this.render(container);
-    },
-
-    message: function(text, ok) {
-        var el = document.getElementById('rule-source-message');
-        if (!el) return;
-        el.textContent = text || '';
-        el.classList.toggle('ok', !!ok);
     },
 
     aiStatus: function(text, ok) {
@@ -503,6 +497,20 @@ const RuleSettingsUI = {
         var row = btn.closest('.rule-source-item');
         var id = row && row.getAttribute('data-id');
         if (act === 'add') { this.openEditor(null); return; }
+        if (act === 'restore-defaults') {
+            var self = this;
+            ConfirmDialog.show(
+                this.t('rule_restore_title', 'Restore default rules'),
+                this.t('rule_restore_msg', 'Remove all custom rules and reset built-in rules to their defaults? This cannot be undone.'),
+                function() {
+                    RuleSources.restoreDefaults();
+                    self.render(container);
+                    ErrorToast.show(self.t('rule_restore_done', 'Default rules restored'), 2000);
+                },
+                undefined, undefined, true
+            );
+            return;
+        }
         if (!id) return;
         var rule = RuleSources.get(id);
         if (!rule) return;
@@ -523,22 +531,27 @@ const RuleSettingsUI = {
             return;
         }
         if (act === 'test') {
-            var self2 = this;
-            btn.disabled = true;
-            RuleEngine.test(rule).then(function(result) {
-                btn.disabled = false;
-                if (result.ok) {
-                    self2.message(self2.formatTestResult(result), true);
-                } else {
-                    self2.message(self2.formatTestResult(result), false);
-                }
-            }).catch(function(error) {
-                btn.disabled = false;
-                self2.message(self2.t('settings_ai_test_failed', 'Test failed: {msg}')
-                    .replace('{msg}', self2.formatDiagnostic(
-                        error && error.message ? error.message : String(error))), false);
-            });
+            this.openEditor(rule);
+            this.runEditorTest();
+            return;
         }
+    },
+
+    runEditorTest: function() {
+        var self = this;
+        var msg = document.getElementById('rule-editor-message');
+        var rule = this.readEditor();
+        if (!rule || !msg) return;
+        msg.classList.remove('ok');
+        msg.textContent = this.t('settings_proxy_testing', 'Testing...');
+        RuleEngine.test(rule).then(function(result) {
+            msg.textContent = self.formatTestResult(result);
+            msg.classList.toggle('ok', !!result.ok);
+        }).catch(function(error) {
+            msg.textContent = self.t('settings_ai_test_failed', 'Test failed: {msg}').replace(
+                '{msg}', self.formatDiagnostic(error && error.message ? error.message : String(error)));
+            msg.classList.remove('ok');
+        });
     },
 
     openEditor: function(rule) {
@@ -585,15 +598,7 @@ const RuleSettingsUI = {
         if (overlay) overlay.addEventListener('click', function(e) {
             if (e.target === overlay) self.closeEditor();
         });
-        if (testBtn) testBtn.addEventListener('click', function() {
-            var rule = self.readEditor();
-            var msg = document.getElementById('rule-editor-message');
-            if (!rule || !msg) return;
-            msg.textContent = self.t('settings_proxy_testing', 'Testing...');
-            RuleEngine.test(rule).then(function(result) {
-                msg.textContent = self.formatTestResult(result);
-            });
-        });
+        if (testBtn) testBtn.addEventListener('click', function() { self.runEditorTest(); });
         if (saveBtn) saveBtn.addEventListener('click', function() {
             var rule = self.readEditor();
             if (!rule) return;
@@ -611,7 +616,7 @@ const RuleSettingsUI = {
             self.closeEditor();
             var container = document.getElementById('rule-sources-container');
             self.render(container);
-            self.message(self.t('rule_saved', 'Rule source saved'), true);
+            ErrorToast.show(self.t('rule_saved', 'Rule source saved'), 2000);
         });
     }
 };

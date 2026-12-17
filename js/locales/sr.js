@@ -662,5 +662,8 @@ registerLocale("sr", {
     source_import_done: "Увезено {n} извора; прескочио {m}.",
     source_import_limit: "Лимит је достигнут",
     source_import_unsupported: "Неподржан сајт (ЈС спидер / не Аппле ЦМС)",
-    source_import_duplicate: "Дупликат сајта"
+    source_import_duplicate: "Дупликат сајта",
+    rule_restore_title: "Врати подразумевана правила",
+    rule_restore_msg: "Уклонити сва прилагођена правила и ресетовати уграђена правила на подразумеване вредности? Ово се не може поништити.",
+    rule_restore_done: "Подразумевана правила су враћена"
 });

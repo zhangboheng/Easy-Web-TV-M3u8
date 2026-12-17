@@ -662,5 +662,8 @@ registerLocale("he", {
     source_import_done: "{n} מקורות מיובאים; דילג על {m}.",
     source_import_limit: "הגבול הגיע",
     source_import_unsupported: "אתר לא נתמך (JS spider / לא Apple CMS)",
-    source_import_duplicate: "אתר כפול"
+    source_import_duplicate: "אתר כפול",
+    rule_restore_title: "שחזר כללי ברירת מחדל",
+    rule_restore_msg: "להסיר את כל הכללים המותאמים אישית ולאפס את הכללים המובנים לברירות המחדל שלהם? לא ניתן לבטל זאת.",
+    rule_restore_done: "כללי ברירת המחדל שוחזרו"
 });

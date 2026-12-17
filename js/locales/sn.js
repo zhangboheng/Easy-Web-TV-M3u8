@@ -662,5 +662,8 @@ registerLocale("sn", {
     source_import_done: "Zvakabva kunze kwenyika {n}; svetuka {m}.",
     source_import_limit: "Muganho wasvika",
     source_import_unsupported: "Nzvimbo isina kutsigirwa (JS spider / isiri Apple CMS)",
-    source_import_duplicate: "Duplicate saiti"
+    source_import_duplicate: "Duplicate saiti",
+    rule_restore_title: "Dzosera mitemo yakare",
+    rule_restore_msg: "Bvisa mitemo yese yetsika uye gadzirisa zvakare yakavakirwa-mukati mitemo kune yavo default? Izvi hazvigone kugadziriswa.",
+    rule_restore_done: "Default mitemo yakadzorerwa"
 });

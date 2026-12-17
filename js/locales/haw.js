@@ -662,5 +662,8 @@ registerLocale("haw", {
     source_import_done: "Nā kumu {n} i lawe ʻia mai; lele {m}.",
     source_import_limit: "Ua hiki i ka palena",
     source_import_unsupported: "Paena i kākoʻo ʻole ʻia (JS spider / non Apple CMS)",
-    source_import_duplicate: "Paena lua"
+    source_import_duplicate: "Paena lua",
+    rule_restore_title: "Hoʻihoʻi i nā lula paʻamau",
+    rule_restore_msg: "Wehe i nā lula maʻamau a hoʻihoʻi i nā lula i kūkulu ʻia i ko lākou mau paʻamau? ʻAʻole hiki ke hoʻopau ʻia kēia.",
+    rule_restore_done: "Hoʻihoʻi hou ʻia nā lula paʻamau"
 });

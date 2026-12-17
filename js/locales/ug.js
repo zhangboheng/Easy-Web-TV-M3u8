@@ -662,5 +662,8 @@ registerLocale("ug", {
     source_import_done: "ئىمپورت قىلىنغان {n} مەنبە; skip {m}.",
     source_import_limit: "چەكلىمىگە يەتتى",
     source_import_unsupported: "قوللىمايدىغان تور بېكەت (JS ئۆمۈچۈك / ئالما CMS ئەمەس)",
-    source_import_duplicate: "كۆپەيتىلگەن بېكەت"
+    source_import_duplicate: "كۆپەيتىلگەن بېكەت",
+    rule_restore_title: "سۈكۈتتىكى قائىدىلەرنى ئەسلىگە كەلتۈرۈڭ",
+    rule_restore_msg: "بارلىق ئىختىيارى قائىدىلەرنى ئۆچۈرۈپ ، ئىچىگە قاچىلانغان قائىدىلەرنى سۈكۈتتىكى ھالىتىگە قايتۇرۇڭ؟ بۇنى ئەمەلدىن قالدۇرغىلى بولمايدۇ.",
+    rule_restore_done: "كۆڭۈلدىكى قائىدىلەر ئەسلىگە كەلتۈرۈلدى"
 });

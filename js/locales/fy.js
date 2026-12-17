@@ -662,5 +662,8 @@ registerLocale("fy", {
     source_import_done: "Ymportearre {n} boarnen; oerslaan {m}.",
     source_import_limit: "Limyt berikt",
     source_import_unsupported: "Net-stipe side (JS spider / net Apple CMS)",
-    source_import_duplicate: "Dûbele side"
+    source_import_duplicate: "Dûbele side",
+    rule_restore_title: "Weromsette standert regels",
+    rule_restore_msg: "Alle oanpaste regels fuortsmite en ynboude regels weromsette nei har standerts? Dit kin net ûngedien makke wurde.",
+    rule_restore_done: "Standert regels restaurearre"
 });

@@ -662,5 +662,8 @@ registerLocale("th", {
     source_import_done: "นำเข้า {n} แหล่งที่มา; ข้าม {m}",
     source_import_limit: "ถึงขีดจำกัดแล้ว",
     source_import_unsupported: "ไซต์ที่ไม่รองรับ (JS Spider / ไม่ใช่ Apple CMS)",
-    source_import_duplicate: "ไซต์ที่ซ้ำกัน"
+    source_import_duplicate: "ไซต์ที่ซ้ำกัน",
+    rule_restore_title: "คืนค่ากฎเริ่มต้น",
+    rule_restore_msg: "ลบกฎที่กำหนดเองทั้งหมดและรีเซ็ตกฎในตัวเป็นค่าเริ่มต้นหรือไม่ สิ่งนี้ไม่สามารถยกเลิกได้",
+    rule_restore_done: "เรียกคืนกฎเริ่มต้นแล้ว"
 });

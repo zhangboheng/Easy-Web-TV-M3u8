@@ -664,5 +664,8 @@ registerLocale("ko", {
     source_import_done: "가져온 {n} 소스; {m}을(를) 건너뛰었습니다.",
     source_import_limit: "한도 도달",
     source_import_unsupported: "지원되지 않는 사이트(JS 스파이더/비 Apple CMS)",
-    source_import_duplicate: "중복된 사이트"
+    source_import_duplicate: "중복된 사이트",
+    rule_restore_title: "기본 규칙 복원",
+    rule_restore_msg: "모든 맞춤 규칙을 삭제하고 기본 제공 규칙을 기본값으로 재설정하시겠습니까? 이 작업은 취소할 수 없습니다.",
+    rule_restore_done: "기본 규칙이 복원되었습니다."
 });

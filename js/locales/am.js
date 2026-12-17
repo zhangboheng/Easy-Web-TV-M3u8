@@ -663,5 +663,8 @@ registerLocale("am", {
     source_import_done: "ከውጭ የመጡ {n} ምንጮች; {m} ተዘለለ።",
     source_import_limit: "ገደብ ደርሷል",
     source_import_unsupported: "የማይደገፍ ጣቢያ (JS ሸረሪት / አፕል CMS ያልሆነ)",
-    source_import_duplicate: "የተባዛ ጣቢያ"
+    source_import_duplicate: "የተባዛ ጣቢያ",
+    rule_restore_title: "ነባሪ ደንቦችን ወደነበሩበት መልስ",
+    rule_restore_msg: "ሁሉንም ብጁ ደንቦች አስወግድ እና አብሮገነብ ሕጎችን ወደ ነባሪዎች ዳግም ማስጀመር? ይህ ሊቀለበስ አይችልም።",
+    rule_restore_done: "ነባሪ ደንቦች ወደነበሩበት ተመልሰዋል።"
 });

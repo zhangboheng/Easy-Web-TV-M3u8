@@ -662,5 +662,8 @@ registerLocale("sv", {
     source_import_done: "Importerade {n} källor; hoppade över {m}.",
     source_import_limit: "Gränsen nådd",
     source_import_unsupported: "Webbplats som inte stöds (JS spider / icke Apple CMS)",
-    source_import_duplicate: "Duplicerad webbplats"
+    source_import_duplicate: "Duplicerad webbplats",
+    rule_restore_title: "Återställ standardregler",
+    rule_restore_msg: "Ta bort alla anpassade regler och återställa inbyggda regler till deras standardvärden? Detta kan inte ångras.",
+    rule_restore_done: "Standardreglerna har återställts"
 });

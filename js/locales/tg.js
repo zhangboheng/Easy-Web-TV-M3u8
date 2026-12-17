@@ -662,5 +662,8 @@ registerLocale("tg", {
     source_import_done: "{n} манбаъҳои воридшуда; гузаред {m}.",
     source_import_limit: "Лимит расид",
     source_import_unsupported: "Сайти дастгирӣнашаванда (JS spider / ғайри Apple CMS)",
-    source_import_duplicate: "Сайти такрорӣ"
+    source_import_duplicate: "Сайти такрорӣ",
+    rule_restore_title: "Қоидаҳои пешфарзро барқарор кунед",
+    rule_restore_msg: "Ҳама қоидаҳои фармоиширо нест кунед ва қоидаҳои дарунсохтро ба пешфарзашон барқарор кунед? Инро бекор кардан мумкин нест.",
+    rule_restore_done: "Қоидаҳои пешфарз барқарор карда шуданд"
 });

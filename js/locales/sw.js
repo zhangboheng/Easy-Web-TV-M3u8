@@ -662,5 +662,8 @@ registerLocale("sw", {
     source_import_done: "Vyanzo {n} vilivyoletwa; ruka {m}.",
     source_import_limit: "Kikomo kimefikiwa",
     source_import_unsupported: "Tovuti isiyotumika (JS buibui / isiyo ya Apple CMS)",
-    source_import_duplicate: "Rudufu tovuti"
+    source_import_duplicate: "Rudufu tovuti",
+    rule_restore_title: "Rejesha sheria chaguo-msingi",
+    rule_restore_msg: "Je, ungependa kuondoa sheria zote maalum na uweke upya sheria zilizojengewa ndani kwa chaguomsingi zao? Hili haliwezi kutenduliwa.",
+    rule_restore_done: "Sheria chaguo-msingi zimerejeshwa"
 });

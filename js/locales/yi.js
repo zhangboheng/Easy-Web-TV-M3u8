@@ -662,5 +662,8 @@ registerLocale("yi", {
     source_import_done: "ימפּאָרטיד {n} קוואלן; איבערגעהיפּערט {m}.",
     source_import_limit: "לימיט ריטשט",
     source_import_unsupported: "אַנסופּפּאָרטעד פּלאַץ (JS שפּין / ניט עפּל קמס)",
-    source_import_duplicate: "דופּליקאַט פּלאַץ"
+    source_import_duplicate: "דופּליקאַט פּלאַץ",
+    rule_restore_title: "ומקערן פעליקייַט כּללים",
+    rule_restore_msg: "אַראָפּנעמען אַלע מנהג כּללים און באַשטעטיק די געבויט-אין כּללים צו זייער דיפאָלץ? דאס קען מען נישט אומקערן.",
+    rule_restore_done: "פעליקייַט כּללים געזונט"
 });

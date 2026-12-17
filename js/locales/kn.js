@@ -662,5 +662,8 @@ registerLocale("kn", {
     source_import_done: "ಆಮದು ಮಾಡಿದ {n} ಮೂಲಗಳು; {m} ಸ್ಕಿಪ್ ಮಾಡಲಾಗಿದೆ.",
     source_import_limit: "ಮಿತಿಯನ್ನು ತಲುಪಿದೆ",
     source_import_unsupported: "ಬೆಂಬಲವಿಲ್ಲದ ಸೈಟ್ (JS ಸ್ಪೈಡರ್ / ಆಪಲ್ ಅಲ್ಲದ CMS)",
-    source_import_duplicate: "ನಕಲಿ ಸೈಟ್"
+    source_import_duplicate: "ನಕಲಿ ಸೈಟ್",
+    rule_restore_title: "ಡೀಫಾಲ್ಟ್ ನಿಯಮಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ",
+    rule_restore_msg: "ಎಲ್ಲಾ ಕಸ್ಟಮ್ ನಿಯಮಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಮತ್ತು ಅಂತರ್ನಿರ್ಮಿತ ನಿಯಮಗಳನ್ನು ಅವುಗಳ ಡೀಫಾಲ್ಟ್‌ಗಳಿಗೆ ಮರುಹೊಂದಿಸುವುದೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುವುದಿಲ್ಲ.",
+    rule_restore_done: "ಡೀಫಾಲ್ಟ್ ನಿಯಮಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ"
 });

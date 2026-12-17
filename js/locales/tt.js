@@ -662,5 +662,8 @@ registerLocale("tt", {
     source_import_done: "Импортланган {n} чыганаклар; {m}.",
     source_import_limit: "Чик җитте",
     source_import_unsupported: "Ярдәм ителмәгән сайт (JS үрмәкүч / Apple CMS булмаган)",
-    source_import_duplicate: "Күчермә сайт"
+    source_import_duplicate: "Күчермә сайт",
+    rule_restore_title: "Килешү кагыйдәләрен торгызу",
+    rule_restore_msg: "Барлык махсус кагыйдәләрне бетерегез һәм урнаштырылган кагыйдәләрне килешүләренә урнаштырыгыз? Моны кире кайтарып булмый.",
+    rule_restore_done: "Килешү кагыйдәләре торгызылды"
 });

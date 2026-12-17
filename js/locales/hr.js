@@ -662,5 +662,8 @@ registerLocale("hr", {
     source_import_done: "Uvezeno {n} izvora; preskočio {m}.",
     source_import_limit: "Dosegnuto je ograničenje",
     source_import_unsupported: "Nepodržana web-lokacija (JS pauk / ne Apple CMS)",
-    source_import_duplicate: "Duplicirana stranica"
+    source_import_duplicate: "Duplicirana stranica",
+    rule_restore_title: "Vrati zadana pravila",
+    rule_restore_msg: "Ukloniti sva prilagođena pravila i vratiti ugrađena pravila na zadane vrijednosti? Ovo se ne može poništiti.",
+    rule_restore_done: "Zadana pravila vraćena"
 });

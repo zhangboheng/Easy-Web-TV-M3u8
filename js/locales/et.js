@@ -662,5 +662,8 @@ registerLocale("et", {
     source_import_done: "Imporditud {n} allikat; vahele jäi {m}.",
     source_import_limit: "Limiit saavutatud",
     source_import_unsupported: "Toetamata sait (JS spider / mitte Apple CMS)",
-    source_import_duplicate: "Dubleeritud sait"
+    source_import_duplicate: "Dubleeritud sait",
+    rule_restore_title: "Taasta vaikereeglid",
+    rule_restore_msg: "Kas eemaldada kõik kohandatud reeglid ja lähtestada sisseehitatud reeglid vaikeseadetele? Seda ei saa tagasi võtta.",
+    rule_restore_done: "Vaikereeglid on taastatud"
 });

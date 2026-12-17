@@ -662,5 +662,8 @@ registerLocale("si", {
     source_import_done: "ආයාත කළ {n} මූලාශ්‍ර; {m} මඟ හැරිය.",
     source_import_limit: "සීමාව ළඟා විය",
     source_import_unsupported: "සහාය නොදක්වන අඩවිය (JS spider / Apple නොවන CMS)",
-    source_import_duplicate: "අනුපිටපත් අඩවිය"
+    source_import_duplicate: "අනුපිටපත් අඩවිය",
+    rule_restore_title: "පෙරනිමි රීති ප්‍රතිසාධනය කරන්න",
+    rule_restore_msg: "සියලු අභිරුචි නීති ඉවත් කර ගොඩනඟන ලද රීති ඒවායේ පෙරනිමියට යළි පිහිටුවන්නද? මෙය ආපසු හැරවිය නොහැක.",
+    rule_restore_done: "පෙරනිමි රීති ප්‍රතිසාධනය කරන ලදී"
 });

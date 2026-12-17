@@ -662,5 +662,8 @@ registerLocale("id", {
     source_import_done: "{n} sumber yang diimpor; melewatkan {m}.",
     source_import_limit: "Batas tercapai",
     source_import_unsupported: "Situs tidak didukung (JS spider / non Apple CMS)",
-    source_import_duplicate: "Situs duplikat"
+    source_import_duplicate: "Situs duplikat",
+    rule_restore_title: "Kembalikan aturan default",
+    rule_restore_msg: "Hapus semua aturan khusus dan setel ulang aturan bawaan ke defaultnya? Hal ini tidak dapat dibatalkan.",
+    rule_restore_done: "Aturan default dipulihkan"
 });

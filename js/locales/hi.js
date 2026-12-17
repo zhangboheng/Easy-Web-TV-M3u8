@@ -662,5 +662,8 @@ registerLocale("hi", {
     source_import_done: "आयातित {n} स्रोत; छोड़ दिया गया {m}।",
     source_import_limit: "हद हो गई",
     source_import_unsupported: "असमर्थित साइट (JS स्पाइडर/गैर Apple CMS)",
-    source_import_duplicate: "डुप्लिकेट साइट"
+    source_import_duplicate: "डुप्लिकेट साइट",
+    rule_restore_title: "डिफ़ॉल्ट नियम पुनर्स्थापित करें",
+    rule_restore_msg: "सभी कस्टम नियम हटाएं और अंतर्निहित नियमों को उनके डिफ़ॉल्ट पर रीसेट करें? इसे असंपादित नहीं किया जा सकता है।",
+    rule_restore_done: "डिफ़ॉल्ट नियम बहाल"
 });

@@ -662,5 +662,8 @@ registerLocale("ga", {
     source_import_done: "Foinsí {n} iompórtáilte; skip {m}.",
     source_import_limit: "Teorainn bainte amach",
     source_import_unsupported: "Suíomh nach dtacaítear leis (JS spider / CMS neamh-Apple)",
-    source_import_duplicate: "Suíomh dúblach"
+    source_import_duplicate: "Suíomh dúblach",
+    rule_restore_title: "Athchóirigh na rialacha réamhshocraithe",
+    rule_restore_msg: "An bhfuil fonn ort na rialacha saincheaptha go léir a bhaint agus na rialacha ionsuite a athshocrú dá mainneachtainí? Ní féidir é seo a chealú.",
+    rule_restore_done: "Athchóiríodh na rialacha réamhshocraithe"
 });

@@ -124,6 +124,11 @@ check(picaValidated.ok,
     'shipped 177pica rule must validate: ' + picaValidated.errors.join('; '));
 check(picaRule.pages.content && picaRule.pages.content.url.indexOf('{page:1}') !== -1,
     'shipped 177pica rule must define a paginated content page');
+check(picaRule.pages.list.item === 'article.post' &&
+      /entry-title/.test(picaRule.pages.list.fields.title.selector) &&
+      /gp-grid-cover/.test(picaRule.pages.list.fields.cover.selector) &&
+      /entry-content/.test(picaRule.pages.content.item),
+    'shipped 177pica rule must match the current card and content markup');
 check(RuleSources.getEnabled('comic').every(function(r) { return r.id !== 'pica177'; }),
     'the adult 177pica rule must stay hidden while the adult gate is closed');
 const xvRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'xvideos'; });
@@ -143,6 +148,24 @@ check(['list', 'search', 'detail', 'content'].every(function(name) {
     'shipped XVideos rule must define paginated list/search/detail/content and categories');
 check(xvRule.request && xvRule.request.headers && xvRule.request.headers.Referer === 'https://www.xvideos.com/',
     'shipped XVideos rule must send its Referer header');
+const missavRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'missav'; });
+check(missavRule && missavRule.kind === 'adult' && missavRule.adult === true && missavRule.enabled === false,
+    'shipped MissAV rule must be an adult source that is disabled by default');
+const missavValidated = RuleSources.validate(missavRule);
+check(missavValidated.ok,
+    'shipped MissAV rule must validate: ' + missavValidated.errors.join('; '));
+check(['list', 'search', 'detail', 'content'].every(function(name) {
+        return missavRule.pages[name] && Object.keys(missavRule.pages[name].fields || {}).length;
+    }) && missavRule.pages.list.url.indexOf('{page:1}') !== -1 &&
+      missavRule.pages.search.url.indexOf('{keyword}') !== -1 &&
+      missavRule.pages.list.item === '.thumbnail.group' &&
+      missavRule.pages.content.fields.url.function === 'html' &&
+      missavRule.pages.content.fields.url.regex.indexOf('m3u8') !== -1 &&
+      missavRule.pages.content.fields.url.unescapeSlashes === true,
+    'shipped MissAV rule must define paginated list/search/detail/content with a static m3u8 extraction');
+check(Array.isArray(missavRule.categories) && missavRule.categories.length >= 3 &&
+      missavRule.categories.every(function(cat) { return cat.url.indexOf('{page:1}') !== -1; }),
+    'shipped MissAV rule must define paginated categories');
 check(RuleSources.getEnabled('adult').length === 0,
     'enabled XVideos must still stay hidden while the adult gate is closed');
 const mtRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'mangatown'; });
@@ -150,6 +173,17 @@ check(mtRule && mtRule.enabled === false && mtRule.adult === false && mtRule.kin
     'shipped MangaTown rule must be a general manga source that is disabled by default');
 const mtValidated = RuleSources.validate(mtRule);
 check(mtValidated.ok, 'shipped MangaTown rule must validate: ' + mtValidated.errors.join('; '));
+// Reader images are loaded with referrerpolicy=no-referrer, so the page's
+// mangahere CDN host returns 403. Extraction must rewrite it to the sibling
+// mangatown host, which serves the same files without a Referer.
+const mtImageField = mtRule.pages.content.fields.url;
+const mtRawImage = '//zjcdn.mangahere.org/store/manga/24541/925.0/compressed/ip_001.jpg';
+const mtFixedImage = RuleEngine.absolute(RuleEngine.applyRegex(mtRawImage, mtImageField), mtRule.baseUrl);
+check(mtFixedImage === 'https://zjcdn.mangatown.com/store/manga/24541/925.0/compressed/ip_001.jpg',
+    'MangaTown content must rewrite the Referer-protected CDN host: ' + mtFixedImage);
+check(RuleEngine.absolute(RuleEngine.applyRegex(
+    'https://other.example.com/a.jpg', mtImageField), mtRule.baseUrl) === 'https://other.example.com/a.jpg',
+    'MangaTown URL rewrite must leave other hosts unchanged');
 check(['list', 'detail', 'content', 'search'].every(function(name) {
         return mtRule.pages[name] && mtRule.pages[name].fields;
     }) && Array.isArray(mtRule.categories) && mtRule.categories.length >= 3 &&
@@ -158,6 +192,50 @@ check(['list', 'detail', 'content', 'search'].every(function(name) {
     'shipped MangaTown rule must define paginated list/detail/content/search and categories');
 check(RuleSources.getEnabled('comic').every(function(r) { return r.id !== 'mangatown'; }),
     'shipped MangaTown rule must stay hidden until enabled');
+const jpRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'jumpplus'; });
+check(jpRule && jpRule.kind === 'comic' && jpRule.adult === false && jpRule.enabled === false,
+    'shipped Jump+ rule must be a general manga source that is disabled by default');
+const jpValidated = RuleSources.validate(jpRule);
+check(jpValidated.ok, 'shipped Jump+ rule must validate: ' + jpValidated.errors.join('; '));
+check(jpRule.pages.list.item === 'ul.series-list > li.series-list-item' &&
+      jpRule.pages.detail.item === 'entry' &&
+      jpRule.pages.detail.decode === 'gigaviewer-atom' &&
+      jpRule.pages.detail.url.indexOf('atom/series/{idCode}') !== -1 &&
+      jpRule.pages.content.url.indexOf('{cidCode}') !== -1 &&
+      jpRule.pages.content.decode === 'gigaviewer-pages' && !jpRule.pages.search,
+    'shipped Jump+ rule must use the series list, Atom chapter feed and GigaViewer page decoder');
+check(jpRule.pages.content.unscramble === 'gigaviewer-tile-4x4',
+    'shipped Jump+ rule must mark its pages for GigaViewer tile unscrambling');
+const jpTilePlan = RuleEngine.gigaviewerTilePlan(822, 1200);
+check(jpTilePlan && jpTilePlan.length === 16 &&
+      jpTilePlan.some(function(t) { return t.sx === 200 && t.sy === 0 && t.dx === 0 && t.dy === 296; }) &&
+      jpTilePlan.some(function(t) { return t.sx === 0 && t.sy === 296 && t.dx === 200 && t.dy === 0; }) &&
+      RuleEngine.gigaviewerTilePlan(800, 1200) === null,
+    'GigaViewer tile plan must transpose the 4x4 grid and reject unknown page sizes');
+check(Array.isArray(jpRule.categories) && jpRule.categories.length >= 3 &&
+      jpRule.categories.every(function(cat) { return /^https:\/\//.test(cat.url); }),
+    'shipped Jump+ rule must define valid category URLs');
+const jpThumb = 'https://cdn-scissors.gigaviewer.com/image/scale/x/https%3A%2F%2Fcdn-ak-img.shonenjumpplus.com%2Fpublic%2Fseries-thumbnail%2F12345-abcd';
+check(RuleEngine.applyRegex(jpThumb, jpRule.pages.list.fields.id) === '12345',
+    'Jump+ list must derive the series id from the thumbnail URL');
+const jpPageHtml = '<p>https://cdn-ak-img.shonenjumpplus.com/public/page/2/1-abcdef</p>';
+const jpPages = RuleEngine.decoders['gigaviewer-pages'](jpPageHtml);
+check(jpPages.length === 1 && jpPages[0].url === 'https://cdn-ak-img.shonenjumpplus.com/public/page/2/1-abcdef' &&
+      RuleEngine.decoders['gigaviewer-pages'](jpPageHtml + jpPageHtml).length === 1,
+    'GigaViewer page decoder must extract and dedupe chapter image URLs');
+const jpUnordered = '<p>https://cdn-ak-img.shonenjumpplus.com/public/page/2/20-abcdef ' +
+    'https://cdn-ak-img.shonenjumpplus.com/public/page/2/9-abcdef</p>';
+const jpSorted = RuleEngine.decoders['gigaviewer-pages'](jpUnordered);
+check(jpSorted.length === 2 && /\/9-/.test(jpSorted[0].url) && /\/20-/.test(jpSorted[1].url),
+    'GigaViewer page decoder must keep chapter pages in numeric order');
+const jpAtom = '<entry><title>[第3話]テスト</title><link href="https://shonenjumpplus.com/episode/3"/></entry>' +
+    '<entry><title>[イラスト]テスト</title><link href="https://shonenjumpplus.com/episode/9"/></entry>' +
+    '<entry><title>[第1話]テスト</title><link href="https://shonenjumpplus.com/episode/1"/></entry>' +
+    '<entry><title>[第2話]テスト</title><link href="https://shonenjumpplus.com/episode/2"/></entry>';
+const jpChapters = RuleEngine.decoders['gigaviewer-atom'](jpAtom);
+check(jpChapters.map(function(c) { return c.id; }).join(',') === '1,2,3,9',
+    'Jump+ Atom decoder must sort chapters in ascending order and put specials last: ' +
+    jpChapters.map(function(c) { return c.title; }).join(', '));
 const fasyRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'fasynovel'; });
 check(fasyRule && fasyRule.enabled === false && fasyRule.adult === false && fasyRule.kind === 'novel',
     'shipped FasyNovel rule must be a general novel source that is disabled by default');
@@ -577,6 +655,17 @@ check(/sourceUrl:\s*ruleSourceUrl\(rule, category\)/.test(toAdultSrc) &&
 check(/formatTestResult/.test(fs.readFileSync(path.join(root, 'js', 'rule-settings-ui.js'), 'utf8')),
     'settings UI must display per-step test results');
 const ruleUiSrc = fs.readFileSync(path.join(root, 'js', 'rule-settings-ui.js'), 'utf8');
+check(!/rule-source-message/.test(ruleUiSrc),
+    'rule test results must not rely on the bottom Rule Sources status bar');
+check(/act === 'test'[\s\S]{0,260}openEditor\(rule\)[\s\S]{0,260}runEditorTest\(\)/.test(ruleUiSrc),
+    'rule lightning must open the existing rule editor and run its test');
+check(/runEditorTest:\s*function/.test(ruleUiSrc) &&
+      /testBtn\.addEventListener\('click', function\(\) \{ self\.runEditorTest\(\); \}\)/.test(ruleUiSrc),
+    'the existing rule editor must own the shared test flow');
+check(!/rule-test-modal/.test(html) && !/rule-test-modal/.test(ruleUiSrc),
+    'rule test must reuse the rule editor instead of a second dialog');
+check(/ErrorToast\.show\(self\.t\('rule_saved'/.test(ruleUiSrc),
+    'rule save confirmation must use the shared toast now that the status bar is gone');
 const templateRule = JSON.parse(new Function(ruleUiSrc + '\nreturn RuleSettingsUI.template();')());
 const templateValidated = RuleSources.validate(Object.assign({}, templateRule, { name: 'Example site' }));
 check(templateValidated.ok, 'Add rule source template must pass validation: ' +
@@ -654,7 +743,33 @@ check(!RuleSources.getEnabled('adult').some(function(r) { return r.id === 'xvide
 window.localStorage.removeItem('bannedcountries');
 window.localStorage.removeItem('adult');
 
+// Restore Default: the panel button reuses the existing background-reset
+// label instead of adding a new key to 96 locale files.
+RuleSources.add(Object.assign({}, good, { id: 'restore-demo', name: 'Restore demo' }));
+RuleSources.setEnabled('baozimh', true);
+RuleSources.remove('pica177');
+check(RuleSources.get('restore-demo') && RuleSources.get('baozimh') && RuleSources.get('baozimh').enabled,
+    'restore test needs saved, enabled and deleted overrides');
+check(RuleSources.restoreDefaults() === true, 'restoreDefaults should clear rule storage');
+check(RuleSources.storedList().length === 0 && Object.keys(RuleSources.builtinEnabled()).length === 0 &&
+      RuleSources.builtinDeleted().length === 0, 'restoreDefaults must clear rules and built-in overrides');
+check(RuleSources.get('pica177') && RuleSources.get('baozimh').enabled === false,
+    'restoreDefaults must bring back deleted built-ins and their shipped enabled state');
+check(RuleSources.list().length === RuleSources.BUILTIN_RULES.length,
+    'restoreDefaults must leave exactly the shipped rules');
+
 const ruleUiSource = fs.readFileSync(path.join(root, 'js', 'rule-settings-ui.js'), 'utf8');
+check(/data-act="restore-defaults"/.test(ruleUiSource),
+    'Rule Sources panel must offer a Restore Default button');
+check(/rule_restore_title/.test(ruleUiSource) && /rule_restore_msg/.test(ruleUiSource) &&
+      /rule_restore_done/.test(ruleUiSource) &&
+      !/settings_bg_reset_done/.test(ruleUiSource) && !/rule_delete_msg[\s\S]{0,200}restore-defaults/.test(ruleUiSource),
+    'Restore Default must use rule-specific confirm/toast copy, not background/delete text');
+check(/act === 'restore-defaults'[\s\S]{0,600}RuleSources\.restoreDefaults\(\)[\s\S]{0,300}self\.render\(container\)/.test(ruleUiSource),
+    'Restore Default must reset the rules and re-render the panel');
+const ruleActionsCss = fs.readFileSync(path.join(root, 'css', 'style.css'), 'utf8');
+check(/\.rule-actions\s*\{[^}]*gap:/.test(ruleActionsCss),
+    'Restore Default and Add rule source buttons must have a gap');
 check(/adultVisible/.test(ruleUiSource), 'Rule Settings UI must read the shared adult gate');
 check(/kind === 'adult' && !adultVisible\) return/.test(ruleUiSource),
     'adult option must be omitted from rule type dropdown/tabs while the gate is closed');

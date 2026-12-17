@@ -664,5 +664,8 @@ registerLocale("fr", {
     source_import_done: "Sources {n} importées ; sauté {m}.",
     source_import_limit: "Limite atteinte",
     source_import_unsupported: "Site non pris en charge (JS spider / non Apple CMS)",
-    source_import_duplicate: "Site en double"
+    source_import_duplicate: "Site en double",
+    rule_restore_title: "Restaurer les règles par défaut",
+    rule_restore_msg: "Supprimer toutes les règles personnalisées et réinitialiser les règles intégrées à leurs valeurs par défaut ? Cela ne peut pas être annulé.",
+    rule_restore_done: "Règles par défaut restaurées"
 });

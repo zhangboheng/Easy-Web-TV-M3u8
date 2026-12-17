@@ -662,5 +662,8 @@ registerLocale("fa", {
     source_import_done: "{n} منابع وارد شده. {m} رد شد.",
     source_import_limit: "به حد مجاز رسیده است",
     source_import_unsupported: "سایت پشتیبانی نشده (JS spider / غیر Apple CMS)",
-    source_import_duplicate: "سایت تکراری"
+    source_import_duplicate: "سایت تکراری",
+    rule_restore_title: "بازیابی قوانین پیش فرض",
+    rule_restore_msg: "همه قوانین سفارشی حذف شوند و قوانین داخلی به حالت پیش فرض بازنشانی شوند؟ این قابل واگرد نیست.",
+    rule_restore_done: "قوانین پیش فرض بازیابی شدند"
 });

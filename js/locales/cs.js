@@ -662,5 +662,8 @@ registerLocale("cs", {
     source_import_done: "Importovaných {n} zdrojů; přeskočilo {m}.",
     source_import_limit: "Limit dosažen",
     source_import_unsupported: "Nepodporovaný web (JS spider / jiný než Apple CMS)",
-    source_import_duplicate: "Duplicitní web"
+    source_import_duplicate: "Duplicitní web",
+    rule_restore_title: "Obnovit výchozí pravidla",
+    rule_restore_msg: "Odebrat všechna vlastní pravidla a obnovit vestavěná pravidla na jejich výchozí hodnoty? Toto nelze vrátit zpět.",
+    rule_restore_done: "Výchozí pravidla obnovena"
 });

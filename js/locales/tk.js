@@ -662,5 +662,8 @@ registerLocale("tk", {
     source_import_done: "Import edilen {n} çeşmeler; bökdi {m}.",
     source_import_limit: "Çäk ýetdi",
     source_import_unsupported: "Goldaw berilmeýän sahypa (JS möý / Apple CMS däl)",
-    source_import_duplicate: "Sahypany köpeltmek"
+    source_import_duplicate: "Sahypany köpeltmek",
+    rule_restore_title: "Bellenen düzgünleri dikelt",
+    rule_restore_msg: "Customhli adaty düzgünleri aýyryň we gurlan düzgünleri öňküsi ýaly täzeden düzüň? Muny yzyna gaýtaryp bolmaz.",
+    rule_restore_done: "Bellenen düzgünler dikeldildi"
 });

@@ -315,6 +315,7 @@ const KEYS = [
     'rule_empty', 'rule_disabled', 'rule_editor_title', 'rule_editor_hint',
     'rule_invalid_json', 'rule_test_ok', 'rule_test_fail', 'rule_saved',
     'rule_delete_title', 'rule_delete_msg', 'rule_all_items',
+    'rule_restore_title', 'rule_restore_msg', 'rule_restore_done',
     'settings_history_label', 'settings_history_desc', 'settings_history_btn',
     'settings_ai_title', 'settings_ai_desc', 'settings_ai_enable',
     'settings_ai_provider', 'settings_ai_base_url', 'settings_ai_api_key',

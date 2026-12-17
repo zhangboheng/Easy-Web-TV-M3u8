@@ -662,5 +662,8 @@ registerLocale("fi", {
     source_import_done: "Tuotu {n} lähdettä; ohitettu {m}.",
     source_import_limit: "Raja saavutettu",
     source_import_unsupported: "Sivustoa ei tueta (JS-spider / ei Apple CMS)",
-    source_import_duplicate: "Päällekkäinen sivusto"
+    source_import_duplicate: "Päällekkäinen sivusto",
+    rule_restore_title: "Palauta oletussäännöt",
+    rule_restore_msg: "Poistetaanko kaikki mukautetut säännöt ja palautetaan sisäänrakennetut säännöt oletusarvoihinsa? Tätä ei voi kumota.",
+    rule_restore_done: "Oletussäännöt palautettu"
 });

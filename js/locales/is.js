@@ -662,5 +662,8 @@ registerLocale("is", {
     source_import_done: "Innfluttar {n} heimildir; sleppti {m}.",
     source_import_limit: "Takmarki náð",
     source_import_unsupported: "Óstudd síða (JS spider / non Apple CMS)",
-    source_import_duplicate: "Afrit síða"
+    source_import_duplicate: "Afrit síða",
+    rule_restore_title: "Endurheimtu sjálfgefnar reglur",
+    rule_restore_msg: "Fjarlægja allar sérsniðnar reglur og endurstilla innbyggðar reglur í sjálfgefnar stillingar? Þetta er ekki hægt að afturkalla.",
+    rule_restore_done: "Sjálfgefnar reglur endurheimtar"
 });

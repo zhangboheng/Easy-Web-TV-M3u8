@@ -663,5 +663,8 @@ registerLocale("ar", {
     source_import_done: "مصادر {n} مستوردة؛ تخطي {m}.",
     source_import_limit: "تم الوصول إلى الحد",
     source_import_unsupported: "موقع غير مدعوم (JS Spider / غير Apple CMS)",
-    source_import_duplicate: "موقع مكرر"
+    source_import_duplicate: "موقع مكرر",
+    rule_restore_title: "استعادة القواعد الافتراضية",
+    rule_restore_msg: "هل ترغب في إزالة جميع القواعد المخصصة وإعادة تعيين القواعد المضمنة إلى إعداداتها الافتراضية؟ لا يمكن التراجع عن هذا.",
+    rule_restore_done: "تمت استعادة القواعد الافتراضية"
 });

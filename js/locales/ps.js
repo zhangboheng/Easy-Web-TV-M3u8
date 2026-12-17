@@ -662,5 +662,8 @@ registerLocale("ps", {
     source_import_done: "وارد شوي {n} سرچینې؛ پریښودل {m}.",
     source_import_limit: "حد ته ورسید",
     source_import_unsupported: "نه ملاتړ شوی سایټ (JS spider / غیر Apple CMS)",
-    source_import_duplicate: "نقل شوي سایټ"
+    source_import_duplicate: "نقل شوي سایټ",
+    rule_restore_title: "د ډیفالټ مقررات بحال کړئ",
+    rule_restore_msg: "ټول دودیز قواعد لرې کړئ او جوړ شوي قواعد د دوی ډیفالټ ته بیا تنظیم کړئ؟ دا نشي رد کیدی.",
+    rule_restore_done: "ډیفالټ مقررات بحال شوي"
 });

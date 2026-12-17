@@ -662,5 +662,8 @@ registerLocale("tr", {
     source_import_done: "{n} kaynak içe aktarıldı; {m} atlandı.",
     source_import_limit: "Sınıra ulaşıldı",
     source_import_unsupported: "Desteklenmeyen site (JS örümcek / Apple CMS olmayan)",
-    source_import_duplicate: "Yinelenen site"
+    source_import_duplicate: "Yinelenen site",
+    rule_restore_title: "Varsayılan kuralları geri yükle",
+    rule_restore_msg: "Tüm özel kurallar kaldırılsın ve yerleşik kurallar varsayılan değerlerine sıfırlansın mı? Bu geri alınamaz.",
+    rule_restore_done: "Varsayılan kurallar geri yüklendi"
 });

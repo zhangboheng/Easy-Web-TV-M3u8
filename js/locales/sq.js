@@ -662,5 +662,8 @@ registerLocale("sq", {
     source_import_done: "{n} burime të importuara; kapërceu {m}.",
     source_import_limit: "U arrit kufiri",
     source_import_unsupported: "Sajt i pambështetur (JS merimangë / jo Apple CMS)",
-    source_import_duplicate: "Faqja e kopjuar"
+    source_import_duplicate: "Faqja e kopjuar",
+    rule_restore_title: "Rivendos rregullat e paracaktuara",
+    rule_restore_msg: "Të hiqen të gjitha rregullat e personalizuara dhe të rivendosen rregullat e integruara në standardet e tyre? Kjo nuk mund të zhbëhet.",
+    rule_restore_done: "Rregullat e parazgjedhura u rivendosën"
 });

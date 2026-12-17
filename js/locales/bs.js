@@ -662,5 +662,8 @@ registerLocale("bs", {
     source_import_done: "Uvezeni {n} izvori; preskočio {m}.",
     source_import_limit: "Limit je dostignut",
     source_import_unsupported: "Nepodržana stranica (JS spider / ne Apple CMS)",
-    source_import_duplicate: "Duplikat sajta"
+    source_import_duplicate: "Duplikat sajta",
+    rule_restore_title: "Vrati zadana pravila",
+    rule_restore_msg: "Ukloniti sva prilagođena pravila i resetirati ugrađena pravila na zadane vrijednosti? Ovo se ne može poništiti.",
+    rule_restore_done: "Zadana pravila su vraćena"
 });

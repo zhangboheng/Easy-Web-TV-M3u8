@@ -662,5 +662,8 @@ registerLocale("su", {
     source_import_done: "Sumber impor {n}; dilewatan {m}.",
     source_import_limit: "Wates ngahontal",
     source_import_unsupported: "Situs anu teu didukung (JS spider / non Apple CMS)",
-    source_import_duplicate: "Situs duplikat"
+    source_import_duplicate: "Situs duplikat",
+    rule_restore_title: "Mulangkeun aturan standar",
+    rule_restore_msg: "Cabut sadaya aturan adat sareng reset aturan anu diwangun kana standarna? Ieu teu bisa dibolaykeun.",
+    rule_restore_done: "Aturan standar disimpen deui"
 });

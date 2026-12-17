@@ -662,5 +662,8 @@ registerLocale("kk", {
     source_import_done: "Импортталған {n} дереккөздер; {m} өткізіп жіберді.",
     source_import_limit: "Шектеуге жетті",
     source_import_unsupported: "Қолдау көрсетілмейтін сайт (JS spider / Apple CMS емес)",
-    source_import_duplicate: "Қайталанатын сайт"
+    source_import_duplicate: "Қайталанатын сайт",
+    rule_restore_title: "Әдепкі ережелерді қалпына келтіру",
+    rule_restore_msg: "Барлық реттелетін ережелерді жойып, ендірілген ережелерді әдепкі мәндеріне қайтару керек пе? Бұл әрекетті қайтару мүмкін емес.",
+    rule_restore_done: "Әдепкі ережелер қалпына келтірілді"
 });

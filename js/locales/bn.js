@@ -662,5 +662,8 @@ registerLocale("bn", {
     source_import_done: "আমদানি করা {n} উৎস; এড়িয়ে গেছে {m}",
     source_import_limit: "সীমা পৌঁছেছে",
     source_import_unsupported: "অসমর্থিত সাইট (জেএস স্পাইডার / নন অ্যাপল সিএমএস)",
-    source_import_duplicate: "ডুপ্লিকেট সাইট"
+    source_import_duplicate: "ডুপ্লিকেট সাইট",
+    rule_restore_title: "ডিফল্ট নিয়ম পুনরুদ্ধার করুন",
+    rule_restore_msg: "সমস্ত কাস্টম নিয়ম সরান এবং বিল্ট-ইন নিয়মগুলি তাদের ডিফল্টে রিসেট করবেন? এটি পূর্বাবস্থায় ফেরানো যাবে না।",
+    rule_restore_done: "ডিফল্ট নিয়ম পুনরুদ্ধার করা হয়েছে"
 });

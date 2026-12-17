@@ -662,5 +662,8 @@ registerLocale("ur", {
     source_import_done: "درآمد شدہ {n} ذرائع؛ چھوڑ دیا {m}۔",
     source_import_limit: "حد ہو گئی۔",
     source_import_unsupported: "غیر تعاون یافتہ سائٹ (JS spider / non Apple CMS)",
-    source_import_duplicate: "ڈپلیکیٹ سائٹ"
+    source_import_duplicate: "ڈپلیکیٹ سائٹ",
+    rule_restore_title: "پہلے سے طے شدہ قواعد بحال کریں۔",
+    rule_restore_msg: "تمام حسب ضرورت قواعد کو ہٹائیں اور پہلے سے طے شدہ قواعد کو ان کے ڈیفالٹس پر دوبارہ ترتیب دیں؟ اسے کالعدم نہیں کیا جا سکتا۔",
+    rule_restore_done: "پہلے سے طے شدہ اصول بحال ہو گئے۔"
 });

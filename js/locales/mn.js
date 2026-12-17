@@ -662,5 +662,8 @@ registerLocale("mn", {
     source_import_done: "Импортолсон {n} эх сурвалж; {m} алгассан.",
     source_import_limit: "Хязгаарт хүрсэн",
     source_import_unsupported: "Дэмжигдээгүй сайт (JS аалз / Apple-ийн бус CMS)",
-    source_import_duplicate: "Давхардсан сайт"
+    source_import_duplicate: "Давхардсан сайт",
+    rule_restore_title: "Өгөгдмөл дүрмийг сэргээх",
+    rule_restore_msg: "Бүх захиалгат дүрмийг устгаж, суулгасан дүрмийг өгөгдмөл болгож шинэчлэх үү? Үүнийг буцаах боломжгүй.",
+    rule_restore_done: "Өгөгдмөл дүрмийг сэргээсэн"
 });

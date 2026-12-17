@@ -662,5 +662,8 @@ registerLocale("mr", {
     source_import_done: "आयात केलेले {n} स्रोत; वगळले {m}.",
     source_import_limit: "मर्यादा गाठली",
     source_import_unsupported: "असमर्थित साइट (JS स्पायडर / Apple CMS नसलेले)",
-    source_import_duplicate: "डुप्लिकेट साइट"
+    source_import_duplicate: "डुप्लिकेट साइट",
+    rule_restore_title: "डीफॉल्ट नियम पुनर्संचयित करा",
+    rule_restore_msg: "सर्व सानुकूल नियम काढायचे आणि अंगभूत नियम त्यांच्या डीफॉल्टवर रीसेट करायचे? हे पूर्ववत केले जाऊ शकत नाही.",
+    rule_restore_done: "डीफॉल्ट नियम पुनर्संचयित केले"
 });

@@ -662,5 +662,8 @@ registerLocale("ha", {
     source_import_done: "Ana shigo da maɓuɓɓuka {n}; tsallake {m}.",
     source_import_limit: "An kai iyaka",
     source_import_unsupported: "Wurin da ba a goyan bayan (JS gizo-gizo / ba Apple CMS)",
-    source_import_duplicate: "Kwafi site"
+    source_import_duplicate: "Kwafi site",
+    rule_restore_title: "Mayar da tsoffin ƙa'idodi",
+    rule_restore_msg: "Cire duk ƙa'idodin al'ada kuma sake saita ƙa'idodin ginannun zuwa abubuwan da suka dace? Ba za a iya soke wannan ba.",
+    rule_restore_done: "An dawo da ƙa'idodi na asali"
 });

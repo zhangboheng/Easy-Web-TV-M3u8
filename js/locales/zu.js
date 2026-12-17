@@ -662,5 +662,8 @@ registerLocale("zu", {
     source_import_done: "Imithombo {n} engenisiwe; weqiwe {m}.",
     source_import_limit: "Umkhawulo ufinyelelwe",
     source_import_unsupported: "Isayithi elingasekelwe (JS spider / non Apple CMS)",
-    source_import_duplicate: "Isayithi eliyimpinda"
+    source_import_duplicate: "Isayithi eliyimpinda",
+    rule_restore_title: "Buyisela imithetho ezenzakalelayo",
+    rule_restore_msg: "Susa yonke imithetho yangokwezifiso futhi usethe kabusha imithetho eyakhelwe ngaphakathi kokumisiwe kwayo? Lokhu akukwazi ukuhlehliswa.",
+    rule_restore_done: "Imithetho ezenzakalelayo ibuyiselwe"
 });

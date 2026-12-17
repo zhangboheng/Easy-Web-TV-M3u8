@@ -525,6 +525,11 @@ button:focus-visible {
     white-space: pre-wrap;
 }
 .rule-editor-message:empty { display: none; }
+.rule-editor-message.ok {
+    border-left-color: #7ee787;
+    background: rgba(126, 231, 135, 0.09);
+    color: #b6f4bd;
+}
 
 .rule-editor-actions {
     position: sticky;
@@ -582,7 +587,6 @@ button:focus-visible {
     .rule-editor-actions { padding: 12px 16px 16px; }
     .rule-editor-actions .settings-btn { flex: 1 1 0; min-width: 0; }
 }
-
 
 /* Themed confirm modal (settings/cache/import prompts) */
 .confirm-modal-overlay {
@@ -1542,12 +1546,13 @@ button.stylebtn:active {
 }
 
 /* Custom background row: the preview and status sit under the description so
-   the two action buttons stay aligned with the other Appearance controls. */
-.settings-bg-controls {
+   the two action buttons stay right-aligned with the other Appearance controls. */
+.settings-item .settings-bg-controls {
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-end;
     gap: 8px;
     flex-shrink: 0;
+    margin-left: auto;
 }
 
 .settings-bg-preview {
@@ -3338,6 +3343,9 @@ button.stylebtn:active {
 .rule-actions {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
     margin-top: 14px;
     padding-top: 14px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);

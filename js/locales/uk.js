@@ -662,5 +662,8 @@ registerLocale("uk", {
     source_import_done: "Імпортовано {n} джерел; пропущено {m}.",
     source_import_limit: "Ліміт досягнуто",
     source_import_unsupported: "Непідтримуваний сайт (JS-павук / не Apple CMS)",
-    source_import_duplicate: "Дубльований сайт"
+    source_import_duplicate: "Дубльований сайт",
+    rule_restore_title: "Відновити стандартні правила",
+    rule_restore_msg: "Видалити всі спеціальні правила та скинути вбудовані правила до стандартних? Це неможливо скасувати.",
+    rule_restore_done: "Правила за замовчуванням відновлено"
 });

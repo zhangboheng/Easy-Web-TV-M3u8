@@ -662,5 +662,8 @@ registerLocale("ms", {
     source_import_done: "Sumber {n} yang diimport; dilangkau {m}.",
     source_import_limit: "Had dicapai",
     source_import_unsupported: "Tapak tidak disokong (JS spider / bukan Apple CMS)",
-    source_import_duplicate: "Tapak pendua"
+    source_import_duplicate: "Tapak pendua",
+    rule_restore_title: "Pulihkan peraturan lalai",
+    rule_restore_msg: "Alih keluar semua peraturan tersuai dan tetapkan semula peraturan terbina dalam kepada lalainya? Ini tidak boleh dibuat asal.",
+    rule_restore_done: "Peraturan lalai dipulihkan"
 });

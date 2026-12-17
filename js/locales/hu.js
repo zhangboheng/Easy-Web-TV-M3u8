@@ -662,5 +662,8 @@ registerLocale("hu", {
     source_import_done: "Importált {n} forrás; kihagyva {m}.",
     source_import_limit: "Elérte a határt",
     source_import_unsupported: "Nem támogatott webhely (JS spider / nem Apple CMS)",
-    source_import_duplicate: "Duplikált webhely"
+    source_import_duplicate: "Duplikált webhely",
+    rule_restore_title: "Az alapértelmezett szabályok visszaállítása",
+    rule_restore_msg: "Eltávolítja az összes egyéni szabályt, és visszaállítja a beépített szabályokat az alapértelmezett értékekre? Ezt nem lehet visszavonni.",
+    rule_restore_done: "Az alapértelmezett szabályok visszaállítva"
 });

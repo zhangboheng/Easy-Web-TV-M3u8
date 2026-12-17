@@ -662,5 +662,8 @@ registerLocale("nl", {
     source_import_done: "Geïmporteerde {n} bronnen; heeft {m} overgeslagen.",
     source_import_limit: "Limiet bereikt",
     source_import_unsupported: "Niet-ondersteunde site (JS-spider/niet-Apple CMS)",
-    source_import_duplicate: "Dubbele website"
+    source_import_duplicate: "Dubbele website",
+    rule_restore_title: "Standaardregels herstellen",
+    rule_restore_msg: "Alle aangepaste regels verwijderen en ingebouwde regels terugzetten naar hun standaardwaarden? Dit kan niet ongedaan worden gemaakt.",
+    rule_restore_done: "Standaardregels hersteld"
 });

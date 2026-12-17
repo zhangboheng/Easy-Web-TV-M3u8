@@ -662,5 +662,8 @@ registerLocale("st", {
     source_import_done: "Mehloli ea {n} e tsoang kantle; tlola {m}.",
     source_import_limit: "Moeli o fihletsoe",
     source_import_unsupported: "Sebaka se sa tšehetsoeng (JS spider / non Apple CMS)",
-    source_import_duplicate: "Sebaka sa marang-rang"
+    source_import_duplicate: "Sebaka sa marang-rang",
+    rule_restore_title: "Khutlisa melao ea kamehla",
+    rule_restore_msg: "Tlosa melao eohle e tloahelehileng le ho khutlisetsa melao e hahelletsoeng ka har'a mefokolo ea eona? Sena se ke ke sa etsolloa.",
+    rule_restore_done: "Melao ea kamehla e khutlisitsoe"
 });

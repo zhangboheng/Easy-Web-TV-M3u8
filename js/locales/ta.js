@@ -662,5 +662,8 @@ source_import_confirm:"தேர்ந்தெடுக்கப்பட்ட
 source_import_done:"இறக்குமதி செய்யப்பட்ட {n} ஆதாரங்கள்; {m} தவிர்க்கப்பட்டது.",
 source_import_limit:"வரம்பை எட்டிவிட்டது",
 source_import_unsupported:"ஆதரிக்கப்படாத தளம் (JS spider / அல்லாத Apple CMS)",
-source_import_duplicate:"நகல் தளம்"
+source_import_duplicate:"நகல் தளம்",
+    rule_restore_title: "இயல்புநிலை விதிகளை மீட்டமைக்கவும்",
+    rule_restore_msg: "அனைத்து தனிப்பயன் விதிகளையும் அகற்றி, உள்ளமைக்கப்பட்ட விதிகளை அவற்றின் இயல்புநிலைகளுக்கு மீட்டமைக்கவா? இதை செயல்தவிர்க்க முடியாது.",
+    rule_restore_done: "இயல்புநிலை விதிகள் மீட்டெடுக்கப்பட்டன"
 });

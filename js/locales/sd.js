@@ -662,5 +662,8 @@ registerLocale("sd", {
     source_import_done: "درآمد ٿيل {n} ذريعن؛ ڇڏيو ويو {m}.",
     source_import_limit: "حد ٿي وئي",
     source_import_unsupported: "اڻ سڌريل سائيٽ (JS اسپائڊر / غير ايپل سي ايم ايس)",
-    source_import_duplicate: "نقل واري سائيٽ"
+    source_import_duplicate: "نقل واري سائيٽ",
+    rule_restore_title: "ڊفالٽ ضابطن کي بحال ڪريو",
+    rule_restore_msg: "سڀ ڪسٽم قاعدن کي هٽايو ۽ تعمير ٿيل ضابطن کي انهن جي ڊفالٽ تي ريٽ ڪريو؟ هن کي رد نٿو ڪري سگهجي.",
+    rule_restore_done: "ڊفالٽ ضابطا بحال ڪيا ويا"
 });

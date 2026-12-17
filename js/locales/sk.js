@@ -662,5 +662,8 @@ registerLocale("sk", {
     source_import_done: "Importovaných {n} zdrojov; preskočené {m}.",
     source_import_limit: "Dosiahnutý limit",
     source_import_unsupported: "Nepodporované stránky (JS spider / iné ako Apple CMS)",
-    source_import_duplicate: "Duplicitná lokalita"
+    source_import_duplicate: "Duplicitná lokalita",
+    rule_restore_title: "Obnoviť predvolené pravidlá",
+    rule_restore_msg: "Chcete odstrániť všetky vlastné pravidlá a resetovať vstavané pravidlá na ich predvolené hodnoty? Toto sa nedá vrátiť späť.",
+    rule_restore_done: "Predvolené pravidlá boli obnovené"
 });

@@ -663,5 +663,8 @@ registerLocale("af", {
     source_import_done: "Ingevoerde {n} bronne; oorgeslaan {m}.",
     source_import_limit: "Limiet bereik",
     source_import_unsupported: "Unsupported site (JS spider / non Apple CMS)",
-    source_import_duplicate: "Duplikaat webwerf"
+    source_import_duplicate: "Duplikaat webwerf",
+    rule_restore_title: "Herstel verstekreëls",
+    rule_restore_msg: "Verwyder alle gepasmaakte reëls en stel ingeboude reëls terug na hul verstekke? Dit kan nie ongedaan gemaak word nie.",
+    rule_restore_done: "Verstekreëls is teruggestel"
 });

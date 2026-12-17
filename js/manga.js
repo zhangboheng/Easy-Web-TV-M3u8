@@ -1090,6 +1090,10 @@ async function loadChapter(chapterId) {
         }
 
         if (currentPages.length === 0) throw new Error('No pages available');
+        if (src === 'rule' && currentRule && currentRule.pages && currentRule.pages.content &&
+            currentRule.pages.content.unscramble === 'gigaviewer-tile-4x4') {
+            currentPages = await unscrambleGigaviewerPages(currentPages);
+        }
         isScrollMode = true;
         displayPages();
         updateNavigation();
@@ -1097,6 +1101,59 @@ async function loadChapter(chapterId) {
         console.error('Error loading chapter:', error);
         showError('Failed to load chapter: ' + error.message);
     }
+}
+
+// Rebuild GigaViewer pages whose 4x4 tiles were drawn out of order. Each page
+// is redrawn onto a canvas and exported as a blob URL; any page that cannot be
+// decoded (CORS, non-822x1200 size) falls back to its original URL.
+function loadImageForUnscramble(url) {
+    return new Promise(function(resolve, reject) {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function() { resolve(img); };
+        img.onerror = function() { reject(new Error('image load failed')); };
+        img.src = url;
+    });
+}
+
+function canvasToBlobUrl(canvas) {
+    return new Promise(function(resolve, reject) {
+        canvas.toBlob(function(blob) {
+            if (!blob) { reject(new Error('toBlob failed')); return; }
+            const url = URL.createObjectURL(blob);
+            pdfObjectUrls.push(url);
+            resolve(url);
+        }, 'image/jpeg', 0.92);
+    });
+}
+
+async function unscrambleGigaviewerPages(urls) {
+    const out = [];
+    for (const url of urls) {
+        try {
+            const img = await loadImageForUnscramble(url);
+            const plan = RuleEngine.gigaviewerTilePlan(img.naturalWidth, img.naturalHeight);
+            if (!plan) { out.push(url); continue; }
+            const canvas = document.createElement('canvas');
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+            const ctx = canvas.getContext('2d');
+            // Copy the raw page first so the strips outside the tile grid survive.
+            ctx.drawImage(img, 0, 0);
+            const raw = document.createElement('canvas');
+            raw.width = canvas.width;
+            raw.height = canvas.height;
+            raw.getContext('2d').drawImage(img, 0, 0);
+            for (const t of plan) {
+                ctx.drawImage(raw, t.sx, t.sy, t.sw, t.sh, t.dx, t.dy, t.dw, t.dh);
+            }
+            out.push(await canvasToBlobUrl(canvas));
+        } catch (err) {
+            console.warn('Unscramble failed, showing original page:', err);
+            out.push(url);
+        }
+    }
+    return out;
 }
 
 // Display Pages

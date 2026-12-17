@@ -662,5 +662,8 @@ registerLocale("ca", {
     source_import_done: "{n} fonts importades; saltat {m}.",
     source_import_limit: "S'ha arribat al límit",
     source_import_unsupported: "Lloc no compatible (aranya JS / CMS no Apple)",
-    source_import_duplicate: "Lloc duplicat"
+    source_import_duplicate: "Lloc duplicat",
+    rule_restore_title: "Restaura les regles predeterminades",
+    rule_restore_msg: "Vols eliminar totes les regles personalitzades i restablir les regles integrades als valors predeterminats? Això no es pot desfer.",
+    rule_restore_done: "S'han restaurat les regles per defecte"
 });

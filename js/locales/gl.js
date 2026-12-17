@@ -662,5 +662,8 @@ registerLocale("gl", {
     source_import_done: "{n} fontes importadas; saltouse {m}.",
     source_import_limit: "Alcanzouse o límite",
     source_import_unsupported: "Sitio non compatible (JS spider/non Apple CMS)",
-    source_import_duplicate: "Sitio duplicado"
+    source_import_duplicate: "Sitio duplicado",
+    rule_restore_title: "Restaurar regras predeterminadas",
+    rule_restore_msg: "Queres eliminar todas as regras personalizadas e restablecer as regras integradas aos seus valores predeterminados? Isto non se pode desfacer.",
+    rule_restore_done: "Restauráronse as regras predeterminadas"
 });

@@ -662,5 +662,8 @@ registerLocale("uz", {
     source_import_done: "Import qilingan {n} manbalar; {m} oʻtkazib yuborildi.",
     source_import_limit: "Cheklovga yetdi",
     source_import_unsupported: "Qo'llab-quvvatlanmaydigan sayt (JS spider / Apple CMS bo'lmagan)",
-    source_import_duplicate: "Ikki nusxadagi sayt"
+    source_import_duplicate: "Ikki nusxadagi sayt",
+    rule_restore_title: "Standart qoidalarni tiklang",
+    rule_restore_msg: "Barcha maxsus qoidalar olib tashlansinmi va o'rnatilgan qoidalar asl holatiga qaytarilsinmi? Buni ortga qaytarib bo‘lmaydi.",
+    rule_restore_done: "Standart qoidalar tiklandi"
 });

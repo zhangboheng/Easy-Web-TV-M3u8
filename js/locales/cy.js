@@ -662,5 +662,8 @@ registerLocale("cy", {
     source_import_done: "{n} ffynonellau wedi'u mewnforio; neidio {m}.",
     source_import_limit: "Terfyn wedi'i gyrraedd",
     source_import_unsupported: "Gwefan heb ei chefnogi (JS corryn / CMS nad yw'n Apple)",
-    source_import_duplicate: "Safle dyblyg"
+    source_import_duplicate: "Safle dyblyg",
+    rule_restore_title: "Adfer rheolau diofyn",
+    rule_restore_msg: "Tynnu'r holl reolau arferiad ac ailosod rheolau adeiledig i'w rhagosodiadau? Ni ellir dadwneud hyn.",
+    rule_restore_done: "Rheolau diofyn wedi'u hadfer"
 });

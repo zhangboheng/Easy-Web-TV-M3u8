@@ -662,5 +662,8 @@ registerLocale("az", {
     source_import_done: "İdxal edilmiş {n} mənbə; {m} keçdi.",
     source_import_limit: "Limitə çatıldı",
     source_import_unsupported: "Dəstəklənməyən sayt (JS hörümçək / qeyri-Apple CMS)",
-    source_import_duplicate: "Dublikat sayt"
+    source_import_duplicate: "Dublikat sayt",
+    rule_restore_title: "Standart qaydaları bərpa edin",
+    rule_restore_msg: "Bütün fərdi qaydalar silinsin və daxili qaydalar defoltlarına sıfırlansın? Bu geri qaytarıla bilməz.",
+    rule_restore_done: "Defolt qaydalar bərpa edildi"
 });

@@ -662,5 +662,8 @@ registerLocale("hy", {
     source_import_done: "Ներմուծված {n} աղբյուրներ; բաց է թողնվել {m}:",
     source_import_limit: "Սահմանաչափը հասել է",
     source_import_unsupported: "Չաջակցվող կայք (JS spider / ոչ Apple CMS)",
-    source_import_duplicate: "Կրկնօրինակ կայք"
+    source_import_duplicate: "Կրկնօրինակ կայք",
+    rule_restore_title: "Վերականգնել լռելյայն կանոնները",
+    rule_restore_msg: "Հեռացնե՞լ բոլոր հատուկ կանոնները և վերականգնե՞լ ներկառուցված կանոնները իրենց կանխադրվածներին: Սա հնարավոր չէ հետարկել:",
+    rule_restore_done: "Կանխադրված կանոնները վերականգնվեցին"
 });

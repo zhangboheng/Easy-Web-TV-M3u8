@@ -662,5 +662,8 @@ registerLocale("ne", {
     source_import_done: "आयातित {n} स्रोतहरू; छोडियो {m}।",
     source_import_limit: "सीमा पुग्यो",
     source_import_unsupported: "असमर्थित साइट (JS स्पाइडर / गैर Apple CMS)",
-    source_import_duplicate: "डुप्लिकेट साइट"
+    source_import_duplicate: "डुप्लिकेट साइट",
+    rule_restore_title: "पूर्वनिर्धारित नियमहरू पुनर्स्थापित गर्नुहोस्",
+    rule_restore_msg: "सबै आफू अनुकूल नियमहरू हटाएर बिल्ट-इन नियमहरूलाई तिनीहरूको पूर्वनिर्धारितमा रिसेट गर्ने हो? यसलाई अन्डू गर्न सकिँदैन।",
+    rule_restore_done: "पूर्वनिर्धारित नियमहरू पुनर्स्थापित गरियो"
 });

@@ -662,5 +662,8 @@ registerLocale("lt", {
     source_import_done: "Importuoti {n} šaltiniai; praleistas {m}.",
     source_import_limit: "Pasiektas limitas",
     source_import_unsupported: "Nepalaikoma svetainė (JS spider / ne Apple TVS)",
-    source_import_duplicate: "Pasikartoja svetainė"
+    source_import_duplicate: "Pasikartoja svetainė",
+    rule_restore_title: "Atkurti numatytąsias taisykles",
+    rule_restore_msg: "Pašalinti visas tinkintas taisykles ir iš naujo nustatyti įtaisytąsias taisykles į numatytąsias? To negalima anuliuoti.",
+    rule_restore_done: "Atkurtos numatytosios taisyklės"
 });

@@ -662,5 +662,8 @@ registerLocale("xh", {
     source_import_done: "Imithombo {n} ethathwe ngaphandle; utsibe {m}.",
     source_import_limit: "Kufikelelwe kumda",
     source_import_unsupported: "Indawo engaxhaswanga (JS spider / non Apple CMS)",
-    source_import_duplicate: "Isayithi ephindwe kabini"
+    source_import_duplicate: "Isayithi ephindwe kabini",
+    rule_restore_title: "Buyisela imithetho emiyo",
+    rule_restore_msg: "Susa yonke imithetho yesiko kwaye usete kwakhona imithetho eyakhelwe-ngaphakathi kwizinto ezingagqibekanga? Oku akunakwenziwa kwakhona.",
+    rule_restore_done: "Imithetho ehlala ikho ibuyiselwe"
 });

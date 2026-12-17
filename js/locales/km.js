@@ -662,5 +662,8 @@ registerLocale("km", {
     source_import_done: "នាំចូល {n} ប្រភព; បានរំលង {m} ។",
     source_import_limit: "បានដល់ដែនកំណត់",
     source_import_unsupported: "គេហទំព័រមិនគាំទ្រ (JS spider / non Apple CMS)",
-    source_import_duplicate: "គេហទំព័រស្ទួន"
+    source_import_duplicate: "គេហទំព័រស្ទួន",
+    rule_restore_title: "ស្តារច្បាប់លំនាំដើម",
+    rule_restore_msg: "លុបច្បាប់ផ្ទាល់ខ្លួនទាំងអស់ ហើយកំណត់ច្បាប់ដែលមានស្រាប់ឡើងវិញទៅលំនាំដើមរបស់ពួកគេ? នេះមិនអាចត្រឡប់វិញបានទេ។",
+    rule_restore_done: "ច្បាប់លំនាំដើមត្រូវបានស្ដារឡើងវិញ"
 });

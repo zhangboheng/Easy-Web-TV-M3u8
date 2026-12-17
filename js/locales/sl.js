@@ -662,5 +662,8 @@ registerLocale("sl", {
     source_import_done: "Uvoženih {n} virov; preskočil {m}.",
     source_import_limit: "Omejitev dosežena",
     source_import_unsupported: "Nepodprto spletno mesto (JS pajek / ne Apple CMS)",
-    source_import_duplicate: "Podvojeno spletno mesto"
+    source_import_duplicate: "Podvojeno spletno mesto",
+    rule_restore_title: "Obnovi privzeta pravila",
+    rule_restore_msg: "Ali želite odstraniti vsa pravila po meri in ponastaviti vgrajena pravila na privzete vrednosti? Tega ni mogoče razveljaviti.",
+    rule_restore_done: "Privzeta pravila so obnovljena"
 });

@@ -662,5 +662,8 @@ registerLocale("be", {
     source_import_done: "Імпартавана {n} крыніц; прапусціў {m}.",
     source_import_limit: "Ліміт дасягнуты",
     source_import_unsupported: "Сайт, які не падтрымліваецца (JS-павук / не Apple CMS)",
-    source_import_duplicate: "Дублікат сайта"
+    source_import_duplicate: "Дублікат сайта",
+    rule_restore_title: "Аднавіць правілы па змаўчанні",
+    rule_restore_msg: "Выдаліць усе карыстальніцкія правілы і скінуць убудаваныя правілы да стандартных? Гэта нельга адмяніць.",
+    rule_restore_done: "Правілы па змаўчанні адноўлены"
 });

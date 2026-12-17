@@ -664,5 +664,8 @@ registerLocale("de", {
     source_import_done: "Importierte {n} Quellen; übersprang {m}.",
     source_import_limit: "Limit erreicht",
     source_import_unsupported: "Nicht unterstützte Website (JS-Spider/nicht Apple CMS)",
-    source_import_duplicate: "Doppelte Website"
+    source_import_duplicate: "Doppelte Website",
+    rule_restore_title: "Standardregeln wiederherstellen",
+    rule_restore_msg: "Alle benutzerdefinierten Regeln entfernen und integrierte Regeln auf ihre Standardeinstellungen zurücksetzen? Dies kann nicht rückgängig gemacht werden.",
+    rule_restore_done: "Standardregeln wiederhergestellt"
 });

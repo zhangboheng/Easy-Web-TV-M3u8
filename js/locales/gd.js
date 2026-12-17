@@ -662,5 +662,8 @@ registerLocale("gd", {
     source_import_done: "{n} stòran air an toirt a-steach; leum {m}.",
     source_import_limit: "Ràinig a’ chrìoch",
     source_import_unsupported: "Làrach gun taic (JS damhan-allaidh / neo Apple CMS)",
-    source_import_duplicate: "Làrach-lìn dùblaichte"
+    source_import_duplicate: "Làrach-lìn dùblaichte",
+    rule_restore_title: "Thoir air ais na riaghailtean bunaiteach",
+    rule_restore_msg: "Thoir air falbh a h-uile riaghailt àbhaisteach agus ath-shuidhich riaghailtean togte gu na roghainnean bunaiteach aca? Chan urrainnear seo a chuir dheth.",
+    rule_restore_done: "Riaghailtean bunaiteach air an toirt air ais"
 });

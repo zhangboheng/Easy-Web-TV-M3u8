@@ -662,5 +662,8 @@ registerLocale("te", {
     source_import_done: "దిగుమతి చేయబడిన {n} మూలాలు; {m} దాటవేయబడింది.",
     source_import_limit: "పరిమితిని చేరుకున్నారు",
     source_import_unsupported: "మద్దతు లేని సైట్ (JS spider / నాన్ Apple CMS)",
-    source_import_duplicate: "నకిలీ సైట్"
+    source_import_duplicate: "నకిలీ సైట్",
+    rule_restore_title: "డిఫాల్ట్ నియమాలను పునరుద్ధరించండి",
+    rule_restore_msg: "అన్ని అనుకూల నియమాలను తీసివేసి, అంతర్నిర్మిత నియమాలను వాటి డిఫాల్ట్‌లకు రీసెట్ చేయాలా? ఇది రద్దు చేయబడదు.",
+    rule_restore_done: "డిఫాల్ట్ నియమాలు పునరుద్ధరించబడ్డాయి"
 });

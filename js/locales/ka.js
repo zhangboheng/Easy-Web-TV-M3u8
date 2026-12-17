@@ -662,5 +662,8 @@ registerLocale("ka", {
     source_import_done: "იმპორტირებული {n} წყარო; გამოტოვებულია {m}.",
     source_import_limit: "ლიმიტი მიღწეულია",
     source_import_unsupported: "მხარდაუჭერელი საიტი (JS spider / არა Apple CMS)",
-    source_import_duplicate: "საიტის დუბლიკატი"
+    source_import_duplicate: "საიტის დუბლიკატი",
+    rule_restore_title: "ნაგულისხმევი წესების აღდგენა",
+    rule_restore_msg: "წაშალოთ ყველა მორგებული წესი და დააყენოთ ჩაშენებული წესები ნაგულისხმევად? ამის გაუქმება შეუძლებელია.",
+    rule_restore_done: "ნაგულისხმევი წესები აღდგენილია"
 });

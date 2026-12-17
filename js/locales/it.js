@@ -662,5 +662,8 @@ registerLocale("it", {
     source_import_done: "{n} fonti importate; saltato {m}.",
     source_import_limit: "Limite raggiunto",
     source_import_unsupported: "Sito non supportato (spider JS/CMS non Apple)",
-    source_import_duplicate: "Sito duplicato"
+    source_import_duplicate: "Sito duplicato",
+    rule_restore_title: "Ripristina le regole predefinite",
+    rule_restore_msg: "Rimuovere tutte le regole personalizzate e reimpostare le regole integrate sui valori predefiniti? Questa operazione non può essere annullata.",
+    rule_restore_done: "Regole predefinite ripristinate"
 });

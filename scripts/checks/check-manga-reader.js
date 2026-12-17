@@ -21,6 +21,11 @@ check(/if \(isScrollMode\) return;[\s\S]{0,160}manga-page\[data-page-index\]/.te
     'reader tap-to-navigate must not steal all-pages image clicks');
 check(/if \(e\.type === 'keydown'\) e\.preventDefault\(\)/.test(js),
     'keyboard page open must prevent Space from scrolling the chapter');
+check(/currentRule\.pages\.content\.unscramble === 'gigaviewer-tile-4x4'[\s\S]{0,160}unscrambleGigaviewerPages\(currentPages\)/.test(js) &&
+      /function unscrambleGigaviewerPages\(/.test(js) &&
+      /RuleEngine\.gigaviewerTilePlan\(img\.naturalWidth, img\.naturalHeight\)/.test(js) &&
+      /pdfObjectUrls\.push\(url\)/.test(js),
+    'GigaViewer unscramble must be rule-driven, size-checked and clean up its blob URLs');
 
 check(/isScrollMode = true;[\s\S]{0,80}displayPages\(\)/.test(js),
     'chapter changes must reopen the all-pages view');

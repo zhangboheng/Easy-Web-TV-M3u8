@@ -662,5 +662,8 @@ registerLocale("co", {
     source_import_done: "{n} fonti impurtati; saltatu {m}.",
     source_import_limit: "Limitu righjuntu",
     source_import_unsupported: "Situ micca supportatu (JS spider / non Apple CMS)",
-    source_import_duplicate: "Duplicate u situ"
+    source_import_duplicate: "Duplicate u situ",
+    rule_restore_title: "Ripristina e regule predeterminate",
+    rule_restore_msg: "Eliminate tutte e regule persunalizate è resettate e regule integrate à i so predefiniti? Questu ùn pò micca esse annullatu.",
+    rule_restore_done: "E regule predeterminate sò state restaurate"
 });

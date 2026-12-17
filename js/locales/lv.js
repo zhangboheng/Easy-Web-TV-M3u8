@@ -662,5 +662,8 @@ registerLocale("lv", {
     source_import_done: "Importēti {n} avoti; izlaists {m}.",
     source_import_limit: "Sasniegts limits",
     source_import_unsupported: "Neatbalstīta vietne (JS spider / kas nav Apple CMS)",
-    source_import_duplicate: "Vietnes dublikāts"
+    source_import_duplicate: "Vietnes dublikāts",
+    rule_restore_title: "Atjaunot noklusējuma noteikumus",
+    rule_restore_msg: "Vai noņemt visus pielāgotos noteikumus un atiestatīt iebūvēto kārtulu noklusējuma iestatījumus? Šo darbību nevar atsaukt.",
+    rule_restore_done: "Atjaunoti noklusējuma noteikumi"
 });

@@ -662,5 +662,8 @@ registerLocale("gu", {
     source_import_done: "આયાત કરેલ {n} સ્ત્રોતો; છોડ્યું {m}.",
     source_import_limit: "હદ થઈ ગઈ",
     source_import_unsupported: "અસમર્થિત સાઇટ (JS સ્પાઈડર / નોન Apple CMS)",
-    source_import_duplicate: "ડુપ્લિકેટ સાઇટ"
+    source_import_duplicate: "ડુપ્લિકેટ સાઇટ",
+    rule_restore_title: "ડિફૉલ્ટ નિયમો પુનઃસ્થાપિત કરો",
+    rule_restore_msg: "બધા કસ્ટમ નિયમો દૂર કરીએ અને બિલ્ટ-ઇન નિયમોને તેમના ડિફોલ્ટ પર રીસેટ કરીએ? આ પૂર્વવત્ કરી શકાતું નથી.",
+    rule_restore_done: "મૂળભૂત નિયમો પુનઃસ્થાપિત"
 });

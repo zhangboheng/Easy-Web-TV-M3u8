@@ -662,5 +662,8 @@ registerLocale("so", {
     source_import_done: "Imported {n} sources; skipped {m}.",
     source_import_limit: "Xadkii la gaaray",
     source_import_unsupported: "Goobta aan la taageerin (JS caarada / aan Apple CMS ahayn)",
-    source_import_duplicate: "Goobta nuqul ka mid ah"
+    source_import_duplicate: "Goobta nuqul ka mid ah",
+    rule_restore_title: "Soo celi xeerarkii caadiga ahaa",
+    rule_restore_msg: "Ka saar dhammaan qawaaniinta gaarka ah oo dib u deji xeerarka ku dhex jira khaladkooda? Tan lama celin karo.",
+    rule_restore_done: "Xeerarkii caadiga ahaa waa la soo celiyay"
 });

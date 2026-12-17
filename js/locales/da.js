@@ -662,5 +662,8 @@ registerLocale("da", {
     source_import_done: "Importerede {n} kilder; sprang over {m}.",
     source_import_limit: "Grænsen er nået",
     source_import_unsupported: "Ikke-understøttet websted (JS spider / ikke Apple CMS)",
-    source_import_duplicate: "Dubleret websted"
+    source_import_duplicate: "Dubleret websted",
+    rule_restore_title: "Gendan standardregler",
+    rule_restore_msg: "Vil du fjerne alle tilpassede regler og nulstille indbyggede regler til deres standardindstillinger? Dette kan ikke fortrydes.",
+    rule_restore_done: "Standardreglerne blev gendannet"
 });

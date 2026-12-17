@@ -664,5 +664,8 @@ registerLocale("ru", {
     source_import_done: "Импортировано {n} источников; пропустил {m}.",
     source_import_limit: "Достигнут лимит",
     source_import_unsupported: "Неподдерживаемый сайт (JS-паук/не Apple CMS)",
-    source_import_duplicate: "Дубликат сайта"
+    source_import_duplicate: "Дубликат сайта",
+    rule_restore_title: "Восстановить правила по умолчанию",
+    rule_restore_msg: "Удалить все специальные правила и сбросить встроенные правила до значений по умолчанию? Это невозможно отменить.",
+    rule_restore_done: "Правила по умолчанию восстановлены."
 });

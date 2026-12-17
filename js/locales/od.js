@@ -662,5 +662,8 @@ registerLocale("od", {
     source_import_done: "Imported {n} sources; skipped {m}.",
     source_import_limit: "ସୀମା ପହ reached ୍ଚିଗଲା |",
     source_import_unsupported: "ଅସମର୍ଥିତ ସାଇଟ୍ (JS ସ୍ପାଇଡର୍ / ଅଣ ଆପଲ୍ CMS)",
-    source_import_duplicate: "ନକଲ ସାଇଟ୍ |"
+    source_import_duplicate: "ନକଲ ସାଇଟ୍ |",
+    rule_restore_title: "ଡିଫଲ୍ଟ ନିୟମଗୁଡିକ ପୁନ ore ସ୍ଥାପନ କରନ୍ତୁ |",
+    rule_restore_msg: "ସମସ୍ତ କଷ୍ଟମ୍ ନିୟମ ଅପସାରଣ କରନ୍ତୁ ଏବଂ ବିଲ୍ଟ-ଇନ୍ ନିୟମକୁ ସେମାନଙ୍କର ଡିଫଲ୍ଟରେ ପୁନ res ସେଟ୍ କରନ୍ତୁ? ଏହାକୁ ପୂର୍ବବତ୍ କରାଯାଇପାରିବ ନାହିଁ |",
+    rule_restore_done: "ଡିଫଲ୍ଟ ନିୟମଗୁଡିକ ପୁନ restored ସ୍ଥାପିତ ହୋଇଛି |"
 });

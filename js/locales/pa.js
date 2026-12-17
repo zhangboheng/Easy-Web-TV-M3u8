@@ -662,5 +662,8 @@ registerLocale("pa", {
     source_import_done: "ਆਯਾਤ {n} ਸਰੋਤ; ਛੱਡਿਆ {m}।",
     source_import_limit: "ਹੱਦ ਹੋ ਗਈ",
     source_import_unsupported: "ਅਸਮਰਥਿਤ ਸਾਈਟ (JS ਸਪਾਈਡਰ / ਗੈਰ Apple CMS)",
-    source_import_duplicate: "ਡੁਪਲੀਕੇਟ ਸਾਈਟ"
+    source_import_duplicate: "ਡੁਪਲੀਕੇਟ ਸਾਈਟ",
+    rule_restore_title: "ਡਿਫੌਲਟ ਨਿਯਮਾਂ ਨੂੰ ਬਹਾਲ ਕਰੋ",
+    rule_restore_msg: "ਕੀ ਸਾਰੇ ਕਸਟਮ ਨਿਯਮਾਂ ਨੂੰ ਹਟਾਉਣਾ ਹੈ ਅਤੇ ਬਿਲਟ-ਇਨ ਨਿਯਮਾਂ ਨੂੰ ਉਹਨਾਂ ਦੇ ਡਿਫੌਲਟ 'ਤੇ ਰੀਸੈਟ ਕਰਨਾ ਹੈ? ਇਸ ਨੂੰ ਅਣਕੀਤਾ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।",
+    rule_restore_done: "ਪੂਰਵ-ਨਿਰਧਾਰਤ ਨਿਯਮ ਬਹਾਲ ਕੀਤੇ ਗਏ"
 });

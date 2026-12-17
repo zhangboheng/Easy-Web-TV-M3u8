@@ -662,5 +662,8 @@ registerLocale("bg", {
     source_import_done: "Импортирани {n} източника; пропусна {m}.",
     source_import_limit: "Лимитът е достигнат",
     source_import_unsupported: "Неподдържан сайт (JS паяк / не Apple CMS)",
-    source_import_duplicate: "Дублиран сайт"
+    source_import_duplicate: "Дублиран сайт",
+    rule_restore_title: "Възстановете правилата по подразбиране",
+    rule_restore_msg: "Премахване на всички персонализирани правила и нулиране на вградените правила до техните настройки по подразбиране? Това не може да бъде отменено.",
+    rule_restore_done: "Правилата по подразбиране са възстановени"
 });

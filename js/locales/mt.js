@@ -662,5 +662,8 @@ registerLocale("mt", {
     source_import_done: "{n} sorsi importati; qabeż {m}.",
     source_import_limit: "Limitu milħuq",
     source_import_unsupported: "Sit mhux appoġġjat (JS spider / mhux Apple CMS)",
-    source_import_duplicate: "Sit duplikat"
+    source_import_duplicate: "Sit duplikat",
+    rule_restore_title: "Irrestawra r-regoli default",
+    rule_restore_msg: "Neħħi r-regoli tad-dwana kollha u reset ir-regoli inkorporati għall-inadempjenzi tagħhom? Dan ma jistax jitneħħa.",
+    rule_restore_done: "Ir-regoli default ġew restawrati"
 });

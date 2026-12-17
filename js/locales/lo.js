@@ -662,5 +662,8 @@ registerLocale("lo", {
     source_import_done: "ນໍາເຂົ້າ {n} ແຫຼ່ງ; ຂ້າມ {m}.",
     source_import_limit: "ຮອດຂີດຈຳກັດແລ້ວ",
     source_import_unsupported: "ເວັບໄຊທີ່ບໍ່ຮອງຮັບ (JS spider / ບໍ່ແມ່ນ Apple CMS)",
-    source_import_duplicate: "ສະຖານທີ່ຊ້ໍາກັນ"
+    source_import_duplicate: "ສະຖານທີ່ຊ້ໍາກັນ",
+    rule_restore_title: "ຟື້ນຟູກົດລະບຽບເລີ່ມຕົ້ນ",
+    rule_restore_msg: "ເອົາກົດລະບຽບທີ່ກໍາຫນົດເອງທັງຫມົດອອກແລະປັບກົດລະບຽບໃນຕົວເປັນຄ່າເລີ່ມຕົ້ນຂອງພວກເຂົາບໍ? ອັນນີ້ບໍ່ສາມາດຍົກເລີກໄດ້.",
+    rule_restore_done: "ຟື້ນຟູກົດລະບຽບເລີ່ມຕົ້ນແລ້ວ"
 });

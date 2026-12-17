@@ -662,5 +662,8 @@ registerLocale("vi", {
     source_import_done: "Đã nhập {n} nguồn; đã bỏ qua {m}.",
     source_import_limit: "Đã đạt đến giới hạn",
     source_import_unsupported: "Trang web không được hỗ trợ (JS Spider/không phải Apple CMS)",
-    source_import_duplicate: "Trang web trùng lặp"
+    source_import_duplicate: "Trang web trùng lặp",
+    rule_restore_title: "Khôi phục quy tắc mặc định",
+    rule_restore_msg: "Xóa tất cả các quy tắc tùy chỉnh và đặt lại các quy tắc tích hợp về mặc định của chúng? Điều này không thể hoàn tác được.",
+    rule_restore_done: "Đã khôi phục quy tắc mặc định"
 });

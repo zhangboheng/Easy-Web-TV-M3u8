@@ -662,5 +662,8 @@ registerLocale("mk", {
     source_import_done: "Увезени {n} извори; прескокнати {m}.",
     source_import_limit: "Достигнато е ограничувањето",
     source_import_unsupported: "Неподдржана локација (JS spider / не Apple CMS)",
-    source_import_duplicate: "Дупликат сајт"
+    source_import_duplicate: "Дупликат сајт",
+    rule_restore_title: "Вратете ги стандардните правила",
+    rule_restore_msg: "Да се отстранат сите сопствени правила и да се ресетираат вградените правила на нивните стандардни? Ова не може да се врати.",
+    rule_restore_done: "Стандардните правила се обновени"
 });

@@ -506,5 +506,95 @@ RuleEngine.decoders['json'] = function(text, pageRule, rule) {
 RuleEngine.decoders['playlist-js'] = function(text, pageRule, rule, ctx) {
     return this.parsePlaylistJs(text, pageRule, rule, ctx);
 };
+// GigaViewer readers (Shonen Jump+, Sunday Webry) keep their page list in an
+// inline JSON blob rather than static <img> nodes. Pull every page CDN URL out
+// of the raw HTML so these chapters work with the static rule engine.
+RuleEngine.decoders['gigaviewer-pages'] = function(text) {
+    var source = String(text || '');
+    var re = /https:\/\/(?:cdn-ak-img\.shonenjumpplus\.com|cdn-img\.www\.sunday-webry\.com)\/public\/page\/[0-9]+\/[0-9]+-[0-9a-f]+/g;
+    var seen = {};
+    var items = [];
+    var match;
+    while ((match = re.exec(source)) !== null) {
+        if (seen[match[0]]) continue;
+        seen[match[0]] = true;
+        items.push({ id: match[0], url: match[0], title: '' });
+    }
+    // Page ids are sequential per chapter; sort by them so a duplicate or a
+    // differently ordered JSON blob can never scramble the reading order.
+    var pageId = function(item) {
+        var m = /\/page\/[0-9]+\/([0-9]+)-/.exec(item.url);
+        return m ? m[1] : '';
+    };
+    items.sort(function(a, b) {
+        var x = pageId(a), y = pageId(b);
+        if (x.length !== y.length) return x.length - y.length;
+        return x < y ? -1 : (x > y ? 1 : 0);
+    });
+    return items;
+};
+// GigaViewer draws each 822x1200 page as a full image, then overwrites it with
+// 4x4 tiles of 200x296 whose destination is the transpose of the source tile
+// (source col c, row r -> destination col r, row c). Leftover strips outside
+// the 800x1184 tile grid keep the raw pixels. Returns null for any other size
+// so an unexpected layout is shown as-is instead of being mangled.
+RuleEngine.gigaviewerTilePlan = function(width, height) {
+    if (width !== 822 || height !== 1200) return null;
+    var TW = 200, TH = 296, N = 4;
+    var plan = [];
+    for (var c = 0; c < N; c++) {
+        for (var r = 0; r < N; r++) {
+            plan.push({
+                sx: c * TW, sy: r * TH, sw: TW, sh: TH,
+                dx: r * TW, dy: c * TH, dw: TW, dh: TH
+            });
+        }
+    }
+    return plan;
+};
+// The Atom feed lists the newest episode first. Readers expect chapters in
+// ascending order, so sort entries by the "第N話" number in their titles.
+RuleEngine.decoders['gigaviewer-atom'] = function(text) {
+    var source = String(text || '');
+    var entryRe = /<entry>([\s\S]*?)<\/entry>/gi;
+    var plain = function(raw) {
+        return String(raw || '')
+            .replace(/<[^>]+>/g, '')
+            .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+            .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+            .replace(/\s+/g, ' ').trim();
+    };
+    var items = [];
+    var match;
+    while ((match = entryRe.exec(source)) !== null) {
+        var block = match[1];
+        var titleMatch = /<title>([\s\S]*?)<\/title>/i.exec(block);
+        var linkMatch = /<link[^>]*href="([^"]+)"/i.exec(block);
+        if (!linkMatch) continue;
+        var url = linkMatch[1];
+        var idMatch = /\/episode\/([0-9]+)/.exec(url);
+        if (!idMatch) continue;
+        items.push({
+            id: idMatch[1],
+            title: plain(titleMatch && titleMatch[1]),
+            url: url,
+            order: items.length
+        });
+    }
+    var chapterNo = function(item) {
+        var m = /第\s*([0-9]+)\s*話/.exec(item.title);
+        return m ? Number(m[1]) : null;
+    };
+    items.sort(function(a, b) {
+        var x = chapterNo(a), y = chapterNo(b);
+        var xHas = x !== null, yHas = y !== null;
+        if (xHas && !yHas) return -1;
+        if (!xHas && yHas) return 1;
+        if (xHas && yHas && x !== y) return x - y;
+        return a.order - b.order;
+    });
+    items.forEach(function(item) { delete item.order; });
+    return items;
+};
 
 if (typeof module !== 'undefined' && module.exports) module.exports = RuleEngine;

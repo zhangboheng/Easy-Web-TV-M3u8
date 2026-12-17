@@ -662,5 +662,8 @@ registerLocale("eu", {
     source_import_done: "Inportatutako {n} iturriak; saltatu {m}.",
     source_import_limit: "Muga iritsi da",
     source_import_unsupported: "Onartu gabeko gunea (JS armiarma / Apple CMS ez da)",
-    source_import_duplicate: "Gune bikoiztua"
+    source_import_duplicate: "Gune bikoiztua",
+    rule_restore_title: "Leheneratu arau lehenetsiak",
+    rule_restore_msg: "Arau pertsonalizatu guztiak kendu eta integratutako arauak lehenespenetara berrezarri? Hau ezin da desegin.",
+    rule_restore_done: "Lehenetsitako arauak leheneratu dira"
 });

@@ -664,5 +664,8 @@ registerLocale("es", {
     source_import_done: "{n} fuentes importadas; omitido {m}.",
     source_import_limit: "Límite alcanzado",
     source_import_unsupported: "Sitio no compatible (JS spider/CMS no Apple)",
-    source_import_duplicate: "Sitio duplicado"
+    source_import_duplicate: "Sitio duplicado",
+    rule_restore_title: "Restaurar reglas predeterminadas",
+    rule_restore_msg: "¿Eliminar todas las reglas personalizadas y restablecer las reglas integradas a sus valores predeterminados? Esto no se puede deshacer.",
+    rule_restore_done: "Reglas predeterminadas restauradas"
 });

@@ -200,20 +200,20 @@ const RuleSources = {
             pages: {
                 list: {
                     url: 'https://www.177pica.com/',
-                    item: 'article.post, article.picture',
+                    item: 'article.post',
                     fields: {
-                        id: { selector: 'h2.grid-title a', function: 'attr', param: 'href', regex: '^https:\\/\\/www\\.177pica\\.com\\/(.+)$', replacement: '$1' },
-                        title: { selector: 'h2.grid-title a', function: 'text', trim: true },
-                        cover: { selector: 'figure.picture-img img', function: 'attr', param: 'src' }
+                        id: { selector: 'h3.entry-title a, h2.entry-title a', function: 'attr', param: 'href', regex: '^https:\\/\\/www\\.177pica\\.com\\/(.+)$', replacement: '$1' },
+                        title: { selector: 'h3.entry-title a, h2.entry-title a', function: 'text', trim: true },
+                        cover: { selector: 'a.gp-grid-cover img, figure.picture-img img', function: 'attr', param: 'src,data-src' }
                     }
                 },
                 search: {
                     url: 'https://www.177pica.com/?s={keyword}&cat=0',
-                    item: 'article.post, article.picture',
+                    item: 'article.post',
                     fields: {
-                        id: { selector: 'h2.grid-title a', function: 'attr', param: 'href', regex: '^https:\\/\\/www\\.177pica\\.com\\/(.+)$', replacement: '$1' },
-                        title: { selector: 'h2.grid-title a', function: 'text', trim: true },
-                        cover: { selector: 'figure.picture-img img', function: 'attr', param: 'src' }
+                        id: { selector: 'h3.entry-title a, h2.entry-title a', function: 'attr', param: 'href', regex: '^https:\\/\\/www\\.177pica\\.com\\/(.+)$', replacement: '$1' },
+                        title: { selector: 'h3.entry-title a, h2.entry-title a', function: 'text', trim: true },
+                        cover: { selector: 'a.gp-grid-cover img, figure.picture-img img', function: 'attr', param: 'src,data-src' }
                     }
                 },
                 detail: {
@@ -225,7 +225,7 @@ const RuleSources = {
                 },
                 content: {
                     url: 'https://www.177pica.com/{idCode}/{page:1}',
-                    item: '.single-content img',
+                    item: '.entry-content img',
                     fields: {
                         cover: { selector: 'this', function: 'attr', param: 'src' }
                     }
@@ -356,6 +356,126 @@ const RuleSources = {
         },
         {
             version: 1,
+            id: 'missav',
+            name: 'MissAV',
+            kind: 'adult',
+            baseUrl: 'https://missav.app',
+            adult: true,
+            enabled: false,
+            pages: {
+                list: {
+                    url: 'https://missav.app/vodtype/28/page/{page:1}/',
+                    item: '.thumbnail.group',
+                    fields: {
+                        id: {
+                            selector: 'a[href*="/vodplay/"]',
+                            function: 'attr',
+                            param: 'href',
+                            regex: '/vodplay/([0-9]+)-/',
+                            replacement: '$1'
+                        },
+                        title: {
+                            selector: 'img',
+                            function: 'attr',
+                            param: 'alt',
+                            trim: true
+                        },
+                        url: {
+                            selector: 'a[href*="/vodplay/"]',
+                            function: 'attr',
+                            param: 'href',
+                            absoluteUrl: true
+                        },
+                        cover: {
+                            selector: 'img',
+                            function: 'attr',
+                            param: 'data-src,src',
+                            absoluteUrl: true
+                        }
+                    }
+                },
+                search: {
+                    url: 'https://missav.app/vodsearch/-------------/?wd={keyword}&page={page:1}',
+                    item: '.thumbnail.group',
+                    fields: {
+                        id: {
+                            selector: 'a[href*="/vodplay/"]',
+                            function: 'attr',
+                            param: 'href',
+                            regex: '/vodplay/([0-9]+)-/',
+                            replacement: '$1'
+                        },
+                        title: {
+                            selector: 'img',
+                            function: 'attr',
+                            param: 'alt',
+                            trim: true
+                        },
+                        url: {
+                            selector: 'a[href*="/vodplay/"]',
+                            function: 'attr',
+                            param: 'href',
+                            absoluteUrl: true
+                        },
+                        cover: {
+                            selector: 'img',
+                            function: 'attr',
+                            param: 'data-src,src',
+                            absoluteUrl: true
+                        }
+                    }
+                },
+                detail: {
+                    url: 'https://missav.app/vodplay/{idCode}-1-1/',
+                    item: 'html',
+                    fields: {
+                        id: {
+                            selector: 'meta[property="og:url"]',
+                            function: 'attr',
+                            param: 'content',
+                            regex: '/vodplay/([0-9]+)-/',
+                            replacement: '$1'
+                        },
+                        title: {
+                            selector: 'meta[property="og:title"]',
+                            function: 'attr',
+                            param: 'content',
+                            trim: true
+                        }
+                    }
+                },
+                content: {
+                    url: 'https://missav.app/vodplay/{idCode}-1-1/',
+                    item: 'html',
+                    fields: {
+                        url: {
+                            selector: 'this',
+                            function: 'html',
+                            regex: '/"url":"([^"]*?m3u8[^"]*)"/',
+                            replacement: '$1',
+                            unescapeSlashes: true
+                        }
+                    }
+                }
+            },
+            categories: [
+                { id: 'zh-sub', name: '中文字幕', url: 'https://missav.app/vodtype/28/page/{page:1}/' },
+                { id: 'cn', name: '国产', url: 'https://missav.app/vodtype/20/page/{page:1}/' },
+                { id: 'jp-censored', name: '日本有码', url: 'https://missav.app/vodtype/21/page/{page:1}/' },
+                { id: 'jp-uncensored', name: '日本无码', url: 'https://missav.app/vodtype/22/page/{page:1}/' },
+                { id: 'wife', name: '人妻', url: 'https://missav.app/vodtype/31/page/{page:1}/' },
+                { id: 'western', name: '欧美', url: 'https://missav.app/vodtype/23/page/{page:1}/' },
+                { id: 'anime', name: '动漫', url: 'https://missav.app/vodtype/24/page/{page:1}/' }
+            ],
+            request: {
+                headers: {
+                    Referer: 'https://missav.app/',
+                    'User-Agent': 'Mozilla/5.0'
+                }
+            }
+        },
+        {
+            version: 1,
             id: 'mangatown',
             name: 'MangaTown',
             kind: 'comic',
@@ -386,7 +506,16 @@ const RuleSources = {
                     url: 'https://www.mangatown.com/manga/{idCode}/{cidCode}/{page:1}.html',
                     item: 'img#image, img.image',
                     fields: {
-                        url: { selector: 'this', function: 'attr', param: 'src', absoluteUrl: true },
+                    // The reader's <img> uses referrerpolicy=no-referrer, so the
+                    // page's zjcdn.mangahere.org URL is rejected (403 hotlink
+                    // protection). The sibling CDN host serves the same files
+                    // without a Referer, so rewrite it at extraction time.
+                    url: {
+                        selector: 'this', function: 'attr', param: 'src',
+                        regex: '^\\/\\/zjcdn\\.mangahere\\.org\\/(.*)$',
+                        replacement: 'https://zjcdn.mangatown.com/$1',
+                        absoluteUrl: true
+                    },
                         title: { selector: 'this', function: 'attr', param: 'alt', trim: true }
                     }
                 },
@@ -406,6 +535,77 @@ const RuleSources = {
                 { id: 'hot', name: 'Hot', url: 'https://www.mangatown.com/hot/{page:1}.html' },
                 { id: 'completed', name: 'Completed', url: 'https://www.mangatown.com/completed/{page:1}.html' }
             ]
+        },
+        {
+            version: 1,
+            id: 'jumpplus',
+            name: '少年ジャンプ＋',
+            kind: 'comic',
+            baseUrl: 'https://shonenjumpplus.com',
+            adult: false,
+            enabled: false,
+            pages: {
+                list: {
+                    url: 'https://shonenjumpplus.com/series',
+                    item: 'ul.series-list > li.series-list-item',
+                    fields: {
+                        // The series id is not a link; it is embedded in the
+                        // percent-encoded GigaViewer thumbnail URL.
+                        id: {
+                            selector: 'img[data-src]',
+                            function: 'attr',
+                            param: 'data-src',
+                            regex: '/series-thumbnail%2F([0-9]+)-/',
+                            replacement: '$1'
+                        },
+                        title: { selector: 'h2.series-list-title', function: 'text', trim: true },
+                        url: { selector: 'a[href*="/episode/"]', function: 'attr', param: 'href', absoluteUrl: true },
+                        cover: { selector: 'img[data-src]', function: 'attr', param: 'data-src', absoluteUrl: true }
+                    }
+                },
+                detail: {
+                    // The official Atom feed is a stable chapter list. Only free
+                    // public episodes are exposed; paid ones require a login.
+                    // The feed is newest-first, so the decoder sorts it into
+                    // ascending chapter order for the reader.
+                    url: 'https://shonenjumpplus.com/atom/series/{idCode}?free_only=1',
+                    item: 'entry',
+                    decode: 'gigaviewer-atom',
+                    fields: {
+                        id: {
+                            selector: 'link',
+                            function: 'attr',
+                            param: 'href',
+                            regex: '/episode/([0-9]+)/',
+                            replacement: '$1'
+                        },
+                        title: { selector: 'title', function: 'text', trim: true },
+                        url: { selector: 'link', function: 'attr', param: 'href', absoluteUrl: true }
+                    }
+                },
+                content: {
+                    url: 'https://shonenjumpplus.com/episode/{cidCode}',
+                    item: 'html',
+                    decode: 'gigaviewer-pages',
+                    // Pages are drawn as 4x4 tiles in a shuffled order; the
+                    // reader unscrambles them before display (see manga.js).
+                    unscramble: 'gigaviewer-tile-4x4',
+                    fields: {
+                        url: { selector: 'this', function: 'html' }
+                    }
+                }
+            },
+            categories: [
+                { id: 'all', name: '連載一覧', url: 'https://shonenjumpplus.com/series' },
+                { id: 'oneshot', name: '読切', url: 'https://shonenjumpplus.com/series/oneshot' },
+                { id: 'finished', name: '連載終了', url: 'https://shonenjumpplus.com/series/finished' }
+            ],
+            request: {
+                headers: {
+                    Referer: 'https://shonenjumpplus.com/',
+                    'User-Agent': 'Mozilla/5.0'
+                }
+            }
         },
         {
             version: 1,
@@ -1072,6 +1272,19 @@ const RuleSources = {
             try { window.localStorage.setItem(this.BUILTIN_DELETED_KEY, JSON.stringify(deleted)); } catch (e) { /* ignore */ }
         }
         this.save(this.storedList().filter(function(r) { return r.id !== id; }));
+    },
+
+    // Back to the shipped state: drop user-defined and edited rules plus the
+    // enable/delete overrides that shadow the built-in defaults.
+    restoreDefaults: function() {
+        try {
+            window.localStorage.removeItem(this.KEY);
+            window.localStorage.removeItem(this.BUILTIN_ENABLED_KEY);
+            window.localStorage.removeItem(this.BUILTIN_DELETED_KEY);
+            return true;
+        } catch (e) {
+            return false;
+        }
     },
 
     setEnabled: function(id, enabled) {

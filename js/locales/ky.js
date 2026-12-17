@@ -662,5 +662,8 @@ registerLocale("ky", {
     source_import_done: "Импорттолгон {n} булактар; {m} өтүп кетти.",
     source_import_limit: "Чекке жетти",
     source_import_unsupported: "Колдоого алынбаган сайт (JS Spider / Apple CMS эмес)",
-    source_import_duplicate: "Дубликат сайт"
+    source_import_duplicate: "Дубликат сайт",
+    rule_restore_title: "Демейки эрежелерди калыбына келтирүү",
+    rule_restore_msg: "Бардык ыңгайлаштырылган эрежелерди алып салып, орнотулган эрежелерди демейкиге кайтарасызбы? Муну артка кайтаруу мүмкүн эмес.",
+    rule_restore_done: "Демейки эрежелер калыбына келтирилди"
 });

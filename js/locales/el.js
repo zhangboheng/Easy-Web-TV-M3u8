@@ -662,5 +662,8 @@ registerLocale("el", {
     source_import_done: "Εισαγόμενες {n} πηγές. παράβλεψη {m}.",
     source_import_limit: "Συμπληρώθηκε το όριο",
     source_import_unsupported: "Μη υποστηριζόμενος ιστότοπος (JS spider / μη Apple CMS)",
-    source_import_duplicate: "Διπλότυπος ιστότοπος"
+    source_import_duplicate: "Διπλότυπος ιστότοπος",
+    rule_restore_title: "Επαναφορά προεπιλεγμένων κανόνων",
+    rule_restore_msg: "Κατάργηση όλων των προσαρμοσμένων κανόνων και επαναφορά των ενσωματωμένων κανόνων στις προεπιλογές τους; Αυτό δεν μπορεί να αναιρεθεί.",
+    rule_restore_done: "Οι προεπιλεγμένοι κανόνες αποκαταστάθηκαν"
 });

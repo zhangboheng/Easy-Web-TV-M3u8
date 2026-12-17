@@ -662,5 +662,8 @@ registerLocale("ku", {
     source_import_done: "Jêderên {n} yên îthalkirî; {m} derbas bû.",
     source_import_limit: "Sînor gihîştiye",
     source_import_unsupported: "Malpera ne piştgirî (JS spider / CMS ne Apple)",
-    source_import_duplicate: "Malpera dubare"
+    source_import_duplicate: "Malpera dubare",
+    rule_restore_title: "Rêgezên xwerû vegerîne",
+    rule_restore_msg: "Hemî qaîdeyên xwerû rakin û qaîdeyên çêkirî li gorî xwerûyên xwe vegerînin? Ev nayê betalkirin.",
+    rule_restore_done: "Rêgezên xwerû hatine vegerandin"
 });

@@ -662,5 +662,8 @@ registerLocale("ro", {
     source_import_done: "{n} surse importate; a omis {m}.",
     source_import_limit: "Limita atinsa",
     source_import_unsupported: "Site neacceptat (JS spider/non Apple CMS)",
-    source_import_duplicate: "Site duplicat"
+    source_import_duplicate: "Site duplicat",
+    rule_restore_title: "Restabiliți regulile implicite",
+    rule_restore_msg: "Eliminați toate regulile personalizate și resetați regulile încorporate la valorile implicite? Acest lucru nu poate fi anulat.",
+    rule_restore_done: "Au fost restaurate regulile implicite"
 });
