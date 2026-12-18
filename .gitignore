@@ -48,6 +48,10 @@ coverage/
 *.swo
 *~
 
+# Machine-translation caches written by fetch-i18n-keys.ps1 and consumed by
+# add-i18n-keys.js. Regenerated on demand; not source data.
+/scripts/tools/.*-trans.json
+
 # ---------------------------------------------------------------------------
 # Local secrets / overrides - never commit credentials
 # ---------------------------------------------------------------------------
