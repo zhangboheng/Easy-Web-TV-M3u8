@@ -37,6 +37,20 @@ check(/localStorage\.getItem\('ewtv-tv-layout'\)/.test(src) &&
 check(/'1'\s*,\s*'2'\s*,\s*'3'\s*,\s*'4'\s*,\s*'6'\s*,\s*'9'/.test(src),
       'tvplay.js must accept exactly the six supported layouts');
 
+const multiSrc = fs.readFileSync(path.join(root, 'js', 'tv-multiview.js'), 'utf8');
+
+// Task 2: independent per-tile player module.
+check(/window\.TvMultiview\s*=/.test(multiSrc), 'tv-multiview.js must expose window.TvMultiview');
+check(/LAYOUTS\s*=\s*\{[\s\S]{0,240}'9'\s*:\s*\[3,\s*3\]/.test(multiSrc),
+      'tv-multiview.js must define all six grid layouts');
+check(/function createTile/.test(multiSrc), 'tv-multiview.js must define a tile factory');
+check(/player\.on\('error'/.test(multiSrc) && /player\.on\('ended'/.test(multiSrc),
+      'each tile must own its error and ended handlers');
+['setLayout', 'selectTile', 'activeTile', 'replaceTileChannel', 'dispose'].forEach(function(name) {
+    check(new RegExp('\\b' + name + '\\b').test(multiSrc),
+          'TvMultiview must expose ' + name + '()');
+});
+
 const translationsSrc = fs.readFileSync(path.join(root, 'js', 'translations.js'), 'utf8');
 const radioSrc = fs.readFileSync(path.join(root, 'js', 'radio.js'), 'utf8');
 check(/play_stream_mixed_content:/.test(translationsSrc) && /play_stream_failed:/.test(translationsSrc),
