@@ -670,5 +670,12 @@ registerLocale("su", {
     mv_picker_screen: "layar {n}",
     reader_jump_page: "Luncat ka kaca",
     tv_play_all: "Puter sadaya saluran",
-    tv_play_group: "Puter sadaya saluran dina {group}"
+    tv_play_group: "Puter sadaya saluran dina {group}",
+    mv_stream_error: "Stream error",
+    mv_stream_ended: "Stream ended",
+    mv_no_channel: "No channel",
+    mv_empty_tile: "Empty",
+    mv_channel: "Channel",
+    mv_layout: "Multi-view layout",
+    mv_layout_high_load: "Multi-view layout - high load"
 });

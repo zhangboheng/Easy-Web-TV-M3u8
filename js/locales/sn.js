@@ -670,5 +670,12 @@ registerLocale("sn", {
     mv_picker_screen: "Sikirini {n}",
     reader_jump_page: "Svetukira kupeji",
     tv_play_all: "Ridza zviteshi zvese",
-    tv_play_group: "Tamba zviteshi zvese mu {group}"
+    tv_play_group: "Tamba zviteshi zvese mu {group}",
+    mv_stream_error: "Stream error",
+    mv_stream_ended: "Stream ended",
+    mv_no_channel: "No channel",
+    mv_empty_tile: "Empty",
+    mv_channel: "Channel",
+    mv_layout: "Multi-view layout",
+    mv_layout_high_load: "Multi-view layout - high load"
 });

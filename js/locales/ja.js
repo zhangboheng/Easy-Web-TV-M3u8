@@ -672,5 +672,12 @@ registerLocale("ja", {
     mv_picker_screen: "スクリーン{n}",
     reader_jump_page: "ページへジャンプ",
     tv_play_all: "すべてのチャンネルを再生する",
-    tv_play_group: "のすべてのチャンネルを再生する {group}"
+    tv_play_group: "のすべてのチャンネルを再生する {group}",
+    mv_stream_error: "ストリームエラー",
+    mv_stream_ended: "ストリームが終了しました",
+    mv_no_channel: "チャンネルがありません",
+    mv_empty_tile: "空の",
+    mv_channel: "チャネル",
+    mv_layout: "マルチビューレイアウト",
+    mv_layout_high_load: "マルチビューレイアウト - 高負荷"
 });

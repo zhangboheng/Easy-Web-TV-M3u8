@@ -670,5 +670,12 @@ registerLocale("hu", {
     mv_picker_screen: "Képernyő {n}",
     reader_jump_page: "Ugrás az oldalra",
     tv_play_all: "Az összes csatorna lejátszása",
-    tv_play_group: "A(z) {group} összes csatornájának lejátszása"
+    tv_play_group: "A(z) {group} összes csatornájának lejátszása",
+    mv_stream_error: "Adatfolyam hiba",
+    mv_stream_ended: "Az adatfolyam véget ért",
+    mv_no_channel: "Nincs csatorna",
+    mv_empty_tile: "Üres",
+    mv_channel: "Csatorna",
+    mv_layout: "Több nézetű elrendezés",
+    mv_layout_high_load: "Több nézetű elrendezés - nagy terhelés"
 });

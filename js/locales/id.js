@@ -670,5 +670,12 @@ registerLocale("id", {
     mv_picker_screen: "Layar {n}",
     reader_jump_page: "Lompat ke halaman",
     tv_play_all: "Putar semua saluran",
-    tv_play_group: "Putar semua saluran di {group}"
+    tv_play_group: "Putar semua saluran di {group}",
+    mv_stream_error: "Kesalahan streaming",
+    mv_stream_ended: "Streaming berakhir",
+    mv_no_channel: "Tidak ada saluran",
+    mv_empty_tile: "Kosong",
+    mv_channel: "Saluran",
+    mv_layout: "Tata letak multi-tampilan",
+    mv_layout_high_load: "Tata letak multi-tampilan - beban tinggi"
 });

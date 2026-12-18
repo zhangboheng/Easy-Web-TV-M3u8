@@ -670,5 +670,12 @@ registerLocale("is", {
     mv_picker_screen: "Skjár {n}",
     reader_jump_page: "Fara á síðu",
     tv_play_all: "Spila allar rásir",
-    tv_play_group: "Spila allar rásir í {group}"
+    tv_play_group: "Spila allar rásir í {group}",
+    mv_stream_error: "Straumvilla",
+    mv_stream_ended: "Straumi lauk",
+    mv_no_channel: "Engin rás",
+    mv_empty_tile: "Tómt",
+    mv_channel: "Rás",
+    mv_layout: "Multi-view skipulag",
+    mv_layout_high_load: "Multi-view skipulag - mikið álag"
 });

@@ -670,5 +670,12 @@ registerLocale("mt", {
     mv_picker_screen: "Skrin {n}",
     reader_jump_page: "Aqbeż għall-paġna",
     tv_play_all: "Ilgħab il-kanali kollha",
-    tv_play_group: "Ilgħab il-kanali kollha fi {group}"
+    tv_play_group: "Ilgħab il-kanali kollha fi {group}",
+    mv_stream_error: "Żball tal-fluss",
+    mv_stream_ended: "Il-fluss intemm",
+    mv_no_channel: "L-ebda kanal",
+    mv_empty_tile: "Vojta",
+    mv_channel: "Kanal",
+    mv_layout: "Tqassim multi-vista",
+    mv_layout_high_load: "Tqassim multi-vista - tagħbija għolja"
 });

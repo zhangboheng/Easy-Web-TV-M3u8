@@ -670,5 +670,12 @@ registerLocale("hy", {
     mv_picker_screen: "Էկրան {n}",
     reader_jump_page: "Անցնել էջ",
     tv_play_all: "Նվագարկել բոլոր ալիքները",
-    tv_play_group: "Նվագարկել բոլոր ալիքները {group}-ում"
+    tv_play_group: "Նվագարկել բոլոր ալիքները {group}-ում",
+    mv_stream_error: "Հեռարձակման սխալ",
+    mv_stream_ended: "Հեռարձակումն ավարտվեց",
+    mv_no_channel: "Ոչ մի ալիք",
+    mv_empty_tile: "Դատարկ",
+    mv_channel: "Ալիք",
+    mv_layout: "Բազմատեսակ դասավորություն",
+    mv_layout_high_load: "Multi-view դասավորություն - բարձր բեռ"
 });

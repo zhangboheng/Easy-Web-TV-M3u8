@@ -236,6 +236,13 @@ const jpChapters = RuleEngine.decoders['gigaviewer-atom'](jpAtom);
 check(jpChapters.map(function(c) { return c.id; }).join(',') === '1,2,3,9',
     'Jump+ Atom decoder must sort chapters in ascending order and put specials last: ' +
     jpChapters.map(function(c) { return c.title; }).join(', '));
+const jpAtomSimplified = '<entry><title>[第2话]テスト</title><link href="https://shonenjumpplus.com/episode/2"/></entry>' +
+    '<entry><title>[第1话]テスト</title><link href="https://shonenjumpplus.com/episode/1"/></entry>';
+check(RuleEngine.decoders['gigaviewer-atom'](jpAtomSimplified).map(function(c) { return c.id; }).join(',') === '1,2',
+    'Atom decoder must sort simplified 话 chapter numbers as well as traditional 話');
+const atomEngineSrc = fs.readFileSync(path.join(root, 'js', 'rule-engine.js'), 'utf8');
+check(/\[話话\]/.test(atomEngineSrc),
+    'Atom chapter regex must accept both traditional 話 and simplified 话');
 const fasyRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'fasynovel'; });
 check(fasyRule && fasyRule.enabled === false && fasyRule.adult === false && fasyRule.kind === 'novel',
     'shipped FasyNovel rule must be a general novel source that is disabled by default');
@@ -767,6 +774,10 @@ check(/rule_restore_title/.test(ruleUiSource) && /rule_restore_msg/.test(ruleUiS
     'Restore Default must use rule-specific confirm/toast copy, not background/delete text');
 check(/act === 'restore-defaults'[\s\S]{0,600}RuleSources\.restoreDefaults\(\)[\s\S]{0,300}self\.render\(container\)/.test(ruleUiSource),
     'Restore Default must reset the rules and re-render the panel');
+check(/act === 'test'[\s\S]{0,120}if \(!this\.openEditor\(rule\)\) return;[\s\S]{0,80}this\.runEditorTest\(\)/.test(ruleUiSource),
+    'list Test must not run when the editor failed to open');
+check(/if \(!overlay \|\| !textarea \|\| !idEl\) return false;/.test(ruleUiSource),
+    'openEditor must report failure when required DOM nodes are missing');
 const ruleActionsCss = fs.readFileSync(path.join(root, 'css', 'style.css'), 'utf8');
 check(/\.rule-actions\s*\{[^}]*gap:/.test(ruleActionsCss),
     'Restore Default and Add rule source buttons must have a gap');

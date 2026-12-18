@@ -670,5 +670,12 @@ registerLocale("lo", {
     mv_picker_screen: "ໜ້າຈໍ {n}",
     reader_jump_page: "ຂ້າມໄປຫາໜ້າ",
     tv_play_all: "ຫຼິ້ນທຸກຊ່ອງ",
-    tv_play_group: "ຫຼິ້ນທຸກຊ່ອງໃນ {group}"
+    tv_play_group: "ຫຼິ້ນທຸກຊ່ອງໃນ {group}",
+    mv_stream_error: "ການຖ່າຍທອດຜິດພາດ",
+    mv_stream_ended: "ການຖ່າຍທອດສິ້ນສຸດລົງ",
+    mv_no_channel: "ບໍ່ມີຊ່ອງ",
+    mv_empty_tile: "ຫວ່າງເປົ່າ",
+    mv_channel: "ຊ່ອງ",
+    mv_layout: "ຮູບແບບຫຼາຍມຸມເບິ່ງ",
+    mv_layout_high_load: "ຮູບແບບຫຼາຍມຸມເບິ່ງ - ໂຫຼດສູງ"
 });

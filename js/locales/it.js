@@ -670,5 +670,12 @@ registerLocale("it", {
     mv_picker_screen: "Schermo {n}",
     reader_jump_page: "Vai alla pagina",
     tv_play_all: "Riproduci tutti i canali",
-    tv_play_group: "Riproduci tutti i canali in {group}"
+    tv_play_group: "Riproduci tutti i canali in {group}",
+    mv_stream_error: "Errore di flusso",
+    mv_stream_ended: "Lo streaming è terminato",
+    mv_no_channel: "Nessun canale",
+    mv_empty_tile: "Vuoto",
+    mv_channel: "Canale",
+    mv_layout: "Layout multivista",
+    mv_layout_high_load: "Layout multivista: carico elevato"
 });

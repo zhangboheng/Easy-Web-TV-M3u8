@@ -670,5 +670,12 @@ registerLocale("ga", {
     mv_picker_screen: "Scáileán {n}",
     reader_jump_page: "Léim go leathanach",
     tv_play_all: "Seinn gach cainéal",
-    tv_play_group: "Seinn gach cainéal in {group}"
+    tv_play_group: "Seinn gach cainéal in {group}",
+    mv_stream_error: "Earráid srutha",
+    mv_stream_ended: "Sruth dar críoch",
+    mv_no_channel: "Gan cainéal",
+    mv_empty_tile: "Folamh",
+    mv_channel: "Cainéal",
+    mv_layout: "Leagan amach il-amharc",
+    mv_layout_high_load: "Leagan amach il-amharc - ualach ard"
 });

@@ -670,5 +670,12 @@ registerLocale("fa", {
     mv_picker_screen: "صفحه نمایش {n}",
     reader_jump_page: "پرش به صفحه",
     tv_play_all: "پخش همه کانال ها",
-    tv_play_group: "پخش همه کانال‌ها در {group}"
+    tv_play_group: "پخش همه کانال‌ها در {group}",
+    mv_stream_error: "خطای جریان",
+    mv_stream_ended: "استریم به پایان رسید",
+    mv_no_channel: "بدون کانال",
+    mv_empty_tile: "خالی",
+    mv_channel: "کانال",
+    mv_layout: "طرح چند نمای",
+    mv_layout_high_load: "طرح چند نمای - بار بالا"
 });

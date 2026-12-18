@@ -670,5 +670,12 @@ registerLocale("la", {
     mv_picker_screen: "Screen {n}",
     reader_jump_page: "Salire ad paginam",
     tv_play_all: "Omnes canales ludere",
-    tv_play_group: "Omnes canales ludere in {group}"
+    tv_play_group: "Omnes canales ludere in {group}",
+    mv_stream_error: "amnis error",
+    mv_stream_ended: "amnis finivit",
+    mv_no_channel: "Nulla varius sapien",
+    mv_empty_tile: "inanis",
+    mv_channel: "Channel",
+    mv_layout: "Multi-view layout",
+    mv_layout_high_load: "Multi visum layout - princeps onus"
 });

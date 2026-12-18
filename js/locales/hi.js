@@ -670,5 +670,12 @@ registerLocale("hi", {
     mv_picker_screen: "स्क्रीन {n}",
     reader_jump_page: "पेज पर जाएं",
     tv_play_all: "सभी चैनल चलाएं",
-    tv_play_group: "में सभी चैनल चलाएं {group}"
+    tv_play_group: "में सभी चैनल चलाएं {group}",
+    mv_stream_error: "स्ट्रीम त्रुटि",
+    mv_stream_ended: "स्ट्रीम समाप्त हो गई",
+    mv_no_channel: "कोई चैनल नहीं",
+    mv_empty_tile: "खाली",
+    mv_channel: "चैनल",
+    mv_layout: "मल्टी-व्यू लेआउट",
+    mv_layout_high_load: "मल्टी-व्यू लेआउट - उच्च भार"
 });

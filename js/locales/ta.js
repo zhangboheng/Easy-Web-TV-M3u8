@@ -670,5 +670,12 @@ source_import_duplicate:"நகல் தளம்",
     mv_picker_screen: "திரை {n}",
     reader_jump_page: "பக்கத்திற்கு செல்லவும்",
     tv_play_all: "எல்லா சேனல்களையும் இயக்கவும்",
-    tv_play_group: "{group} இல் உள்ள அனைத்து சேனல்களையும் இயக்கவும்"
+    tv_play_group: "{group} இல் உள்ள அனைத்து சேனல்களையும் இயக்கவும்",
+    mv_stream_error: "Stream error",
+    mv_stream_ended: "Stream ended",
+    mv_no_channel: "No channel",
+    mv_empty_tile: "Empty",
+    mv_channel: "Channel",
+    mv_layout: "Multi-view layout",
+    mv_layout_high_load: "Multi-view layout - high load"
 });

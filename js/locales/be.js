@@ -670,5 +670,12 @@ registerLocale("be", {
     mv_picker_screen: "Экран {n}",
     reader_jump_page: "Перайсці да старонкі",
     tv_play_all: "Прайграванне ўсіх каналаў",
-    tv_play_group: "Прайграванне ўсіх каналаў у {group}"
+    tv_play_group: "Прайграванне ўсіх каналаў у {group}",
+    mv_stream_error: "Памылка плыні",
+    mv_stream_ended: "Трансляцыя скончана",
+    mv_no_channel: "Няма канала",
+    mv_empty_tile: "Пусты",
+    mv_channel: "Канал",
+    mv_layout: "Мультыпраглядны макет",
+    mv_layout_high_load: "Мультыпраглядны макет - высокая нагрузка"
 });

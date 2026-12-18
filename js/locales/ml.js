@@ -670,5 +670,12 @@ source_import_duplicate:"ഡ്യൂപ്ലിക്കേറ്റ് സൈ
     mv_picker_screen: "സ്ക്രീൻ {n}",
     reader_jump_page: "പേജിലേക്ക് പോകുക",
     tv_play_all: "എല്ലാ ചാനലുകളും പ്ലേ ചെയ്യുക",
-    tv_play_group: "{group}-ലെ എല്ലാ ചാനലുകളും പ്ലേ ചെയ്യുക"
+    tv_play_group: "{group}-ലെ എല്ലാ ചാനലുകളും പ്ലേ ചെയ്യുക",
+    mv_stream_error: "സ്ട്രീം പിശക്",
+    mv_stream_ended: "സ്ട്രീം അവസാനിച്ചു",
+    mv_no_channel: "ചാനലില്ല",
+    mv_empty_tile: "ശൂന്യം",
+    mv_channel: "ചാനൽ",
+    mv_layout: "മൾട്ടി-വ്യൂ ലേഔട്ട്",
+    mv_layout_high_load: "മൾട്ടി-വ്യൂ ലേഔട്ട് - ഉയർന്ന ലോഡ്"
 });

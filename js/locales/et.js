@@ -670,5 +670,12 @@ registerLocale("et", {
     mv_picker_screen: "Ekraan {n}",
     reader_jump_page: "Hüppa lehele",
     tv_play_all: "Esitage kõiki kanaleid",
-    tv_play_group: "Esita kõiki kanaleid rühmas {group}"
+    tv_play_group: "Esita kõiki kanaleid rühmas {group}",
+    mv_stream_error: "Voo viga",
+    mv_stream_ended: "Voog lõppes",
+    mv_no_channel: "Kanalit pole",
+    mv_empty_tile: "Tühi",
+    mv_channel: "Kanal",
+    mv_layout: "Mitme vaatega paigutus",
+    mv_layout_high_load: "Mitme vaatega paigutus - suur koormus"
 });

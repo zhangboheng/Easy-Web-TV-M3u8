@@ -670,5 +670,12 @@ registerLocale("gl", {
     mv_picker_screen: "Pantalla {n}",
     reader_jump_page: "Ir á páxina",
     tv_play_all: "Reproducir todas as canles",
-    tv_play_group: "Reproducir todas as canles de {group}"
+    tv_play_group: "Reproducir todas as canles de {group}",
+    mv_stream_error: "Erro de transmisión",
+    mv_stream_ended: "Rematou a emisión",
+    mv_no_channel: "Sen canle",
+    mv_empty_tile: "Baleiro",
+    mv_channel: "Canle",
+    mv_layout: "Disposición multivista",
+    mv_layout_high_load: "Disposición de múltiples vistas: alta carga"
 });

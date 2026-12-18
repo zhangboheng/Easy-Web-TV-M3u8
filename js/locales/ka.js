@@ -670,5 +670,12 @@ registerLocale("ka", {
     mv_picker_screen: "ეკრანი {n}",
     reader_jump_page: "გვერდზე გადასვლა",
     tv_play_all: "ყველა არხის თამაში",
-    tv_play_group: "ყველა არხის დაკვრა {group}"
+    tv_play_group: "ყველა არხის დაკვრა {group}",
+    mv_stream_error: "ნაკადის შეცდომა",
+    mv_stream_ended: "ნაკადი დასრულდა",
+    mv_no_channel: "არხი არ არის",
+    mv_empty_tile: "ცარიელი",
+    mv_channel: "არხი",
+    mv_layout: "მრავალმხრივი განლაგება",
+    mv_layout_high_load: "მრავალმხრივი განლაგება - მაღალი დატვირთვა"
 });

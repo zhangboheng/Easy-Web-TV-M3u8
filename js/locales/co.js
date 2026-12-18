@@ -670,5 +670,12 @@ registerLocale("co", {
     mv_picker_screen: "Screen {n}",
     reader_jump_page: "Saltà à a pagina",
     tv_play_all: "Riproduce tutti i canali",
-    tv_play_group: "Riproduce tutti i canali in {group}"
+    tv_play_group: "Riproduce tutti i canali in {group}",
+    mv_stream_error: "Errore di flussu",
+    mv_stream_ended: "U flussu hè finitu",
+    mv_no_channel: "Nisun canale",
+    mv_empty_tile: "Viotu",
+    mv_channel: "Canale",
+    mv_layout: "Disposizione multi-vista",
+    mv_layout_high_load: "Disposizione multi-vista - alta carica"
 });

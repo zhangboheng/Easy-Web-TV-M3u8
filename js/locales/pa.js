@@ -670,5 +670,12 @@ registerLocale("pa", {
     mv_picker_screen: "ਸਕ੍ਰੀਨ {n}",
     reader_jump_page: "ਪੰਨੇ 'ਤੇ ਜਾਓ",
     tv_play_all: "ਸਾਰੇ ਚੈਨਲ ਚਲਾਓ",
-    tv_play_group: "{group} ਵਿੱਚ ਸਾਰੇ ਚੈਨਲ ਚਲਾਓ"
+    tv_play_group: "{group} ਵਿੱਚ ਸਾਰੇ ਚੈਨਲ ਚਲਾਓ",
+    mv_stream_error: "ਸਟ੍ਰੀਮ ਗੜਬੜ",
+    mv_stream_ended: "ਸਟ੍ਰੀਮ ਸਮਾਪਤ ਹੋਈ",
+    mv_no_channel: "ਕੋਈ ਚੈਨਲ ਨਹੀਂ",
+    mv_empty_tile: "ਖਾਲੀ",
+    mv_channel: "ਚੈਨਲ",
+    mv_layout: "ਮਲਟੀ-ਵਿਊ ਲੇਆਉਟ",
+    mv_layout_high_load: "ਮਲਟੀ-ਵਿਯੂ ਲੇਆਉਟ - ਉੱਚ ਲੋਡ"
 });

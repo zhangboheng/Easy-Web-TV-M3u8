@@ -670,5 +670,12 @@ registerLocale("lv", {
     mv_picker_screen: "Ekrāns {n}",
     reader_jump_page: "Pāriet uz lapu",
     tv_play_all: "Atskaņot visus kanālus",
-    tv_play_group: "Atskaņot visus kanālus grupā {group}"
+    tv_play_group: "Atskaņot visus kanālus grupā {group}",
+    mv_stream_error: "Straumes kļūda",
+    mv_stream_ended: "Straume beigusies",
+    mv_no_channel: "Nav kanāla",
+    mv_empty_tile: "Tukšs",
+    mv_channel: "Kanāls",
+    mv_layout: "Vairāku skatu izkārtojums",
+    mv_layout_high_load: "Vairāku skatu izkārtojums - liela slodze"
 });

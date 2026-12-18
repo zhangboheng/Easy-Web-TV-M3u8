@@ -670,5 +670,12 @@ registerLocale("haw", {
     mv_picker_screen: "Kiʻi {n}",
     reader_jump_page: "E lele i ka ʻaoʻao",
     tv_play_all: "E pāʻani i nā kaha a pau",
-    tv_play_group: "E pāʻani i nā ala āpau ma {group}"
+    tv_play_group: "E pāʻani i nā ala āpau ma {group}",
+    mv_stream_error: "Holoi hewa",
+    mv_stream_ended: "Ua pau ke kahawai",
+    mv_no_channel: "ʻAʻohe channel",
+    mv_empty_tile: "Haʻahaʻa",
+    mv_channel: "Kanal",
+    mv_layout: "Hoʻolālā ʻike nui",
+    mv_layout_high_load: "ʻO ka hoʻolālā ʻike nui - haʻahaʻa kiʻekiʻe"
 });

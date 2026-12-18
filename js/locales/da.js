@@ -670,5 +670,12 @@ registerLocale("da", {
     mv_picker_screen: "Skærm {n}",
     reader_jump_page: "Gå til side",
     tv_play_all: "Afspil alle kanaler",
-    tv_play_group: "Afspil alle kanaler i {group}"
+    tv_play_group: "Afspil alle kanaler i {group}",
+    mv_stream_error: "Stream fejl",
+    mv_stream_ended: "Stream sluttede",
+    mv_no_channel: "Ingen kanal",
+    mv_empty_tile: "Tom",
+    mv_channel: "Kanal",
+    mv_layout: "Multi-view layout",
+    mv_layout_high_load: "Multi-view layout - høj belastning"
 });

@@ -671,5 +671,12 @@ registerLocale("ar", {
     mv_picker_screen: "الشاشة {n}",
     reader_jump_page: "انتقل إلى الصفحة",
     tv_play_all: "تشغيل جميع القنوات",
-    tv_play_group: "تشغيل جميع القنوات في {group}"
+    tv_play_group: "تشغيل جميع القنوات في {group}",
+    mv_stream_error: "خطأ في الدفق",
+    mv_stream_ended: "انتهى البث",
+    mv_no_channel: "لا توجد قناة",
+    mv_empty_tile: "فارغ",
+    mv_channel: "قناة",
+    mv_layout: "تخطيط متعدد العرض",
+    mv_layout_high_load: "تخطيط متعدد العرض - تحميل عالي"
 });

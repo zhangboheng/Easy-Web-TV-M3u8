@@ -670,5 +670,12 @@ registerLocale("bs", {
     mv_picker_screen: "Ekran {n}",
     reader_jump_page: "Skoči na stranicu",
     tv_play_all: "Pusti sve kanale",
-    tv_play_group: "Pusti sve kanale u {group}"
+    tv_play_group: "Pusti sve kanale u {group}",
+    mv_stream_error: "Greška pri prijenosu",
+    mv_stream_ended: "Prijenos je završio",
+    mv_no_channel: "Nema kanala",
+    mv_empty_tile: "Prazan",
+    mv_channel: "Kanal",
+    mv_layout: "Višestruki izgled",
+    mv_layout_high_load: "Višestruki raspored - veliko opterećenje"
 });

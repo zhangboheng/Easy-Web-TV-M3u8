@@ -670,5 +670,12 @@ registerLocale("fy", {
     mv_picker_screen: "Skerm {n}",
     reader_jump_page: "Gean nei side",
     tv_play_all: "Spielje alle kanalen",
-    tv_play_group: "Spielje alle kanalen yn {group}"
+    tv_play_group: "Spielje alle kanalen yn {group}",
+    mv_stream_error: "Stream flater",
+    mv_stream_ended: "Stream beëinige",
+    mv_no_channel: "Gjin kanaal",
+    mv_empty_tile: "Leech",
+    mv_channel: "Kanaal",
+    mv_layout: "Multi-view yndieling",
+    mv_layout_high_load: "Multi-view yndieling - hege lading"
 });

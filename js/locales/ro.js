@@ -670,5 +670,12 @@ registerLocale("ro", {
     mv_picker_screen: "Ecran {n}",
     reader_jump_page: "Salt la pagina",
     tv_play_all: "Redați toate canalele",
-    tv_play_group: "Redați toate canalele din {group}"
+    tv_play_group: "Redați toate canalele din {group}",
+    mv_stream_error: "Eroare de flux",
+    mv_stream_ended: "Fluxul s-a încheiat",
+    mv_no_channel: "Niciun canal",
+    mv_empty_tile: "Gol",
+    mv_channel: "Canal",
+    mv_layout: "Aspect cu mai multe vizualizări",
+    mv_layout_high_load: "Aspect cu mai multe vederi - sarcină mare"
 });

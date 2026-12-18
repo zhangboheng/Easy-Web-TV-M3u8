@@ -672,5 +672,12 @@ registerLocale("es", {
     mv_picker_screen: "Pantalla {n}",
     reader_jump_page: "Saltar a la página",
     tv_play_all: "Reproducir todos los canales",
-    tv_play_group: "Reproducir todos los canales en {group}"
+    tv_play_group: "Reproducir todos los canales en {group}",
+    mv_stream_error: "Error de transmisión",
+    mv_stream_ended: "Transmisión finalizada",
+    mv_no_channel: "Sin canal",
+    mv_empty_tile: "Vacío",
+    mv_channel: "Canal",
+    mv_layout: "Diseño de múltiples vistas",
+    mv_layout_high_load: "Diseño de vistas múltiples: carga alta"
 });

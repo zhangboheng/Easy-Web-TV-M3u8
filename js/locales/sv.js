@@ -670,5 +670,12 @@ registerLocale("sv", {
     mv_picker_screen: "Skärm {n}",
     reader_jump_page: "Hoppa till sidan",
     tv_play_all: "Spela alla kanaler",
-    tv_play_group: "Spela alla kanaler i {group}"
+    tv_play_group: "Spela alla kanaler i {group}",
+    mv_stream_error: "Stream error",
+    mv_stream_ended: "Stream ended",
+    mv_no_channel: "No channel",
+    mv_empty_tile: "Empty",
+    mv_channel: "Channel",
+    mv_layout: "Multi-view layout",
+    mv_layout_high_load: "Multi-view layout - high load"
 });

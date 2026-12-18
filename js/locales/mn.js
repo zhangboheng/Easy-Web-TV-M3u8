@@ -670,5 +670,12 @@ registerLocale("mn", {
     mv_picker_screen: "Дэлгэц {n}",
     reader_jump_page: "Хуудас руу очих",
     tv_play_all: "Бүх сувгийг тоглуулах",
-    tv_play_group: "{group} дахь бүх сувгийг тоглуулах"
+    tv_play_group: "{group} дахь бүх сувгийг тоглуулах",
+    mv_stream_error: "Дамжуулалтын алдаа",
+    mv_stream_ended: "Дамжуулалт дууссан",
+    mv_no_channel: "Суваг байхгүй",
+    mv_empty_tile: "Хоосон",
+    mv_channel: "Суваг",
+    mv_layout: "Олон харах байршил",
+    mv_layout_high_load: "Олон харах байршил - өндөр ачаалалтай"
 });

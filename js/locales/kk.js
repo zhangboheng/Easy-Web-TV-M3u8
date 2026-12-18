@@ -670,5 +670,12 @@ registerLocale("kk", {
     mv_picker_screen: "Экран {n}",
     reader_jump_page: "Бетке өту",
     tv_play_all: "Барлық арналарды ойнату",
-    tv_play_group: "{group} ішіндегі барлық арналарды ойнату"
+    tv_play_group: "{group} ішіндегі барлық арналарды ойнату",
+    mv_stream_error: "Ағын қатесі",
+    mv_stream_ended: "Трансляция аяқталды",
+    mv_no_channel: "Арна жоқ",
+    mv_empty_tile: "Бос",
+    mv_channel: "Арна",
+    mv_layout: "Көп көріністі орналасу",
+    mv_layout_high_load: "Көп көріністі орналасу - жоғары жүктеме"
 });

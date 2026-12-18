@@ -670,5 +670,12 @@ registerLocale("pl", {
     mv_picker_screen: "Ekran {n}",
     reader_jump_page: "Przejdź do strony",
     tv_play_all: "Odtwórz wszystkie kanały",
-    tv_play_group: "Odtwórz wszystkie kanały w grupie {group}"
+    tv_play_group: "Odtwórz wszystkie kanały w grupie {group}",
+    mv_stream_error: "Błąd strumienia",
+    mv_stream_ended: "Transmisja zakończyła się",
+    mv_no_channel: "Brak kanału",
+    mv_empty_tile: "Pusty",
+    mv_channel: "Kanał",
+    mv_layout: "Układ z wieloma widokami",
+    mv_layout_high_load: "Układ z wieloma widokami - duże obciążenie"
 });

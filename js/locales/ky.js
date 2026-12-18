@@ -670,5 +670,12 @@ registerLocale("ky", {
     mv_picker_screen: "Экран {n}",
     reader_jump_page: "Баракка өтүү",
     tv_play_all: "Бардык каналдарды ойнотуу",
-    tv_play_group: "{group} ичиндеги бардык каналдарды ойнотуу"
+    tv_play_group: "{group} ичиндеги бардык каналдарды ойнотуу",
+    mv_stream_error: "Агым катасы",
+    mv_stream_ended: "Агым аяктады",
+    mv_no_channel: "Канал жок",
+    mv_empty_tile: "бош",
+    mv_channel: "Канал",
+    mv_layout: "Көп көрүү макети",
+    mv_layout_high_load: "Көп көрүү макети - жогорку жүк"
 });

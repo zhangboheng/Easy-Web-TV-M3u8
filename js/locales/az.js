@@ -670,5 +670,12 @@ registerLocale("az", {
     mv_picker_screen: "Ekran {n}",
     reader_jump_page: "Səhifəyə keçin",
     tv_play_all: "Bütün kanalları oynayın",
-    tv_play_group: "{group}-da bütün kanalları oxudun"
+    tv_play_group: "{group}-da bütün kanalları oxudun",
+    mv_stream_error: "Yayım xətası",
+    mv_stream_ended: "Yayım bitdi",
+    mv_no_channel: "Kanal yoxdur",
+    mv_empty_tile: "Boş",
+    mv_channel: "Kanal",
+    mv_layout: "Çox görünüşlü tərtibat",
+    mv_layout_high_load: "Multi-view layout - yüksək yük"
 });

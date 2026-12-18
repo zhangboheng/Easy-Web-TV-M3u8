@@ -38,9 +38,15 @@
         return grid;
     }
 
-    function showStatus(index, text) {
+    function tr(key) {
+        return (typeof window.pt === 'function') ? window.pt(key) : key;
+    }
+
+    function showStatus(index, key) {
         const tile = tiles[index];
         if (!tile || !tile.status) return;
+        tile.statusKey = key || '';
+        const text = key ? tr(key) : '';
         tile.status.textContent = text;
         tile.status.style.display = text ? 'block' : 'none';
     }
@@ -50,8 +56,8 @@
         if (!tile || !tile.label) return;
         const ch = channels[tile.channelIndex];
         tile.label.textContent = ch
-            ? (sourceLabel ? sourceLabel + ' · ' : '') + (ch.name || 'Channel')
-            : (sourceLabel || 'Empty');
+            ? (sourceLabel ? sourceLabel + ' · ' : '') + (ch.name || tr('mv_channel'))
+            : ((sourceLabel ? sourceLabel + ' · ' : '') + tr('mv_empty_tile'));
     }
 
     function playTile(index) {
@@ -59,7 +65,7 @@
         if (!tile || !tile.player) return;
         const ch = channels[tile.channelIndex];
         if (!ch || !ch.url) {
-            showStatus(index, sourceLabel || 'No channel');
+            showStatus(index, 'mv_no_channel');
             return;
         }
         showStatus(index, '');
@@ -107,13 +113,14 @@
         player.on('error', function () {
             // Isolated: only this tile reports the failure. No global
             // markChannelFailed() / tryNextChannel() call from here.
-            showStatus(index, 'Stream error');
+            showStatus(index, 'mv_stream_error');
         });
         player.on('ended', function () {
-            showStatus(index, 'Stream ended');
+            showStatus(index, 'mv_stream_ended');
         });
 
-        return { el: wrap, player: player, label: label, status: status, channelIndex: -1 };
+        return { el: wrap, player: player, label: label, status: status,
+                 channelIndex: -1, statusKey: '' };
     }
 
     function clearGrid() {
@@ -181,6 +188,29 @@
         return true;
     }
 
+    function refreshLabels() {
+        const labelEl = document.getElementById('categoryTitle');
+        if (labelEl) sourceLabel = labelEl.textContent || '';
+        tiles.forEach(function (tile, i) {
+            updateLabel(i);
+            if (tile && tile.statusKey) showStatus(i, tile.statusKey);
+        });
+    }
+
+    // Background M3U refresh updates the channel list without rebuilding tiles
+    // (which would interrupt the stream currently playing in each tile).
+    function updateChannels(list) {
+        if (!Array.isArray(list)) return false;
+        channels = list;
+        tiles.forEach(function (tile, i) {
+            if (tile && tile.channelIndex >= list.length) tile.channelIndex = -1;
+            updateLabel(i);
+        });
+        return true;
+    }
+
+    window.addEventListener('ewtv-languagechange', refreshLabels);
+
     function dispose() {
         clearGrid();
         channels = [];
@@ -195,6 +225,7 @@
         selectTile: selectTile,
         activeTile: activeTile,
         replaceTileChannel: replaceTileChannel,
+        updateChannels: updateChannels,
         dispose: dispose
     };
 })();

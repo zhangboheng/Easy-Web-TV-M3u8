@@ -671,5 +671,12 @@ registerLocale("am", {
     mv_picker_screen: "ስክሪን {n}",
     reader_jump_page: "ወደ ገጽ ይዝለሉ",
     tv_play_all: "ሁሉንም ቻናሎች አጫውት።",
-    tv_play_group: "ሁሉንም ቻናሎች በ አጫውት {group}"
+    tv_play_group: "ሁሉንም ቻናሎች በ አጫውት {group}",
+    mv_stream_error: "የዥረት ስህተት",
+    mv_stream_ended: "ዥረቱ አልቋል",
+    mv_no_channel: "ቻናል የለም",
+    mv_empty_tile: "ባዶ",
+    mv_channel: "ቻናል",
+    mv_layout: "ባለብዙ እይታ አቀማመጥ",
+    mv_layout_high_load: "ባለብዙ እይታ አቀማመጥ - ከፍተኛ ጭነት"
 });

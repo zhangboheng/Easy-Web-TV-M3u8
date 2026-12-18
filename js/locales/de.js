@@ -672,5 +672,12 @@ registerLocale("de", {
     mv_picker_screen: "Bildschirm {n}",
     reader_jump_page: "Zur Seite springen",
     tv_play_all: "Alle Kanäle abspielen",
-    tv_play_group: "Alle Kanäle in {group} abspielen"
+    tv_play_group: "Alle Kanäle in {group} abspielen",
+    mv_stream_error: "Stream-Fehler",
+    mv_stream_ended: "Stream beendet",
+    mv_no_channel: "Kein Kanal",
+    mv_empty_tile: "Leer",
+    mv_channel: "Kanal",
+    mv_layout: "Multi-View-Layout",
+    mv_layout_high_load: "Multi-View-Layout – hohe Auslastung"
 });

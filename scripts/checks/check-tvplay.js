@@ -90,6 +90,31 @@ check(/pt\(msgKey\)/.test(radioSrc) && /setAttribute\('data-pt', msgKey\)/.test(
       /play_stream_mixed_content/.test(radioSrc) && /play_stream_failed/.test(radioSrc),
       'radio stream notices must follow the selected UI language');
 
+// ---- Review fixes: picker guard, tile i18n, live redraw, cache refresh ----
+check(/activeTile\(\)[\s\S]{0,160}\?[\s\S]{0,60}tileIndex/.test(src),
+      'tile picker must guard against a null activeTile() instead of throwing');
+check(/mv_stream_error/.test(multiSrc) && /mv_stream_ended/.test(multiSrc) &&
+      /mv_no_channel/.test(multiSrc) && /mv_empty_tile/.test(multiSrc) && /mv_channel/.test(multiSrc),
+      'tile status/label copy must come from the shared i18n dictionary');
+check(!/'Stream error'|'Stream ended'|'No channel'|'Empty'|'Channel'/.test(multiSrc),
+      'multiview module must not hardcode English status copy');
+check(/mv_layout/.test(src) && /mv_layout_high_load/.test(src) &&
+      !/'Multi-view layout'|'high load'/.test(src),
+      'layout button title must use shared i18n keys rather than English literals');
+check(/data-i18n-title="mv_layout"/.test(html) && /data-i18n-aria-label="mv_layout"/.test(html),
+      'layout button must expose title/aria i18n attributes for the initial language');
+check(/ewtv-languagechange/.test(multiSrc) && /refreshLabels/.test(multiSrc),
+      'tile copy must repaint when the UI language changes');
+check(/function refreshLabels\(\)[\s\S]{0,300}categoryTitle/.test(multiSrc),
+      'language redraw must re-read the translated category label so tile prefixes do not go stale');
+check(/updateChannels/.test(multiSrc) && /TvMultiview\.updateChannels\(/.test(src),
+      'background M3U refresh must refresh grid channels without rebuilding tiles');
+['mv_stream_error', 'mv_stream_ended', 'mv_no_channel', 'mv_empty_tile',
+ 'mv_channel', 'mv_layout', 'mv_layout_high_load'].forEach(function (key) {
+    check(new RegExp('\\b' + key + ':').test(translationsSrc),
+          'shared en dictionary must define ' + key);
+});
+
 // --- Sandbox: minimal document / videojs / localStorage stubs --------------
 const store = {};
 function fakeEl() {

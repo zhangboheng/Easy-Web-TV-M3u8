@@ -670,5 +670,12 @@ registerLocale("ms", {
     mv_picker_screen: "Skrin {n}",
     reader_jump_page: "Lompat ke halaman",
     tv_play_all: "Mainkan semua saluran",
-    tv_play_group: "Mainkan semua saluran dalam {group}"
+    tv_play_group: "Mainkan semua saluran dalam {group}",
+    mv_stream_error: "Ralat strim",
+    mv_stream_ended: "Strim tamat",
+    mv_no_channel: "Tiada saluran",
+    mv_empty_tile: "kosong",
+    mv_channel: "Saluran",
+    mv_layout: "Susun atur berbilang paparan",
+    mv_layout_high_load: "Susun atur berbilang paparan - beban tinggi"
 });

@@ -670,5 +670,12 @@ registerLocale("eu", {
     mv_picker_screen: "Pantaila {n}",
     reader_jump_page: "Joan orrialdera",
     tv_play_all: "Erreproduzitu kanal guztiak",
-    tv_play_group: "Erreproduzitu {group} kanal guztiak"
+    tv_play_group: "Erreproduzitu {group} kanal guztiak",
+    mv_stream_error: "Erreprodukzio-errorea",
+    mv_stream_ended: "Amaitu da korrontea",
+    mv_no_channel: "Ez dago kanalik",
+    mv_empty_tile: "Hutsik",
+    mv_channel: "Kanala",
+    mv_layout: "Ikuspegi anitzeko diseinua",
+    mv_layout_high_load: "Ikuspegi anitzeko diseinua - karga handia"
 });

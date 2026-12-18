@@ -670,5 +670,12 @@ registerLocale("el", {
     mv_picker_screen: "Οθόνη {n}",
     reader_jump_page: "Μετάβαση στη σελίδα",
     tv_play_all: "Παίξτε όλα τα κανάλια",
-    tv_play_group: "Αναπαραγωγή όλων των καναλιών στην ομάδα {group}"
+    tv_play_group: "Αναπαραγωγή όλων των καναλιών στην ομάδα {group}",
+    mv_stream_error: "Σφάλμα ροής",
+    mv_stream_ended: "Η ροή έληξε",
+    mv_no_channel: "Κανένα κανάλι",
+    mv_empty_tile: "Αδειάζω",
+    mv_channel: "Κανάλι",
+    mv_layout: "Διάταξη πολλαπλών προβολών",
+    mv_layout_high_load: "Διάταξη πολλαπλών προβολών - υψηλό φορτίο"
 });

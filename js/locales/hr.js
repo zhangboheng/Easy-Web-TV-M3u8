@@ -670,5 +670,12 @@ registerLocale("hr", {
     mv_picker_screen: "Zaslon {n}",
     reader_jump_page: "Skoči na stranicu",
     tv_play_all: "Pusti sve kanale",
-    tv_play_group: "Pusti sve kanale u {group}"
+    tv_play_group: "Pusti sve kanale u {group}",
+    mv_stream_error: "Pogreška streama",
+    mv_stream_ended: "Stream je završio",
+    mv_no_channel: "Nema kanala",
+    mv_empty_tile: "Prazan",
+    mv_channel: "Kanal",
+    mv_layout: "Izgled s više prikaza",
+    mv_layout_high_load: "Izgled s više prikaza - veliko opterećenje"
 });

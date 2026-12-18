@@ -670,5 +670,12 @@ registerLocale("mk", {
     mv_picker_screen: "Екран {n}",
     reader_jump_page: "Скокни на страница",
     tv_play_all: "Репродуцирајте ги сите канали",
-    tv_play_group: "Пушти ги сите канали во {group}"
+    tv_play_group: "Пушти ги сите канали во {group}",
+    mv_stream_error: "Грешка во преносот",
+    mv_stream_ended: "Преносот заврши",
+    mv_no_channel: "Нема канал",
+    mv_empty_tile: "Празен",
+    mv_channel: "Канал",
+    mv_layout: "Распоред со повеќекратен преглед",
+    mv_layout_high_load: "Распоред со повеќе прегледи - големо оптоварување"
 });

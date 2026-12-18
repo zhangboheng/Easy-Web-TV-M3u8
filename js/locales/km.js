@@ -670,5 +670,12 @@ registerLocale("km", {
     mv_picker_screen: "អេក្រង់ {n}",
     reader_jump_page: "លោតទៅទំព័រ",
     tv_play_all: "លេងគ្រប់ប៉ុស្តិ៍",
-    tv_play_group: "ចាក់​ប៉ុស្តិ៍​ទាំងអស់​ក្នុង {group}"
+    tv_play_group: "ចាក់​ប៉ុស្តិ៍​ទាំងអស់​ក្នុង {group}",
+    mv_stream_error: "កំហុសក្នុងការផ្សាយ",
+    mv_stream_ended: "ការស្ទ្រីមបានបញ្ចប់",
+    mv_no_channel: "គ្មានឆានែល",
+    mv_empty_tile: "ទទេ",
+    mv_channel: "ឆានែល",
+    mv_layout: "ប្លង់ពហុទិដ្ឋភាព",
+    mv_layout_high_load: "ប្លង់ពហុទិដ្ឋភាព - បន្ទុកខ្ពស់។"
 });

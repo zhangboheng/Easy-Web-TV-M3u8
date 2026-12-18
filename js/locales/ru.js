@@ -672,5 +672,12 @@ registerLocale("ru", {
     mv_picker_screen: "Экран {n}",
     reader_jump_page: "Перейти на страницу",
     tv_play_all: "Воспроизвести все каналы",
-    tv_play_group: "Воспроизвести все каналы в {group}"
+    tv_play_group: "Воспроизвести все каналы в {group}",
+    mv_stream_error: "Ошибка трансляции",
+    mv_stream_ended: "Трансляция завершена",
+    mv_no_channel: "Нет канала",
+    mv_empty_tile: "Пустой",
+    mv_channel: "Канал",
+    mv_layout: "Многопросмотровый макет",
+    mv_layout_high_load: "Многоракурсная планировка – высокая нагрузка"
 });

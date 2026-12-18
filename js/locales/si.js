@@ -670,5 +670,12 @@ registerLocale("si", {
     mv_picker_screen: "තිරය ​​{n}",
     reader_jump_page: "පිටුවට පනින්න",
     tv_play_all: "සියලුම නාලිකා වාදනය කරන්න",
-    tv_play_group: "{group} හි සියලුම නාලිකා වාදනය කරන්න"
+    tv_play_group: "{group} හි සියලුම නාලිකා වාදනය කරන්න",
+    mv_stream_error: "ප්‍රවාහ දෝෂය",
+    mv_stream_ended: "ප්‍රවාහය අවසන් විය",
+    mv_no_channel: "නාලිකාවක් නැත",
+    mv_empty_tile: "හිස්",
+    mv_channel: "නාලිකාව",
+    mv_layout: "බහු-දර්ශන පිරිසැලසුම",
+    mv_layout_high_load: "බහු-දර්ශන පිරිසැලසුම - ඉහළ බරක්"
 });

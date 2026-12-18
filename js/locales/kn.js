@@ -55,7 +55,7 @@ registerLocale("kn", {
     version_history_close: "ಆವೃತ್ತಿಯ ಇತಿಹಾಸವನ್ನು ಮುಚ್ಚಿ",
     settings_proxy: "ಪ್ರಾಕ್ಸಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
     settings_proxy_title: "ಪ್ರಾಕ್ಸಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
-    settings_proxy_desc: "ಈ CORS ಪ್ರಾಕ್ಸಿಗಳನ್ನು ಪ್ರತಿ ಆನ್‌ಲೈನ್ ಮೂಲದಿಂದ ಬಳಸಲಾಗುತ್ತದೆ. ಅಂತರ್ನಿರ್ಮಿತ ಪ್ರಾಕ್ಸಿಗಳು ಓದಲು-ಮಾತ್ರ; ನಿಮ್ಮ ಸ್ವಂತವನ್ನು ಕೆಳಗೆ ಸೇರಿಸಿ. ನಿಮ್ಮ ಪ್ರಾಕ್ಸಿಗಳನ್ನು ಮೊದಲು ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತದೆ, ನಂತರ ಬಿಲ್ಟ್-ಇನ್‌ಗಳನ್ನು ಫಾಲ್‌ಬ್ಯಾಕ್ ಆಗಿ.",
+    settings_proxy_desc: "ಈ CORS ಪ್ರಾಕ್ಸಿಗಳು ಎಲ್ಲಾ ಆನ್‍ಲೈನ್ ಮೂಲಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತವೆ. ಅಂತರ್ನಿರ್ಮಿತವು ಓದಲು-ಮಾತ್ರ; ನಿಮ್ಮದನ್ನು ಕೆಳಗೆ ಸೇರಿಸಿ. ನಿಮ್ಮದು ಮೊದಲು, ನಂತರ ಬಿಲ್ಟ್-ಇನ್.",
     settings_proxy_builtin: "ಅಂತರ್ನಿರ್ಮಿತ ಪ್ರಾಕ್ಸಿಗಳು (ಓದಲು ಮಾತ್ರ)",
     settings_proxy_builtin_tag: "ಅಂತರ್ನಿರ್ಮಿತ (ಓದಲು ಮಾತ್ರ)",
     settings_proxy_custom: "ನನ್ನ ಪ್ರಾಕ್ಸಿಗಳು",
@@ -670,5 +670,12 @@ registerLocale("kn", {
     mv_picker_screen: "ಪರದೆ {n}",
     reader_jump_page: "Jump to page",
     tv_play_all: "Play all channels",
-    tv_play_group: "Play all channels in {group}"
+    tv_play_group: "Play all channels in {group}",
+    mv_stream_error: "Stream error",
+    mv_stream_ended: "Stream ended",
+    mv_no_channel: "No channel",
+    mv_empty_tile: "Empty",
+    mv_channel: "Channel",
+    mv_layout: "Multi-view layout",
+    mv_layout_high_load: "Multi-view layout - high load"
 });

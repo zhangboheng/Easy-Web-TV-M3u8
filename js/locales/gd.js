@@ -670,5 +670,12 @@ registerLocale("gd", {
     mv_picker_screen: "Sgrion {n}",
     reader_jump_page: "Leum gu duilleag",
     tv_play_all: "Cluich a h-uile sianalan",
-    tv_play_group: "Cluich a h-uile seanail ann an {group}"
+    tv_play_group: "Cluich a h-uile seanail ann an {group}",
+    mv_stream_error: "Mearachd sruth",
+    mv_stream_ended: "Chrìochnaich an t-sruth",
+    mv_no_channel: "Chan eil sianal",
+    mv_empty_tile: "Falamh",
+    mv_channel: "Seanail",
+    mv_layout: "Cruth ioma-shealladh",
+    mv_layout_high_load: "Cruth ioma-shealladh - luchd àrd"
 });

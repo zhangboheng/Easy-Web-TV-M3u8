@@ -670,5 +670,12 @@ registerLocale("he", {
     mv_picker_screen: "מסך {n}",
     reader_jump_page: "קפוץ לעמוד",
     tv_play_all: "הפעל את כל הערוצים",
-    tv_play_group: "הפעל את כל הערוצים בקבוצה {group}"
+    tv_play_group: "הפעל את כל הערוצים בקבוצה {group}",
+    mv_stream_error: "שגיאת זרם",
+    mv_stream_ended: "השידור הסתיים",
+    mv_no_channel: "אין ערוץ",
+    mv_empty_tile: "רֵיק",
+    mv_channel: "עָרוּץ",
+    mv_layout: "פריסה מרובת תצוגות",
+    mv_layout_high_load: "פריסת ריבוי תצוגה - עומס גבוה"
 });

@@ -670,5 +670,12 @@ registerLocale("ca", {
     mv_picker_screen: "Pantalla {n}",
     reader_jump_page: "Saltar a la pàgina",
     tv_play_all: "Reprodueix tots els canals",
-    tv_play_group: "Reprodueix tots els canals de {group}"
+    tv_play_group: "Reprodueix tots els canals de {group}",
+    mv_stream_error: "Error de reproducció",
+    mv_stream_ended: "El flux s'ha acabat",
+    mv_no_channel: "Cap canal",
+    mv_empty_tile: "Buit",
+    mv_channel: "Canal",
+    mv_layout: "Disseny de múltiples vistes",
+    mv_layout_high_load: "Disseny de múltiples vistes: càrrega elevada"
 });

@@ -670,5 +670,12 @@ registerLocale("tg", {
     mv_picker_screen: "Экран {n}",
     reader_jump_page: "Ба саҳифа гузаред",
     tv_play_all: "Ҳама каналҳоро бозӣ кунед",
-    tv_play_group: "Ҳама каналҳоро дар {group} бозӣ кунед"
+    tv_play_group: "Ҳама каналҳоро дар {group} бозӣ кунед",
+    mv_stream_error: "Stream error",
+    mv_stream_ended: "Stream ended",
+    mv_no_channel: "No channel",
+    mv_empty_tile: "Empty",
+    mv_channel: "Channel",
+    mv_layout: "Multi-view layout",
+    mv_layout_high_load: "Multi-view layout - high load"
 });

@@ -670,5 +670,12 @@ registerLocale("fi", {
     mv_picker_screen: "Näyttö {n}",
     reader_jump_page: "Siirry sivulle",
     tv_play_all: "Toista kaikki kanavat",
-    tv_play_group: "Toista kaikki kanavat ryhmässä {group}"
+    tv_play_group: "Toista kaikki kanavat ryhmässä {group}",
+    mv_stream_error: "Virhe suoratoistossa",
+    mv_stream_ended: "Striimi päättyi",
+    mv_no_channel: "Ei kanavaa",
+    mv_empty_tile: "Tyhjä",
+    mv_channel: "kanava",
+    mv_layout: "Usean näkymän asettelu",
+    mv_layout_high_load: "Moninäkymäinen asettelu - suuri kuormitus"
 });

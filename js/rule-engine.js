@@ -582,7 +582,7 @@ RuleEngine.decoders['gigaviewer-atom'] = function(text) {
         });
     }
     var chapterNo = function(item) {
-        var m = /第\s*([0-9]+)\s*話/.exec(item.title);
+        var m = /第\s*([0-9]+)\s*[話话]/.exec(item.title);
         return m ? Number(m[1]) : null;
     };
     items.sort(function(a, b) {

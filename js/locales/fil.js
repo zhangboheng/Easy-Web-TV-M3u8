@@ -670,5 +670,12 @@ registerLocale("fil", {
     mv_picker_screen: "Screen {n}",
     reader_jump_page: "Tumalon sa pahina",
     tv_play_all: "I-play ang lahat ng channel",
-    tv_play_group: "I-play ang lahat ng channel sa {group}"
+    tv_play_group: "I-play ang lahat ng channel sa {group}",
+    mv_stream_error: "Error sa stream",
+    mv_stream_ended: "Natapos ang stream",
+    mv_no_channel: "Walang channel",
+    mv_empty_tile: "Walang laman",
+    mv_channel: "Channel",
+    mv_layout: "Multi-view na layout",
+    mv_layout_high_load: "Multi-view na layout - mataas na load"
 });

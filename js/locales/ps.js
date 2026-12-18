@@ -670,5 +670,12 @@ registerLocale("ps", {
     mv_picker_screen: "سکرین {n}",
     reader_jump_page: "مخ ته لاړ شه",
     tv_play_all: "ټول چینلونه پلی کړئ",
-    tv_play_group: "ټول چینلونه په  کې پلی کړئ {group}"
+    tv_play_group: "ټول چینلونه په  کې پلی کړئ {group}",
+    mv_stream_error: "د جریان تېروتنه",
+    mv_stream_ended: "جریان پای ته ورسید",
+    mv_no_channel: "هیڅ چینل نشته",
+    mv_empty_tile: "خالي",
+    mv_channel: "چینل",
+    mv_layout: "د څو لید ترتیب",
+    mv_layout_high_load: "د څو لید ترتیب - لوړ بار"
 });

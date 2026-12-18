@@ -531,7 +531,7 @@ const RuleSettingsUI = {
             return;
         }
         if (act === 'test') {
-            this.openEditor(rule);
+            if (!this.openEditor(rule)) return;
             this.runEditorTest();
             return;
         }
@@ -559,12 +559,13 @@ const RuleSettingsUI = {
         var textarea = document.getElementById('rule-editor-json');
         var idEl = document.getElementById('rule-editor-id');
         var msg = document.getElementById('rule-editor-message');
-        if (!overlay || !textarea || !idEl) return;
+        if (!overlay || !textarea || !idEl) return false;
         idEl.value = rule ? rule.id : '';
         textarea.value = rule ? JSON.stringify(rule, null, 2) : this.template();
         if (msg) msg.textContent = '';
         overlay.classList.add('show');
         textarea.focus();
+        return true;
     },
 
     closeEditor: function() {

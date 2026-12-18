@@ -670,5 +670,12 @@ registerLocale("th", {
     mv_picker_screen: "หน้าจอ {n}",
     reader_jump_page: "ข้ามไปที่หน้า",
     tv_play_all: "เล่นได้ทุกช่อง",
-    tv_play_group: "เล่นทุกช่องใน {group}"
+    tv_play_group: "เล่นทุกช่องใน {group}",
+    mv_stream_error: "Stream error",
+    mv_stream_ended: "Stream ended",
+    mv_no_channel: "No channel",
+    mv_empty_tile: "Empty",
+    mv_channel: "Channel",
+    mv_layout: "Multi-view layout",
+    mv_layout_high_load: "Multi-view layout - high load"
 });

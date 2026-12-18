@@ -670,5 +670,12 @@ registerLocale("pt", {
     mv_picker_screen: "Tela {n}",
     reader_jump_page: "Ir para a página",
     tv_play_all: "Reproduzir todos os canais",
-    tv_play_group: "Reproduzir todos os canais em {group}"
+    tv_play_group: "Reproduzir todos os canais em {group}",
+    mv_stream_error: "Erro de transmissão",
+    mv_stream_ended: "Transmissão encerrada",
+    mv_no_channel: "Nenhum canal",
+    mv_empty_tile: "Vazio",
+    mv_channel: "Canal",
+    mv_layout: "Layout de visualização múltipla",
+    mv_layout_high_load: "Layout multivisualização - alta carga"
 });

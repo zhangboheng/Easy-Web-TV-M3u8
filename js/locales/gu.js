@@ -670,5 +670,12 @@ registerLocale("gu", {
     mv_picker_screen: "સ્ક્રીન {n}",
     reader_jump_page: "પૃષ્ઠ પર જાઓ",
     tv_play_all: "બધી ચેનલો ચલાવો",
-    tv_play_group: "{group} માં બધી ચેનલો ચલાવો"
+    tv_play_group: "{group} માં બધી ચેનલો ચલાવો",
+    mv_stream_error: "સ્ટ્રીમ ભૂલ",
+    mv_stream_ended: "સ્ટ્રીમ સમાપ્ત",
+    mv_no_channel: "ચેનલ નથી",
+    mv_empty_tile: "ખાલી",
+    mv_channel: "ચેનલ",
+    mv_layout: "મલ્ટિ-વ્યૂ લેઆઉટ",
+    mv_layout_high_load: "મલ્ટી-વ્યુ લેઆઉટ - ઉચ્ચ લોડ"
 });

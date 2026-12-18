@@ -24,7 +24,7 @@ function setTvLayout(value) {
     if (btn) {
         var badge = btn.querySelector('.tv-layout-badge');
         if (badge) badge.textContent = tvLayout;
-        btn.title = 'Multi-view layout' + (tvLayout === '9' ? ' - high load' : '');
+        btn.title = mvT(tvLayout === '9' ? 'mv_layout_high_load' : 'mv_layout');
     }
 }
 
@@ -92,7 +92,8 @@ function renderPickerLabels(modal, count) {
     var ci = parseInt(modal.dataset.channelIndex, 10) || 0;
     var active = -1;
     if (window.TvMultiview && typeof TvMultiview.activeTile === 'function') {
-        active = TvMultiview.activeTile().tileIndex;
+        var activeInfo = TvMultiview.activeTile();
+        active = activeInfo ? activeInfo.tileIndex : -1;
     }
     for (var i = 0; i < count; i++) {
         (function(tileIndex) {
@@ -524,10 +525,15 @@ function loadChannels(apiUrl, filter) {
     var cached = tvCacheGet(cacheKey);
     if (cached && (Date.now() - cached.at) < TV_CACHE_TTL_MS) {
         render(cached.data);
-        // refresh in the background; only update the cache so the user's
-        // current channel isn't interrupted by a re-render + auto-play.
+        // refresh in the background; only update the cache and any live grid
+        // labels so the user's current channel isn't interrupted by a re-render.
         fetchText(apiUrl).then(function (message) {
-            tvCacheSet(cacheKey, parseM3U(message));
+            var fresh = parseM3U(message);
+            tvCacheSet(cacheKey, fresh);
+            if (tvLayout !== '1' && window.TvMultiview &&
+                typeof TvMultiview.updateChannels === 'function') {
+                TvMultiview.updateChannels(visible(fresh));
+            }
         }).catch(function () { /* keep cached */ });
         return;
     }

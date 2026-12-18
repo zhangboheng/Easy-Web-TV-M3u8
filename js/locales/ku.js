@@ -670,5 +670,12 @@ registerLocale("ku", {
     mv_picker_screen: "Ekran {n}",
     reader_jump_page: "Biçe ser rûpelê",
     tv_play_all: "Hemî kanalan bilîzin",
-    tv_play_group: "Hemî kanalên di  de bilîzin {group}"
+    tv_play_group: "Hemî kanalên di  de bilîzin {group}",
+    mv_stream_error: "Çewtiya Stream",
+    mv_stream_ended: "Stream qediya",
+    mv_no_channel: "Kanal tune",
+    mv_empty_tile: "Vala",
+    mv_channel: "Qenal",
+    mv_layout: "layout Multi-view",
+    mv_layout_high_load: "Plansaziya pir-dîrîn - barkirina bilind"
 });

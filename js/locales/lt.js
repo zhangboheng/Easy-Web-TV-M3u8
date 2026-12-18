@@ -670,5 +670,12 @@ registerLocale("lt", {
     mv_picker_screen: "Ekranas {n}",
     reader_jump_page: "Peršokti į puslapį",
     tv_play_all: "Leisti visus kanalus",
-    tv_play_group: "Leisti visus kanalus {group}"
+    tv_play_group: "Leisti visus kanalus {group}",
+    mv_stream_error: "Srauto klaida",
+    mv_stream_ended: "Srautas baigėsi",
+    mv_no_channel: "Nėra kanalo",
+    mv_empty_tile: "Tuščias",
+    mv_channel: "Kanalas",
+    mv_layout: "Kelių vaizdų išdėstymas",
+    mv_layout_high_load: "Kelių vaizdų išdėstymas – didelė apkrova"
 });

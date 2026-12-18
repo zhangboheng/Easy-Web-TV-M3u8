@@ -670,5 +670,12 @@ registerLocale("bn", {
     mv_picker_screen: "পর্দা {n}",
     reader_jump_page: "পৃষ্ঠায় ঝাঁপ দাও",
     tv_play_all: "সব চ্যানেল চালান",
-    tv_play_group: "{group}-এর সমস্ত চ্যানেল চালান"
+    tv_play_group: "{group}-এর সমস্ত চ্যানেল চালান",
+    mv_stream_error: "স্ট্রিম ত্রুটি",
+    mv_stream_ended: "স্ট্রিম শেষ হয়েছে",
+    mv_no_channel: "চ্যানেল নেই",
+    mv_empty_tile: "খালি",
+    mv_channel: "চ্যানেল",
+    mv_layout: "মাল্টি-ভিউ লেআউট",
+    mv_layout_high_load: "মাল্টি-ভিউ লেআউট - উচ্চ লোড"
 });

@@ -672,5 +672,12 @@ registerLocale("zh-TW", {
     mv_picker_screen: "視窗 {n}",
     reader_jump_page: "跳至頁面",
     tv_play_all: "播放所有頻道",
-    tv_play_group: "播放「{group}」分組的所有頻道"
+    tv_play_group: "播放「{group}」分組的所有頻道",
+    mv_stream_error: "播放錯誤",
+    mv_stream_ended: "播放已結束",
+    mv_no_channel: "無頻道",
+    mv_empty_tile: "空白",
+    mv_channel: "頻道",
+    mv_layout: "多視窗版面",
+    mv_layout_high_load: "多視窗版面 - 高負載"
 });

@@ -670,5 +670,12 @@ registerLocale("no", {
     mv_picker_screen: "Skjerm {n}",
     reader_jump_page: "Gå til siden",
     tv_play_all: "Spill av alle kanaler",
-    tv_play_group: "Spill av alle kanalene i {group}"
+    tv_play_group: "Spill av alle kanalene i {group}",
+    mv_stream_error: "Strømfeil",
+    mv_stream_ended: "Strømmen ble avsluttet",
+    mv_no_channel: "Ingen kanal",
+    mv_empty_tile: "Tømme",
+    mv_channel: "Kanal",
+    mv_layout: "Multi-view layout",
+    mv_layout_high_load: "Multi-view layout - høy belastning"
 });

@@ -670,5 +670,12 @@ registerLocale("cy", {
     mv_picker_screen: "Sgrin {n}",
     reader_jump_page: "Neidio i'r dudalen",
     tv_play_all: "Chwarae pob sianel",
-    tv_play_group: "Chwarae pob sianel yn {group}"
+    tv_play_group: "Chwarae pob sianel yn {group}",
+    mv_stream_error: "Gwall ffrwd",
+    mv_stream_ended: "Daeth y ffrwd i ben",
+    mv_no_channel: "Dim sianel",
+    mv_empty_tile: "Gwag",
+    mv_channel: "Sianel",
+    mv_layout: "Cynllun aml-weld",
+    mv_layout_high_load: "Cynllun aml-weld - llwyth uchel"
 });

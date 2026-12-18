@@ -670,5 +670,12 @@ registerLocale("nl", {
     mv_picker_screen: "Scherm {n}",
     reader_jump_page: "Ga naar pagina",
     tv_play_all: "Speel alle kanalen af",
-    tv_play_group: "Speel alle kanalen in {group}"
+    tv_play_group: "Speel alle kanalen in {group}",
+    mv_stream_error: "Streamfout",
+    mv_stream_ended: "Stroom beëindigd",
+    mv_no_channel: "Geen kanaal",
+    mv_empty_tile: "Leeg",
+    mv_channel: "Kanaal",
+    mv_layout: "Indeling met meerdere weergaven",
+    mv_layout_high_load: "Indeling met meerdere weergaven - hoge belasting"
 });

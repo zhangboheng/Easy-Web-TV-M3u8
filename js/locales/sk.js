@@ -670,5 +670,12 @@ registerLocale("sk", {
     mv_picker_screen: "Obrazovka {n}",
     reader_jump_page: "Prejsť na stránku",
     tv_play_all: "Prehrať všetky kanály",
-    tv_play_group: "Prehrať všetky kanály v skupine {group}"
+    tv_play_group: "Prehrať všetky kanály v skupine {group}",
+    mv_stream_error: "Chyba streamu",
+    mv_stream_ended: "Stream bol ukončený",
+    mv_no_channel: "Žiadny kanál",
+    mv_empty_tile: "Prázdny",
+    mv_channel: "kanál",
+    mv_layout: "Rozloženie s viacerými pohľadmi",
+    mv_layout_high_load: "Rozloženie s viacerými pohľadmi - vysoká záťaž"
 });

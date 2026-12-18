@@ -672,5 +672,12 @@ registerLocale("ko", {
     mv_picker_screen: "화면 {n}",
     reader_jump_page: "페이지로 이동",
     tv_play_all: "모든 채널 재생",
-    tv_play_group: "의 모든 채널 재생 {group}"
+    tv_play_group: "의 모든 채널 재생 {group}",
+    mv_stream_error: "스트림 오류",
+    mv_stream_ended: "스트림 종료됨",
+    mv_no_channel: "채널 없음",
+    mv_empty_tile: "비어 있는",
+    mv_channel: "채널",
+    mv_layout: "멀티뷰 레이아웃",
+    mv_layout_high_load: "멀티뷰 레이아웃 - 고부하"
 });

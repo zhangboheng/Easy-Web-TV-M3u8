@@ -670,5 +670,12 @@ registerLocale("sd", {
     mv_picker_screen: "اسڪرين {n}",
     reader_jump_page: "صفحي ڏانھن وڃو",
     tv_play_all: "سڀ چينل کيڏيو",
-    tv_play_group: "۾ سڀ چينل کيڏيو {group}"
+    tv_play_group: "۾ سڀ چينل کيڏيو {group}",
+    mv_stream_error: "وهڪري جي غلطي",
+    mv_stream_ended: "سلسلو ختم ٿيو",
+    mv_no_channel: "نه چينل",
+    mv_empty_tile: "خالي",
+    mv_channel: "چينل",
+    mv_layout: "گھڻن-ڏسڻ واري ترتيب",
+    mv_layout_high_load: "گھڻن-ڏسڻ واري ترتيب - اعلي لوڊ"
 });

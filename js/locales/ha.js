@@ -670,5 +670,12 @@ registerLocale("ha", {
     mv_picker_screen: "Allon {n}",
     reader_jump_page: "Tsallaka zuwa shafi",
     tv_play_all: "Kunna duk tashoshi",
-    tv_play_group: "Kunna duk tashoshi a cikin {group}"
+    tv_play_group: "Kunna duk tashoshi a cikin {group}",
+    mv_stream_error: "Kuskuren rafi",
+    mv_stream_ended: "Ruwa ya ƙare",
+    mv_no_channel: "Babu tashar",
+    mv_empty_tile: "Babu komai",
+    mv_channel: "Tashoshi",
+    mv_layout: "Shirye-shiryen kallo da yawa",
+    mv_layout_high_load: "Tsarin gani da yawa - babban nauyi"
 });

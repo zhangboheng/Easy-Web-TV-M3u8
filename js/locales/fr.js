@@ -672,5 +672,12 @@ registerLocale("fr", {
     mv_picker_screen: "Écran {n}",
     reader_jump_page: "Aller à la page",
     tv_play_all: "Lire toutes les chaînes",
-    tv_play_group: "Lire toutes les chaînes de {group}"
+    tv_play_group: "Lire toutes les chaînes de {group}",
+    mv_stream_error: "Erreur de flux",
+    mv_stream_ended: "Flux terminé",
+    mv_no_channel: "Aucune chaîne",
+    mv_empty_tile: "Vide",
+    mv_channel: "Canal",
+    mv_layout: "Disposition multi-vues",
+    mv_layout_high_load: "Disposition multi-vues - charge élevée"
 });

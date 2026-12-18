@@ -670,5 +670,12 @@ registerLocale("ne", {
     mv_picker_screen: "पर्दा {n}",
     reader_jump_page: "पृष्ठमा जानुहोस्",
     tv_play_all: "सबै च्यानलहरू प्ले गर्नुहोस्",
-    tv_play_group: "{group} मा सबै च्यानलहरू प्ले गर्नुहोस्"
+    tv_play_group: "{group} मा सबै च्यानलहरू प्ले गर्नुहोस्",
+    mv_stream_error: "स्ट्रिम त्रुटि",
+    mv_stream_ended: "स्ट्रिम समाप्त भयो",
+    mv_no_channel: "च्यानल छैन",
+    mv_empty_tile: "खाली",
+    mv_channel: "च्यानल",
+    mv_layout: "बहु-दृश्य लेआउट",
+    mv_layout_high_load: "बहु-दृश्य लेआउट - उच्च लोड"
 });

@@ -670,5 +670,12 @@ registerLocale("sl", {
     mv_picker_screen: "Zaslon {n}",
     reader_jump_page: "Skoči na stran",
     tv_play_all: "Predvajaj vse kanale",
-    tv_play_group: "Predvajaj vse kanale v {group}"
+    tv_play_group: "Predvajaj vse kanale v {group}",
+    mv_stream_error: "Napaka pri toku",
+    mv_stream_ended: "Tok se je končal",
+    mv_no_channel: "Brez kanala",
+    mv_empty_tile: "prazno",
+    mv_channel: "Kanal",
+    mv_layout: "Postavitev z več pogledi",
+    mv_layout_high_load: "Večpogledna postavitev - velika obremenitev"
 });

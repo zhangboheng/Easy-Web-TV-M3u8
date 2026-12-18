@@ -670,5 +670,12 @@ registerLocale("bg", {
     mv_picker_screen: "Екран {n}",
     reader_jump_page: "Преминете към страницата",
     tv_play_all: "Пуснете всички канали",
-    tv_play_group: "Пускане на всички канали в {group}"
+    tv_play_group: "Пускане на всички канали в {group}",
+    mv_stream_error: "Грешка в потока",
+    mv_stream_ended: "Потокът приключи",
+    mv_no_channel: "Няма канал",
+    mv_empty_tile: "празна",
+    mv_channel: "Канал",
+    mv_layout: "Оформление с множество изгледи",
+    mv_layout_high_load: "Оформление с няколко изгледа - високо натоварване"
 });

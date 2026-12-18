@@ -670,5 +670,12 @@ registerLocale("yi", {
     mv_picker_screen: "סקרין {n}",
     reader_jump_page: "שפרינג צו בלאַט",
     tv_play_all: "שפּיל אַלע טשאַנאַלז",
-    tv_play_group: "שפּיל אַלע טשאַנאַלז אין {group}"
+    tv_play_group: "שפּיל אַלע טשאַנאַלז אין {group}",
+    mv_stream_error: "Stream error",
+    mv_stream_ended: "Stream ended",
+    mv_no_channel: "No channel",
+    mv_empty_tile: "Empty",
+    mv_channel: "Channel",
+    mv_layout: "Multi-view layout",
+    mv_layout_high_load: "Multi-view layout - high load"
 });
