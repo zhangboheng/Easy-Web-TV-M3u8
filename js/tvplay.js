@@ -5,6 +5,28 @@ var player;
 var currentChannelIndex = -1;  // Track current playing channel index
 var currentTvFilter = {};      // Optional group/channel filter for configured M3U sources
 
+var TV_LAYOUTS = ['1', '2', '3', '4', '6', '9'];
+
+function readTvLayout() {
+    var saved = '';
+    try { saved = String(window.localStorage.getItem('ewtv-tv-layout') || ''); } catch (e) { /* storage disabled */ }
+    return TV_LAYOUTS.indexOf(saved) !== -1 ? saved : '1';
+}
+var tvLayout = readTvLayout();
+
+function setTvLayout(value) {
+    var next = String(value);
+    if (TV_LAYOUTS.indexOf(next) === -1) return;
+    tvLayout = next;
+    try { window.localStorage.setItem('ewtv-tv-layout', tvLayout); } catch (e) { /* best effort */ }
+    var btn = document.getElementById('tvLayoutBtn');
+    if (btn) {
+        var badge = btn.querySelector('.tv-layout-badge');
+        if (badge) badge.textContent = tvLayout;
+        btn.title = 'Multi-view layout' + (tvLayout === '9' ? ' - high load' : '');
+    }
+}
+
 // Favorite prefix for localStorage - ensures only this app's favorites are shown
 var FAV_PREFIX = 'fav_tvplay_';
 
@@ -111,6 +133,15 @@ function $$(selector) {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
+    var layoutBtn = document.getElementById('tvLayoutBtn');
+    if (layoutBtn) {
+        setTvLayout(tvLayout);
+        layoutBtn.addEventListener('click', function() {
+            var idx = TV_LAYOUTS.indexOf(tvLayout);
+            setTvLayout(TV_LAYOUTS[(idx + 1) % TV_LAYOUTS.length]);
+        });
+    }
+
     // Initialize video player
     player = videojs(document.querySelector('#video1'));
     

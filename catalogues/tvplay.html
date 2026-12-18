@@ -325,6 +325,24 @@
             color: #fff;
         }
         
+        .tv-layout-btn { position: relative; }
+
+        .tv-layout-badge {
+            position: absolute;
+            right: -4px;
+            bottom: -4px;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 3px;
+            border-radius: 8px;
+            background: #a3001b;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 16px;
+            text-align: center;
+        }
+        
         .toolbar-title {
             color: #fff;
             font-size: 18px;
@@ -834,6 +852,10 @@
                 </div>
                 
                 <div class="toolbar-right">
+                    <div class="toolbar-btn tv-layout-btn" id="tvLayoutBtn" title="Multi-view layout" aria-label="Multi-view layout">
+                        <i class="fas fa-th"></i>
+                        <span class="tv-layout-badge">1</span>
+                    </div>
                     <div class="toolbar-btn" id="linkBtn" title="Play M3U8 Link" data-i18n-title="play_m3u8_link">
                         <i class="fas fa-link"></i>
                     </div>
@@ -897,6 +919,7 @@
     <script src="../js/player-immersive.js"></script>
     <script src="../js/apiproxy.js"></script>
     <script src="../js/media-history.js"></script>
+    <script src="../js/tv-multiview.js?tv-fix=1"></script>
     <script src="../js/tvplay.js?tv-fix=2"></script>
     <script src="../js/return-nav.js"></script>
     <script src="../js/player-shell.js"></script>

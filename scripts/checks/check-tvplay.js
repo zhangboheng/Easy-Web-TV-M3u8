@@ -25,6 +25,18 @@ check(/type === 'source'/.test(src) && /configuredTvSourceUrl\(/.test(src) &&
       /currentTvFilter\.group/.test(src) && /currentTvFilter\.channel/.test(src),
       'tvplay.js must resolve configured TV sources and apply group/channel filters');
 
+// Task 1: multi-view layout control and persistence.
+check(/id="tvLayoutBtn"/.test(html) && /tv-layout-btn/.test(html),
+      'tvplay.html must expose the multi-view layout button');
+check(/tv-multiview\.js/.test(html) &&
+      html.indexOf('tv-multiview.js') < html.indexOf('tvplay.js'),
+      'tvplay.html must load tv-multiview.js before tvplay.js');
+check(/localStorage\.getItem\('ewtv-tv-layout'\)/.test(src) &&
+      /localStorage\.setItem\('ewtv-tv-layout'/.test(src),
+      'tvplay.js must persist the layout choice in localStorage');
+check(/'1'\s*,\s*'2'\s*,\s*'3'\s*,\s*'4'\s*,\s*'6'\s*,\s*'9'/.test(src),
+      'tvplay.js must accept exactly the six supported layouts');
+
 const translationsSrc = fs.readFileSync(path.join(root, 'js', 'translations.js'), 'utf8');
 const radioSrc = fs.readFileSync(path.join(root, 'js', 'radio.js'), 'utf8');
 check(/play_stream_mixed_content:/.test(translationsSrc) && /play_stream_failed:/.test(translationsSrc),
