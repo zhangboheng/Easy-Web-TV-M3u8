@@ -665,5 +665,7 @@ registerLocale("gu", {
     source_import_duplicate: "ડુપ્લિકેટ સાઇટ",
     rule_restore_title: "ડિફૉલ્ટ નિયમો પુનઃસ્થાપિત કરો",
     rule_restore_msg: "બધા કસ્ટમ નિયમો દૂર કરીએ અને બિલ્ટ-ઇન નિયમોને તેમના ડિફોલ્ટ પર રીસેટ કરીએ? આ પૂર્વવત્ કરી શકાતું નથી.",
-    rule_restore_done: "મૂળભૂત નિયમો પુનઃસ્થાપિત"
+    rule_restore_done: "મૂળભૂત નિયમો પુનઃસ્થાપિત",
+    mv_picker_title: "સ્ક્રીન પસંદ કરો",
+    mv_picker_screen: "સ્ક્રીન {n}"
 });

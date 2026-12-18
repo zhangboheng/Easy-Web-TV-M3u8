@@ -667,5 +667,7 @@ registerLocale("es", {
     source_import_duplicate: "Sitio duplicado",
     rule_restore_title: "Restaurar reglas predeterminadas",
     rule_restore_msg: "¿Eliminar todas las reglas personalizadas y restablecer las reglas integradas a sus valores predeterminados? Esto no se puede deshacer.",
-    rule_restore_done: "Reglas predeterminadas restauradas"
+    rule_restore_done: "Reglas predeterminadas restauradas",
+    mv_picker_title: "Seleccione una pantalla",
+    mv_picker_screen: "Pantalla {n}"
 });

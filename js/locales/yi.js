@@ -665,5 +665,7 @@ registerLocale("yi", {
     source_import_duplicate: "דופּליקאַט פּלאַץ",
     rule_restore_title: "ומקערן פעליקייַט כּללים",
     rule_restore_msg: "אַראָפּנעמען אַלע מנהג כּללים און באַשטעטיק די געבויט-אין כּללים צו זייער דיפאָלץ? דאס קען מען נישט אומקערן.",
-    rule_restore_done: "פעליקייַט כּללים געזונט"
+    rule_restore_done: "פעליקייַט כּללים געזונט",
+    mv_picker_title: "אויסקלייַבן אַ פאַרשטעלן",
+    mv_picker_screen: "סקרין {n}"
 });

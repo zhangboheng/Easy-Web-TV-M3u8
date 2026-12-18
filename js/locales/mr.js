@@ -665,5 +665,7 @@ registerLocale("mr", {
     source_import_duplicate: "डुप्लिकेट साइट",
     rule_restore_title: "डीफॉल्ट नियम पुनर्संचयित करा",
     rule_restore_msg: "सर्व सानुकूल नियम काढायचे आणि अंगभूत नियम त्यांच्या डीफॉल्टवर रीसेट करायचे? हे पूर्ववत केले जाऊ शकत नाही.",
-    rule_restore_done: "डीफॉल्ट नियम पुनर्संचयित केले"
+    rule_restore_done: "डीफॉल्ट नियम पुनर्संचयित केले",
+    mv_picker_title: "एक स्क्रीन निवडा",
+    mv_picker_screen: "स्क्रीन {n}"
 });

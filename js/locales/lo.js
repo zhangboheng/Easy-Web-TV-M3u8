@@ -665,5 +665,7 @@ registerLocale("lo", {
     source_import_duplicate: "ສະຖານທີ່ຊ້ໍາກັນ",
     rule_restore_title: "ຟື້ນຟູກົດລະບຽບເລີ່ມຕົ້ນ",
     rule_restore_msg: "ເອົາກົດລະບຽບທີ່ກໍາຫນົດເອງທັງຫມົດອອກແລະປັບກົດລະບຽບໃນຕົວເປັນຄ່າເລີ່ມຕົ້ນຂອງພວກເຂົາບໍ? ອັນນີ້ບໍ່ສາມາດຍົກເລີກໄດ້.",
-    rule_restore_done: "ຟື້ນຟູກົດລະບຽບເລີ່ມຕົ້ນແລ້ວ"
+    rule_restore_done: "ຟື້ນຟູກົດລະບຽບເລີ່ມຕົ້ນແລ້ວ",
+    mv_picker_title: "ເລືອກໜ້າຈໍ",
+    mv_picker_screen: "ໜ້າຈໍ {n}"
 });

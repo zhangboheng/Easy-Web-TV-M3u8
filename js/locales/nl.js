@@ -665,5 +665,7 @@ registerLocale("nl", {
     source_import_duplicate: "Dubbele website",
     rule_restore_title: "Standaardregels herstellen",
     rule_restore_msg: "Alle aangepaste regels verwijderen en ingebouwde regels terugzetten naar hun standaardwaarden? Dit kan niet ongedaan worden gemaakt.",
-    rule_restore_done: "Standaardregels hersteld"
+    rule_restore_done: "Standaardregels hersteld",
+    mv_picker_title: "Selecteer een scherm",
+    mv_picker_screen: "Scherm {n}"
 });

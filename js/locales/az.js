@@ -665,5 +665,7 @@ registerLocale("az", {
     source_import_duplicate: "Dublikat sayt",
     rule_restore_title: "Standart qaydaları bərpa edin",
     rule_restore_msg: "Bütün fərdi qaydalar silinsin və daxili qaydalar defoltlarına sıfırlansın? Bu geri qaytarıla bilməz.",
-    rule_restore_done: "Defolt qaydalar bərpa edildi"
+    rule_restore_done: "Defolt qaydalar bərpa edildi",
+    mv_picker_title: "Ekran seçin",
+    mv_picker_screen: "Ekran {n}"
 });

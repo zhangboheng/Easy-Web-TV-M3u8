@@ -668,4 +668,6 @@ registerLocale("zh-TW", {
     play_next_up: "接下來",
     play_next_episode: "下一集",
     play_queue: "播放佇列",
+    mv_picker_title: "選擇播放視窗",
+    mv_picker_screen: "視窗 {n}"
 });

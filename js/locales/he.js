@@ -665,5 +665,7 @@ registerLocale("he", {
     source_import_duplicate: "אתר כפול",
     rule_restore_title: "שחזר כללי ברירת מחדל",
     rule_restore_msg: "להסיר את כל הכללים המותאמים אישית ולאפס את הכללים המובנים לברירות המחדל שלהם? לא ניתן לבטל זאת.",
-    rule_restore_done: "כללי ברירת המחדל שוחזרו"
+    rule_restore_done: "כללי ברירת המחדל שוחזרו",
+    mv_picker_title: "בחר מסך",
+    mv_picker_screen: "מסך {n}"
 });

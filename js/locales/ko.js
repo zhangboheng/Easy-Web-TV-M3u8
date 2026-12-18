@@ -667,5 +667,7 @@ registerLocale("ko", {
     source_import_duplicate: "중복된 사이트",
     rule_restore_title: "기본 규칙 복원",
     rule_restore_msg: "모든 맞춤 규칙을 삭제하고 기본 제공 규칙을 기본값으로 재설정하시겠습니까? 이 작업은 취소할 수 없습니다.",
-    rule_restore_done: "기본 규칙이 복원되었습니다."
+    rule_restore_done: "기본 규칙이 복원되었습니다.",
+    mv_picker_title: "화면을 선택하세요",
+    mv_picker_screen: "화면 {n}"
 });

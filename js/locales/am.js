@@ -666,5 +666,7 @@ registerLocale("am", {
     source_import_duplicate: "የተባዛ ጣቢያ",
     rule_restore_title: "ነባሪ ደንቦችን ወደነበሩበት መልስ",
     rule_restore_msg: "ሁሉንም ብጁ ደንቦች አስወግድ እና አብሮገነብ ሕጎችን ወደ ነባሪዎች ዳግም ማስጀመር? ይህ ሊቀለበስ አይችልም።",
-    rule_restore_done: "ነባሪ ደንቦች ወደነበሩበት ተመልሰዋል።"
+    rule_restore_done: "ነባሪ ደንቦች ወደነበሩበት ተመልሰዋል።",
+    mv_picker_title: "ስክሪን ይምረጡ",
+    mv_picker_screen: "ስክሪን {n}"
 });

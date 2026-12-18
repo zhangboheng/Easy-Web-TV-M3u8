@@ -665,5 +665,7 @@ registerLocale("tr", {
     source_import_duplicate: "Yinelenen site",
     rule_restore_title: "Varsayılan kuralları geri yükle",
     rule_restore_msg: "Tüm özel kurallar kaldırılsın ve yerleşik kurallar varsayılan değerlerine sıfırlansın mı? Bu geri alınamaz.",
-    rule_restore_done: "Varsayılan kurallar geri yüklendi"
+    rule_restore_done: "Varsayılan kurallar geri yüklendi",
+    mv_picker_title: "Bir ekran seçin",
+    mv_picker_screen: "Ekran {n}"
 });

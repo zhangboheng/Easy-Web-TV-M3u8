@@ -666,5 +666,7 @@ registerLocale("af", {
     source_import_duplicate: "Duplikaat webwerf",
     rule_restore_title: "Herstel verstekreëls",
     rule_restore_msg: "Verwyder alle gepasmaakte reëls en stel ingeboude reëls terug na hul verstekke? Dit kan nie ongedaan gemaak word nie.",
-    rule_restore_done: "Verstekreëls is teruggestel"
+    rule_restore_done: "Verstekreëls is teruggestel",
+    mv_picker_title: "Kies 'n skerm",
+    mv_picker_screen: "Skerm {n}"
 });

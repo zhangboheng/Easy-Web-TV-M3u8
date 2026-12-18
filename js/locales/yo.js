@@ -665,5 +665,7 @@ registerLocale("yo", {
     source_import_duplicate: "Àdáwòkọ ojula",
     rule_restore_title: "Pada awọn ofin aiyipada pada",
     rule_restore_msg: "Yọ gbogbo awọn ofin aṣa kuro ki o tun awọn ofin ti a ṣe sinu rẹ si awọn aṣiṣe wọn bi? Eyi ko le ṣe atunṣe.",
-    rule_restore_done: "Awọn ofin aiyipada pada"
+    rule_restore_done: "Awọn ofin aiyipada pada",
+    mv_picker_title: "Yan iboju kan",
+    mv_picker_screen: "Iboju {n}"
 });

@@ -665,5 +665,7 @@ registerLocale("mn", {
     source_import_duplicate: "Давхардсан сайт",
     rule_restore_title: "Өгөгдмөл дүрмийг сэргээх",
     rule_restore_msg: "Бүх захиалгат дүрмийг устгаж, суулгасан дүрмийг өгөгдмөл болгож шинэчлэх үү? Үүнийг буцаах боломжгүй.",
-    rule_restore_done: "Өгөгдмөл дүрмийг сэргээсэн"
+    rule_restore_done: "Өгөгдмөл дүрмийг сэргээсэн",
+    mv_picker_title: "Дэлгэц сонгоно уу",
+    mv_picker_screen: "Дэлгэц {n}"
 });

@@ -667,5 +667,7 @@ registerLocale("ja", {
     source_import_duplicate: "重複したサイト",
     rule_restore_title: "デフォルトのルールを復元する",
     rule_restore_msg: "すべてのカスタム ルールを削除して、組み込みルールをデフォルトにリセットしますか?これを元に戻すことはできません。",
-    rule_restore_done: "デフォルトのルールが復元されました"
+    rule_restore_done: "デフォルトのルールが復元されました",
+    mv_picker_title: "画面を選択してください",
+    mv_picker_screen: "スクリーン{n}"
 });

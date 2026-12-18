@@ -665,5 +665,7 @@ registerLocale("da", {
     source_import_duplicate: "Dubleret websted",
     rule_restore_title: "Gendan standardregler",
     rule_restore_msg: "Vil du fjerne alle tilpassede regler og nulstille indbyggede regler til deres standardindstillinger? Dette kan ikke fortrydes.",
-    rule_restore_done: "Standardreglerne blev gendannet"
+    rule_restore_done: "Standardreglerne blev gendannet",
+    mv_picker_title: "Vælg en skærm",
+    mv_picker_screen: "Skærm {n}"
 });

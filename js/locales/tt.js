@@ -665,5 +665,7 @@ registerLocale("tt", {
     source_import_duplicate: "Күчермә сайт",
     rule_restore_title: "Килешү кагыйдәләрен торгызу",
     rule_restore_msg: "Барлык махсус кагыйдәләрне бетерегез һәм урнаштырылган кагыйдәләрне килешүләренә урнаштырыгыз? Моны кире кайтарып булмый.",
-    rule_restore_done: "Килешү кагыйдәләре торгызылды"
+    rule_restore_done: "Килешү кагыйдәләре торгызылды",
+    mv_picker_title: "Экранны сайлагыз",
+    mv_picker_screen: "Экран {n}"
 });

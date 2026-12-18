@@ -665,5 +665,7 @@ registerLocale("no", {
     source_import_duplicate: "Duplisert nettsted",
     rule_restore_title: "Gjenopprett standardregler",
     rule_restore_msg: "Vil du fjerne alle egendefinerte regler og tilbakestille innebygde regler til standardinnstillingene? Dette kan ikke angres.",
-    rule_restore_done: "Standardregler gjenopprettet"
+    rule_restore_done: "Standardregler gjenopprettet",
+    mv_picker_title: "Velg en skjerm",
+    mv_picker_screen: "Skjerm {n}"
 });

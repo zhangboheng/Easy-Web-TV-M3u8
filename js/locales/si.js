@@ -665,5 +665,7 @@ registerLocale("si", {
     source_import_duplicate: "අනුපිටපත් අඩවිය",
     rule_restore_title: "පෙරනිමි රීති ප්‍රතිසාධනය කරන්න",
     rule_restore_msg: "සියලු අභිරුචි නීති ඉවත් කර ගොඩනඟන ලද රීති ඒවායේ පෙරනිමියට යළි පිහිටුවන්නද? මෙය ආපසු හැරවිය නොහැක.",
-    rule_restore_done: "පෙරනිමි රීති ප්‍රතිසාධනය කරන ලදී"
+    rule_restore_done: "පෙරනිමි රීති ප්‍රතිසාධනය කරන ලදී",
+    mv_picker_title: "තිරයක් තෝරන්න",
+    mv_picker_screen: "තිරය ​​{n}"
 });

@@ -665,5 +665,7 @@ registerLocale("sd", {
     source_import_duplicate: "نقل واري سائيٽ",
     rule_restore_title: "ڊفالٽ ضابطن کي بحال ڪريو",
     rule_restore_msg: "سڀ ڪسٽم قاعدن کي هٽايو ۽ تعمير ٿيل ضابطن کي انهن جي ڊفالٽ تي ريٽ ڪريو؟ هن کي رد نٿو ڪري سگهجي.",
-    rule_restore_done: "ڊفالٽ ضابطا بحال ڪيا ويا"
+    rule_restore_done: "ڊفالٽ ضابطا بحال ڪيا ويا",
+    mv_picker_title: "هڪ اسڪرين چونڊيو",
+    mv_picker_screen: "اسڪرين {n}"
 });

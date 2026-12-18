@@ -665,5 +665,7 @@ registerLocale("be", {
     source_import_duplicate: "Дублікат сайта",
     rule_restore_title: "Аднавіць правілы па змаўчанні",
     rule_restore_msg: "Выдаліць усе карыстальніцкія правілы і скінуць убудаваныя правілы да стандартных? Гэта нельга адмяніць.",
-    rule_restore_done: "Правілы па змаўчанні адноўлены"
+    rule_restore_done: "Правілы па змаўчанні адноўлены",
+    mv_picker_title: "Выберыце экран",
+    mv_picker_screen: "Экран {n}"
 });

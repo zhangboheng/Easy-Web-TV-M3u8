@@ -665,5 +665,7 @@ registerLocale("haw", {
     source_import_duplicate: "Paena lua",
     rule_restore_title: "Hoʻihoʻi i nā lula paʻamau",
     rule_restore_msg: "Wehe i nā lula maʻamau a hoʻihoʻi i nā lula i kūkulu ʻia i ko lākou mau paʻamau? ʻAʻole hiki ke hoʻopau ʻia kēia.",
-    rule_restore_done: "Hoʻihoʻi hou ʻia nā lula paʻamau"
+    rule_restore_done: "Hoʻihoʻi hou ʻia nā lula paʻamau",
+    mv_picker_title: "E koho i kahi pale",
+    mv_picker_screen: "Kiʻi {n}"
 });

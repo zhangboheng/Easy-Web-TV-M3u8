@@ -665,5 +665,7 @@ registerLocale("st", {
     source_import_duplicate: "Sebaka sa marang-rang",
     rule_restore_title: "Khutlisa melao ea kamehla",
     rule_restore_msg: "Tlosa melao eohle e tloahelehileng le ho khutlisetsa melao e hahelletsoeng ka har'a mefokolo ea eona? Sena se ke ke sa etsolloa.",
-    rule_restore_done: "Melao ea kamehla e khutlisitsoe"
+    rule_restore_done: "Melao ea kamehla e khutlisitsoe",
+    mv_picker_title: "Khetha skrine",
+    mv_picker_screen: "Skrine {n}"
 });

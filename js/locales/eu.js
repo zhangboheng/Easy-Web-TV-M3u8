@@ -665,5 +665,7 @@ registerLocale("eu", {
     source_import_duplicate: "Gune bikoiztua",
     rule_restore_title: "Leheneratu arau lehenetsiak",
     rule_restore_msg: "Arau pertsonalizatu guztiak kendu eta integratutako arauak lehenespenetara berrezarri? Hau ezin da desegin.",
-    rule_restore_done: "Lehenetsitako arauak leheneratu dira"
+    rule_restore_done: "Lehenetsitako arauak leheneratu dira",
+    mv_picker_title: "Hautatu pantaila bat",
+    mv_picker_screen: "Pantaila {n}"
 });

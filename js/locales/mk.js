@@ -665,5 +665,7 @@ registerLocale("mk", {
     source_import_duplicate: "Дупликат сајт",
     rule_restore_title: "Вратете ги стандардните правила",
     rule_restore_msg: "Да се отстранат сите сопствени правила и да се ресетираат вградените правила на нивните стандардни? Ова не може да се врати.",
-    rule_restore_done: "Стандардните правила се обновени"
+    rule_restore_done: "Стандардните правила се обновени",
+    mv_picker_title: "Изберете екран",
+    mv_picker_screen: "Екран {n}"
 });

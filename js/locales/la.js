@@ -665,5 +665,7 @@ registerLocale("la", {
     source_import_duplicate: "Duplicare situs",
     rule_restore_title: "Default praecepta restituet",
     rule_restore_msg: "Amove regulas consuetudinis et reset aedificatur in regulas suas defaltis? Hoc fieri infectum non potest.",
-    rule_restore_done: "Default praecepta restitui"
+    rule_restore_done: "Default praecepta restitui",
+    mv_picker_title: "Eligere screen",
+    mv_picker_screen: "Screen {n}"
 });

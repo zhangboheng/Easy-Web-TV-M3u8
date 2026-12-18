@@ -665,5 +665,7 @@ registerLocale("fi", {
     source_import_duplicate: "Päällekkäinen sivusto",
     rule_restore_title: "Palauta oletussäännöt",
     rule_restore_msg: "Poistetaanko kaikki mukautetut säännöt ja palautetaan sisäänrakennetut säännöt oletusarvoihinsa? Tätä ei voi kumota.",
-    rule_restore_done: "Oletussäännöt palautettu"
+    rule_restore_done: "Oletussäännöt palautettu",
+    mv_picker_title: "Valitse näyttö",
+    mv_picker_screen: "Näyttö {n}"
 });

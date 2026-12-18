@@ -665,5 +665,7 @@ registerLocale("pl", {
     source_import_duplicate: "Zduplikowana witryna",
     rule_restore_title: "Przywróć domyślne reguły",
     rule_restore_msg: "Usunąć wszystkie reguły niestandardowe i zresetować reguły wbudowane do wartości domyślnych? Tego nie można cofnąć.",
-    rule_restore_done: "Przywrócono domyślne reguły"
+    rule_restore_done: "Przywrócono domyślne reguły",
+    mv_picker_title: "Wybierz ekran",
+    mv_picker_screen: "Ekran {n}"
 });

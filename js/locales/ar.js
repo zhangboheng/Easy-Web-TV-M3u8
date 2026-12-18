@@ -666,5 +666,7 @@ registerLocale("ar", {
     source_import_duplicate: "موقع مكرر",
     rule_restore_title: "استعادة القواعد الافتراضية",
     rule_restore_msg: "هل ترغب في إزالة جميع القواعد المخصصة وإعادة تعيين القواعد المضمنة إلى إعداداتها الافتراضية؟ لا يمكن التراجع عن هذا.",
-    rule_restore_done: "تمت استعادة القواعد الافتراضية"
+    rule_restore_done: "تمت استعادة القواعد الافتراضية",
+    mv_picker_title: "اختر شاشة",
+    mv_picker_screen: "الشاشة {n}"
 });

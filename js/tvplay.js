@@ -42,6 +42,10 @@ function applyMultiViewLayout() {
     TvMultiview.setLayout(tvLayout, channels, labelEl ? labelEl.textContent : 'TV');
 }
 
+function mvT(key) {
+    return (typeof pt === 'function') ? pt(key) : key;
+}
+
 function showTilePicker(channelIndex) {
     var count = parseInt(tvLayout, 10) || 1;
     var modal = document.getElementById('mvTilePicker');
@@ -50,35 +54,68 @@ function showTilePicker(channelIndex) {
         modal.id = 'mvTilePicker';
         modal.className = 'mv-tile-picker';
         modal.innerHTML = '<div class="mv-picker-card">' +
-            '<h3>Select a screen</h3>' +
+            '<div class="mv-picker-head">' +
+              '<span class="mv-picker-icon" aria-hidden="true"></span>' +
+              '<h3 class="mv-picker-title"></h3>' +
+              '<button type="button" class="mv-picker-close" aria-label=""></button>' +
+            '</div>' +
             '<div class="mv-picker-tiles"></div>' +
-            '<button type="button" class="mv-picker-cancel">Cancel</button>' +
+            '<button type="button" class="mv-picker-cancel"></button>' +
             '</div>';
         document.body.appendChild(modal);
         modal.addEventListener('click', function(e) {
             if (e.target === modal) modal.classList.remove('show');
         });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('show')) modal.classList.remove('show');
+        });
         var cancel = modal.querySelector('.mv-picker-cancel');
         if (cancel) cancel.addEventListener('click', function() { modal.classList.remove('show'); });
+        var close = modal.querySelector('.mv-picker-close');
+        if (close) close.addEventListener('click', function() { modal.classList.remove('show'); });
     }
+    modal.dataset.channelIndex = String(channelIndex);
+    renderPickerLabels(modal, count);
+    modal.classList.add('show');
+}
+
+function renderPickerLabels(modal, count) {
+    var title = modal.querySelector('.mv-picker-title');
+    if (title) title.textContent = mvT('mv_picker_title');
+    var cancel = modal.querySelector('.mv-picker-cancel');
+    if (cancel) cancel.textContent = mvT('dialog_cancel');
+    var close = modal.querySelector('.mv-picker-close');
+    if (close) close.setAttribute('aria-label', mvT('dialog_cancel'));
     var holder = modal.querySelector('.mv-picker-tiles');
     if (!holder) return;
     holder.innerHTML = '';
+    var ci = parseInt(modal.dataset.channelIndex, 10) || 0;
+    var active = -1;
+    if (window.TvMultiview && typeof TvMultiview.activeTile === 'function') {
+        active = TvMultiview.activeTile().tileIndex;
+    }
     for (var i = 0; i < count; i++) {
         (function(tileIndex) {
             var btn = document.createElement('button');
             btn.type = 'button';
-            btn.textContent = 'Screen ' + (tileIndex + 1);
+            btn.textContent = mvT('mv_picker_screen').replace('{n}', tileIndex + 1);
+            if (tileIndex === active) btn.classList.add('current');
             btn.addEventListener('click', function() {
-                TvMultiview.replaceTileChannel(tileIndex, channelIndex);
+                TvMultiview.replaceTileChannel(tileIndex, ci);
                 TvMultiview.selectTile(tileIndex, true);
                 modal.classList.remove('show');
             });
             holder.appendChild(btn);
         })(i);
     }
-    modal.classList.add('show');
 }
+
+window.addEventListener('ewtv-languagechange', function() {
+    var modal = document.getElementById('mvTilePicker');
+    if (modal && modal.classList.contains('show')) {
+        renderPickerLabels(modal, parseInt(tvLayout, 10) || 1);
+    }
+});
 
 function playOrPickChannel(url, name) {
     if (tvLayout !== '1' && window.TvMultiview &&

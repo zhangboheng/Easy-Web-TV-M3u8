@@ -665,5 +665,7 @@ registerLocale("pa", {
     source_import_duplicate: "ਡੁਪਲੀਕੇਟ ਸਾਈਟ",
     rule_restore_title: "ਡਿਫੌਲਟ ਨਿਯਮਾਂ ਨੂੰ ਬਹਾਲ ਕਰੋ",
     rule_restore_msg: "ਕੀ ਸਾਰੇ ਕਸਟਮ ਨਿਯਮਾਂ ਨੂੰ ਹਟਾਉਣਾ ਹੈ ਅਤੇ ਬਿਲਟ-ਇਨ ਨਿਯਮਾਂ ਨੂੰ ਉਹਨਾਂ ਦੇ ਡਿਫੌਲਟ 'ਤੇ ਰੀਸੈਟ ਕਰਨਾ ਹੈ? ਇਸ ਨੂੰ ਅਣਕੀਤਾ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।",
-    rule_restore_done: "ਪੂਰਵ-ਨਿਰਧਾਰਤ ਨਿਯਮ ਬਹਾਲ ਕੀਤੇ ਗਏ"
+    rule_restore_done: "ਪੂਰਵ-ਨਿਰਧਾਰਤ ਨਿਯਮ ਬਹਾਲ ਕੀਤੇ ਗਏ",
+    mv_picker_title: "ਇੱਕ ਸਕ੍ਰੀਨ ਚੁਣੋ",
+    mv_picker_screen: "ਸਕ੍ਰੀਨ {n}"
 });

@@ -665,5 +665,7 @@ registerLocale("su", {
     source_import_duplicate: "Situs duplikat",
     rule_restore_title: "Mulangkeun aturan standar",
     rule_restore_msg: "Cabut sadaya aturan adat sareng reset aturan anu diwangun kana standarna? Ieu teu bisa dibolaykeun.",
-    rule_restore_done: "Aturan standar disimpen deui"
+    rule_restore_done: "Aturan standar disimpen deui",
+    mv_picker_title: "Pilih layar",
+    mv_picker_screen: "layar {n}"
 });

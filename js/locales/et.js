@@ -665,5 +665,7 @@ registerLocale("et", {
     source_import_duplicate: "Dubleeritud sait",
     rule_restore_title: "Taasta vaikereeglid",
     rule_restore_msg: "Kas eemaldada kõik kohandatud reeglid ja lähtestada sisseehitatud reeglid vaikeseadetele? Seda ei saa tagasi võtta.",
-    rule_restore_done: "Vaikereeglid on taastatud"
+    rule_restore_done: "Vaikereeglid on taastatud",
+    mv_picker_title: "Valige ekraan",
+    mv_picker_screen: "Ekraan {n}"
 });

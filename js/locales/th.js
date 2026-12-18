@@ -665,5 +665,7 @@ registerLocale("th", {
     source_import_duplicate: "ไซต์ที่ซ้ำกัน",
     rule_restore_title: "คืนค่ากฎเริ่มต้น",
     rule_restore_msg: "ลบกฎที่กำหนดเองทั้งหมดและรีเซ็ตกฎในตัวเป็นค่าเริ่มต้นหรือไม่ สิ่งนี้ไม่สามารถยกเลิกได้",
-    rule_restore_done: "เรียกคืนกฎเริ่มต้นแล้ว"
+    rule_restore_done: "เรียกคืนกฎเริ่มต้นแล้ว",
+    mv_picker_title: "เลือกหน้าจอ",
+    mv_picker_screen: "หน้าจอ {n}"
 });

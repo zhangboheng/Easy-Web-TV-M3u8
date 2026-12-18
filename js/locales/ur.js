@@ -665,5 +665,7 @@ registerLocale("ur", {
     source_import_duplicate: "ڈپلیکیٹ سائٹ",
     rule_restore_title: "پہلے سے طے شدہ قواعد بحال کریں۔",
     rule_restore_msg: "تمام حسب ضرورت قواعد کو ہٹائیں اور پہلے سے طے شدہ قواعد کو ان کے ڈیفالٹس پر دوبارہ ترتیب دیں؟ اسے کالعدم نہیں کیا جا سکتا۔",
-    rule_restore_done: "پہلے سے طے شدہ اصول بحال ہو گئے۔"
+    rule_restore_done: "پہلے سے طے شدہ اصول بحال ہو گئے۔",
+    mv_picker_title: "ایک اسکرین منتخب کریں۔",
+    mv_picker_screen: "اسکرین {n}"
 });

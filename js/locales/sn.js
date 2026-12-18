@@ -665,5 +665,7 @@ registerLocale("sn", {
     source_import_duplicate: "Duplicate saiti",
     rule_restore_title: "Dzosera mitemo yakare",
     rule_restore_msg: "Bvisa mitemo yese yetsika uye gadzirisa zvakare yakavakirwa-mukati mitemo kune yavo default? Izvi hazvigone kugadziriswa.",
-    rule_restore_done: "Default mitemo yakadzorerwa"
+    rule_restore_done: "Default mitemo yakadzorerwa",
+    mv_picker_title: "Sarudza sikirini",
+    mv_picker_screen: "Sikirini {n}"
 });

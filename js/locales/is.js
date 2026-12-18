@@ -665,5 +665,7 @@ registerLocale("is", {
     source_import_duplicate: "Afrit síða",
     rule_restore_title: "Endurheimtu sjálfgefnar reglur",
     rule_restore_msg: "Fjarlægja allar sérsniðnar reglur og endurstilla innbyggðar reglur í sjálfgefnar stillingar? Þetta er ekki hægt að afturkalla.",
-    rule_restore_done: "Sjálfgefnar reglur endurheimtar"
+    rule_restore_done: "Sjálfgefnar reglur endurheimtar",
+    mv_picker_title: "Veldu skjá",
+    mv_picker_screen: "Skjár {n}"
 });

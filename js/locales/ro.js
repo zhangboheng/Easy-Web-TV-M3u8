@@ -665,5 +665,7 @@ registerLocale("ro", {
     source_import_duplicate: "Site duplicat",
     rule_restore_title: "Restabiliți regulile implicite",
     rule_restore_msg: "Eliminați toate regulile personalizate și resetați regulile încorporate la valorile implicite? Acest lucru nu poate fi anulat.",
-    rule_restore_done: "Au fost restaurate regulile implicite"
+    rule_restore_done: "Au fost restaurate regulile implicite",
+    mv_picker_title: "Selectați un ecran",
+    mv_picker_screen: "Ecran {n}"
 });

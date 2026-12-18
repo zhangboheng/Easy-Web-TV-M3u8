@@ -665,5 +665,7 @@ registerLocale("sl", {
     source_import_duplicate: "Podvojeno spletno mesto",
     rule_restore_title: "Obnovi privzeta pravila",
     rule_restore_msg: "Ali želite odstraniti vsa pravila po meri in ponastaviti vgrajena pravila na privzete vrednosti? Tega ni mogoče razveljaviti.",
-    rule_restore_done: "Privzeta pravila so obnovljena"
+    rule_restore_done: "Privzeta pravila so obnovljena",
+    mv_picker_title: "Izberite zaslon",
+    mv_picker_screen: "Zaslon {n}"
 });

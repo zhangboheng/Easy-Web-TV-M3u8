@@ -665,5 +665,7 @@ registerLocale("mt", {
     source_import_duplicate: "Sit duplikat",
     rule_restore_title: "Irrestawra r-regoli default",
     rule_restore_msg: "Neħħi r-regoli tad-dwana kollha u reset ir-regoli inkorporati għall-inadempjenzi tagħhom? Dan ma jistax jitneħħa.",
-    rule_restore_done: "Ir-regoli default ġew restawrati"
+    rule_restore_done: "Ir-regoli default ġew restawrati",
+    mv_picker_title: "Agħżel skrin",
+    mv_picker_screen: "Skrin {n}"
 });

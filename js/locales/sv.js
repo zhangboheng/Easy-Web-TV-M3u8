@@ -665,5 +665,7 @@ registerLocale("sv", {
     source_import_duplicate: "Duplicerad webbplats",
     rule_restore_title: "Återställ standardregler",
     rule_restore_msg: "Ta bort alla anpassade regler och återställa inbyggda regler till deras standardvärden? Detta kan inte ångras.",
-    rule_restore_done: "Standardreglerna har återställts"
+    rule_restore_done: "Standardreglerna har återställts",
+    mv_picker_title: "Välj en skärm",
+    mv_picker_screen: "Skärm {n}"
 });

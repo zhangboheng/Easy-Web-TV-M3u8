@@ -665,5 +665,7 @@ registerLocale("uk", {
     source_import_duplicate: "Дубльований сайт",
     rule_restore_title: "Відновити стандартні правила",
     rule_restore_msg: "Видалити всі спеціальні правила та скинути вбудовані правила до стандартних? Це неможливо скасувати.",
-    rule_restore_done: "Правила за замовчуванням відновлено"
+    rule_restore_done: "Правила за замовчуванням відновлено",
+    mv_picker_title: "Виберіть екран",
+    mv_picker_screen: "Екран {n}"
 });

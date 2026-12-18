@@ -665,5 +665,7 @@ registerLocale("bs", {
     source_import_duplicate: "Duplikat sajta",
     rule_restore_title: "Vrati zadana pravila",
     rule_restore_msg: "Ukloniti sva prilagođena pravila i resetirati ugrađena pravila na zadane vrijednosti? Ovo se ne može poništiti.",
-    rule_restore_done: "Zadana pravila su vraćena"
+    rule_restore_done: "Zadana pravila su vraćena",
+    mv_picker_title: "Odaberite ekran",
+    mv_picker_screen: "Ekran {n}"
 });

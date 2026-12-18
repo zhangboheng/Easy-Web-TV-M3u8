@@ -665,5 +665,7 @@ registerLocale("sr", {
     source_import_duplicate: "Дупликат сајта",
     rule_restore_title: "Врати подразумевана правила",
     rule_restore_msg: "Уклонити сва прилагођена правила и ресетовати уграђена правила на подразумеване вредности? Ово се не може поништити.",
-    rule_restore_done: "Подразумевана правила су враћена"
+    rule_restore_done: "Подразумевана правила су враћена",
+    mv_picker_title: "Изаберите екран",
+    mv_picker_screen: "Екран {n}"
 });

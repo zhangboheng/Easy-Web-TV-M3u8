@@ -665,5 +665,7 @@ registerLocale("lv", {
     source_import_duplicate: "Vietnes dublikāts",
     rule_restore_title: "Atjaunot noklusējuma noteikumus",
     rule_restore_msg: "Vai noņemt visus pielāgotos noteikumus un atiestatīt iebūvēto kārtulu noklusējuma iestatījumus? Šo darbību nevar atsaukt.",
-    rule_restore_done: "Atjaunoti noklusējuma noteikumi"
+    rule_restore_done: "Atjaunoti noklusējuma noteikumi",
+    mv_picker_title: "Izvēlieties ekrānu",
+    mv_picker_screen: "Ekrāns {n}"
 });

@@ -665,5 +665,7 @@ registerLocale("cs", {
     source_import_duplicate: "Duplicitní web",
     rule_restore_title: "Obnovit výchozí pravidla",
     rule_restore_msg: "Odebrat všechna vlastní pravidla a obnovit vestavěná pravidla na jejich výchozí hodnoty? Toto nelze vrátit zpět.",
-    rule_restore_done: "Výchozí pravidla obnovena"
+    rule_restore_done: "Výchozí pravidla obnovena",
+    mv_picker_title: "Vyberte obrazovku",
+    mv_picker_screen: "Obrazovka {n}"
 });

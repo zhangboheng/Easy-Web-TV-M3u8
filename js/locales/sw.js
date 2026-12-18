@@ -665,5 +665,7 @@ registerLocale("sw", {
     source_import_duplicate: "Rudufu tovuti",
     rule_restore_title: "Rejesha sheria chaguo-msingi",
     rule_restore_msg: "Je, ungependa kuondoa sheria zote maalum na uweke upya sheria zilizojengewa ndani kwa chaguomsingi zao? Hili haliwezi kutenduliwa.",
-    rule_restore_done: "Sheria chaguo-msingi zimerejeshwa"
+    rule_restore_done: "Sheria chaguo-msingi zimerejeshwa",
+    mv_picker_title: "Chagua skrini",
+    mv_picker_screen: "Skrini {n}"
 });

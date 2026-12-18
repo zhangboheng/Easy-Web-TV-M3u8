@@ -476,41 +476,131 @@
             inset: 0;
             align-items: center;
             justify-content: center;
-            background: rgba(0,0,0,0.7);
+            padding: 20px;
+            background: radial-gradient(circle at 50% 30%, rgba(40,8,16,0.55), rgba(3,4,8,0.88) 70%);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             z-index: 9999;
         }
 
-        .mv-tile-picker.show { display: flex; }
+        .mv-tile-picker.show { display: flex; animation: mvPickerFade .16s ease-out; }
+
+        @keyframes mvPickerFade { from { opacity: 0; } to { opacity: 1; } }
 
         .mv-picker-card {
-            background: #1c1c1c;
-            border: 1px solid #a3001b;
-            border-radius: 12px;
-            padding: 20px;
+            position: relative;
+            width: min(380px, 92vw);
+            overflow: hidden;
+            background: linear-gradient(155deg, #26262f, #141419 70%);
+            border: 1px solid rgba(163,0,27,0.55);
+            border-radius: 16px;
+            box-shadow: 0 24px 70px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.06);
             color: #fff;
-            min-width: 280px;
         }
 
-        .mv-picker-card h3 { margin: 0 0 14px; font-size: 16px; }
+        .mv-picker-card::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 3px;
+            background: linear-gradient(90deg, #a3001b, #ff4d5e, #a3001b);
+        }
+
+        .mv-picker-head {
+            display: flex;
+            float: none; /* css/main.css floats every div */
+            width: 100%;
+            align-items: center;
+            gap: 10px;
+            padding: 22px 20px 6px;
+        }
+
+        .mv-picker-icon {
+            width: 26px;
+            height: 26px;
+            flex: none;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.14);
+            background:
+                linear-gradient(90deg, transparent 44%, rgba(255,255,255,0.75) 44%, rgba(255,255,255,0.75) 56%, transparent 56%),
+                linear-gradient(0deg, transparent 44%, rgba(255,255,255,0.75) 44%, rgba(255,255,255,0.75) 56%, transparent 56%),
+                rgba(163,0,27,0.35);
+        }
+
+        .mv-picker-head h3 {
+            margin: 0;
+            flex: 1;
+            font-size: 17px;
+            font-weight: 650;
+            letter-spacing: .2px;
+        }
+
+        .mv-picker-close {
+            width: 28px;
+            height: 28px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            color: #ddd;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .mv-picker-close::before { content: '×'; }
+        .mv-picker-close:hover { background: rgba(255,255,255,0.18); color: #fff; }
 
         .mv-picker-tiles {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-bottom: 14px;
+            float: none;
+            width: 100%;
+            grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+            gap: 10px;
+            padding: 14px 20px 6px;
         }
 
-        .mv-picker-tiles button,
+        .mv-picker-tiles button {
+            min-height: 62px;
+            padding: 10px 6px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02));
+            color: #f3f3f3;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+        }
+
+        .mv-picker-tiles button:hover {
+            transform: translateY(-2px);
+            border-color: #ff4d5e;
+            box-shadow: 0 6px 18px rgba(163,0,27,0.35);
+        }
+
+        .mv-picker-tiles button.current {
+            border-color: #ff4d5e;
+            box-shadow: inset 0 0 0 1px rgba(255,77,94,0.6);
+            background: linear-gradient(145deg, rgba(163,0,27,0.4), rgba(163,0,27,0.12));
+        }
+
         .mv-picker-cancel {
-            padding: 8px 10px;
-            border: 1px solid #a3001b;
-            border-radius: 6px;
-            background: rgba(163,0,27,0.2);
-            color: #fff;
+            display: block;
+            float: none;
+            width: calc(100% - 40px);
+            margin: 12px 20px 20px;
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 9px;
+            background: rgba(255,255,255,0.06);
+            color: #ccc;
             cursor: pointer;
         }
+        .mv-picker-cancel:hover { background: rgba(255,255,255,0.12); color: #fff; }
 
-        .mv-picker-cancel { width: 100%; background: rgba(255,255,255,0.1); border-color: #555; }
+        @media (prefers-reduced-motion: reduce) {
+            .mv-tile-picker.show { animation: none; }
+            .mv-picker-tiles button { transition: none; }
+        }
         
         .video-wrapper {
             width: 100%;

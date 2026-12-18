@@ -665,5 +665,7 @@ registerLocale("tk", {
     source_import_duplicate: "Sahypany köpeltmek",
     rule_restore_title: "Bellenen düzgünleri dikelt",
     rule_restore_msg: "Customhli adaty düzgünleri aýyryň we gurlan düzgünleri öňküsi ýaly täzeden düzüň? Muny yzyna gaýtaryp bolmaz.",
-    rule_restore_done: "Bellenen düzgünler dikeldildi"
+    rule_restore_done: "Bellenen düzgünler dikeldildi",
+    mv_picker_title: "Ekrany saýlaň",
+    mv_picker_screen: "Ekran {n}"
 });

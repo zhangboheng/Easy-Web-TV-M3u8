@@ -665,5 +665,7 @@ registerLocale("zu", {
     source_import_duplicate: "Isayithi eliyimpinda",
     rule_restore_title: "Buyisela imithetho ezenzakalelayo",
     rule_restore_msg: "Susa yonke imithetho yangokwezifiso futhi usethe kabusha imithetho eyakhelwe ngaphakathi kokumisiwe kwayo? Lokhu akukwazi ukuhlehliswa.",
-    rule_restore_done: "Imithetho ezenzakalelayo ibuyiselwe"
+    rule_restore_done: "Imithetho ezenzakalelayo ibuyiselwe",
+    mv_picker_title: "Khetha isikrini",
+    mv_picker_screen: "Isikrini {n}"
 });

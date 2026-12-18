@@ -665,5 +665,7 @@ registerLocale("sk", {
     source_import_duplicate: "Duplicitná lokalita",
     rule_restore_title: "Obnoviť predvolené pravidlá",
     rule_restore_msg: "Chcete odstrániť všetky vlastné pravidlá a resetovať vstavané pravidlá na ich predvolené hodnoty? Toto sa nedá vrátiť späť.",
-    rule_restore_done: "Predvolené pravidlá boli obnovené"
+    rule_restore_done: "Predvolené pravidlá boli obnovené",
+    mv_picker_title: "Vyberte obrazovku",
+    mv_picker_screen: "Obrazovka {n}"
 });

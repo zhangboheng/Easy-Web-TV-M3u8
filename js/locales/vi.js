@@ -665,5 +665,7 @@ registerLocale("vi", {
     source_import_duplicate: "Trang web trùng lặp",
     rule_restore_title: "Khôi phục quy tắc mặc định",
     rule_restore_msg: "Xóa tất cả các quy tắc tùy chỉnh và đặt lại các quy tắc tích hợp về mặc định của chúng? Điều này không thể hoàn tác được.",
-    rule_restore_done: "Đã khôi phục quy tắc mặc định"
+    rule_restore_done: "Đã khôi phục quy tắc mặc định",
+    mv_picker_title: "Chọn một màn hình",
+    mv_picker_screen: "Màn hình {n}"
 });

@@ -665,5 +665,7 @@ registerLocale("fa", {
     source_import_duplicate: "سایت تکراری",
     rule_restore_title: "بازیابی قوانین پیش فرض",
     rule_restore_msg: "همه قوانین سفارشی حذف شوند و قوانین داخلی به حالت پیش فرض بازنشانی شوند؟ این قابل واگرد نیست.",
-    rule_restore_done: "قوانین پیش فرض بازیابی شدند"
+    rule_restore_done: "قوانین پیش فرض بازیابی شدند",
+    mv_picker_title: "یک صفحه نمایش را انتخاب کنید",
+    mv_picker_screen: "صفحه نمایش {n}"
 });

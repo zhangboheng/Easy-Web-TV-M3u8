@@ -667,5 +667,7 @@ registerLocale("de", {
     source_import_duplicate: "Doppelte Website",
     rule_restore_title: "Standardregeln wiederherstellen",
     rule_restore_msg: "Alle benutzerdefinierten Regeln entfernen und integrierte Regeln auf ihre Standardeinstellungen zurücksetzen? Dies kann nicht rückgängig gemacht werden.",
-    rule_restore_done: "Standardregeln wiederhergestellt"
+    rule_restore_done: "Standardregeln wiederhergestellt",
+    mv_picker_title: "Wählen Sie einen Bildschirm aus",
+    mv_picker_screen: "Bildschirm {n}"
 });

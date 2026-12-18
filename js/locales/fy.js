@@ -665,5 +665,7 @@ registerLocale("fy", {
     source_import_duplicate: "Dûbele side",
     rule_restore_title: "Weromsette standert regels",
     rule_restore_msg: "Alle oanpaste regels fuortsmite en ynboude regels weromsette nei har standerts? Dit kin net ûngedien makke wurde.",
-    rule_restore_done: "Standert regels restaurearre"
+    rule_restore_done: "Standert regels restaurearre",
+    mv_picker_title: "Selektearje in skerm",
+    mv_picker_screen: "Skerm {n}"
 });

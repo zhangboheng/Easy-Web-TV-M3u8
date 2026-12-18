@@ -665,5 +665,7 @@ registerLocale("co", {
     source_import_duplicate: "Duplicate u situ",
     rule_restore_title: "Ripristina e regule predeterminate",
     rule_restore_msg: "Eliminate tutte e regule persunalizate è resettate e regule integrate à i so predefiniti? Questu ùn pò micca esse annullatu.",
-    rule_restore_done: "E regule predeterminate sò state restaurate"
+    rule_restore_done: "E regule predeterminate sò state restaurate",
+    mv_picker_title: "Selezziunà un screnu",
+    mv_picker_screen: "Screen {n}"
 });

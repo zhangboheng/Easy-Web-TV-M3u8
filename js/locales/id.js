@@ -665,5 +665,7 @@ registerLocale("id", {
     source_import_duplicate: "Situs duplikat",
     rule_restore_title: "Kembalikan aturan default",
     rule_restore_msg: "Hapus semua aturan khusus dan setel ulang aturan bawaan ke defaultnya? Hal ini tidak dapat dibatalkan.",
-    rule_restore_done: "Aturan default dipulihkan"
+    rule_restore_done: "Aturan default dipulihkan",
+    mv_picker_title: "Pilih layar",
+    mv_picker_screen: "Layar {n}"
 });

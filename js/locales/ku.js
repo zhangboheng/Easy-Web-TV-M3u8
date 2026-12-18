@@ -665,5 +665,7 @@ registerLocale("ku", {
     source_import_duplicate: "Malpera dubare",
     rule_restore_title: "Rêgezên xwerû vegerîne",
     rule_restore_msg: "Hemî qaîdeyên xwerû rakin û qaîdeyên çêkirî li gorî xwerûyên xwe vegerînin? Ev nayê betalkirin.",
-    rule_restore_done: "Rêgezên xwerû hatine vegerandin"
+    rule_restore_done: "Rêgezên xwerû hatine vegerandin",
+    mv_picker_title: "Ekranek hilbijêrin",
+    mv_picker_screen: "Ekran {n}"
 });

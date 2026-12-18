@@ -665,5 +665,7 @@ registerLocale("lt", {
     source_import_duplicate: "Pasikartoja svetainė",
     rule_restore_title: "Atkurti numatytąsias taisykles",
     rule_restore_msg: "Pašalinti visas tinkintas taisykles ir iš naujo nustatyti įtaisytąsias taisykles į numatytąsias? To negalima anuliuoti.",
-    rule_restore_done: "Atkurtos numatytosios taisyklės"
+    rule_restore_done: "Atkurtos numatytosios taisyklės",
+    mv_picker_title: "Pasirinkite ekraną",
+    mv_picker_screen: "Ekranas {n}"
 });

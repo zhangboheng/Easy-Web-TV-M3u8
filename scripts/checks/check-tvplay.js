@@ -50,6 +50,10 @@ check(/TvMultiview\.replaceTileChannel\(/.test(src),
       'tvplay.js must route channel picks to a target tile in multi-view mode');
 check(/#videoGrid\s*\{/.test(html) && /\.mv-tile-picker/.test(html),
       'tvplay.html must style the video grid and tile picker');
+check(/mv_picker_title/.test(src) && /mv_picker_screen/.test(src) && /dialog_cancel/.test(src),
+      'tile picker copy must come from the shared i18n dictionary');
+check(!/Select a screen|Screen ' \+|Cancel<\/button>/.test(src),
+      'tile picker must not hardcode English copy');
 
 // Task 4: offline availability of the new module.
 const swSrc = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
@@ -98,6 +102,7 @@ function fakeEl() {
 }
 const sandbox = {
     window: {
+        addEventListener: function () {},
         localStorage: {
             getItem: function (k) { return k in store ? store[k] : null; },
             setItem: function (k, v) { store[k] = String(v); },

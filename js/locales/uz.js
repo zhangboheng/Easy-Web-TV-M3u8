@@ -665,5 +665,7 @@ registerLocale("uz", {
     source_import_duplicate: "Ikki nusxadagi sayt",
     rule_restore_title: "Standart qoidalarni tiklang",
     rule_restore_msg: "Barcha maxsus qoidalar olib tashlansinmi va o'rnatilgan qoidalar asl holatiga qaytarilsinmi? Buni ortga qaytarib bo‘lmaydi.",
-    rule_restore_done: "Standart qoidalar tiklandi"
+    rule_restore_done: "Standart qoidalar tiklandi",
+    mv_picker_title: "Ekranni tanlang",
+    mv_picker_screen: "Ekran {n}"
 });

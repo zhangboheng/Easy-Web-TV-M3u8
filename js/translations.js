@@ -701,7 +701,9 @@ const translations = {
         rule_step_detail: "detail",
         rule_step_content: "content",
         rule_step_search: "search",
-        rule_step_category: "category"
+        rule_step_category: "category",
+        mv_picker_title: "Select a screen",
+        mv_picker_screen: "Screen {n}"
     }
 };
 

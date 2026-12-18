@@ -665,5 +665,7 @@ registerLocale("hu", {
     source_import_duplicate: "Duplikált webhely",
     rule_restore_title: "Az alapértelmezett szabályok visszaállítása",
     rule_restore_msg: "Eltávolítja az összes egyéni szabályt, és visszaállítja a beépített szabályokat az alapértelmezett értékekre? Ezt nem lehet visszavonni.",
-    rule_restore_done: "Az alapértelmezett szabályok visszaállítva"
+    rule_restore_done: "Az alapértelmezett szabályok visszaállítva",
+    mv_picker_title: "Válasszon ki egy képernyőt",
+    mv_picker_screen: "Képernyő {n}"
 });

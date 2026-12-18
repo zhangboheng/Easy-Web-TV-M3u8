@@ -665,5 +665,7 @@ registerLocale("ps", {
     source_import_duplicate: "نقل شوي سایټ",
     rule_restore_title: "د ډیفالټ مقررات بحال کړئ",
     rule_restore_msg: "ټول دودیز قواعد لرې کړئ او جوړ شوي قواعد د دوی ډیفالټ ته بیا تنظیم کړئ؟ دا نشي رد کیدی.",
-    rule_restore_done: "ډیفالټ مقررات بحال شوي"
+    rule_restore_done: "ډیفالټ مقررات بحال شوي",
+    mv_picker_title: "یو سکرین غوره کړئ",
+    mv_picker_screen: "سکرین {n}"
 });

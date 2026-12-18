@@ -665,5 +665,7 @@ registerLocale("sq", {
     source_import_duplicate: "Faqja e kopjuar",
     rule_restore_title: "Rivendos rregullat e paracaktuara",
     rule_restore_msg: "Të hiqen të gjitha rregullat e personalizuara dhe të rivendosen rregullat e integruara në standardet e tyre? Kjo nuk mund të zhbëhet.",
-    rule_restore_done: "Rregullat e parazgjedhura u rivendosën"
+    rule_restore_done: "Rregullat e parazgjedhura u rivendosën",
+    mv_picker_title: "Zgjidhni një ekran",
+    mv_picker_screen: "Ekrani {n}"
 });

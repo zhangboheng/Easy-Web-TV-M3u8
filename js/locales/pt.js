@@ -665,5 +665,7 @@ registerLocale("pt", {
     source_import_duplicate: "Site duplicado",
     rule_restore_title: "Restaurar regras padrão",
     rule_restore_msg: "Remover todas as regras personalizadas e redefinir as regras integradas para os padrões? Isto não pode ser desfeito.",
-    rule_restore_done: "Regras padrão restauradas"
+    rule_restore_done: "Regras padrão restauradas",
+    mv_picker_title: "Selecione uma tela",
+    mv_picker_screen: "Tela {n}"
 });

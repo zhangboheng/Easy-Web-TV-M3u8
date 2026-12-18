@@ -667,5 +667,7 @@ registerLocale("fr", {
     source_import_duplicate: "Site en double",
     rule_restore_title: "Restaurer les règles par défaut",
     rule_restore_msg: "Supprimer toutes les règles personnalisées et réinitialiser les règles intégrées à leurs valeurs par défaut ? Cela ne peut pas être annulé.",
-    rule_restore_done: "Règles par défaut restaurées"
+    rule_restore_done: "Règles par défaut restaurées",
+    mv_picker_title: "Sélectionnez un écran",
+    mv_picker_screen: "Écran {n}"
 });

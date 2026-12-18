@@ -665,5 +665,7 @@ registerLocale("fil", {
     source_import_duplicate: "Dobleng site",
     rule_restore_title: "Ibalik ang mga default na panuntunan",
     rule_restore_msg: "Alisin ang lahat ng custom na panuntunan at i-reset ang mga built-in na panuntunan sa kanilang mga default? Hindi na ito maaaring bawiin.",
-    rule_restore_done: "Na-restore ang mga default na panuntunan"
+    rule_restore_done: "Na-restore ang mga default na panuntunan",
+    mv_picker_title: "Pumili ng screen",
+    mv_picker_screen: "Screen {n}"
 });

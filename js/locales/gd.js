@@ -665,5 +665,7 @@ registerLocale("gd", {
     source_import_duplicate: "Làrach-lìn dùblaichte",
     rule_restore_title: "Thoir air ais na riaghailtean bunaiteach",
     rule_restore_msg: "Thoir air falbh a h-uile riaghailt àbhaisteach agus ath-shuidhich riaghailtean togte gu na roghainnean bunaiteach aca? Chan urrainnear seo a chuir dheth.",
-    rule_restore_done: "Riaghailtean bunaiteach air an toirt air ais"
+    rule_restore_done: "Riaghailtean bunaiteach air an toirt air ais",
+    mv_picker_title: "Tagh sgrion",
+    mv_picker_screen: "Sgrion {n}"
 });

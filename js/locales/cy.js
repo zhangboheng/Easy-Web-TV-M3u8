@@ -665,5 +665,7 @@ registerLocale("cy", {
     source_import_duplicate: "Safle dyblyg",
     rule_restore_title: "Adfer rheolau diofyn",
     rule_restore_msg: "Tynnu'r holl reolau arferiad ac ailosod rheolau adeiledig i'w rhagosodiadau? Ni ellir dadwneud hyn.",
-    rule_restore_done: "Rheolau diofyn wedi'u hadfer"
+    rule_restore_done: "Rheolau diofyn wedi'u hadfer",
+    mv_picker_title: "Dewiswch sgrin",
+    mv_picker_screen: "Sgrin {n}"
 });
