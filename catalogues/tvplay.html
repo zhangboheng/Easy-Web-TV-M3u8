@@ -421,6 +421,96 @@
             position: relative;
             background: rgba(0,0,0,0.3);
         }
+
+        #videoGrid {
+            position: absolute;
+            inset: 80px 20px 20px 20px;
+            display: grid;
+            gap: 3px;
+            background: #000;
+            z-index: 10;
+        }
+
+        .mv-tile {
+            position: relative;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid #333;
+        }
+
+        .mv-tile.mv-active { border: 2px solid #a3001b; }
+
+        .mv-tile-label {
+            position: absolute;
+            left: 6px;
+            bottom: 6px;
+            max-width: calc(100% - 12px);
+            padding: 3px 8px;
+            border: 0;
+            border-radius: 4px;
+            background: rgba(0,0,0,0.7);
+            color: #fff;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            z-index: 3;
+        }
+
+        .mv-tile-status {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.65);
+            color: #fff;
+            font-size: 13px;
+            z-index: 4;
+        }
+
+        .mv-tile-picker {
+            display: none;
+            position: fixed;
+            inset: 0;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.7);
+            z-index: 9999;
+        }
+
+        .mv-tile-picker.show { display: flex; }
+
+        .mv-picker-card {
+            background: #1c1c1c;
+            border: 1px solid #a3001b;
+            border-radius: 12px;
+            padding: 20px;
+            color: #fff;
+            min-width: 280px;
+        }
+
+        .mv-picker-card h3 { margin: 0 0 14px; font-size: 16px; }
+
+        .mv-picker-tiles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .mv-picker-tiles button,
+        .mv-picker-cancel {
+            padding: 8px 10px;
+            border: 1px solid #a3001b;
+            border-radius: 6px;
+            background: rgba(163,0,27,0.2);
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .mv-picker-cancel { width: 100%; background: rgba(255,255,255,0.1); border-color: #555; }
         
         .video-wrapper {
             width: 100%;

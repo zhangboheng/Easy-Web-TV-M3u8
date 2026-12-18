@@ -18,6 +18,7 @@ function setTvLayout(value) {
     var next = String(value);
     if (TV_LAYOUTS.indexOf(next) === -1) return;
     tvLayout = next;
+    applyMultiViewLayout();
     try { window.localStorage.setItem('ewtv-tv-layout', tvLayout); } catch (e) { /* best effort */ }
     var btn = document.getElementById('tvLayoutBtn');
     if (btn) {
@@ -25,6 +26,72 @@ function setTvLayout(value) {
         if (badge) badge.textContent = tvLayout;
         btn.title = 'Multi-view layout' + (tvLayout === '9' ? ' - high load' : '');
     }
+}
+
+function applyMultiViewLayout() {
+    var wrapper = document.querySelector('.video-wrapper');
+    if (!wrapper) return;
+    if (tvLayout === '1') {
+        if (window.TvMultiview && typeof TvMultiview.dispose === 'function') TvMultiview.dispose();
+        wrapper.style.display = '';
+        return;
+    }
+    wrapper.style.display = 'none';
+    if (!window.TvMultiview || typeof TvMultiview.setLayout !== 'function') return;
+    var labelEl = document.getElementById('categoryTitle');
+    TvMultiview.setLayout(tvLayout, channels, labelEl ? labelEl.textContent : 'TV');
+}
+
+function showTilePicker(channelIndex) {
+    var count = parseInt(tvLayout, 10) || 1;
+    var modal = document.getElementById('mvTilePicker');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'mvTilePicker';
+        modal.className = 'mv-tile-picker';
+        modal.innerHTML = '<div class="mv-picker-card">' +
+            '<h3>Select a screen</h3>' +
+            '<div class="mv-picker-tiles"></div>' +
+            '<button type="button" class="mv-picker-cancel">Cancel</button>' +
+            '</div>';
+        document.body.appendChild(modal);
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) modal.classList.remove('show');
+        });
+        var cancel = modal.querySelector('.mv-picker-cancel');
+        if (cancel) cancel.addEventListener('click', function() { modal.classList.remove('show'); });
+    }
+    var holder = modal.querySelector('.mv-picker-tiles');
+    if (!holder) return;
+    holder.innerHTML = '';
+    for (var i = 0; i < count; i++) {
+        (function(tileIndex) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = 'Screen ' + (tileIndex + 1);
+            btn.addEventListener('click', function() {
+                TvMultiview.replaceTileChannel(tileIndex, channelIndex);
+                TvMultiview.selectTile(tileIndex);
+                modal.classList.remove('show');
+            });
+            holder.appendChild(btn);
+        })(i);
+    }
+    modal.classList.add('show');
+}
+
+function playOrPickChannel(url, name) {
+    if (tvLayout !== '1' && window.TvMultiview &&
+        typeof TvMultiview.replaceTileChannel === 'function') {
+        var ci = channelIndexByUrl(url);
+        if (ci < 0) {
+            channels.push({ url: url, name: name });
+            ci = channels.length - 1;
+        }
+        showTilePicker(ci);
+        return;
+    }
+    playChannel(url, name);
 }
 
 // Favorite prefix for localStorage - ensures only this app's favorites are shown
@@ -377,7 +444,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 $$('.channel-item').forEach(function(el) { el.classList.remove('active'); });
                 channelItem.classList.add('active');
 
-                playChannel(url, name);
+                playOrPickChannel(url, name);
             }
         });
     }
@@ -405,6 +472,7 @@ function loadChannels(apiUrl, filter) {
         var list = visible(parsed);
         channels = list;
         renderChannelList(list);
+        applyMultiViewLayout();
     }
     function renderAndCache(parsed) {
         tvCacheSet(cacheKey, parsed);
@@ -604,7 +672,7 @@ function loadFavorites() {
             var url = this.dataset.url;
             var name = this.dataset.name;
             
-            playChannel(url, name);
+            playOrPickChannel(url, name);
             $('#favoritePanel').classList.remove('show');
             
             // Update active state in channel list

@@ -37,6 +37,18 @@ check(/localStorage\.getItem\('ewtv-tv-layout'\)/.test(src) &&
 check(/'1'\s*,\s*'2'\s*,\s*'3'\s*,\s*'4'\s*,\s*'6'\s*,\s*'9'/.test(src),
       'tvplay.js must accept exactly the six supported layouts');
 
+// Task 3: switch between the single player and the multi-view grid.
+check(/TvMultiview\.setLayout\(/.test(src) && /TvMultiview\.dispose\(/.test(src),
+      'tvplay.js must switch between the single player and the grid');
+check(/\.video-wrapper/.test(src) && /style\.display\s*=\s*'none'/.test(src),
+      'tvplay.js must hide the single-player wrapper in multi-view mode');
+check(/function setTvLayout\(value\)[\s\S]{0,400}applyMultiViewLayout\(\)/.test(src),
+      'changing the layout must re-apply the grid');
+check(/TvMultiview\.replaceTileChannel\(/.test(src),
+      'tvplay.js must route channel picks to a target tile in multi-view mode');
+check(/#videoGrid\s*\{/.test(html) && /\.mv-tile-picker/.test(html),
+      'tvplay.html must style the video grid and tile picker');
+
 const multiSrc = fs.readFileSync(path.join(root, 'js', 'tv-multiview.js'), 'utf8');
 
 // Task 2: independent per-tile player module.
