@@ -70,6 +70,7 @@ const PRECACHE_ASSETS = [
   '/js/tv.js?tv-fix=2',
   '/js/tvplay.js',
   '/js/tvplay.js?tv-fix=2',
+  '/js/tv-multiview.js?tv-fix=1',
   '/js/tv-playlist.js',
   '/js/tv-playlist.js?tv-fix=2',
   '/js/rule-sources.js',

@@ -49,6 +49,11 @@ check(/TvMultiview\.replaceTileChannel\(/.test(src),
 check(/#videoGrid\s*\{/.test(html) && /\.mv-tile-picker/.test(html),
       'tvplay.html must style the video grid and tile picker');
 
+// Task 4: offline availability of the new module.
+const swSrc = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+check(/\/js\/tv-multiview\.js\?tv-fix=1/.test(swSrc),
+      'sw.js must precache the multi-view module');
+
 const multiSrc = fs.readFileSync(path.join(root, 'js', 'tv-multiview.js'), 'utf8');
 
 // Task 2: independent per-tile player module.
