@@ -246,8 +246,8 @@ document.addEventListener('DOMContentLoaded', function() {
     var title = urlParams.get('title') || 'TV';
 
     // Set Page Title
-    document.title = decodeURIComponent(title) + ' - TV Player';
-    $('#categoryTitle').textContent = decodeURIComponent(title);
+    document.title = title + ' - TV Player';
+    $('#categoryTitle').textContent = title;
 
     // Build API URL based on type. `source` means a configured M3U source;
     // the original iptv-org type/key paths stay unchanged.

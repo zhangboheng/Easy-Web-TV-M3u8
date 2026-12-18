@@ -36,6 +36,8 @@ check(/localStorage\.getItem\('ewtv-tv-layout'\)/.test(src) &&
       'tvplay.js must persist the layout choice in localStorage');
 check(/'1'\s*,\s*'2'\s*,\s*'3'\s*,\s*'4'\s*,\s*'6'\s*,\s*'9'/.test(src),
       'tvplay.js must accept exactly the six supported layouts');
+check(!/decodeURIComponent\(title\)/.test(src),
+      'URLSearchParams.get(title) is already decoded; decoding twice throws on "%" in source names');
 
 // Task 3: switch between the single player and the multi-view grid.
 check(/TvMultiview\.setLayout\(/.test(src) && /TvMultiview\.dispose\(/.test(src),
