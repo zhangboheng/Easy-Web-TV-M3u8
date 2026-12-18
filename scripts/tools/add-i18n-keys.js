@@ -100,6 +100,10 @@ function missingIn(src) {
             const enEntries = {};
             keys.forEach((k) => { enEntries[k] = EN[k]; });
             out = addEntries(src, enEntries, '    ', leol + '});', leol);
+            if (Buffer.byteLength(out) > BUDGET) {
+                throw new Error(code + '.js still exceeds the ' + BUDGET +
+                    '-byte locale budget after English fallback; shorten existing strings by hand');
+            }
         }
         if (!dryRun) fs.writeFileSync(file, out);
         done++;

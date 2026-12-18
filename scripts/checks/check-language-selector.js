@@ -154,6 +154,12 @@ files.forEach((code) => {
         phProblems.length + ' value(s): ' + phProblems.slice(0, 5).join(', '));
 });
 
+// The key-backfill tool must not silently write an over-budget locale: falling
+// back to English can itself be longer than the translated strings.
+const addToolSrc = fs.readFileSync(path.join(root, 'scripts', 'tools', 'add-i18n-keys.js'), 'utf8');
+check((addToolSrc.match(/Buffer\.byteLength\(out\) > BUDGET/g) || []).length >= 2,
+    'i18n key tool must re-check the locale budget after falling back to English');
+
 // --- game detail dictionaries ----------------------------------------------
 // The game extension uses the same lazy-locale contract. It is a separate
 // dictionary, so parity has to be checked against gameTranslations.en, not the
