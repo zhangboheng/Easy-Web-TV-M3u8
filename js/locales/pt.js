@@ -667,5 +667,8 @@ registerLocale("pt", {
     rule_restore_msg: "Remover todas as regras personalizadas e redefinir as regras integradas para os padrões? Isto não pode ser desfeito.",
     rule_restore_done: "Regras padrão restauradas",
     mv_picker_title: "Selecione uma tela",
-    mv_picker_screen: "Tela {n}"
+    mv_picker_screen: "Tela {n}",
+    reader_jump_page: "Ir para a página",
+    tv_play_all: "Reproduzir todos os canais",
+    tv_play_group: "Reproduzir todos os canais em {group}"
 });

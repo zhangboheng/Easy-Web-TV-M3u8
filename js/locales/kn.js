@@ -667,5 +667,8 @@ registerLocale("kn", {
     rule_restore_msg: "ಎಲ್ಲಾ ಕಸ್ಟಮ್ ನಿಯಮಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಮತ್ತು ಅಂತರ್ನಿರ್ಮಿತ ನಿಯಮಗಳನ್ನು ಅವುಗಳ ಡೀಫಾಲ್ಟ್‌ಗಳಿಗೆ ಮರುಹೊಂದಿಸುವುದೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುವುದಿಲ್ಲ.",
     rule_restore_done: "ಡೀಫಾಲ್ಟ್ ನಿಯಮಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ",
     mv_picker_title: "ಪರದೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-    mv_picker_screen: "ಪರದೆ {n}"
+    mv_picker_screen: "ಪರದೆ {n}",
+    reader_jump_page: "Jump to page",
+    tv_play_all: "Play all channels",
+    tv_play_group: "Play all channels in {group}"
 });

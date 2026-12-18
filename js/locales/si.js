@@ -667,5 +667,8 @@ registerLocale("si", {
     rule_restore_msg: "සියලු අභිරුචි නීති ඉවත් කර ගොඩනඟන ලද රීති ඒවායේ පෙරනිමියට යළි පිහිටුවන්නද? මෙය ආපසු හැරවිය නොහැක.",
     rule_restore_done: "පෙරනිමි රීති ප්‍රතිසාධනය කරන ලදී",
     mv_picker_title: "තිරයක් තෝරන්න",
-    mv_picker_screen: "තිරය ​​{n}"
+    mv_picker_screen: "තිරය ​​{n}",
+    reader_jump_page: "පිටුවට පනින්න",
+    tv_play_all: "සියලුම නාලිකා වාදනය කරන්න",
+    tv_play_group: "{group} හි සියලුම නාලිකා වාදනය කරන්න"
 });

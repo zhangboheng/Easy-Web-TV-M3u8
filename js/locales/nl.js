@@ -667,5 +667,8 @@ registerLocale("nl", {
     rule_restore_msg: "Alle aangepaste regels verwijderen en ingebouwde regels terugzetten naar hun standaardwaarden? Dit kan niet ongedaan worden gemaakt.",
     rule_restore_done: "Standaardregels hersteld",
     mv_picker_title: "Selecteer een scherm",
-    mv_picker_screen: "Scherm {n}"
+    mv_picker_screen: "Scherm {n}",
+    reader_jump_page: "Ga naar pagina",
+    tv_play_all: "Speel alle kanalen af",
+    tv_play_group: "Speel alle kanalen in {group}"
 });

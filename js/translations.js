@@ -703,7 +703,10 @@ const translations = {
         rule_step_search: "search",
         rule_step_category: "category",
         mv_picker_title: "Select a screen",
-        mv_picker_screen: "Screen {n}"
+        mv_picker_screen: "Screen {n}",
+        reader_jump_page: "Jump to page",
+        tv_play_all: "Play all channels",
+        tv_play_group: "Play all channels in {group}"
     }
 };
 

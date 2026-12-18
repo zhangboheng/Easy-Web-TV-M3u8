@@ -667,5 +667,8 @@ registerLocale("fil", {
     rule_restore_msg: "Alisin ang lahat ng custom na panuntunan at i-reset ang mga built-in na panuntunan sa kanilang mga default? Hindi na ito maaaring bawiin.",
     rule_restore_done: "Na-restore ang mga default na panuntunan",
     mv_picker_title: "Pumili ng screen",
-    mv_picker_screen: "Screen {n}"
+    mv_picker_screen: "Screen {n}",
+    reader_jump_page: "Tumalon sa pahina",
+    tv_play_all: "I-play ang lahat ng channel",
+    tv_play_group: "I-play ang lahat ng channel sa {group}"
 });

@@ -667,5 +667,8 @@ registerLocale("mn", {
     rule_restore_msg: "Бүх захиалгат дүрмийг устгаж, суулгасан дүрмийг өгөгдмөл болгож шинэчлэх үү? Үүнийг буцаах боломжгүй.",
     rule_restore_done: "Өгөгдмөл дүрмийг сэргээсэн",
     mv_picker_title: "Дэлгэц сонгоно уу",
-    mv_picker_screen: "Дэлгэц {n}"
+    mv_picker_screen: "Дэлгэц {n}",
+    reader_jump_page: "Хуудас руу очих",
+    tv_play_all: "Бүх сувгийг тоглуулах",
+    tv_play_group: "{group} дахь бүх сувгийг тоглуулах"
 });

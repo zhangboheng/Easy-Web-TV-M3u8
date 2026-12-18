@@ -667,5 +667,8 @@ registerLocale("sr", {
     rule_restore_msg: "Уклонити сва прилагођена правила и ресетовати уграђена правила на подразумеване вредности? Ово се не може поништити.",
     rule_restore_done: "Подразумевана правила су враћена",
     mv_picker_title: "Изаберите екран",
-    mv_picker_screen: "Екран {n}"
+    mv_picker_screen: "Екран {n}",
+    reader_jump_page: "Скочи на страницу",
+    tv_play_all: "Пусти све канале",
+    tv_play_group: "Пусти све канале у {group}"
 });

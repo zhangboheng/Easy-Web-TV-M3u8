@@ -667,5 +667,8 @@ registerLocale("gl", {
     rule_restore_msg: "Queres eliminar todas as regras personalizadas e restablecer as regras integradas aos seus valores predeterminados? Isto non se pode desfacer.",
     rule_restore_done: "Restauráronse as regras predeterminadas",
     mv_picker_title: "Seleccione unha pantalla",
-    mv_picker_screen: "Pantalla {n}"
+    mv_picker_screen: "Pantalla {n}",
+    reader_jump_page: "Ir á páxina",
+    tv_play_all: "Reproducir todas as canles",
+    tv_play_group: "Reproducir todas as canles de {group}"
 });

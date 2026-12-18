@@ -667,5 +667,8 @@ registerLocale("tk", {
     rule_restore_msg: "Customhli adaty düzgünleri aýyryň we gurlan düzgünleri öňküsi ýaly täzeden düzüň? Muny yzyna gaýtaryp bolmaz.",
     rule_restore_done: "Bellenen düzgünler dikeldildi",
     mv_picker_title: "Ekrany saýlaň",
-    mv_picker_screen: "Ekran {n}"
+    mv_picker_screen: "Ekran {n}",
+    reader_jump_page: "Sahypa geç",
+    tv_play_all: "Channelshli kanallary oýnaň",
+    tv_play_group: "Channelshli kanallary {toparda oýnaň {group}"
 });

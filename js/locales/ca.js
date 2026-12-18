@@ -667,5 +667,8 @@ registerLocale("ca", {
     rule_restore_msg: "Vols eliminar totes les regles personalitzades i restablir les regles integrades als valors predeterminats? Això no es pot desfer.",
     rule_restore_done: "S'han restaurat les regles per defecte",
     mv_picker_title: "Seleccioneu una pantalla",
-    mv_picker_screen: "Pantalla {n}"
+    mv_picker_screen: "Pantalla {n}",
+    reader_jump_page: "Saltar a la pàgina",
+    tv_play_all: "Reprodueix tots els canals",
+    tv_play_group: "Reprodueix tots els canals de {group}"
 });

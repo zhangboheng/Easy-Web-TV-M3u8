@@ -667,5 +667,8 @@ registerLocale("yo", {
     rule_restore_msg: "Yọ gbogbo awọn ofin aṣa kuro ki o tun awọn ofin ti a ṣe sinu rẹ si awọn aṣiṣe wọn bi? Eyi ko le ṣe atunṣe.",
     rule_restore_done: "Awọn ofin aiyipada pada",
     mv_picker_title: "Yan iboju kan",
-    mv_picker_screen: "Iboju {n}"
+    mv_picker_screen: "Iboju {n}",
+    reader_jump_page: "Lọ si oju-iwe",
+    tv_play_all: "Mu gbogbo awọn ikanni ṣiṣẹ",
+    tv_play_group: "Mu gbogbo awọn ikanni ṣiṣẹ ni {group}"
 });

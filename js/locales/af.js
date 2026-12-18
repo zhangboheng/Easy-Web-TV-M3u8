@@ -668,5 +668,8 @@ registerLocale("af", {
     rule_restore_msg: "Verwyder alle gepasmaakte reëls en stel ingeboude reëls terug na hul verstekke? Dit kan nie ongedaan gemaak word nie.",
     rule_restore_done: "Verstekreëls is teruggestel",
     mv_picker_title: "Kies 'n skerm",
-    mv_picker_screen: "Skerm {n}"
+    mv_picker_screen: "Skerm {n}",
+    reader_jump_page: "Spring na bladsy",
+    tv_play_all: "Speel alle kanale",
+    tv_play_group: "Speel alle kanale in {group}"
 });

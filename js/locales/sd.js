@@ -667,5 +667,8 @@ registerLocale("sd", {
     rule_restore_msg: "سڀ ڪسٽم قاعدن کي هٽايو ۽ تعمير ٿيل ضابطن کي انهن جي ڊفالٽ تي ريٽ ڪريو؟ هن کي رد نٿو ڪري سگهجي.",
     rule_restore_done: "ڊفالٽ ضابطا بحال ڪيا ويا",
     mv_picker_title: "هڪ اسڪرين چونڊيو",
-    mv_picker_screen: "اسڪرين {n}"
+    mv_picker_screen: "اسڪرين {n}",
+    reader_jump_page: "صفحي ڏانھن وڃو",
+    tv_play_all: "سڀ چينل کيڏيو",
+    tv_play_group: "۾ سڀ چينل کيڏيو {group}"
 });

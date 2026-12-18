@@ -667,5 +667,8 @@ registerLocale("th", {
     rule_restore_msg: "ลบกฎที่กำหนดเองทั้งหมดและรีเซ็ตกฎในตัวเป็นค่าเริ่มต้นหรือไม่ สิ่งนี้ไม่สามารถยกเลิกได้",
     rule_restore_done: "เรียกคืนกฎเริ่มต้นแล้ว",
     mv_picker_title: "เลือกหน้าจอ",
-    mv_picker_screen: "หน้าจอ {n}"
+    mv_picker_screen: "หน้าจอ {n}",
+    reader_jump_page: "ข้ามไปที่หน้า",
+    tv_play_all: "เล่นได้ทุกช่อง",
+    tv_play_group: "เล่นทุกช่องใน {group}"
 });

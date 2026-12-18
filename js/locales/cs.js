@@ -667,5 +667,8 @@ registerLocale("cs", {
     rule_restore_msg: "Odebrat všechna vlastní pravidla a obnovit vestavěná pravidla na jejich výchozí hodnoty? Toto nelze vrátit zpět.",
     rule_restore_done: "Výchozí pravidla obnovena",
     mv_picker_title: "Vyberte obrazovku",
-    mv_picker_screen: "Obrazovka {n}"
+    mv_picker_screen: "Obrazovka {n}",
+    reader_jump_page: "Přejít na stránku",
+    tv_play_all: "Přehrát všechny kanály",
+    tv_play_group: "Přehrát všechny kanály ve skupině {group}"
 });

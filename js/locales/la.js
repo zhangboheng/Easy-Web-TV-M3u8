@@ -667,5 +667,8 @@ registerLocale("la", {
     rule_restore_msg: "Amove regulas consuetudinis et reset aedificatur in regulas suas defaltis? Hoc fieri infectum non potest.",
     rule_restore_done: "Default praecepta restitui",
     mv_picker_title: "Eligere screen",
-    mv_picker_screen: "Screen {n}"
+    mv_picker_screen: "Screen {n}",
+    reader_jump_page: "Salire ad paginam",
+    tv_play_all: "Omnes canales ludere",
+    tv_play_group: "Omnes canales ludere in {group}"
 });

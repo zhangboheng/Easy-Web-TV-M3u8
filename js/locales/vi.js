@@ -667,5 +667,8 @@ registerLocale("vi", {
     rule_restore_msg: "Xóa tất cả các quy tắc tùy chỉnh và đặt lại các quy tắc tích hợp về mặc định của chúng? Điều này không thể hoàn tác được.",
     rule_restore_done: "Đã khôi phục quy tắc mặc định",
     mv_picker_title: "Chọn một màn hình",
-    mv_picker_screen: "Màn hình {n}"
+    mv_picker_screen: "Màn hình {n}",
+    reader_jump_page: "Chuyển đến trang",
+    tv_play_all: "Phát tất cả các kênh",
+    tv_play_group: "Phát tất cả các kênh trong {group}"
 });

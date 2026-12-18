@@ -667,5 +667,8 @@ registerLocale("ha", {
     rule_restore_msg: "Cire duk ƙa'idodin al'ada kuma sake saita ƙa'idodin ginannun zuwa abubuwan da suka dace? Ba za a iya soke wannan ba.",
     rule_restore_done: "An dawo da ƙa'idodi na asali",
     mv_picker_title: "Zaɓi allo",
-    mv_picker_screen: "Allon {n}"
+    mv_picker_screen: "Allon {n}",
+    reader_jump_page: "Tsallaka zuwa shafi",
+    tv_play_all: "Kunna duk tashoshi",
+    tv_play_group: "Kunna duk tashoshi a cikin {group}"
 });

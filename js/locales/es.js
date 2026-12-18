@@ -669,5 +669,8 @@ registerLocale("es", {
     rule_restore_msg: "¿Eliminar todas las reglas personalizadas y restablecer las reglas integradas a sus valores predeterminados? Esto no se puede deshacer.",
     rule_restore_done: "Reglas predeterminadas restauradas",
     mv_picker_title: "Seleccione una pantalla",
-    mv_picker_screen: "Pantalla {n}"
+    mv_picker_screen: "Pantalla {n}",
+    reader_jump_page: "Saltar a la página",
+    tv_play_all: "Reproducir todos los canales",
+    tv_play_group: "Reproducir todos los canales en {group}"
 });

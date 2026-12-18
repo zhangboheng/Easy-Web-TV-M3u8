@@ -667,5 +667,8 @@ registerLocale("yi", {
     rule_restore_msg: "אַראָפּנעמען אַלע מנהג כּללים און באַשטעטיק די געבויט-אין כּללים צו זייער דיפאָלץ? דאס קען מען נישט אומקערן.",
     rule_restore_done: "פעליקייַט כּללים געזונט",
     mv_picker_title: "אויסקלייַבן אַ פאַרשטעלן",
-    mv_picker_screen: "סקרין {n}"
+    mv_picker_screen: "סקרין {n}",
+    reader_jump_page: "שפרינג צו בלאַט",
+    tv_play_all: "שפּיל אַלע טשאַנאַלז",
+    tv_play_group: "שפּיל אַלע טשאַנאַלז אין {group}"
 });

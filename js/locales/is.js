@@ -667,5 +667,8 @@ registerLocale("is", {
     rule_restore_msg: "Fjarlægja allar sérsniðnar reglur og endurstilla innbyggðar reglur í sjálfgefnar stillingar? Þetta er ekki hægt að afturkalla.",
     rule_restore_done: "Sjálfgefnar reglur endurheimtar",
     mv_picker_title: "Veldu skjá",
-    mv_picker_screen: "Skjár {n}"
+    mv_picker_screen: "Skjár {n}",
+    reader_jump_page: "Fara á síðu",
+    tv_play_all: "Spila allar rásir",
+    tv_play_group: "Spila allar rásir í {group}"
 });

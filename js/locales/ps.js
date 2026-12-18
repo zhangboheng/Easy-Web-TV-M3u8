@@ -667,5 +667,8 @@ registerLocale("ps", {
     rule_restore_msg: "ټول دودیز قواعد لرې کړئ او جوړ شوي قواعد د دوی ډیفالټ ته بیا تنظیم کړئ؟ دا نشي رد کیدی.",
     rule_restore_done: "ډیفالټ مقررات بحال شوي",
     mv_picker_title: "یو سکرین غوره کړئ",
-    mv_picker_screen: "سکرین {n}"
+    mv_picker_screen: "سکرین {n}",
+    reader_jump_page: "مخ ته لاړ شه",
+    tv_play_all: "ټول چینلونه پلی کړئ",
+    tv_play_group: "ټول چینلونه په  کې پلی کړئ {group}"
 });

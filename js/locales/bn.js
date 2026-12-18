@@ -667,5 +667,8 @@ registerLocale("bn", {
     rule_restore_msg: "সমস্ত কাস্টম নিয়ম সরান এবং বিল্ট-ইন নিয়মগুলি তাদের ডিফল্টে রিসেট করবেন? এটি পূর্বাবস্থায় ফেরানো যাবে না।",
     rule_restore_done: "ডিফল্ট নিয়ম পুনরুদ্ধার করা হয়েছে",
     mv_picker_title: "একটি পর্দা নির্বাচন করুন",
-    mv_picker_screen: "পর্দা {n}"
+    mv_picker_screen: "পর্দা {n}",
+    reader_jump_page: "পৃষ্ঠায় ঝাঁপ দাও",
+    tv_play_all: "সব চ্যানেল চালান",
+    tv_play_group: "{group}-এর সমস্ত চ্যানেল চালান"
 });

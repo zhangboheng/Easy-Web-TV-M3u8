@@ -667,5 +667,8 @@ registerLocale("lo", {
     rule_restore_msg: "ເອົາກົດລະບຽບທີ່ກໍາຫນົດເອງທັງຫມົດອອກແລະປັບກົດລະບຽບໃນຕົວເປັນຄ່າເລີ່ມຕົ້ນຂອງພວກເຂົາບໍ? ອັນນີ້ບໍ່ສາມາດຍົກເລີກໄດ້.",
     rule_restore_done: "ຟື້ນຟູກົດລະບຽບເລີ່ມຕົ້ນແລ້ວ",
     mv_picker_title: "ເລືອກໜ້າຈໍ",
-    mv_picker_screen: "ໜ້າຈໍ {n}"
+    mv_picker_screen: "ໜ້າຈໍ {n}",
+    reader_jump_page: "ຂ້າມໄປຫາໜ້າ",
+    tv_play_all: "ຫຼິ້ນທຸກຊ່ອງ",
+    tv_play_group: "ຫຼິ້ນທຸກຊ່ອງໃນ {group}"
 });

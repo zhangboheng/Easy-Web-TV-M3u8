@@ -667,5 +667,8 @@ registerLocale("od", {
     rule_restore_msg: "ସମସ୍ତ କଷ୍ଟମ୍ ନିୟମ ଅପସାରଣ କରନ୍ତୁ ଏବଂ ବିଲ୍ଟ-ଇନ୍ ନିୟମକୁ ସେମାନଙ୍କର ଡିଫଲ୍ଟରେ ପୁନ res ସେଟ୍ କରନ୍ତୁ? ଏହାକୁ ପୂର୍ବବତ୍ କରାଯାଇପାରିବ ନାହିଁ |",
     rule_restore_done: "ଡିଫଲ୍ଟ ନିୟମଗୁଡିକ ପୁନ restored ସ୍ଥାପିତ ହୋଇଛି |",
     mv_picker_title: "Select a screen",
-    mv_picker_screen: "Screen {n}"
+    mv_picker_screen: "Screen {n}",
+    reader_jump_page: "Jump to page",
+    tv_play_all: "Play all channels",
+    tv_play_group: "Play all channels in {group}"
 });

@@ -667,5 +667,8 @@ registerLocale("ka", {
     rule_restore_msg: "წაშალოთ ყველა მორგებული წესი და დააყენოთ ჩაშენებული წესები ნაგულისხმევად? ამის გაუქმება შეუძლებელია.",
     rule_restore_done: "ნაგულისხმევი წესები აღდგენილია",
     mv_picker_title: "აირჩიეთ ეკრანი",
-    mv_picker_screen: "ეკრანი {n}"
+    mv_picker_screen: "ეკრანი {n}",
+    reader_jump_page: "გვერდზე გადასვლა",
+    tv_play_all: "ყველა არხის თამაში",
+    tv_play_group: "ყველა არხის დაკვრა {group}"
 });

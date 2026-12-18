@@ -667,5 +667,8 @@ registerLocale("bs", {
     rule_restore_msg: "Ukloniti sva prilagođena pravila i resetirati ugrađena pravila na zadane vrijednosti? Ovo se ne može poništiti.",
     rule_restore_done: "Zadana pravila su vraćena",
     mv_picker_title: "Odaberite ekran",
-    mv_picker_screen: "Ekran {n}"
+    mv_picker_screen: "Ekran {n}",
+    reader_jump_page: "Skoči na stranicu",
+    tv_play_all: "Pusti sve kanale",
+    tv_play_group: "Pusti sve kanale u {group}"
 });

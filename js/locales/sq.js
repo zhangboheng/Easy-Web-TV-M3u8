@@ -667,5 +667,8 @@ registerLocale("sq", {
     rule_restore_msg: "Të hiqen të gjitha rregullat e personalizuara dhe të rivendosen rregullat e integruara në standardet e tyre? Kjo nuk mund të zhbëhet.",
     rule_restore_done: "Rregullat e parazgjedhura u rivendosën",
     mv_picker_title: "Zgjidhni një ekran",
-    mv_picker_screen: "Ekrani {n}"
+    mv_picker_screen: "Ekrani {n}",
+    reader_jump_page: "Shkoni në faqe",
+    tv_play_all: "Luaj të gjitha kanalet",
+    tv_play_group: "Luaj të gjitha kanalet në {group}"
 });

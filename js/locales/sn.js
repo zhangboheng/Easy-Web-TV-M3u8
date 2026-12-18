@@ -667,5 +667,8 @@ registerLocale("sn", {
     rule_restore_msg: "Bvisa mitemo yese yetsika uye gadzirisa zvakare yakavakirwa-mukati mitemo kune yavo default? Izvi hazvigone kugadziriswa.",
     rule_restore_done: "Default mitemo yakadzorerwa",
     mv_picker_title: "Sarudza sikirini",
-    mv_picker_screen: "Sikirini {n}"
+    mv_picker_screen: "Sikirini {n}",
+    reader_jump_page: "Svetukira kupeji",
+    tv_play_all: "Ridza zviteshi zvese",
+    tv_play_group: "Tamba zviteshi zvese mu {group}"
 });

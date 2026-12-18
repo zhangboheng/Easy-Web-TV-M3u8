@@ -667,5 +667,8 @@ registerLocale("st", {
     rule_restore_msg: "Tlosa melao eohle e tloahelehileng le ho khutlisetsa melao e hahelletsoeng ka har'a mefokolo ea eona? Sena se ke ke sa etsolloa.",
     rule_restore_done: "Melao ea kamehla e khutlisitsoe",
     mv_picker_title: "Khetha skrine",
-    mv_picker_screen: "Skrine {n}"
+    mv_picker_screen: "Skrine {n}",
+    reader_jump_page: "Tlolela leqepheng",
+    tv_play_all: "Bapala likanale tsohle",
+    tv_play_group: "Bapala likanale kaofela ho {group}"
 });

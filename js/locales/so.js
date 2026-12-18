@@ -667,5 +667,8 @@ registerLocale("so", {
     rule_restore_msg: "Ka saar dhammaan qawaaniinta gaarka ah oo dib u deji xeerarka ku dhex jira khaladkooda? Tan lama celin karo.",
     rule_restore_done: "Xeerarkii caadiga ahaa waa la soo celiyay",
     mv_picker_title: "Dooro shaashad",
-    mv_picker_screen: "Shaashada {n}"
+    mv_picker_screen: "Shaashada {n}",
+    reader_jump_page: "U bood bogga",
+    tv_play_all: "Daar dhamaan kanaalada",
+    tv_play_group: "Daar dhamaan kanaalada {group}"
 });

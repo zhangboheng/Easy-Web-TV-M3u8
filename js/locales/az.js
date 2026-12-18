@@ -667,5 +667,8 @@ registerLocale("az", {
     rule_restore_msg: "Bütün fərdi qaydalar silinsin və daxili qaydalar defoltlarına sıfırlansın? Bu geri qaytarıla bilməz.",
     rule_restore_done: "Defolt qaydalar bərpa edildi",
     mv_picker_title: "Ekran seçin",
-    mv_picker_screen: "Ekran {n}"
+    mv_picker_screen: "Ekran {n}",
+    reader_jump_page: "Səhifəyə keçin",
+    tv_play_all: "Bütün kanalları oynayın",
+    tv_play_group: "{group}-da bütün kanalları oxudun"
 });

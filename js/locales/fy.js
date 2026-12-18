@@ -667,5 +667,8 @@ registerLocale("fy", {
     rule_restore_msg: "Alle oanpaste regels fuortsmite en ynboude regels weromsette nei har standerts? Dit kin net ûngedien makke wurde.",
     rule_restore_done: "Standert regels restaurearre",
     mv_picker_title: "Selektearje in skerm",
-    mv_picker_screen: "Skerm {n}"
+    mv_picker_screen: "Skerm {n}",
+    reader_jump_page: "Gean nei side",
+    tv_play_all: "Spielje alle kanalen",
+    tv_play_group: "Spielje alle kanalen yn {group}"
 });

@@ -62,8 +62,19 @@ document.addEventListener('DOMContentLoaded', function() {
         var labels = [''].concat(groups || []);
         nav.innerHTML = labels.map(function(group, index) {
             var label = group || (typeof ewtvT === 'function' ? ewtvT('tv_source_all') : 'All channels');
+            var playParams = new URLSearchParams({
+                type: 'source', key: currentTvSource.id, title: currentTvSource.name
+            });
+            if (group) playParams.set('group', group);
+            var playHref = '../catalogues/tvplay.html?' + playParams.toString();
+            var playAll = typeof ewtvT === 'function' ? ewtvT('tv_play_all') : 'Play all channels';
+            var playGroup = typeof ewtvT === 'function' ? ewtvT('tv_play_group') : 'Play all channels in {group}';
+            playGroup = playGroup.replace('{group}', group || currentTvSource.name);
             return '<button type="button" class="source-group-btn' + (index === 0 ? ' active' : '') +
-                '" data-group="' + escapeHtml(group) + '">' + escapeHtml(label) + '</button>';
+                '" data-group="' + escapeHtml(group) + '">' + escapeHtml(label) + '</button>' +
+                '<a class="source-group-play" href="' + escapeHtml(playHref) +
+                '" title="' + escapeHtml(playGroup) +
+                '" aria-label="' + escapeHtml(playAll) + '"><i class="fas fa-play"></i></a>';
         }).join('');
         nav.querySelectorAll('.source-group-btn').forEach(function(btn) {
             btn.addEventListener('click', function() {

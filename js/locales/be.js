@@ -667,5 +667,8 @@ registerLocale("be", {
     rule_restore_msg: "Выдаліць усе карыстальніцкія правілы і скінуць убудаваныя правілы да стандартных? Гэта нельга адмяніць.",
     rule_restore_done: "Правілы па змаўчанні адноўлены",
     mv_picker_title: "Выберыце экран",
-    mv_picker_screen: "Экран {n}"
+    mv_picker_screen: "Экран {n}",
+    reader_jump_page: "Перайсці да старонкі",
+    tv_play_all: "Прайграванне ўсіх каналаў",
+    tv_play_group: "Прайграванне ўсіх каналаў у {group}"
 });

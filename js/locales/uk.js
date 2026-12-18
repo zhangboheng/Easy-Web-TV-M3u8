@@ -667,5 +667,8 @@ registerLocale("uk", {
     rule_restore_msg: "Видалити всі спеціальні правила та скинути вбудовані правила до стандартних? Це неможливо скасувати.",
     rule_restore_done: "Правила за замовчуванням відновлено",
     mv_picker_title: "Виберіть екран",
-    mv_picker_screen: "Екран {n}"
+    mv_picker_screen: "Екран {n}",
+    reader_jump_page: "Перейти до сторінки",
+    tv_play_all: "Відтворити всі канали",
+    tv_play_group: "Відтворити всі канали в {group}"
 });

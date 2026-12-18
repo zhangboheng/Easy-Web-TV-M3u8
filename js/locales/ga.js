@@ -667,5 +667,8 @@ registerLocale("ga", {
     rule_restore_msg: "An bhfuil fonn ort na rialacha saincheaptha go léir a bhaint agus na rialacha ionsuite a athshocrú dá mainneachtainí? Ní féidir é seo a chealú.",
     rule_restore_done: "Athchóiríodh na rialacha réamhshocraithe",
     mv_picker_title: "Roghnaigh scáileán",
-    mv_picker_screen: "Scáileán {n}"
+    mv_picker_screen: "Scáileán {n}",
+    reader_jump_page: "Léim go leathanach",
+    tv_play_all: "Seinn gach cainéal",
+    tv_play_group: "Seinn gach cainéal in {group}"
 });

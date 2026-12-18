@@ -668,5 +668,8 @@ registerLocale("am", {
     rule_restore_msg: "ሁሉንም ብጁ ደንቦች አስወግድ እና አብሮገነብ ሕጎችን ወደ ነባሪዎች ዳግም ማስጀመር? ይህ ሊቀለበስ አይችልም።",
     rule_restore_done: "ነባሪ ደንቦች ወደነበሩበት ተመልሰዋል።",
     mv_picker_title: "ስክሪን ይምረጡ",
-    mv_picker_screen: "ስክሪን {n}"
+    mv_picker_screen: "ስክሪን {n}",
+    reader_jump_page: "ወደ ገጽ ይዝለሉ",
+    tv_play_all: "ሁሉንም ቻናሎች አጫውት።",
+    tv_play_group: "ሁሉንም ቻናሎች በ አጫውት {group}"
 });

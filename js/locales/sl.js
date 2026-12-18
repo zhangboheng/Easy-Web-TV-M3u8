@@ -667,5 +667,8 @@ registerLocale("sl", {
     rule_restore_msg: "Ali želite odstraniti vsa pravila po meri in ponastaviti vgrajena pravila na privzete vrednosti? Tega ni mogoče razveljaviti.",
     rule_restore_done: "Privzeta pravila so obnovljena",
     mv_picker_title: "Izberite zaslon",
-    mv_picker_screen: "Zaslon {n}"
+    mv_picker_screen: "Zaslon {n}",
+    reader_jump_page: "Skoči na stran",
+    tv_play_all: "Predvajaj vse kanale",
+    tv_play_group: "Predvajaj vse kanale v {group}"
 });

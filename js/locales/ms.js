@@ -667,5 +667,8 @@ registerLocale("ms", {
     rule_restore_msg: "Alih keluar semua peraturan tersuai dan tetapkan semula peraturan terbina dalam kepada lalainya? Ini tidak boleh dibuat asal.",
     rule_restore_done: "Peraturan lalai dipulihkan",
     mv_picker_title: "Pilih skrin",
-    mv_picker_screen: "Skrin {n}"
+    mv_picker_screen: "Skrin {n}",
+    reader_jump_page: "Lompat ke halaman",
+    tv_play_all: "Mainkan semua saluran",
+    tv_play_group: "Mainkan semua saluran dalam {group}"
 });

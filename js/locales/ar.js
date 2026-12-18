@@ -668,5 +668,8 @@ registerLocale("ar", {
     rule_restore_msg: "هل ترغب في إزالة جميع القواعد المخصصة وإعادة تعيين القواعد المضمنة إلى إعداداتها الافتراضية؟ لا يمكن التراجع عن هذا.",
     rule_restore_done: "تمت استعادة القواعد الافتراضية",
     mv_picker_title: "اختر شاشة",
-    mv_picker_screen: "الشاشة {n}"
+    mv_picker_screen: "الشاشة {n}",
+    reader_jump_page: "انتقل إلى الصفحة",
+    tv_play_all: "تشغيل جميع القنوات",
+    tv_play_group: "تشغيل جميع القنوات في {group}"
 });

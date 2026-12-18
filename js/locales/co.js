@@ -667,5 +667,8 @@ registerLocale("co", {
     rule_restore_msg: "Eliminate tutte e regule persunalizate è resettate e regule integrate à i so predefiniti? Questu ùn pò micca esse annullatu.",
     rule_restore_done: "E regule predeterminate sò state restaurate",
     mv_picker_title: "Selezziunà un screnu",
-    mv_picker_screen: "Screen {n}"
+    mv_picker_screen: "Screen {n}",
+    reader_jump_page: "Saltà à a pagina",
+    tv_play_all: "Riproduce tutti i canali",
+    tv_play_group: "Riproduce tutti i canali in {group}"
 });

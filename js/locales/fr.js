@@ -669,5 +669,8 @@ registerLocale("fr", {
     rule_restore_msg: "Supprimer toutes les règles personnalisées et réinitialiser les règles intégrées à leurs valeurs par défaut ? Cela ne peut pas être annulé.",
     rule_restore_done: "Règles par défaut restaurées",
     mv_picker_title: "Sélectionnez un écran",
-    mv_picker_screen: "Écran {n}"
+    mv_picker_screen: "Écran {n}",
+    reader_jump_page: "Aller à la page",
+    tv_play_all: "Lire toutes les chaînes",
+    tv_play_group: "Lire toutes les chaînes de {group}"
 });

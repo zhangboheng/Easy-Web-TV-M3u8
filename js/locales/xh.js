@@ -667,5 +667,8 @@ registerLocale("xh", {
     rule_restore_msg: "Susa yonke imithetho yesiko kwaye usete kwakhona imithetho eyakhelwe-ngaphakathi kwizinto ezingagqibekanga? Oku akunakwenziwa kwakhona.",
     rule_restore_done: "Imithetho ehlala ikho ibuyiselwe",
     mv_picker_title: "Khetha isikrini",
-    mv_picker_screen: "Isikrini {n}"
+    mv_picker_screen: "Isikrini {n}",
+    reader_jump_page: "Tsibela kwiphepha",
+    tv_play_all: "Dlala onke amajelo",
+    tv_play_group: "Dlala onke amajelo kwi {group}"
 });

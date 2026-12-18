@@ -667,5 +667,8 @@ registerLocale("no", {
     rule_restore_msg: "Vil du fjerne alle egendefinerte regler og tilbakestille innebygde regler til standardinnstillingene? Dette kan ikke angres.",
     rule_restore_done: "Standardregler gjenopprettet",
     mv_picker_title: "Velg en skjerm",
-    mv_picker_screen: "Skjerm {n}"
+    mv_picker_screen: "Skjerm {n}",
+    reader_jump_page: "Gå til siden",
+    tv_play_all: "Spill av alle kanaler",
+    tv_play_group: "Spill av alle kanalene i {group}"
 });

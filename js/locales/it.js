@@ -667,5 +667,8 @@ registerLocale("it", {
     rule_restore_msg: "Rimuovere tutte le regole personalizzate e reimpostare le regole integrate sui valori predefiniti? Questa operazione non può essere annullata.",
     rule_restore_done: "Regole predefinite ripristinate",
     mv_picker_title: "Seleziona una schermata",
-    mv_picker_screen: "Schermo {n}"
+    mv_picker_screen: "Schermo {n}",
+    reader_jump_page: "Vai alla pagina",
+    tv_play_all: "Riproduci tutti i canali",
+    tv_play_group: "Riproduci tutti i canali in {group}"
 });

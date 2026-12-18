@@ -667,5 +667,8 @@ registerLocale("id", {
     rule_restore_msg: "Hapus semua aturan khusus dan setel ulang aturan bawaan ke defaultnya? Hal ini tidak dapat dibatalkan.",
     rule_restore_done: "Aturan default dipulihkan",
     mv_picker_title: "Pilih layar",
-    mv_picker_screen: "Layar {n}"
+    mv_picker_screen: "Layar {n}",
+    reader_jump_page: "Lompat ke halaman",
+    tv_play_all: "Putar semua saluran",
+    tv_play_group: "Putar semua saluran di {group}"
 });

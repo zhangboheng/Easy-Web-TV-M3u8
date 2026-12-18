@@ -667,5 +667,8 @@ registerLocale("ro", {
     rule_restore_msg: "Eliminați toate regulile personalizate și resetați regulile încorporate la valorile implicite? Acest lucru nu poate fi anulat.",
     rule_restore_done: "Au fost restaurate regulile implicite",
     mv_picker_title: "Selectați un ecran",
-    mv_picker_screen: "Ecran {n}"
+    mv_picker_screen: "Ecran {n}",
+    reader_jump_page: "Salt la pagina",
+    tv_play_all: "Redați toate canalele",
+    tv_play_group: "Redați toate canalele din {group}"
 });

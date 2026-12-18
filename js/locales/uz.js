@@ -667,5 +667,8 @@ registerLocale("uz", {
     rule_restore_msg: "Barcha maxsus qoidalar olib tashlansinmi va o'rnatilgan qoidalar asl holatiga qaytarilsinmi? Buni ortga qaytarib bo‘lmaydi.",
     rule_restore_done: "Standart qoidalar tiklandi",
     mv_picker_title: "Ekranni tanlang",
-    mv_picker_screen: "Ekran {n}"
+    mv_picker_screen: "Ekran {n}",
+    reader_jump_page: "Sahifaga oʻtish",
+    tv_play_all: "Barcha kanallarni o'ynang",
+    tv_play_group: "{group} dagi barcha kanallarni ijro eting"
 });

@@ -521,8 +521,40 @@ function setupEventListeners() {
         });
     }
 
-    const galleryBackBtn = document.getElementById('galleryBackBtn');
-    if (galleryBackBtn) galleryBackBtn.addEventListener('click', showAllPages);
+    const allPagesBtn = document.getElementById('allPagesBtn');
+    if (allPagesBtn) allPagesBtn.addEventListener('click', showAllPages);
+
+    const pageInput = document.getElementById('pageInput');
+    function jumpToEnteredPage() {
+        if (isScrollMode || !currentPages.length || !pageInput) return;
+        const page = Number(pageInput.value);
+        if (!Number.isFinite(page) || page < 1) {
+            pageInput.value = currentPageIndex + 1;
+            return;
+        }
+        openPage(page - 1);
+    }
+    if (pageInput) {
+        pageInput.addEventListener('change', jumpToEnteredPage);
+        pageInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                // blur() fires change, so the single change handler does the jump.
+                pageInput.blur();
+            }
+        });
+    }
+
+    const stepUp = document.getElementById('pageStepUp');
+    const stepDown = document.getElementById('pageStepDown');
+    if (stepUp) stepUp.addEventListener('click', function() {
+        if (isScrollMode || !currentPages.length) return;
+        openPage(currentPageIndex + 1);
+    });
+    if (stepDown) stepDown.addEventListener('click', function() {
+        if (isScrollMode || !currentPages.length) return;
+        openPage(currentPageIndex - 1);
+    });
     
     // Info panel
     document.getElementById('infoBtn').addEventListener('click', function() {
@@ -551,12 +583,22 @@ function setupEventListeners() {
 
     // Keyboard navigation
     document.addEventListener('keydown', function(e) {
+        const inField = e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName);
+        if (inField) {
+            if (e.key === 'Escape') e.target.blur();
+            return;
+        }
         if (e.key === 'Escape') {
             document.getElementById('favoritePanel').classList.remove('show');
             const container = document.querySelector('.reader-container');
             if (container && container.classList.contains('reader-focus')) {
                 exitImmersiveReader();
             }
+            return;
+        }
+        if ((e.key === 'g' || e.key === 'G') && !e.ctrlKey && !e.metaKey && !e.altKey && !isScrollMode) {
+            const jumpInput = document.getElementById('pageInput');
+            if (jumpInput) { jumpInput.focus(); jumpInput.select(); }
             return;
         }
         if (e.key === 'ArrowLeft') {
@@ -1171,11 +1213,11 @@ function displayPages() {
     document.getElementById('navButtons').style.display = '';
     
     const wrapper = document.getElementById('readerWrapper');
-    const galleryBackBtn = document.getElementById('galleryBackBtn');
-    if (galleryBackBtn) galleryBackBtn.style.display = 'none';
 
     if (isScrollMode) {
         // Scroll mode - show all pages vertically, exactly as before.
+        const pageJump = document.querySelector('.page-jump');
+        if (pageJump) pageJump.style.display = 'none';
         let html = '';
         currentPages.forEach((page, index) => {
             html += `<img src="${page}" class="manga-page" data-page-index="${index}" alt="Page ${index + 1}" loading="lazy" tabindex="0" role="button" referrerpolicy="no-referrer" onerror="this.outerHTML='<div style=&quot;padding:40px 20px;text-align:center;color:rgba(255,255,255,0.5);border:1px dashed rgba(255,255,255,0.15);border-radius:8px;margin:8px 0;font-size:14px;&quot;>⚠ Page ${index + 1}: image blocked by CDN hotlink protection</div>'">`;
@@ -1197,15 +1239,21 @@ function displayCurrentPage() {
     const pageUrl = currentPages[currentPageIndex];
     const idx = currentPageIndex;
     const wrapper = document.getElementById('readerWrapper');
-    const galleryBackBtn = document.getElementById('galleryBackBtn');
-    if (galleryBackBtn) galleryBackBtn.style.display = '';
     wrapper.innerHTML = `
         <img src="${pageUrl}" class="manga-page" alt="Page ${idx + 1}" referrerpolicy="no-referrer" onerror="this.outerHTML='<div style=&quot;padding:40px 20px;text-align:center;color:rgba(255,255,255,0.5);border:1px dashed rgba(255,255,255,0.15);border-radius:8px;margin:8px 0;font-size:14px;&quot;>⚠ Page ${idx + 1}: image blocked by CDN hotlink protection</div>'">
     `;
     
+    const pageJump = document.querySelector('.page-jump');
+    if (pageJump) pageJump.style.display = '';
+
+    const pageInput = document.getElementById('pageInput');
+    if (pageInput) {
+        pageInput.max = currentPages.length;
+        pageInput.value = idx + 1;
+    }
     document.getElementById('pageText').textContent = pendingPdfNotice
-        ? pendingPdfNotice + ' (page ' + (idx + 1) + ' / ' + currentPages.length + ')'
-        : `Page ${idx + 1} / ${currentPages.length}`;
+        ? pendingPdfNotice + ' (' + (idx + 1) + ' / ' + currentPages.length + ')'
+        : '/ ' + currentPages.length;
     updateNavigation();
 }
 
@@ -1235,6 +1283,10 @@ function updateNavigation() {
     // Page navigation
     document.getElementById('prevPageBtn').disabled = currentPageIndex === 0;
     document.getElementById('nextPageBtn').disabled = currentPageIndex >= currentPages.length - 1;
+    const stepUp = document.getElementById('pageStepUp');
+    const stepDown = document.getElementById('pageStepDown');
+    if (stepUp) stepUp.disabled = currentPageIndex >= currentPages.length - 1;
+    if (stepDown) stepDown.disabled = currentPageIndex === 0;
     if (getReaderParams().src === 'local') saveLocalMangaProgress();
     
     // Chapter navigation

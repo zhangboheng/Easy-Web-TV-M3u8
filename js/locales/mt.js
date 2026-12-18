@@ -667,5 +667,8 @@ registerLocale("mt", {
     rule_restore_msg: "Neħħi r-regoli tad-dwana kollha u reset ir-regoli inkorporati għall-inadempjenzi tagħhom? Dan ma jistax jitneħħa.",
     rule_restore_done: "Ir-regoli default ġew restawrati",
     mv_picker_title: "Agħżel skrin",
-    mv_picker_screen: "Skrin {n}"
+    mv_picker_screen: "Skrin {n}",
+    reader_jump_page: "Aqbeż għall-paġna",
+    tv_play_all: "Ilgħab il-kanali kollha",
+    tv_play_group: "Ilgħab il-kanali kollha fi {group}"
 });

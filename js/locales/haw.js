@@ -667,5 +667,8 @@ registerLocale("haw", {
     rule_restore_msg: "Wehe i nā lula maʻamau a hoʻihoʻi i nā lula i kūkulu ʻia i ko lākou mau paʻamau? ʻAʻole hiki ke hoʻopau ʻia kēia.",
     rule_restore_done: "Hoʻihoʻi hou ʻia nā lula paʻamau",
     mv_picker_title: "E koho i kahi pale",
-    mv_picker_screen: "Kiʻi {n}"
+    mv_picker_screen: "Kiʻi {n}",
+    reader_jump_page: "E lele i ka ʻaoʻao",
+    tv_play_all: "E pāʻani i nā kaha a pau",
+    tv_play_group: "E pāʻani i nā ala āpau ma {group}"
 });

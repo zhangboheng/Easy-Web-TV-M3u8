@@ -667,5 +667,8 @@ registerLocale("su", {
     rule_restore_msg: "Cabut sadaya aturan adat sareng reset aturan anu diwangun kana standarna? Ieu teu bisa dibolaykeun.",
     rule_restore_done: "Aturan standar disimpen deui",
     mv_picker_title: "Pilih layar",
-    mv_picker_screen: "layar {n}"
+    mv_picker_screen: "layar {n}",
+    reader_jump_page: "Luncat ka kaca",
+    tv_play_all: "Puter sadaya saluran",
+    tv_play_group: "Puter sadaya saluran dina {group}"
 });

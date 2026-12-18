@@ -667,5 +667,8 @@ registerLocale("pl", {
     rule_restore_msg: "Usunąć wszystkie reguły niestandardowe i zresetować reguły wbudowane do wartości domyślnych? Tego nie można cofnąć.",
     rule_restore_done: "Przywrócono domyślne reguły",
     mv_picker_title: "Wybierz ekran",
-    mv_picker_screen: "Ekran {n}"
+    mv_picker_screen: "Ekran {n}",
+    reader_jump_page: "Przejdź do strony",
+    tv_play_all: "Odtwórz wszystkie kanały",
+    tv_play_group: "Odtwórz wszystkie kanały w grupie {group}"
 });

@@ -667,5 +667,8 @@ registerLocale("et", {
     rule_restore_msg: "Kas eemaldada kõik kohandatud reeglid ja lähtestada sisseehitatud reeglid vaikeseadetele? Seda ei saa tagasi võtta.",
     rule_restore_done: "Vaikereeglid on taastatud",
     mv_picker_title: "Valige ekraan",
-    mv_picker_screen: "Ekraan {n}"
+    mv_picker_screen: "Ekraan {n}",
+    reader_jump_page: "Hüppa lehele",
+    tv_play_all: "Esitage kõiki kanaleid",
+    tv_play_group: "Esita kõiki kanaleid rühmas {group}"
 });

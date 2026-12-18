@@ -80,6 +80,25 @@ assert(/function updateSourceGroupArrows/.test(tvJs) &&
        /sourceGroupPrev/.test(tvJs) && /sourceGroupNext/.test(tvJs) &&
        /scrollBy/.test(tvJs),
        'js/tv.js must drive the group arrows from the scroller position');
+
+// A group tag must also offer a one-click jump into the player with every
+// channel of that group loaded, not just a single pinned channel url.
+assert(/source-group-play/.test(tvJs) && /ewtvT\('tv_play_all'\)/.test(tvJs),
+       'tv.js must render a play-all link beside each source group tag using shared i18n');
+assert(!/"Play all channels/.test(tvJs),
+       'group play links must not hardcode English labels');
+assert(/ewtvT\('tv_play_group'\)/.test(tvJs) && /replace\('\{group\}'/.test(tvJs),
+       'group play tooltip must interpolate the group name from the shared dictionary');
+assert(/type: 'source', key: currentTvSource\.id/.test(tvJs) &&
+       /playParams\.set\('group', group\)/.test(tvJs),
+       'group play link must target the configured source with its group');
+const playLinkBuilder = (tvJs.match(/var playParams[\s\S]{0,500}var playHref[\s\S]{0,80}/) || [''])[0];
+assert(!/channel/.test(playLinkBuilder),
+       'group play link must not pin a single channel url');
+assert(/renderSourceChannels\(btn\.getAttribute\('data-group'\) \|\| ''\)/.test(tvJs),
+       'clicking a group tag must still filter the catalogue in place');
+assert(/\.source-group-play\s*\{/.test(tvHtml),
+       'routes/tv.html must style the group play link');
 assert(/id="source"/.test(tvHtml) && /id="sourceTabs"/.test(tvHtml) && /id="source-grid"/.test(tvHtml),
        'routes/tv.html must expose a generic configured-source area');
 assert(/getActiveTvSources/.test(tvJs) && /localStorage\.setItem\('tv-source'/.test(tvJs) &&

@@ -667,5 +667,8 @@ registerLocale("hu", {
     rule_restore_msg: "Eltávolítja az összes egyéni szabályt, és visszaállítja a beépített szabályokat az alapértelmezett értékekre? Ezt nem lehet visszavonni.",
     rule_restore_done: "Az alapértelmezett szabályok visszaállítva",
     mv_picker_title: "Válasszon ki egy képernyőt",
-    mv_picker_screen: "Képernyő {n}"
+    mv_picker_screen: "Képernyő {n}",
+    reader_jump_page: "Ugrás az oldalra",
+    tv_play_all: "Az összes csatorna lejátszása",
+    tv_play_group: "A(z) {group} összes csatornájának lejátszása"
 });

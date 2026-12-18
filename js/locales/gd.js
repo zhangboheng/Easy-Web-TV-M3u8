@@ -667,5 +667,8 @@ registerLocale("gd", {
     rule_restore_msg: "Thoir air falbh a h-uile riaghailt àbhaisteach agus ath-shuidhich riaghailtean togte gu na roghainnean bunaiteach aca? Chan urrainnear seo a chuir dheth.",
     rule_restore_done: "Riaghailtean bunaiteach air an toirt air ais",
     mv_picker_title: "Tagh sgrion",
-    mv_picker_screen: "Sgrion {n}"
+    mv_picker_screen: "Sgrion {n}",
+    reader_jump_page: "Leum gu duilleag",
+    tv_play_all: "Cluich a h-uile sianalan",
+    tv_play_group: "Cluich a h-uile seanail ann an {group}"
 });

@@ -667,5 +667,8 @@ registerLocale("ku", {
     rule_restore_msg: "Hemî qaîdeyên xwerû rakin û qaîdeyên çêkirî li gorî xwerûyên xwe vegerînin? Ev nayê betalkirin.",
     rule_restore_done: "Rêgezên xwerû hatine vegerandin",
     mv_picker_title: "Ekranek hilbijêrin",
-    mv_picker_screen: "Ekran {n}"
+    mv_picker_screen: "Ekran {n}",
+    reader_jump_page: "Biçe ser rûpelê",
+    tv_play_all: "Hemî kanalan bilîzin",
+    tv_play_group: "Hemî kanalên di  de bilîzin {group}"
 });

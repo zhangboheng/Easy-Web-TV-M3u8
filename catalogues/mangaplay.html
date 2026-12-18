@@ -403,7 +403,77 @@
         .page-info i {
             color: #a3001b;
         }
-        
+
+        .page-jump {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .page-info input {
+            width: 46px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.35);
+            color: #fff;
+            font-size: 14px;
+            text-align: center;
+            padding: 2px 0;
+        }
+
+        .page-info input:focus {
+            outline: none;
+            border-bottom-color: #a3001b;
+        }
+
+        /* Replace the OS-styled spinner with theme-coloured step controls. */
+        .page-info input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        .page-info input[type="number"]::-webkit-inner-spin-button,
+        .page-info input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .page-step-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-left: 3px;
+        }
+
+        .page-step-btn {
+            width: 18px;
+            height: 11px;
+            padding: 0;
+            border: 1px solid rgba(163,0,27,0.6);
+            border-radius: 3px;
+            background: rgba(163,0,27,0.35);
+            color: #fff;
+            font-size: 7px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .page-step-btn i {
+            color: #fff;
+        }
+
+        .page-step-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #a3001b 0%, #8a0016 100%);
+            border-color: #a3001b;
+        }
+
+        .page-step-btn:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+
         /* Manga Reader Container */
         .reader-wrapper {
             flex: 1;
@@ -986,12 +1056,16 @@
                 </div>
                 
                 <div class="toolbar-right">
-                    <div class="toolbar-btn" id="galleryBackBtn" title="Back to all pages" data-i18n-title="aria_back" style="display: none;">
-                        <i class="fas fa-arrow-left"></i>
-                    </div>
                     <div class="page-info" id="pageInfo">
                         <i class="fas fa-image"></i>
-                        <span id="pageText">Page 0 / 0</span>
+                        <div class="page-jump" style="display: none;">
+                            <input type="number" id="pageInput" min="1" value="1" data-i18n-title="reader_jump_page">
+                            <div class="page-step-buttons">
+                                <button type="button" class="page-step-btn" id="pageStepUp" data-i18n-title="play_next_page"><i class="fas fa-chevron-up"></i></button>
+                                <button type="button" class="page-step-btn" id="pageStepDown" data-i18n-title="play_prev_page"><i class="fas fa-chevron-down"></i></button>
+                            </div>
+                        </div>
+                        <span id="pageText">/ 0</span>
                     </div>
                 </div>
             </div>
@@ -1017,6 +1091,9 @@
                 </div>
                 <div class="nav-btn" id="nextPageBtn" title="Next Page" data-i18n-title="play_next_page">
                     <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="nav-btn" id="allPagesBtn" data-i18n-title="aria_back">
+                    <i class="fas fa-th"></i>
                 </div>
             </div>
             

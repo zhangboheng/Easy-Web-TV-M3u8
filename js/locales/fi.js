@@ -667,5 +667,8 @@ registerLocale("fi", {
     rule_restore_msg: "Poistetaanko kaikki mukautetut säännöt ja palautetaan sisäänrakennetut säännöt oletusarvoihinsa? Tätä ei voi kumota.",
     rule_restore_done: "Oletussäännöt palautettu",
     mv_picker_title: "Valitse näyttö",
-    mv_picker_screen: "Näyttö {n}"
+    mv_picker_screen: "Näyttö {n}",
+    reader_jump_page: "Siirry sivulle",
+    tv_play_all: "Toista kaikki kanavat",
+    tv_play_group: "Toista kaikki kanavat ryhmässä {group}"
 });

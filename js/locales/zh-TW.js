@@ -669,5 +669,8 @@ registerLocale("zh-TW", {
     play_next_episode: "下一集",
     play_queue: "播放佇列",
     mv_picker_title: "選擇播放視窗",
-    mv_picker_screen: "視窗 {n}"
+    mv_picker_screen: "視窗 {n}",
+    reader_jump_page: "跳至頁面",
+    tv_play_all: "播放所有頻道",
+    tv_play_group: "播放「{group}」分組的所有頻道"
 });

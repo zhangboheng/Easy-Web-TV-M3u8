@@ -667,5 +667,8 @@ registerLocale("fa", {
     rule_restore_msg: "همه قوانین سفارشی حذف شوند و قوانین داخلی به حالت پیش فرض بازنشانی شوند؟ این قابل واگرد نیست.",
     rule_restore_done: "قوانین پیش فرض بازیابی شدند",
     mv_picker_title: "یک صفحه نمایش را انتخاب کنید",
-    mv_picker_screen: "صفحه نمایش {n}"
+    mv_picker_screen: "صفحه نمایش {n}",
+    reader_jump_page: "پرش به صفحه",
+    tv_play_all: "پخش همه کانال ها",
+    tv_play_group: "پخش همه کانال‌ها در {group}"
 });

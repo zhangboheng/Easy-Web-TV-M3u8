@@ -667,5 +667,8 @@ registerLocale("sv", {
     rule_restore_msg: "Ta bort alla anpassade regler och återställa inbyggda regler till deras standardvärden? Detta kan inte ångras.",
     rule_restore_done: "Standardreglerna har återställts",
     mv_picker_title: "Välj en skärm",
-    mv_picker_screen: "Skärm {n}"
+    mv_picker_screen: "Skärm {n}",
+    reader_jump_page: "Hoppa till sidan",
+    tv_play_all: "Spela alla kanaler",
+    tv_play_group: "Spela alla kanaler i {group}"
 });

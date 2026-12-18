@@ -667,5 +667,8 @@ registerLocale("sk", {
     rule_restore_msg: "Chcete odstrániť všetky vlastné pravidlá a resetovať vstavané pravidlá na ich predvolené hodnoty? Toto sa nedá vrátiť späť.",
     rule_restore_done: "Predvolené pravidlá boli obnovené",
     mv_picker_title: "Vyberte obrazovku",
-    mv_picker_screen: "Obrazovka {n}"
+    mv_picker_screen: "Obrazovka {n}",
+    reader_jump_page: "Prejsť na stránku",
+    tv_play_all: "Prehrať všetky kanály",
+    tv_play_group: "Prehrať všetky kanály v skupine {group}"
 });

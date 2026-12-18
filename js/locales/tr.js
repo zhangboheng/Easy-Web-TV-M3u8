@@ -667,5 +667,8 @@ registerLocale("tr", {
     rule_restore_msg: "Tüm özel kurallar kaldırılsın ve yerleşik kurallar varsayılan değerlerine sıfırlansın mı? Bu geri alınamaz.",
     rule_restore_done: "Varsayılan kurallar geri yüklendi",
     mv_picker_title: "Bir ekran seçin",
-    mv_picker_screen: "Ekran {n}"
+    mv_picker_screen: "Ekran {n}",
+    reader_jump_page: "Sayfaya atla",
+    tv_play_all: "Tüm kanalları oynat",
+    tv_play_group: "{group} içindeki tüm kanalları oynat"
 });

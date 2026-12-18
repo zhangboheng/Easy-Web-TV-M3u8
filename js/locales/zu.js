@@ -667,5 +667,8 @@ registerLocale("zu", {
     rule_restore_msg: "Susa yonke imithetho yangokwezifiso futhi usethe kabusha imithetho eyakhelwe ngaphakathi kokumisiwe kwayo? Lokhu akukwazi ukuhlehliswa.",
     rule_restore_done: "Imithetho ezenzakalelayo ibuyiselwe",
     mv_picker_title: "Khetha isikrini",
-    mv_picker_screen: "Isikrini {n}"
+    mv_picker_screen: "Isikrini {n}",
+    reader_jump_page: "Gxumela ekhasini",
+    tv_play_all: "Dlala zonke iziteshi",
+    tv_play_group: "Dlala zonke iziteshi ku-{group}"
 });

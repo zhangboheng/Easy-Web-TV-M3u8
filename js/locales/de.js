@@ -669,5 +669,8 @@ registerLocale("de", {
     rule_restore_msg: "Alle benutzerdefinierten Regeln entfernen und integrierte Regeln auf ihre Standardeinstellungen zurücksetzen? Dies kann nicht rückgängig gemacht werden.",
     rule_restore_done: "Standardregeln wiederhergestellt",
     mv_picker_title: "Wählen Sie einen Bildschirm aus",
-    mv_picker_screen: "Bildschirm {n}"
+    mv_picker_screen: "Bildschirm {n}",
+    reader_jump_page: "Zur Seite springen",
+    tv_play_all: "Alle Kanäle abspielen",
+    tv_play_group: "Alle Kanäle in {group} abspielen"
 });

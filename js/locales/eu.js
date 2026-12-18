@@ -667,5 +667,8 @@ registerLocale("eu", {
     rule_restore_msg: "Arau pertsonalizatu guztiak kendu eta integratutako arauak lehenespenetara berrezarri? Hau ezin da desegin.",
     rule_restore_done: "Lehenetsitako arauak leheneratu dira",
     mv_picker_title: "Hautatu pantaila bat",
-    mv_picker_screen: "Pantaila {n}"
+    mv_picker_screen: "Pantaila {n}",
+    reader_jump_page: "Joan orrialdera",
+    tv_play_all: "Erreproduzitu kanal guztiak",
+    tv_play_group: "Erreproduzitu {group} kanal guztiak"
 });

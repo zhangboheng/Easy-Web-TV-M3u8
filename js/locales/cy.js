@@ -667,5 +667,8 @@ registerLocale("cy", {
     rule_restore_msg: "Tynnu'r holl reolau arferiad ac ailosod rheolau adeiledig i'w rhagosodiadau? Ni ellir dadwneud hyn.",
     rule_restore_done: "Rheolau diofyn wedi'u hadfer",
     mv_picker_title: "Dewiswch sgrin",
-    mv_picker_screen: "Sgrin {n}"
+    mv_picker_screen: "Sgrin {n}",
+    reader_jump_page: "Neidio i'r dudalen",
+    tv_play_all: "Chwarae pob sianel",
+    tv_play_group: "Chwarae pob sianel yn {group}"
 });

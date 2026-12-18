@@ -667,5 +667,8 @@ registerLocale("sw", {
     rule_restore_msg: "Je, ungependa kuondoa sheria zote maalum na uweke upya sheria zilizojengewa ndani kwa chaguomsingi zao? Hili haliwezi kutenduliwa.",
     rule_restore_done: "Sheria chaguo-msingi zimerejeshwa",
     mv_picker_title: "Chagua skrini",
-    mv_picker_screen: "Skrini {n}"
+    mv_picker_screen: "Skrini {n}",
+    reader_jump_page: "Rukia kwenye ukurasa",
+    tv_play_all: "Cheza vituo vyote",
+    tv_play_group: "Cheza vituo vyote katika {group}"
 });

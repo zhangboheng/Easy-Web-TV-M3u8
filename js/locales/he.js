@@ -667,5 +667,8 @@ registerLocale("he", {
     rule_restore_msg: "להסיר את כל הכללים המותאמים אישית ולאפס את הכללים המובנים לברירות המחדל שלהם? לא ניתן לבטל זאת.",
     rule_restore_done: "כללי ברירת המחדל שוחזרו",
     mv_picker_title: "בחר מסך",
-    mv_picker_screen: "מסך {n}"
+    mv_picker_screen: "מסך {n}",
+    reader_jump_page: "קפוץ לעמוד",
+    tv_play_all: "הפעל את כל הערוצים",
+    tv_play_group: "הפעל את כל הערוצים בקבוצה {group}"
 });

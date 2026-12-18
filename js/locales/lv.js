@@ -667,5 +667,8 @@ registerLocale("lv", {
     rule_restore_msg: "Vai noņemt visus pielāgotos noteikumus un atiestatīt iebūvēto kārtulu noklusējuma iestatījumus? Šo darbību nevar atsaukt.",
     rule_restore_done: "Atjaunoti noklusējuma noteikumi",
     mv_picker_title: "Izvēlieties ekrānu",
-    mv_picker_screen: "Ekrāns {n}"
+    mv_picker_screen: "Ekrāns {n}",
+    reader_jump_page: "Pāriet uz lapu",
+    tv_play_all: "Atskaņot visus kanālus",
+    tv_play_group: "Atskaņot visus kanālus grupā {group}"
 });

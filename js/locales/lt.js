@@ -667,5 +667,8 @@ registerLocale("lt", {
     rule_restore_msg: "Pašalinti visas tinkintas taisykles ir iš naujo nustatyti įtaisytąsias taisykles į numatytąsias? To negalima anuliuoti.",
     rule_restore_done: "Atkurtos numatytosios taisyklės",
     mv_picker_title: "Pasirinkite ekraną",
-    mv_picker_screen: "Ekranas {n}"
+    mv_picker_screen: "Ekranas {n}",
+    reader_jump_page: "Peršokti į puslapį",
+    tv_play_all: "Leisti visus kanalus",
+    tv_play_group: "Leisti visus kanalus {group}"
 });
