@@ -71,7 +71,7 @@ function showTilePicker(channelIndex) {
             btn.textContent = 'Screen ' + (tileIndex + 1);
             btn.addEventListener('click', function() {
                 TvMultiview.replaceTileChannel(tileIndex, channelIndex);
-                TvMultiview.selectTile(tileIndex);
+                TvMultiview.selectTile(tileIndex, true);
                 modal.classList.remove('show');
             });
             holder.appendChild(btn);

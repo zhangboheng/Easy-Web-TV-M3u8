@@ -63,7 +63,7 @@
             return;
         }
         showStatus(index, '');
-        tile.player.muted(index !== activeIndex);
+        tile.player.muted(true);
         tile.player.src(ch.url);
         const attempt = tile.player.play();
         if (attempt && typeof attempt.catch === 'function') {
@@ -93,7 +93,7 @@
         status.style.display = 'none';
         wrap.appendChild(status);
 
-        wrap.addEventListener('click', function () { selectTile(index); });
+        wrap.addEventListener('click', function () { selectTile(index, true); });
 
         const player = videojs(video, {
             controls: false,
@@ -152,16 +152,16 @@
 
         activeIndex = 0;
         tiles.forEach(function (tile, i) { if (tile.channelIndex >= 0) playTile(i); });
-        selectTile(0);
+        selectTile(0, false);
         return true;
     }
 
-    function selectTile(index) {
+    function selectTile(index, unmute) {
         if (!tiles[index]) return false;
         activeIndex = index;
         tiles.forEach(function (tile, i) {
             if (!tile || !tile.player) return;
-            tile.player.muted(i !== index);
+            tile.player.muted(unmute ? i !== index : true);
             tile.el.classList.toggle('mv-active', i === index);
         });
         return true;

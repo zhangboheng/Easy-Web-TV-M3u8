@@ -61,6 +61,10 @@ check(/window\.TvMultiview\s*=/.test(multiSrc), 'tv-multiview.js must expose win
 check(/LAYOUTS\s*=\s*\{[\s\S]{0,240}'9'\s*:\s*\[3,\s*3\]/.test(multiSrc),
       'tv-multiview.js must define all six grid layouts');
 check(/function createTile/.test(multiSrc), 'tv-multiview.js must define a tile factory');
+check(/function playTile\(index\)[\s\S]{0,600}muted\(true\)/.test(multiSrc),
+      'tile autoplay must stay muted so every stream can start');
+check(/function selectTile\(index,\s*unmute\)/.test(multiSrc),
+      'unmuting must be an explicit user action');
 check(/player\.on\('error'/.test(multiSrc) && /player\.on\('ended'/.test(multiSrc),
       'each tile must own its error and ended handlers');
 ['setLayout', 'selectTile', 'activeTile', 'replaceTileChannel', 'dispose'].forEach(function(name) {
