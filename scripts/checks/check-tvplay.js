@@ -103,12 +103,16 @@ check(/mv_layout/.test(src) && /mv_layout_high_load/.test(src) &&
       'layout button title must use shared i18n keys rather than English literals');
 check(/data-i18n-title="mv_layout"/.test(html) && /data-i18n-aria-label="mv_layout"/.test(html),
       'layout button must expose title/aria i18n attributes for the initial language');
+check(/ewtv-languagechange[\s\S]{0,500}(btn\.title|updateLayoutButtonTitle)/.test(src),
+      'language switches must restore the high-load hint on the 9-tile layout button');
 check(/ewtv-languagechange/.test(multiSrc) && /refreshLabels/.test(multiSrc),
       'tile copy must repaint when the UI language changes');
 check(/function refreshLabels\(\)[\s\S]{0,300}categoryTitle/.test(multiSrc),
       'language redraw must re-read the translated category label so tile prefixes do not go stale');
 check(/updateChannels/.test(multiSrc) && /TvMultiview\.updateChannels\(/.test(src),
       'background M3U refresh must refresh grid channels without rebuilding tiles');
+check(/channels\.length = 0;[\s\S]{0,400}TvMultiview\.updateChannels\(channels\)/.test(src),
+      'background refresh must mutate the shared channel pool in place so picker indices stay aligned');
 ['mv_stream_error', 'mv_stream_ended', 'mv_no_channel', 'mv_empty_tile',
  'mv_channel', 'mv_layout', 'mv_layout_high_load'].forEach(function (key) {
     check(new RegExp('\\b' + key + ':').test(translationsSrc),

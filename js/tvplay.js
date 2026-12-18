@@ -14,6 +14,14 @@ function readTvLayout() {
 }
 var tvLayout = readTvLayout();
 
+function updateLayoutButtonTitle() {
+    var btn = document.getElementById('tvLayoutBtn');
+    if (!btn) return;
+    // applyTranslation() resets data-i18n-title on every language switch;
+    // restore the high-load warning after it so the 9-tile hint survives.
+    btn.title = mvT(tvLayout === '9' ? 'mv_layout_high_load' : 'mv_layout');
+}
+
 function setTvLayout(value) {
     var next = String(value);
     if (TV_LAYOUTS.indexOf(next) === -1) return;
@@ -24,7 +32,7 @@ function setTvLayout(value) {
     if (btn) {
         var badge = btn.querySelector('.tv-layout-badge');
         if (badge) badge.textContent = tvLayout;
-        btn.title = mvT(tvLayout === '9' ? 'mv_layout_high_load' : 'mv_layout');
+        updateLayoutButtonTitle();
     }
 }
 
@@ -112,6 +120,7 @@ function renderPickerLabels(modal, count) {
 }
 
 window.addEventListener('ewtv-languagechange', function() {
+    updateLayoutButtonTitle();
     var modal = document.getElementById('mvTilePicker');
     if (modal && modal.classList.contains('show')) {
         renderPickerLabels(modal, parseInt(tvLayout, 10) || 1);
@@ -530,9 +539,14 @@ function loadChannels(apiUrl, filter) {
         fetchText(apiUrl).then(function (message) {
             var fresh = parseM3U(message);
             tvCacheSet(cacheKey, fresh);
+            // Keep the array identity: the channel list, the picker and the
+            // grid all resolve indices against this same pool. Replacing it
+            // would make a picked channel land on a different tile stream.
+            channels.length = 0;
+            Array.prototype.push.apply(channels, visible(fresh));
             if (tvLayout !== '1' && window.TvMultiview &&
                 typeof TvMultiview.updateChannels === 'function') {
-                TvMultiview.updateChannels(visible(fresh));
+                TvMultiview.updateChannels(channels);
             }
         }).catch(function () { /* keep cached */ });
         return;
