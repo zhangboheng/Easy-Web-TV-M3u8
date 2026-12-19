@@ -243,6 +243,30 @@ check(RuleEngine.decoders['gigaviewer-atom'](jpAtomSimplified).map(function(c) {
 const atomEngineSrc = fs.readFileSync(path.join(root, 'js', 'rule-engine.js'), 'utf8');
 check(/\[話话\]/.test(atomEngineSrc),
     'Atom chapter regex must accept both traditional 話 and simplified 话');
+// MangaKakalot is the first new Mihon/Katalog-style comic source.
+['mangakakalot'].forEach(function(id) {
+    const rule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === id; });
+    check(rule && rule.kind === 'comic' && rule.adult === false && rule.enabled === false,
+        'shipped ' + id + ' rule must be a general comic source that is disabled by default');
+    check(rule && RuleSources.validate(rule).ok,
+        'shipped ' + id + ' rule must validate: ' + (rule ? RuleSources.validate(rule).errors.join('; ') : 'missing'));
+    check(RuleSources.getEnabled('comic').every(function(r) { return r.id !== id; }),
+        'shipped ' + id + ' rule must stay hidden until enabled');
+});
+const mkRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'mangakakalot'; });
+check(mkRule && mkRule.baseUrl === 'https://mangakakalot.fun' &&
+      mkRule.pages.list.item === 'div.media-manga' &&
+      mkRule.pages.list.decode === 'mangakakalot-list' &&
+      mkRule.pages.detail.item === 'li.list-group-item a[href*="/chapter/"]' &&
+      mkRule.pages.detail.fields.id.regex === 'chapter/([^/?]+/[^/?]+)' &&
+      mkRule.pages.list.fields.id.regex === 'manga/([^/?]+)' &&
+      mkRule.pages.content.url.indexOf('{cidCodeRaw}') !== -1 &&
+      mkRule.pages.content.item.indexOf('imgx.mghcdn.com') !== -1 &&
+      mkRule.pages.search.url.indexOf('{keyword}') !== -1 &&
+      Array.isArray(mkRule.categories) && mkRule.categories.length >= 4,
+    'shipped MangaKakalot rule must use server-rendered selectors and composite chapter ids');
+check(RuleEngine.decoders['mangakakalot-list']('', {}, mkRule, { page: 2 }).length === 0,
+    'MangaKakalot decoder must stop at the single server-rendered directory page');
 const fasyRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'fasynovel'; });
 check(fasyRule && fasyRule.enabled === false && fasyRule.adult === false && fasyRule.kind === 'novel',
     'shipped FasyNovel rule must be a general novel source that is disabled by default');

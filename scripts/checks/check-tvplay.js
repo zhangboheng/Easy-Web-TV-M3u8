@@ -46,6 +46,19 @@ check(/\.video-wrapper/.test(src) && /style\.display\s*=\s*'none'/.test(src),
       'tvplay.js must hide the single-player wrapper in multi-view mode');
 check(/function setTvLayout\(value\)[\s\S]{0,400}applyMultiViewLayout\(\)/.test(src),
       'changing the layout must re-apply the grid');
+check(/function applyMultiViewLayout\(\)[\s\S]{0,600}pauseSinglePlayer\(\)/.test(src) &&
+      /wrapper\.style\.display\s*=\s*'none'/.test(src),
+      'entering multi-view must pause the hidden single player so its audio does not mix with the grid');
+check(/TvMultiview\.dispose\(\)[\s\S]{0,200}resumeSinglePlayer\(\)/.test(src),
+      'returning to single view must resume the single player');
+check(/if \(tvLayout === '1'\)[\s\S]{0,80}player\.play\(\)[\s\S]{0,120}pauseSinglePlayer\(\)/.test(src),
+      'auto-playing the first channel in multi-view mode must keep the single player paused');
+check(!/<video[^>]*id="video1"[^>]*autoplay/.test(html),
+      'single player must not rely on the HTML autoplay attribute, which keeps playing while hidden');
+check(/function pauseSinglePlayer\(\)[\s\S]{0,400}setSinglePlayerAutoplay\(false\)/.test(src),
+      'pausing the single player must also disable Video.js autoplay before src() reloads');
+check(/function playChannel\(url, name\)[\s\S]{0,900}setSinglePlayerAutoplay\(tvLayout === '1'\)[\s\S]{0,1800}player\.src\(/.test(src),
+      'playChannel must configure autoplay from the active layout before setting the source');
 check(/TvMultiview\.replaceTileChannel\(/.test(src),
       'tvplay.js must route channel picks to a target tile in multi-view mode');
 check(/#videoGrid\s*\{/.test(html) && /\.mv-tile-picker/.test(html),
@@ -137,7 +150,7 @@ const sandbox = {
             setItem: function (k, v) { store[k] = String(v); },
             removeItem: function (k) { delete store[k]; },
         },
-        location: { protocol: 'https:' },
+        location: { protocol: 'https:', search: '', href: 'https://example.com/catalogues/tvplay.html' },
     },
     localStorage: {
         getItem: function (k) { return k in store ? store[k] : null; },
@@ -154,6 +167,7 @@ const sandbox = {
     },
     console: console,
     setTimeout: setTimeout, clearTimeout: clearTimeout, Date: Date, Promise: Promise,
+    URLSearchParams: URLSearchParams,
     fetch: function () { return Promise.reject(new Error('no network in check')); },
     videojs: function () {
         return { on(){}, src(){}, play(){}, error(){ return null; },
@@ -174,8 +188,53 @@ vm.runInContext(src + '\n;globalThis.__parse=parseM3U; globalThis.__load=loadCha
                 ' globalThis.__setChannels=function(a){ channels = a; };' +
                 ' globalThis.__getChannels=function(){ return channels; };' +
                 ' globalThis.__setIndex=function(i){ currentChannelIndex = i; };' +
-                ' globalThis.__getIndex=function(){ return currentChannelIndex; };', sandbox);
+                ' globalThis.__getIndex=function(){ return currentChannelIndex; };' +
+                ' globalThis.__setTvLayout=setTvLayout;' +
+                ' globalThis.__setPlayer=function(p){ player = p; };' +
+                ' globalThis.__playChannel=playChannel;', sandbox);
 const parseM3U = sandbox.__parse;
+
+// Switching layouts must silence/restore the hidden single-channel player,
+// including on a fresh page that opens directly in a saved multi-view layout.
+const layoutPlayer = {
+    pauseCalls: 0,
+    playCalls: 0,
+    autoplayCalls: 0,
+    autoplayEnabled: false,
+    lastAutoplay: null,
+    pause: function () { layoutPlayer.pauseCalls++; },
+    play: function () { layoutPlayer.playCalls++; return Promise.resolve(); },
+    // Video.js autoplay(): a boolean argument reconfigures src() behaviour.
+    autoplay: function (enabled) {
+        if (typeof enabled === 'boolean') {
+            layoutPlayer.autoplayEnabled = enabled;
+            layoutPlayer.lastAutoplay = enabled;
+            layoutPlayer.autoplayCalls++;
+        }
+        return layoutPlayer.autoplayEnabled;
+    },
+    currentSrc: function () { return 'https://x/a.m3u8'; },
+    on: function () {}, one: function () {},
+    // Mimic the old autoplay attribute: setting a source starts playback when
+    // autoplay is still enabled. The fix must disable it before src().
+    src: function () { if (layoutPlayer.autoplayEnabled) layoutPlayer.play(); },
+    error: function () { return null; }, removeClass: function () {},
+    addClass: function () {}, controlBar: { addClass: function () {} }
+};
+sandbox.__setPlayer(layoutPlayer);
+sandbox.__setTvLayout('9');
+check(layoutPlayer.pauseCalls === 1 && layoutPlayer.lastAutoplay === false,
+      'switching to a multi-view layout must pause the single player and disable its autoplay');
+
+// New category, saved layout = 9: loading the first channel must stay silent.
+layoutPlayer.playCalls = 0;
+sandbox.__playChannel('https://x/a.m3u8', 'A');
+check(layoutPlayer.playCalls === 0 && layoutPlayer.autoplayEnabled === false,
+      'auto-loading the first channel in multi-view must not start the hidden single player');
+
+sandbox.__setTvLayout('1');
+check(layoutPlayer.playCalls === 1 && layoutPlayer.autoplayEnabled === true,
+      'switching back to one screen must resume the single player');
 
 // --- 1. parseM3U: basic parse --------------------------------------------
 const fixture = [

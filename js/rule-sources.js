@@ -609,6 +609,65 @@ const RuleSources = {
         },
         {
             version: 1,
+            id: 'mangakakalot',
+            name: 'MangaKakalot',
+            kind: 'comic',
+            baseUrl: 'https://mangakakalot.fun',
+            adult: false,
+            enabled: false,
+            request: {
+                headers: { 'User-Agent': 'Mozilla/5.0' }
+            },
+            pages: {
+                list: {
+                    url: 'https://mangakakalot.fun/search?q=&order=POPULAR&genre=all',
+                    item: 'div.media-manga',
+                    decode: 'mangakakalot-list',
+                    fields: {
+                        id: { selector: 'h4.media-heading a', function: 'attr', param: 'href', regex: 'manga/([^/?]+)', replacement: '$1' },
+                        title: { selector: 'h4.media-heading a', function: 'text', trim: true },
+                        cover: { selector: 'img.manga-thumb', function: 'attr', param: 'src,data-src', absoluteUrl: true },
+                        url: { selector: 'h4.media-heading a', function: 'attr', param: 'href', absoluteUrl: true }
+                    }
+                },
+                detail: {
+                    url: 'https://mangakakalot.fun/manga/{idCode}',
+                    item: 'li.list-group-item a[href*="/chapter/"]',
+                    fields: {
+                        id: { selector: 'this', function: 'attr', param: 'href', regex: 'chapter/([^/?]+/[^/?]+)', replacement: '$1' },
+                        title: { selector: 'this', function: 'text', trim: true },
+                        url: { selector: 'this', function: 'attr', param: 'href', absoluteUrl: true }
+                    }
+                },
+                content: {
+                    url: 'https://mangakakalot.fun/chapter/{cidCodeRaw}',
+                    item: 'img[src^="https://imgx.mghcdn.com/"]',
+                    fields: {
+                        url: { selector: 'this', function: 'attr', param: 'src', absoluteUrl: true },
+                        title: { selector: 'this', function: 'attr', param: 'alt', trim: true }
+                    }
+                },
+                search: {
+                    url: 'https://mangakakalot.fun/search?q={keyword}&order=POPULAR&genre=all',
+                    item: 'div.media-manga',
+                    decode: 'mangakakalot-list',
+                    fields: {
+                        id: { selector: 'h4.media-heading a', function: 'attr', param: 'href', regex: 'manga/([^/?]+)', replacement: '$1' },
+                        title: { selector: 'h4.media-heading a', function: 'text', trim: true },
+                        cover: { selector: 'img.manga-thumb', function: 'attr', param: 'src,data-src', absoluteUrl: true },
+                        url: { selector: 'h4.media-heading a', function: 'attr', param: 'href', absoluteUrl: true }
+                    }
+                }
+            },
+            categories: [
+                { id: 'popular', name: 'Popular', url: 'https://mangakakalot.fun/search?q=&order=POPULAR&genre=all' },
+                { id: 'latest', name: 'Latest', url: 'https://mangakakalot.fun/search?q=&order=LATEST&genre=all' },
+                { id: 'new', name: 'New', url: 'https://mangakakalot.fun/search?q=&order=NEW&genre=all' },
+                { id: 'completed', name: 'Completed', url: 'https://mangakakalot.fun/search?q=&order=COMPLETED&genre=all' }
+            ]
+        },
+        {
+            version: 1,
             id: 'fasynovel',
             name: 'FasyNovel',
             kind: 'novel',

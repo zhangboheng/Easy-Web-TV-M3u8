@@ -597,4 +597,11 @@ RuleEngine.decoders['gigaviewer-atom'] = function(text) {
     return items;
 };
 
+// The MangaKakalot directory renders the first server-side page for every
+// `page=` value. Return an empty second page instead of showing duplicates.
+RuleEngine.decoders['mangakakalot-list'] = function(text, pageRule, rule, ctx) {
+    if (ctx && Number(ctx.page) > 1) return [];
+    return this.parse(text, pageRule, rule, ctx);
+};
+
 if (typeof module !== 'undefined' && module.exports) module.exports = RuleEngine;

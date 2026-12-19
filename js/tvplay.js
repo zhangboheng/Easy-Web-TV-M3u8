@@ -36,14 +36,47 @@ function setTvLayout(value) {
     }
 }
 
+function setSinglePlayerAutoplay(enabled) {
+    if (!player || typeof player.autoplay !== 'function') return;
+    try { player.autoplay(!!enabled); } catch (e) { /* player may not support it */ }
+}
+
+function pauseSinglePlayer() {
+    if (!player) return;
+    // Disable autoplay before pausing: player.src() can otherwise restart the
+    // hidden stream asynchronously and mix its audio with the multi-view grid.
+    setSinglePlayerAutoplay(false);
+    if (typeof player.pause !== 'function') return;
+    try { player.pause(); } catch (e) { /* player may already be disposed */ }
+}
+
+function resumeSinglePlayer() {
+    if (!player || typeof player.play !== 'function') return;
+    setSinglePlayerAutoplay(true);
+    var hasSource = typeof player.currentSrc === 'function' && !!player.currentSrc();
+    if (!hasSource) {
+        if (channels.length) playChannel(channels[0].url, channels[0].name);
+        return;
+    }
+    try {
+        var attempt = player.play();
+        if (attempt && typeof attempt.catch === 'function') {
+            attempt.catch(function () { /* autoplay may still need a user tap */ });
+        }
+    } catch (e) { /* autoplay blocked; controls remain available */ }
+}
+
 function applyMultiViewLayout() {
     var wrapper = document.querySelector('.video-wrapper');
     if (!wrapper) return;
     if (tvLayout === '1') {
         if (window.TvMultiview && typeof TvMultiview.dispose === 'function') TvMultiview.dispose();
         wrapper.style.display = '';
+        resumeSinglePlayer();
         return;
     }
+    // Keep the single-channel player silent while the grid owns the audio.
+    pauseSinglePlayer();
     wrapper.style.display = 'none';
     if (!window.TvMultiview || typeof TvMultiview.setLayout !== 'function') return;
     var labelEl = document.getElementById('categoryTitle');
@@ -610,7 +643,14 @@ function playChannel(url, name) {
     if (!player) {
         player = videojs('video1');
     }
-    
+
+    // The <video> element no longer carries the autoplay attribute: every
+    // playback decision is explicit. Re-assert it here in case an older cached
+    // page still has the attribute, and stop the old stream before src() loads
+    // a new one in multi-view mode.
+    setSinglePlayerAutoplay(tvLayout === '1');
+    if (tvLayout !== '1') pauseSinglePlayer();
+
     // Warn early when an insecure HTTP stream is played on an HTTPS page:
     // desktop browsers block it as mixed content (a very common reason why a
     // channel works on some devices but not on a PC).
@@ -656,7 +696,13 @@ function playChannel(url, name) {
         player.one('playing', function () { window.PlayerImmersive.hideSwitching(); });
     }
 
-    player.play();
+    // When the page opens directly in multi-view mode, loading the first
+    // channel must not start a second (audible) single-player stream.
+    if (tvLayout === '1') {
+        player.play();
+    } else {
+        pauseSinglePlayer();
+    }
     $('#currentChannel').textContent = name;
 }
 
