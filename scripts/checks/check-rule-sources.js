@@ -267,6 +267,108 @@ check(mkRule && mkRule.baseUrl === 'https://mangakakalot.fun' &&
     'shipped MangaKakalot rule must use server-rendered selectors and composite chapter ids');
 check(RuleEngine.decoders['mangakakalot-list']('', {}, mkRule, { page: 2 }).length === 0,
     'MangaKakalot decoder must stop at the single server-rendered directory page');
+const ptRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'peertube'; });
+check(ptRule && ptRule.kind === 'video' && ptRule.adult === false && ptRule.enabled === false,
+    'shipped PeerTube rule must be a general video source that is disabled by default');
+const ptValidated = RuleSources.validate(ptRule);
+check(ptValidated.ok, 'shipped PeerTube rule must validate: ' + ptValidated.errors.join('; '));
+check(['list', 'detail', 'content', 'search'].every(function(name) {
+        return ptRule.pages[name] && ptRule.pages[name].fields;
+    }) && ptRule.pages.list.url.indexOf('{pageOffset:24}') !== -1 &&
+      ptRule.pages.search.url.indexOf('{keyword}') !== -1 &&
+      ptRule.pages.detail.url.indexOf('{idCode}') !== -1 &&
+      ptRule.pages.content.decode === 'peertube-video-content' &&
+      Array.isArray(ptRule.categories) && ptRule.categories.length >= 3,
+    'shipped PeerTube rule must define paginated list/search, detail, content and categories');
+const ptJson = JSON.stringify({
+    uuid: 'abc', name: 'Demo video',
+    files: [
+        { resolution: { label: 'Audio only' }, fileUrl: 'https://tilvids.com/audio.mp4' },
+        { resolution: { label: '480p' }, height: 480, fileUrl: 'https://tilvids.com/480.mp4' }
+    ],
+    streamingPlaylists: [{ playlistUrl: 'https://tilvids.com/master.m3u8' }]
+});
+const ptItems = RuleEngine.decoders['peertube-video'].call(RuleEngine, ptJson, {}, ptRule);
+check(ptItems.length === 1 && ptItems[0].id === 'abc' && ptItems[0].title === '480p' &&
+      /480\.mp4$/.test(ptItems[0].url),
+    'PeerTube decoder must prefer the highest non-audio file: ' + JSON.stringify(ptItems));
+const ptHls = RuleEngine.decoders['peertube-video'].call(RuleEngine, JSON.stringify({
+    uuid: 'hls', name: 'HLS only',
+    files: [{ resolution: { label: 'Audio only' }, fileUrl: 'https://tilvids.com/audio.mp4' }],
+    streamingPlaylists: [{ playlistUrl: '/static/master.m3u8' }]
+}), {}, ptRule);
+check(ptHls.length === 1 && ptHls[0].url === 'https://tilvids.com/static/master.m3u8',
+    'PeerTube decoder must fall back to the HLS master playlist when no video file exists');
+
+const wkRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'wikimedia-commons'; });
+check(wkRule && wkRule.kind === 'video' && wkRule.adult === false && wkRule.enabled === false,
+    'shipped Wikimedia Commons rule must be a general video source that is disabled by default');
+const wkValidated = RuleSources.validate(wkRule);
+check(wkValidated.ok, 'shipped Wikimedia Commons rule must validate: ' + wkValidated.errors.join('; '));
+check(['list', 'detail', 'content', 'search'].every(function(name) {
+        return wkRule.pages[name] && wkRule.pages[name].fields;
+    }) && wkRule.pages.list.decode === 'wikimedia-video' &&
+      wkRule.pages.content.decode === 'wikimedia-video-content' &&
+      wkRule.pages.search.url.indexOf('{keyword}') !== -1 &&
+      wkRule.pages.content.url.indexOf('{cidCode}') !== -1 &&
+      wkRule.pages.content.url.indexOf('videoinfo') !== -1 &&
+      wkRule.pages.content.url.indexOf('viprop=url%7Cderivatives') !== -1 &&
+      wkRule.categories.every(function(cat) { return cat.url.indexOf('origin=*') !== -1; }),
+    'shipped Wikimedia Commons rule must define CORS-enabled list/search/detail/content and categories');
+const wkJson = JSON.stringify({ query: { pages: {
+    123: {
+        pageid: 123, title: 'File:Demo.webm',
+        imageinfo: [{
+            mime: 'video/webm', size: 12345,
+            url: 'https://upload.wikimedia.org/demo.webm',
+            thumburl: '/thumb/demo.jpg',
+            descriptionurl: 'https://commons.wikimedia.org/wiki/File:Demo.webm'
+        }]
+    },
+    456: {
+        pageid: 456, title: 'File:Not a video.jpg',
+        imageinfo: [{ mime: 'image/jpeg', size: 1, url: 'https://upload.wikimedia.org/demo.jpg' }]
+    }
+} } });
+const wkItems = RuleEngine.decoders['wikimedia-video'].call(RuleEngine, wkJson, {}, wkRule);
+check(wkItems.length === 1 && wkItems[0].id === '123' && wkItems[0].title === 'Demo.webm' &&
+      /demo\.webm$/.test(wkItems[0].playableUrl) && /thumb/.test(wkItems[0].cover),
+    'Wikimedia list decoder must flatten pages and keep playable video files: ' + JSON.stringify(wkItems));
+const wkContent = RuleEngine.decoders['wikimedia-video-content'].call(RuleEngine, wkJson, {}, wkRule);
+check(wkContent.length === 1 && wkContent[0].title === 'WEBM' &&
+      /demo\.webm$/.test(wkContent[0].url),
+    'Wikimedia content decoder must return the direct upload URL');
+const wkTranscodeJson = JSON.stringify({ query: { pages: {
+    789: {
+        pageid: 789, title: 'File:Big stream.ogv',
+        imageinfo: [{
+            mime: 'application/ogg', size: 1,
+            url: 'https://upload.wikimedia.org/original.ogv',
+            thumburl: '/thumb/big.jpg',
+            descriptionurl: 'https://commons.wikimedia.org/wiki/File:Big_stream.ogv'
+        }],
+        videoinfo: [{
+            mime: 'application/ogg', size: 1, duration: 10,
+            url: 'https://upload.wikimedia.org/original.ogv',
+            descriptionurl: 'https://commons.wikimedia.org/wiki/File:Big_stream.ogv',
+            derivatives: [
+                { src: 'https://upload.wikimedia.org/transcoded/240p.vp9.webm', type: 'video/webm', transcodekey: '240p.vp9.webm', height: 240, bandwidth: 100000 },
+                { src: 'https://upload.wikimedia.org/transcoded/720p.vp9.webm', type: 'video/webm', transcodekey: '720p.vp9.webm', height: 720, bandwidth: 800000 }
+            ]
+        }]
+    }
+} } });
+const wkTranscode = RuleEngine.decoders['wikimedia-video-content'].call(RuleEngine, wkTranscodeJson, {}, wkRule);
+check(wkTranscode.length === 1 && /720p\.vp9\.webm$/.test(wkTranscode[0].url) &&
+      wkTranscode[0].title === 'WEBM',
+    'Wikimedia content must prefer a small WebM transcode over the original: ' + JSON.stringify(wkTranscode));
+const comprehensiveSource = fs.readFileSync(path.join(root, 'js', 'comprehensive.js'), 'utf8');
+check(/function ruleStreamType/.test(comprehensiveSource) &&
+      comprehensiveSource.indexOf("return 'video/webm'") !== -1 &&
+      comprehensiveSource.indexOf("return 'video/ogg'") !== -1 &&
+      /webm\|ogv\|ogg\|mov/.test(comprehensiveSource),
+    'rule playback must recognize webm/ogv/ogg/mov streams from Wikimedia Commons');
+
 const fasyRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'fasynovel'; });
 check(fasyRule && fasyRule.enabled === false && fasyRule.adult === false && fasyRule.kind === 'novel',
     'shipped FasyNovel rule must be a general novel source that is disabled by default');

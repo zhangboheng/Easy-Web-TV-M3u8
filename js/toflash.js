@@ -247,6 +247,13 @@ function tryFetchWithProxy(originalUrl, proxyIndex, filename, onFinalError, dire
 
     // Proxied attempts get a longer timeout: free-tier proxies can take 30s+
     // to wake up from a cold start
+    if (typeof GameDownloadProgress !== 'undefined') {
+        GameDownloadProgress.attempt({
+            text: t('game_flash_url_loading'),
+            badge: viaProxy ? '⇄ ' + (proxyIndex + 1) + '/' + corsProxies.length : '→',
+            timeoutMs: viaProxy ? 30000 : 20000
+        });
+    }
     var controller = new AbortController();
     var fetchTimer = setTimeout(function(){ controller.abort(); }, viaProxy ? 30000 : 20000);
     fetch(fetchUrl, { signal: controller.signal })
@@ -260,7 +267,11 @@ function tryFetchWithProxy(originalUrl, proxyIndex, filename, onFinalError, dire
                 console.log('Proxy returned HTML, trying next...');
                 throw new Error('Proxy returned HTML');
             }
-            return response.blob();
+            return (typeof GameDownloadProgress !== 'undefined')
+                ? GameDownloadProgress.readResponseBlob(response, function (loaded, total) {
+                    GameDownloadProgress.progress(loaded, total);
+                })
+                : response.blob();
         })
         .then(function(blob) {
             if (blob.size < 1024) {
@@ -282,6 +293,9 @@ function tryFetchWithProxy(originalUrl, proxyIndex, filename, onFinalError, dire
             console.log('SWF downloaded successfully (' + blob.size + ' bytes)');
             cachePutSwf(originalUrl, blob);
             processSwfBlob(blob, filename);
+            if (typeof GameDownloadProgress !== 'undefined') {
+                GameDownloadProgress.done();
+            }
         })
         .catch(function(error) {
             clearTimeout(fetchTimer);
@@ -293,6 +307,9 @@ function tryFetchWithProxy(originalUrl, proxyIndex, filename, onFinalError, dire
                 tryFetchWithProxy(originalUrl, nextProxy, filename, onFinalError, directTried, corsProxies);
             } else {
                 if (urlLoadBtn) urlLoadBtn.disabled = false;
+                if (typeof GameDownloadProgress !== 'undefined') {
+                    GameDownloadProgress.fail(t('game_flash_url_fetch_failed'));
+                }
                 console.error('All fetch methods failed for: ' + originalUrl);
                 if (typeof onFinalError === 'function') {
                     onFinalError(originalUrl, filename);
@@ -310,18 +327,24 @@ function handleSwfFromUrl(url) {
         return;
     }
 
+    // Extract filename from URL before starting the visible progress UI
+    var filename = url.split('/').pop().split('?')[0] || 'game.swf';
     var urlLoadBtn = document.getElementById('urlLoadBtn');
     urlLoadBtn.disabled = true;
     clearUrlError();
     showToast(t('game_flash_url_loading'));
-
-    var filename = url.split('/').pop().split('?')[0] || 'game.swf';
+    if (typeof GameDownloadProgress !== 'undefined') {
+        GameDownloadProgress.start({ text: t('game_flash_url_loading'), file: filename });
+    }
 
     // Serve previously downloaded SWFs from Cache Storage (no network needed)
     cacheGetSwf(url).then(function(cachedBlob) {
         if (cachedBlob && cachedBlob.size > 0) {
             console.log('SWF served from cache (' + cachedBlob.size + ' bytes)');
             processSwfBlob(cachedBlob, filename);
+            if (typeof GameDownloadProgress !== 'undefined') {
+                GameDownloadProgress.done();
+            }
             return;
         }
         tryFetchWithProxy(url, 0, filename, function(finalUrl, finalFilename) {

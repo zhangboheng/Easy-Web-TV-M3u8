@@ -24,6 +24,8 @@ jobs:
         run: node scripts/checks/check-index-dom.js
       - name: Game regressions
         run: node scripts/checks/check-game-regressions.js
+      - name: Game download progress
+        run: node scripts/checks/check-game-download-progress.js
       - name: Gameplay shell
         run: node scripts/checks/check-gameplay-shell.js
       - name: Player shell overlay
@@ -43,6 +45,8 @@ jobs:
         run: node scripts/checks/check-novel-reading.js
       - name: Hot-link player helper
         run: node scripts/checks/check-hotlink-player.js
+      - name: ScummVM hot-link registry
+        run: node scripts/checks/check-scummvm.js
       - name: Podcast episode list
         run: node scripts/checks/check-podcast-list.js
       - name: Podcast discovery settings

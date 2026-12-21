@@ -259,15 +259,22 @@ function loadCategories(link) {
         var categoryList = document.getElementById('categoryList');
         categoryList.innerHTML = '';
         var zh = tcLang() === 'zh';
-        var cats = [{ id: '', icon: 'fa-fire', name: zh ? '全部' : 'All' }];
+        var cats = [{ id: '', icon: 'fas fa-fire', name: zh ? '全部' : 'All' }];
         getYouTubeChannels().forEach(function (ch) {
-            cats.push({ id: ch.url, icon: 'fa-youtube', name: ch.name });
+            cats.push({ id: ch.url, icon: 'fab fa-youtube', name: ch.name });
         });
         cats.forEach(function (cat, idx) {
             var item = document.createElement('div');
             item.className = 'category-item' + (idx === 0 ? ' active' : '');
             item.dataset.id = cat.id;
-            item.innerHTML = '<i class="fas ' + cat.icon + '"></i><span>' + escapeHtml(cat.name) + '</span>';
+            var isAll = !cat.id;
+            var playLabel = typeof gameT === 'function'
+                ? gameT('game_ra2_demo_open')
+                : (zh ? '启动游戏' : 'Launch Game');
+            var playTitle = playLabel + ' · ' + cat.name;
+            var playButton = '<button type="button" class="yt-channel-play" title="' + escapeHtml(playTitle) +
+                '" aria-label="' + escapeHtml(playTitle) + '"><i class="fas fa-play-circle"></i><em>' + playLabel + '</em></button>';
+            item.innerHTML = '<i class="' + cat.icon + '"></i><span>' + escapeHtml(cat.name) + '</span>' + playButton;
             item.addEventListener('click', function () {
                 document.querySelectorAll('.category-item').forEach(function (el) { el.classList.remove('active'); });
                 this.classList.add('active');
@@ -279,6 +286,16 @@ function loadCategories(link) {
                     document.getElementById('sidebar').classList.remove('show-mobile');
                 }
             });
+            var playBtn = item.querySelector('.yt-channel-play');
+            if (playBtn) {
+                playBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    var playUrl = '../catalogues/complay.html?web=' + encodeURIComponent(isAll ? YT_ALL_SOURCE : YT_RSS_PREFIX + cat.id) +
+                        '&ytlist=' + (isAll ? 'all' : 'channel') +
+                        (isAll ? '' : '&channel=' + encodeURIComponent(cat.name));
+                    window.location.href = playUrl;
+                });
+            }
             categoryList.appendChild(item);
         });
         return;
@@ -289,13 +306,13 @@ function loadCategories(link) {
             var categoryList = document.getElementById('categoryList');
             categoryList.innerHTML = '';
             var zh = tcLang() === 'zh';
-            var cats = [{ id: '', icon: 'fa-fire', name: zh ? '全部' : 'All' }];
-            if (data.name) cats.push({ id: data.name, icon: 'fa-youtube', name: data.name });
+            var cats = [{ id: '', icon: 'fas fa-fire', name: zh ? '全部' : 'All' }];
+            if (data.name) cats.push({ id: data.name, icon: 'fab fa-youtube', name: data.name });
             cats.forEach(function (cat, idx) {
                 var item = document.createElement('div');
                 item.className = 'category-item' + (idx === 0 ? ' active' : '');
                 item.dataset.id = cat.id;
-                item.innerHTML = '<i class="fas ' + cat.icon + '"></i><span>' + escapeHtml(cat.name) + '</span>';
+                item.innerHTML = '<i class="' + cat.icon + '"></i><span>' + escapeHtml(cat.name) + '</span>';
                 item.addEventListener('click', function () {
                     document.querySelectorAll('.category-item').forEach(function (el) { el.classList.remove('active'); });
                     this.classList.add('active');
@@ -483,58 +500,21 @@ function isYouTubeAllSource(link) {
 // All YouTube channels configured in Source Control: built-in feeds plus
 // enabled custom feeds. Each entry carries the feed URL and display name.
 function getYouTubeChannels() {
-    var channels = [];
-    var seen = {};
-    function add(src) {
-        if (!src.url || seen[src.url]) return; // de-dupe built-in/custom duplicates
-        seen[src.url] = true;
-        channels.push({ url: src.url, name: src.name });
-    }
-    if (typeof SourceConfig !== 'undefined' && SourceConfig.getBuiltins) {
-        SourceConfig.getBuiltins('youtube').forEach(add);
-    }
-    if (typeof SourceConfig !== 'undefined' && SourceConfig.getEnabled) {
-        SourceConfig.getEnabled('youtube').forEach(function (src) {
-            add({ url: src.url, name: src.name || 'YouTube channel' });
-        });
-    }
-    return channels;
+    // One shared resolver for Theater and the play page so built-in enablement
+    // and custom-channel de-duplication cannot drift between the two views.
+    return window.YouTubeRss.configuredChannels();
 }
 
 function youtubeRssUrl(link) {
-    return link.slice(YT_RSS_PREFIX.length);
+    return window.YouTubeRss.rssUrl(link);
 }
 
 function parseYouTubeRss(xmlText) {
-    var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
-    if (doc.querySelector('parsererror')) throw new Error('Invalid RSS XML');
-    var feedTitle = doc.querySelector('feed > title');
-    var channelName = feedTitle ? feedTitle.textContent.trim() : 'YouTube channel';
-    var videos = [];
-    var entries = doc.querySelectorAll('feed > entry');
-    for (var i = 0; i < entries.length; i++) {
-        var entry = entries[i];
-        var idEl = entry.getElementsByTagName('yt:videoId')[0];
-        var titleEl = entry.getElementsByTagName('title')[0];
-        var thumbEl = entry.getElementsByTagName('media:thumbnail')[0];
-        var publishedEl = entry.getElementsByTagName('published')[0];
-        var videoId = idEl ? idEl.textContent.trim() : '';
-        if (!videoId) continue;
-        videos.push({
-            id: videoId,
-            title: titleEl ? titleEl.textContent.trim() : videoId,
-            image: thumbEl ? thumbEl.getAttribute('url') : ('https://i.ytimg.com/vi/' + encodeURIComponent(videoId) + '/hqdefault.jpg'),
-            published: publishedEl ? publishedEl.textContent.trim() : ''
-        });
-    }
-    videos.sort(function (a, b) { return b.published.localeCompare(a.published); });
-    return { name: channelName, videos: videos };
+    return window.YouTubeRss.parse(xmlText);
 }
 
 function fetchYouTubeRss(link) {
-    return fetchWithProxy(youtubeRssUrl(link)).then(function (text) {
-        return parseYouTubeRss(text);
-    });
+    return window.YouTubeRss.fetch(link, fetchWithProxy);
 }
 
 function renderYouTubeRssCards(videos, link, channelName) {
@@ -613,7 +593,7 @@ function loadYouTubeAllVideos(category, seq, term) {
         // A single dead feed (e.g. a stale custom channel) must not blank out
         // the whole All view: degrade that channel to an empty list.
         return fetchYouTubeRss(YT_RSS_PREFIX + ch.url).then(function (data) {
-            var name = ch.name || data.name || 'YouTube channel';
+            var name = ch.name || data.name || 'YouTube';
             return data.videos.map(function (v) {
                 return {
                     id: v.id, title: v.title, image: v.image, published: v.published,
@@ -650,19 +630,19 @@ function renderArchiveCategories() {
     categoryList.innerHTML = '';
     var zh = tcLang() === 'zh';
     var cats = [
-        { id: '', icon: 'fa-fire', name: zh ? '最受欢迎' : 'Most Popular' },
-        { id: '1930s', icon: 'fa-film', name: '1930s' },
-        { id: '1940s', icon: 'fa-film', name: '1940s' },
-        { id: '1950s', icon: 'fa-film', name: '1950s' },
-        { id: 'sci-fi', icon: 'fa-rocket', name: zh ? '科幻' : 'Sci-Fi' },
-        { id: 'noir', icon: 'fa-hat-cowboy', name: zh ? '黑色电影' : 'Film Noir' },
-        { id: 'western', icon: 'fa-horse', name: zh ? '西部片' : 'Western' }
+        { id: '', icon: 'fas fa-fire', name: zh ? '最受欢迎' : 'Most Popular' },
+        { id: '1930s', icon: 'fas fa-film', name: '1930s' },
+        { id: '1940s', icon: 'fas fa-film', name: '1940s' },
+        { id: '1950s', icon: 'fas fa-film', name: '1950s' },
+        { id: 'sci-fi', icon: 'fas fa-rocket', name: zh ? '科幻' : 'Sci-Fi' },
+        { id: 'noir', icon: 'fas fa-hat-cowboy', name: zh ? '黑色电影' : 'Film Noir' },
+        { id: 'western', icon: 'fas fa-horse', name: zh ? '西部片' : 'Western' }
     ];
     cats.forEach(function (cat, idx) {
         var item = document.createElement('div');
         item.className = 'category-item' + (idx === 0 ? ' active' : '');
         item.dataset.id = cat.id;
-        item.innerHTML = '<i class="fas ' + cat.icon + '"></i><span>' + escapeHtml(cat.name) + '</span>';
+        item.innerHTML = '<i class="' + cat.icon + '"></i><span>' + escapeHtml(cat.name) + '</span>';
         item.addEventListener('click', function () {
             document.querySelectorAll('.category-item').forEach(function (el) {
                 el.classList.remove('active');

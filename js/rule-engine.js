@@ -604,4 +604,142 @@ RuleEngine.decoders['mangakakalot-list'] = function(text, pageRule, rule, ctx) {
     return this.parse(text, pageRule, rule, ctx);
 };
 
+// PeerTube's video detail response can expose progressive mp4 files and/or
+// an HLS master playlist. Prefer the highest-resolution video file, ignore
+// audio-only derivatives, and fall back to the master playlist when the
+// instance has no direct file.
+RuleEngine.peertubePlayable = function(data, rule) {
+    var self = this;
+    var candidates = [];
+    ((data && data.files) || []).forEach(function(file) {
+        var label = String((file.resolution && file.resolution.label) || '');
+        if (!file.fileUrl || /audio\s*only/i.test(label)) return;
+        var rank = parseInt(String(label).replace(/[^0-9]/g, ''), 10);
+        if (!isFinite(rank)) rank = Number(file.height) || 0;
+        var url = self.absolute(file.fileUrl, rule && rule.baseUrl);
+        if (url) candidates.push({ url: url, label: label, rank: rank });
+    });
+    candidates.sort(function(a, b) { return b.rank - a.rank; });
+    if (candidates.length) return { url: candidates[0].url, label: candidates[0].label };
+
+    var playlists = ((data && data.streamingPlaylists) || []).filter(function(p) {
+        return p && p.playlistUrl;
+    });
+    var playlistUrl = this.absolute(playlists.length ? playlists[0].playlistUrl : '', rule && rule.baseUrl);
+    return playlistUrl ? { url: playlistUrl, label: 'HLS' } : null;
+};
+
+RuleEngine.decoders['peertube-video'] = function(text, pageRule, rule) {
+    var data;
+    try { data = JSON.parse(String(text || '')); }
+    catch (e) { throw new Error('invalid PeerTube JSON response'); }
+    var playable = this.peertubePlayable(data, rule);
+    if (!playable) return [];
+    return [{
+        id: String(data.uuid || data.id || ''),
+        title: String(playable.label || 'Play'),
+        url: playable.url
+    }];
+};
+
+RuleEngine.decoders['peertube-video-content'] = function(text, pageRule, rule) {
+    return this.decoders['peertube-video'].call(this, text, pageRule, rule);
+};
+
+// MediaWiki returns pages as an object keyed by page id, while the generic
+// JSON decoder only iterates arrays. Flatten the object and keep only video
+// MIME types with a playable upload.wikimedia.org URL.
+RuleEngine.wikimediaVideoPages = function(text) {
+    var data;
+    try { data = JSON.parse(String(text || '')); }
+    catch (e) { throw new Error('invalid Wikimedia JSON response'); }
+    var pages = (data && data.query && data.query.pages) || {};
+    return Object.keys(pages).map(function(key) { return pages[key]; })
+        .filter(function(page) { return page && !page.missing; });
+};
+
+RuleEngine.wikimediaVideoInfo = function(page) {
+    // videoinfo carries duration/derivatives; imageinfo is the fallback for
+    // APIs that do not expose the TimedMediaHandler module.
+    var video = page && Array.isArray(page.videoinfo) ? page.videoinfo[0] : null;
+    var info = video || (page && Array.isArray(page.imageinfo) ? page.imageinfo[0] : null);
+    if (!info) return null;
+    var mime = String(info.mime || '').toLowerCase();
+    if (!/^(video\/(webm|mp4|ogg|quicktime)|application\/ogg)$/.test(mime)) return null;
+    var cover = (page && Array.isArray(page.imageinfo) && page.imageinfo[0])
+        ? page.imageinfo[0].thumburl : '';
+    return {
+        id: String(page.pageid || ''),
+        title: String(page.title || '').replace(/^File:/i, ''),
+        mime: mime,
+        size: Number(info.size || 0),
+        duration: Number(info.duration || 0),
+        cover: String(cover || ''),
+        url: String(info.descriptionurl || ''),
+        playableUrl: String(info.url || ''),
+        derivatives: Array.isArray(info.derivatives) ? info.derivatives : []
+    };
+};
+
+// Wikimedia transcodes most videos into small WebM derivatives. Prefer a
+// VP9 WebM up to 720p over the original file: it starts faster and avoids the
+// large OGV/4K originals that made some playback pages look stuck on loading.
+RuleEngine.wikimediaPlayableUrl = function(info, rule) {
+    var self = this;
+    var transcoded = info.derivatives.filter(function(item) {
+        var type = String(item.type || '').toLowerCase();
+        var key = String(item.transcodekey || '').toLowerCase();
+        var height = Number(item.height) || 0;
+        var bandwidth = Number(item.bandwidth) || 0;
+        return /webm/.test(type) && /webm$/.test(key) &&
+            height > 0 && height <= 720 && bandwidth <= 2500000;
+    }).sort(function(a, b) {
+        return (Number(b.height) || 0) - (Number(a.height) || 0) ||
+            (Number(a.bandwidth) || 0) - (Number(b.bandwidth) || 0);
+    });
+    for (var i = 0; i < transcoded.length; i++) {
+        var url = self.absolute(transcoded[i].src, rule && rule.baseUrl);
+        if (url) return url;
+    }
+    return self.absolute(info.playableUrl, rule && rule.baseUrl);
+};
+
+RuleEngine.wikimediaVideoItems = function(text, rule, skipLarge) {
+    var self = this;
+    return this.wikimediaVideoPages(text).map(function(page) {
+        var info = self.wikimediaVideoInfo(page);
+        if (!info || !info.id || !info.playableUrl) return null;
+        // The search grid must not offer multi-gigabyte originals. A video
+        // opened by id can still play regardless of size.
+        if (skipLarge && info.size > 800 * 1024 * 1024) return null;
+        var playableUrl = self.wikimediaPlayableUrl(info, rule);
+        if (!playableUrl) return null;
+        return {
+            id: info.id,
+            title: info.title,
+            mime: info.mime,
+            duration: info.duration,
+            cover: self.absolute(info.cover, rule && rule.baseUrl),
+            url: self.absolute(info.url, rule && rule.baseUrl),
+            playableUrl: playableUrl
+        };
+    }).filter(Boolean);
+};
+
+RuleEngine.decoders['wikimedia-video'] = function(text, pageRule, rule) {
+    return this.wikimediaVideoItems(text, rule, true);
+};
+
+RuleEngine.decoders['wikimedia-video-content'] = function(text, pageRule, rule) {
+    return this.wikimediaVideoItems(text, rule, false).map(function(item) {
+        var format = /\.([a-z0-9]+)(?:[?#]|$)/i.exec(item.playableUrl);
+        return {
+            id: item.id,
+            title: (format && format[1].toUpperCase()) ||
+                String(item.mime || '').split('/').pop().toUpperCase() || 'Video',
+            url: item.playableUrl
+        };
+    });
+};
+
 if (typeof module !== 'undefined' && module.exports) module.exports = RuleEngine;

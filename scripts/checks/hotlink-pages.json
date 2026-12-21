@@ -171,6 +171,15 @@
     "isolated": true
   },
   {
+    "route": "routes/scummvm.html",
+    "script": "js/toscummvm.js",
+    "frameId": "scummvmFrame",
+    "overlayId": "loadingOverlay",
+    "resolver": { "type": "registry", "name": "SCUMVM_GAMES", "field": "url" },
+    "newTabResolver": { "type": "const", "name": "SCUMVM_BASE" },
+    "isolated": false
+  },
+  {
     "route": "routes/tamaweb.html",
     "script": "js/totamaweb.js",
     "frameId": "tamaFrame",

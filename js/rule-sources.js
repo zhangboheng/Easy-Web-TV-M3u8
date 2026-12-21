@@ -960,8 +960,127 @@ const RuleSources = {
                 { id: 'author-willa-cather', name: 'Willa Cather', url: 'https://audiobooks.free/library/?library_author=Willa%20Cather&library_page={page:1}' },
                 { id: 'author-william-makepeace-thackeray', name: 'William Makepeace Thackeray', url: 'https://audiobooks.free/library/?library_author=William%20Makepeace%20Thackeray&library_page={page:1}' }
             ]
-        }
+        },
 
+        {
+            version: 1,
+            id: 'peertube',
+            name: 'PeerTube',
+            kind: 'video',
+            baseUrl: 'https://tilvids.com',
+            adult: false,
+            enabled: false,
+            // Public PeerTube REST API. Every request is a plain GET and the
+            // instance sends Access-Control-Allow-Origin: *, so no Jina/JSON
+            // proxy is needed. `pageOffset` maps the UI page number to the
+            // API's zero-based item offset.
+            pages: {
+                list: {
+                    url: 'https://tilvids.com/api/v1/videos?count=24&offset={pageOffset:24}&sort=-createdAt',
+                    item: 'data',
+                    decode: 'json',
+                    fields: {
+                        id: 'uuid',
+                        title: 'name',
+                        cover: { path: 'thumbnailPath', absoluteUrl: true },
+                        url: { path: 'url', absoluteUrl: true }
+                    }
+                },
+                detail: {
+                    url: 'https://tilvids.com/api/v1/videos/{idCode}',
+                    item: 'body',
+                    decode: 'peertube-video',
+                    fields: {
+                        id: { path: 'uuid' },
+                        title: { path: 'name' },
+                        url: { path: 'url' }
+                    }
+                },
+                content: {
+                    url: 'https://tilvids.com/api/v1/videos/{idCode}',
+                    item: 'body',
+                    decode: 'peertube-video-content',
+                    fields: { url: { path: 'url' } }
+                },
+                search: {
+                    url: 'https://tilvids.com/api/v1/search/videos?search={keyword}&count=24&offset={pageOffset:24}',
+                    item: 'data',
+                    decode: 'json',
+                    fields: {
+                        id: 'uuid',
+                        title: 'name',
+                        cover: { path: 'thumbnailPath', absoluteUrl: true },
+                        url: { path: 'url', absoluteUrl: true }
+                    }
+                }
+            },
+            categories: [
+                { id: 'latest', name: 'Latest', url: 'https://tilvids.com/api/v1/videos?count=24&offset={pageOffset:24}&sort=-createdAt' },
+                { id: 'popular', name: 'Most viewed', url: 'https://tilvids.com/api/v1/videos?count=24&offset={pageOffset:24}&sort=-views' },
+                { id: 'liked', name: 'Most liked', url: 'https://tilvids.com/api/v1/videos?count=24&offset={pageOffset:24}&sort=-likes' }
+            ]
+        },
+
+        {
+            version: 1,
+            id: 'wikimedia-commons',
+            name: 'Wikimedia Commons',
+            kind: 'video',
+            baseUrl: 'https://commons.wikimedia.org',
+            adult: false,
+            enabled: false,
+            // MediaWiki's Action API returns both the search list and the
+            // direct upload.wikimedia.org file URL in one CORS-enabled GET.
+            // `origin=*` is required for browser calls from GitHub Pages.
+            pages: {
+                list: {
+                    url: 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype%3Avideo&gsrnamespace=6&gsrlimit=24&gsroffset={pageOffset:24}&prop=imageinfo%7Cvideoinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=480&viprop=url%7Cderivatives%7Cmime%7Csize&format=json&origin=*',
+                    item: 'query.pages',
+                    decode: 'wikimedia-video',
+                    fields: {
+                        id: { path: 'pageid' },
+                        title: { path: 'title' },
+                        cover: { path: 'thumburl' },
+                        url: { path: 'descriptionurl' }
+                    }
+                },
+                detail: {
+                    url: 'https://commons.wikimedia.org/w/api.php?action=query&pageids={idCode}&prop=imageinfo%7Cvideoinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=480&viprop=url%7Cderivatives%7Cmime%7Csize&format=json&origin=*',
+                    item: 'query.pages',
+                    decode: 'wikimedia-video-content',
+                    fields: {
+                        id: { path: 'pageid' },
+                        title: { path: 'title' },
+                        url: { path: 'url' }
+                    }
+                },
+                content: {
+                    url: 'https://commons.wikimedia.org/w/api.php?action=query&pageids={cidCode}&prop=imageinfo%7Cvideoinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=480&viprop=url%7Cderivatives%7Cmime%7Csize&format=json&origin=*',
+                    item: 'query.pages',
+                    decode: 'wikimedia-video-content',
+                    fields: { url: { path: 'url' } }
+                },
+                search: {
+                    url: 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype%3Avideo%20{keyword}&gsrnamespace=6&gsrlimit=24&gsroffset={pageOffset:24}&prop=imageinfo%7Cvideoinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=480&viprop=url%7Cderivatives%7Cmime%7Csize&format=json&origin=*',
+                    item: 'query.pages',
+                    decode: 'wikimedia-video',
+                    fields: {
+                        id: { path: 'pageid' },
+                        title: { path: 'title' },
+                        cover: { path: 'thumburl' },
+                        url: { path: 'descriptionurl' }
+                    }
+                }
+            },
+            categories: [
+                { id: 'all', name: 'All videos', url: 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype%3Avideo&gsrnamespace=6&gsrlimit=24&gsroffset={pageOffset:24}&prop=imageinfo%7Cvideoinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=480&viprop=url%7Cderivatives%7Cmime%7Csize&format=json&origin=*' },
+                { id: 'nature', name: 'Nature', url: 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype%3Avideo%20nature&gsrnamespace=6&gsrlimit=24&gsroffset={pageOffset:24}&prop=imageinfo%7Cvideoinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=480&viprop=url%7Cderivatives%7Cmime%7Csize&format=json&origin=*' },
+                { id: 'science', name: 'Science', url: 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype%3Avideo%20science&gsrnamespace=6&gsrlimit=24&gsroffset={pageOffset:24}&prop=imageinfo%7Cvideoinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=480&viprop=url%7Cderivatives%7Cmime%7Csize&format=json&origin=*' },
+                { id: 'animation', name: 'Animation', url: 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype%3Avideo%20animation&gsrnamespace=6&gsrlimit=24&gsroffset={pageOffset:24}&prop=imageinfo%7Cvideoinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=480&viprop=url%7Cderivatives%7Cmime%7Csize&format=json&origin=*' },
+                { id: 'space', name: 'Space', url: 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype%3Avideo%20NASA&gsrnamespace=6&gsrlimit=24&gsroffset={pageOffset:24}&prop=imageinfo%7Cvideoinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=480&viprop=url%7Cderivatives%7Cmime%7Csize&format=json&origin=*' },
+                { id: 'music', name: 'Music', url: 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype%3Avideo%20music&gsrnamespace=6&gsrlimit=24&gsroffset={pageOffset:24}&prop=imageinfo%7Cvideoinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=480&viprop=url%7Cderivatives%7Cmime%7Csize&format=json&origin=*' }
+            ]
+        }
     ],
     BUILTIN_DELETED_KEY: 'ewtv-rule-builtin-deleted',
     BUILTIN_ENABLED_KEY: 'ewtv-rule-builtin-enabled',

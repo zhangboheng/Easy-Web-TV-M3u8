@@ -4,6 +4,8 @@
 // Small UI dictionary for the YouTube RSS playback view. This play page has
 // no language selector of its own, so it reads the same stored UI language
 // the rest of the app uses (same 8-language pattern as the route pages).
+// Playlist/error copy below uses the shared 95-language game dictionary via
+// ytT(), so only the original single-video labels stay in CP_I18N.
 var CP_I18N = {
     zh: { ytTitle: 'YouTube 频道视频', ytDesc: '通过 YouTube 官方嵌入播放器播放。', ytFrom: '订阅频道' },
     en: { ytTitle: 'YouTube channel video', ytDesc: 'Played via YouTube official embedded player.', ytFrom: 'Channel' },
@@ -17,6 +19,17 @@ var CP_I18N = {
 var cpLang = (localStorage.getItem('ewtv-lang') || localStorage.getItem('preferredLanguage') || 'en').split('-')[0];
 if (!CP_I18N[cpLang]) cpLang = 'en';
 function cpT(key) { return (CP_I18N[cpLang] && CP_I18N[cpLang][key]) || CP_I18N.en[key] || key; }
+function ytT(key) {
+    if (typeof gameT === 'function') return gameT(key);
+    if (typeof ewtvT === 'function') return ewtvT(key);
+    return CP_I18N.en[key] || key;
+}
+
+var YT_RSS_PREFIX = 'yt-rss:';
+var YT_ALL_SOURCE = 'youtube:all';
+// True whenever the official iframe is the active player. The episode rows stay
+// clickable in this mode so a YouTube playlist can switch videos in place.
+var youtubeMode = false;
 
 // CORS proxy + failover now live in ../js/apiproxy.js (fetchJSONWithProxy)
 
@@ -128,6 +141,16 @@ function resolveRuleStream(streamUrl) {
             return objectUrl;
         });
     });
+}
+
+function ruleStreamType(streamUrl) {
+    var value = String(streamUrl || '').toLowerCase();
+    if (/\.m3u8(?:[?#]|$)/.test(value)) return 'application/x-mpegURL';
+    if (/\.mp3(?:[?#]|$)/.test(value)) return 'audio/mpeg';
+    if (/\.webm(?:[?#]|$)/.test(value)) return 'video/webm';
+    if (/\.(?:ogv|ogg)(?:[?#]|$)/.test(value)) return 'video/ogg';
+    if (/\.mov(?:[?#]|$)/.test(value)) return 'video/quicktime';
+    return 'video/mp4';
 }
 
 function isRuleVideoSource() {
@@ -287,16 +310,24 @@ document.addEventListener('DOMContentLoaded', function() {
     var initlink = urlParams.get('web') || '';
     var id = urlParams.get('tab') || '';
     var srcParam = urlParams.get('src') || '';
+    var ytListMode = urlParams.get('ytlist') || '';
+    youtubeMode = false;
     
     // Load video data
     if (srcParam === 'local') {
         loadLocalVideo();
     } else if (initlink === 'https://archive.org') {
         loadArchiveVideo(id);
-    } else if (initlink.indexOf('yt-rss:') === 0) {
-        // YouTube channel RSS: tab is the raw video id; title/channel are
-        // optional display metadata carried by the card link.
-        loadYouTubeRssVideo(id, urlParams.get('title'), urlParams.get('channel'));
+    } else if (initlink.indexOf(YT_RSS_PREFIX) === 0 || initlink === YT_ALL_SOURCE) {
+        // Video cards carry tab=<videoId> and play that video only. The
+        // Theater one-click buttons add ytlist=all or ytlist=channel to load a
+        // playlist into the sidebar instead.
+        var playlistMode = ytListMode || (initlink === YT_ALL_SOURCE ? 'all' : '');
+        if (playlistMode === 'all' || playlistMode === 'channel') {
+            loadYouTubeVideos(playlistMode, initlink, id, urlParams.get('channel'));
+        } else {
+            loadYouTubeRssVideo(id, urlParams.get('title'), urlParams.get('channel'));
+        }
     } else if (srcParam === 'rule') {
         loadRuleVideo(urlParams.get('id') || '', initlink || id);
     } else {
@@ -310,11 +341,89 @@ document.addEventListener('DOMContentLoaded', function() {
     loadFavorites();
 });
 
+// All YouTube channels configured in Source Control: built-in feeds plus
+// enabled custom feeds. Used by the Theater "All" one-click playlist.
+function getYouTubeChannels() {
+    // One shared resolver for Theater and the play page so built-in enablement
+    // and custom-channel de-duplication cannot drift between the two views.
+    return window.YouTubeRss.configuredChannels();
+}
+
+// Load a YouTube playlist: 'all' uses every configured channel, 'channel'
+// uses only the feed carried in web=. Every row switches the official iframe.
+function loadYouTubeVideos(mode, feedLink, selectedId, channelName) {
+    var wrapper = document.querySelector('.video-wrapper');
+    var frame = document.getElementById('youtubeFrame');
+    if (!wrapper || !frame) {
+        showError(ytT('game_emulatorjs_load_failed'));
+        return;
+    }
+    var isAll = mode === 'all';
+    var isChannel = mode === 'channel';
+    if (!isAll && !isChannel) {
+        showError(ytT('game_emulatorjs_load_failed'));
+        return;
+    }
+    youtubeMode = true;
+    wrapper.classList.add('youtube-mode');
+    if (player) { player.pause(); }
+
+    var channels = isAll
+        ? getYouTubeChannels()
+        : [{ url: window.YouTubeRss.rssUrl(feedLink), name: (channelName || '').trim() }];
+    if (!channels.length) {
+        showError(ytT('game_shared_search_no_results'));
+        return;
+    }
+
+    videoName = isAll ? 'YouTube · ' + channels.length : (channels[0].name || cpT('ytTitle'));
+    document.getElementById('videoTitle').textContent = videoName;
+    document.getElementById('detailContent').innerHTML = '<p>' + escapeHtml(videoName) + '</p>';
+    document.getElementById('episodeCount').textContent = '…';
+    document.getElementById('episodeList').innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><span>' + escapeHtml(ytT('game_webgame_loading')) + '</span></div>';
+
+    var sidebar = document.getElementById('sidebar');
+    if (sidebar) {
+        sidebar.classList.remove('collapsed');
+        if (window.innerWidth <= 768) sidebar.classList.add('show-mobile');
+    }
+    var toolbar = document.getElementById('top-toolbar');
+    if (toolbar) toolbar.classList.remove('hidden');
+
+    var requests = channels.map(function (ch) {
+        return window.YouTubeRss.fetch(YT_RSS_PREFIX + ch.url).then(function (data) {
+            var name = ch.name || data.name || 'YouTube';
+            return data.videos.map(function (v) {
+                return { id: v.id, title: v.title, published: v.published, channel: name };
+            });
+        }).catch(function () { return []; });
+    });
+
+    Promise.all(requests).then(function (lists) {
+        var videos = [];
+        lists.forEach(function (list) { videos = videos.concat(list); });
+        videos.sort(function (a, b) { return (b.published || '').localeCompare(a.published || ''); });
+        if (!videos.length) {
+            showError(ytT('game_shared_search_no_results'));
+            return;
+        }
+        episodes = videos.map(function (v) { return isAll ? (v.channel + ' · ' + v.title) : v.title; });
+        links = videos.map(function (v) { return v.id; });
+        document.getElementById('episodeCount').textContent = videos.length;
+        renderEpisodeList();
+        var startIndex = links.indexOf(selectedId);
+        playEpisode(startIndex > -1 ? startIndex : 0);
+    }).catch(function () {
+        showError(ytT('game_emulatorjs_load_failed'));
+    });
+}
+
 // Load video data from API
 // Play a video from a user-added YouTube channel RSS feed. The video id comes
 // straight from the URL (already validated by the official feed), so there is
 // no local catalogue lookup; playback is the same official nocookie iframe.
 function loadYouTubeRssVideo(videoId, videoTitle, channelName) {
+    youtubeMode = true;
     if (!/^[\w-]+$/.test(videoId || '')) {
         showError('No valid video id provided');
         return;
@@ -326,7 +435,7 @@ function loadYouTubeRssVideo(videoId, videoTitle, channelName) {
     var wrapper = document.querySelector('.video-wrapper');
     var frame = document.getElementById('youtubeFrame');
     if (!wrapper || !frame) {
-        showError('YouTube player container is missing.');
+        showError(ytT('game_emulatorjs_load_failed'));
         return;
     }
     wrapper.classList.add('youtube-mode');
@@ -341,7 +450,7 @@ function loadYouTubeRssVideo(videoId, videoTitle, channelName) {
     var toolbar = document.getElementById('top-toolbar');
     if (toolbar) toolbar.classList.add('hidden');
     episodes = [title];
-    links = [];
+    links = [videoId];
     renderEpisodeList();
     var ep = document.querySelector('.episode-item[data-index="0"]');
     if (ep) ep.classList.add('active');
@@ -535,12 +644,12 @@ function renderEpisodeList() {
     var episodeList = document.getElementById('episodeList');
     episodeList.innerHTML = '';
     
-    var youtubeMode = (function () {
+    var isYoutubeMode = youtubeMode || (function () {
         var wrapper = document.querySelector('.video-wrapper');
         return !!(wrapper && wrapper.classList.contains('youtube-mode'));
     })();
     for (var i = 0; i < episodes.length; i++) {
-        var displayName = videoName + ' - ' + episodes[i];
+        var displayName = isYoutubeMode ? episodes[i] : videoName + ' - ' + episodes[i];
         var favKey = FAV_PREFIX + (links[i] || '');
         var isFavorited = window.localStorage.getItem(favKey) === displayName;
         
@@ -549,7 +658,7 @@ function renderEpisodeList() {
         div.setAttribute('data-index', i);
         // YouTube items have no direct stream URL to favourite; hiding the
         // heart avoids storing a meaningless empty-key favourite entry.
-        var favHtml = youtubeMode ? '' :
+        var favHtml = isYoutubeMode ? '' :
             '<i class="fas fa-heart favorite-btn ' + (isFavorited ? 'active' : '') + '" data-link="' + escapeHtml(links[i] || '') + '" data-name="' + escapeHtml(displayName) + '"></i>';
         div.innerHTML = 
             '<div class="episode-icon">' +
@@ -566,11 +675,9 @@ function renderEpisodeList() {
     items.forEach(function(item) {
         item.addEventListener('click', function(e) {
             if (!e.target.classList.contains('favorite-btn')) {
-                // YouTube embedded mode keeps its own player controls; the
-                // episode row is display-only in that mode.
-                var wrapper = document.querySelector('.video-wrapper');
-                if (wrapper && wrapper.classList.contains('youtube-mode')) return;
-                var index = parseInt(this.getAttribute('data-index'));
+                // YouTube rows now switch the official iframe in place; the
+                // player keeps its own controls but the sidebar stays usable.
+                var index = parseInt(this.getAttribute('data-index'), 10);
                 playEpisode(index);
             }
         });
@@ -596,6 +703,20 @@ function playEpisode(index) {
     var url = links[index];
     var name = episodes[index];
 
+    if (youtubeMode) {
+        var frame = document.getElementById('youtubeFrame');
+        if (!frame) {
+            showError(ytT('game_emulatorjs_load_failed'));
+            return;
+        }
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(links[index]) + '?rel=0';
+        document.getElementById('currentEpisode').textContent = name;
+        document.querySelectorAll('.episode-item').forEach(function (item) { item.classList.remove('active'); });
+        var youtubeActive = document.querySelector('.episode-item[data-index="' + index + '"]');
+        if (youtubeActive) youtubeActive.classList.add('active');
+        return;
+    }
+
     if (window.PlayerImmersive) {
         window.PlayerImmersive.hideNextUp();
         window.PlayerImmersive.setArtwork(videoCover || '');
@@ -612,14 +733,14 @@ function playEpisode(index) {
             }).then(function(items) {
                 var stream = (items || []).map(function(item) {
                     return item.url || item.href || item.link || '';
-                }).find(function(value) { return /(?:\.m3u8|\.mp4|\.mp3)(?:\?|$)/i.test(value); });
+                }).find(function(value) {
+                    return /\.(?:m3u8|mp4|mp3|webm|ogv|ogg|mov)(?:[?#]|$)/i.test(value);
+                });
                 if (!stream) throw new Error('No playable stream found');
-                // The rewritten playlist is a blob URL, so the .m3u8 sniffing
+                // The rewritten playlist is a blob URL, so the suffix sniffing
                 // below can no longer tell HLS from a plain file. Remember the
                 // stream type here and reuse it on the recursive playEpisode().
-                var streamType = /\.m3u8(?:\?|$)/i.test(stream)
-                    ? 'application/x-mpegURL'
-                    : (/\.mp3(?:\?|$)/i.test(stream) ? 'audio/mpeg' : 'video/mp4');
+                var streamType = ruleStreamType(stream);
                 return resolveRuleStream(stream).then(function(playable) {
                     links[index] = playable;
                     meta.type = streamType;
@@ -664,19 +785,24 @@ function playEpisode(index) {
         window.MediaHistory.recordFromHref(window.location.href, historyTitle || name, name || '');
     }
 
-    // HLS (.m3u8) needs video.js's VHS engine; plain files (mp4/ogg from
-    // archive.org classics) play natively with the matching MIME type.
-    // Rule sources hand back a blob URL, so use the type captured while the
-    // stream was resolved instead of sniffing the (blob) URL suffix.
+    // HLS (.m3u8) needs video.js's VHS engine; plain files (mp4/webm/ogv/mov
+    // from archive.org classics or Wikimedia Commons) play natively with the
+    // matching MIME type. Rule sources may hand back a blob URL, so use the
+    // type captured while the stream was resolved instead of the blob suffix.
     var meta = (isRuleVideoSource() && videoRuleEpisodes[index]) || null;
-    var type = url.toLowerCase().indexOf('.m3u8') > -1 ? 'application/x-mpegURL'
-        : (/\.mp3(?:\?|$)/i.test(url) ? 'audio/mpeg' : 'video/mp4');
+    var type = ruleStreamType(url);
     if (meta && meta.type) type = meta.type;
     player.src({
         src: url,
         type: type
     });
-    player.play();
+    // Autoplay can be rejected on a deep link without a user gesture. The
+    // player still loads the poster/first frame, so ignore that browser policy
+    // rejection instead of leaving an unhandled promise error in the console.
+    var playPromise = player.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(function() {});
+    }
     
     // Update current episode display
     document.getElementById('currentEpisode').textContent = videoName + ' - ' + name;

@@ -140,7 +140,7 @@ function hasBinaryCorruption(blob, target) {
 }
 
 // Download an image through the proxy chain; returns an ArrayBuffer
-function downloadImage(url) {
+function downloadImage(url, progress) {
     // Snapshot the pool for this request so the retry order cannot shift
     // underneath us while the chain is running.
     var attempts = [];
@@ -158,6 +158,13 @@ function downloadImage(url) {
         }
         var current = attempts[idx++];
         var target = current.target;
+        if (progress && typeof GameDownloadProgress !== 'undefined' && attempts.length) {
+            GameDownloadProgress.attempt({
+                text: progress.text || '',
+                badge: current.viaProxy ? '⇄ ' + idx + '/' + attempts.length : '→',
+                timeoutMs: current.viaProxy ? PROXY_TIMEOUT_MS : DIRECT_TIMEOUT_MS
+            });
+        }
         var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
         var timer = controller ? setTimeout(function() {
             controller.abort();
@@ -166,6 +173,11 @@ function downloadImage(url) {
             .then(function(res) {
                 if (timer) clearTimeout(timer);
                 if (!res.ok) throw new Error('HTTP ' + res.status);
+                if (progress && typeof GameDownloadProgress !== 'undefined') {
+                    return GameDownloadProgress.readResponseBlob(res, function (loaded, total) {
+                        GameDownloadProgress.progress(loaded, total);
+                    });
+                }
                 return res.blob();
             })
             .then(function(blob) {
@@ -244,12 +256,12 @@ function bootImage(buffer, mount, memMB, name) {
     if (buffer.byteLength < 512) {
         showToast(t('game_v86_invalid_file'));
         setOverlay(false);
-        return;
+        return false;
     }
     if (typeof V86 !== 'function') {
         showToast(t('game_v86_no_emulator'));
         setOverlay(false);
-        return;
+        return false;
     }
     destroyEmulator();
     bootConfig = { buffer: buffer, mount: mount, mem: memMB, name: name };
@@ -297,7 +309,9 @@ function bootImage(buffer, mount, memMB, name) {
         setOverlay(false);
         showToast(t('game_v86_load_failed'));
         backToUpload();
+        return false;
     }
+    return true;
 }
 
 function backToUpload() {
@@ -379,21 +393,38 @@ function bindEvents() {
 
     // URL input
     document.getElementById('urlLoadBtn').addEventListener('click', function() {
+        var btn = this;
         var input = document.getElementById('diskUrlInput');
         var url = (input.value || '').trim();
         if (!/^https?:\/\//i.test(url)) {
             showToast(t('game_v86_url_fetch_failed'));
             return;
         }
+        var name = url.split('/').pop().split('?')[0] || 'image.img';
         setOverlay(true);
-        downloadImage(url).then(function(buf) {
-            var name = url.split('/').pop().split('?')[0] || 'image.img';
+        btn.disabled = true;
+        if (typeof GameDownloadProgress !== 'undefined') {
+            GameDownloadProgress.start({ text: t('game_v86_loading'), file: name });
+        }
+        downloadImage(url, { text: t('game_v86_loading') }).then(function(buf) {
             var mount = detectMount(name, buf.byteLength);
-            bootImage(buf, mount, mount === 'bzimage' ? 64 : 128, name);
+            var booted = bootImage(buf, mount, mount === 'bzimage' ? 64 : 128, name);
+            if (typeof GameDownloadProgress !== 'undefined') {
+                if (booted === false) {
+                    GameDownloadProgress.fail(t('game_v86_load_failed'));
+                    return;
+                }
+                GameDownloadProgress.done();
+            }
         }).catch(function(err) {
             console.error('v86 URL image failed:', err);
             setOverlay(false);
+            if (typeof GameDownloadProgress !== 'undefined') {
+                GameDownloadProgress.fail(t('game_v86_url_fetch_error'));
+            }
             showToast(t('game_v86_url_fetch_error'));
+        }).then(function() {
+            btn.disabled = false;
         });
     });
 

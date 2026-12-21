@@ -146,13 +146,13 @@ async function loadCart(bytes, name) {
     if (!isWasmModule(cart)) {
         setOverlay(false);
         showToast(t('game_shared_cart_failed'));
-        return;
+        return false;
     }
     if (cart.byteLength > 65536) {
         // WASM-4 carts are limited to 64 KiB by the runtime (see runtime.load)
         setOverlay(false);
         showToast(t('game_shared_cart_failed'));
-        return;
+        return false;
     }
     setOverlay(true);
     var seq = ++cartLoadSeq;
@@ -195,20 +195,22 @@ async function loadCart(bytes, name) {
         // waitForPlayerReady - the runtime's init() is asynchronous).
         var booted = await waitForPlayerReady(app);
         // A newer loadCart() took over meanwhile: it owns the overlay and toast.
-        if (seq !== cartLoadSeq) return;
+        if (seq !== cartLoadSeq) return null;
         setOverlay(false);
         if (!booted) {
             // The runtime never finished booting (corrupt or unsupported cart),
             // so do not claim the game is running.
             showToast(t('game_shared_cart_failed'));
-            return;
+            return false;
         }
         showToast(t('game_wasm4_playing') + name);
+        return true;
     } catch (err) {
         console.error('WASM-4 cart load failed:', err);
-        if (seq !== cartLoadSeq) return;
+        if (seq !== cartLoadSeq) return null;
         setOverlay(false);
         showToast(t('game_shared_cart_failed'));
+        return false;
     }
 }
 
@@ -300,7 +302,7 @@ function hasBinaryCorruption(blob, target) {
     });
 }
 
-function downloadCart(url) {
+function downloadCart(url, progress) {
     // Snapshot the pool for this request so the retry order cannot shift
     // underneath us while the chain is running.
     var attempts = [];
@@ -318,6 +320,13 @@ function downloadCart(url) {
         }
         var current = attempts[idx++];
         var target = current.target;
+        if (progress && typeof GameDownloadProgress !== 'undefined' && attempts.length) {
+            GameDownloadProgress.attempt({
+                text: progress.text || '',
+                badge: current.viaProxy ? '⇄ ' + idx + '/' + attempts.length : '→',
+                timeoutMs: current.viaProxy ? PROXY_TIMEOUT_MS : DIRECT_TIMEOUT_MS
+            });
+        }
         var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
         var timer = controller ? setTimeout(function() {
             controller.abort();
@@ -326,6 +335,11 @@ function downloadCart(url) {
             .then(function(res) {
                 if (timer) clearTimeout(timer);
                 if (!res.ok) throw new Error('HTTP ' + res.status);
+                if (progress && typeof GameDownloadProgress !== 'undefined') {
+                    return GameDownloadProgress.readResponseBlob(res, function (loaded, total) {
+                        GameDownloadProgress.progress(loaded, total);
+                    });
+                }
                 return res.blob();
             })
             .then(function(blob) {
@@ -419,16 +433,31 @@ function bindEvents() {
             showToast(t('game_wasm4_url_fetch_failed'));
             return;
         }
-        // Blocking overlay: the download can take a while on slow free-tier
-        // proxies, and loadCart keeps it up until the runtime has booted.
+        // Blocking overlay + inline progress: the download can take a while on
+        // slow free-tier proxies, and loadCart keeps the overlay up until the
+        // runtime has booted.
         btn.disabled = true;
+        var name = url.split('/').pop().split('?')[0] || 'cart.wasm';
+        if (typeof GameDownloadProgress !== 'undefined') {
+            GameDownloadProgress.start({ text: t('game_wasm4_loading'), file: name });
+        }
         setOverlay(true);
-        downloadCart(url).then(function(buf) {
-            var name = url.split('/').pop().split('?')[0] || 'cart.wasm';
-            return loadCart(buf, name);
+        downloadCart(url, { text: t('game_wasm4_loading') }).then(function(buf) {
+            return loadCart(buf, name).then(function(loaded) {
+                if (typeof GameDownloadProgress === 'undefined') return;
+                if (loaded === false) {
+                    GameDownloadProgress.fail(t('game_shared_cart_failed'));
+                    return;
+                }
+                if (loaded === null || loaded === undefined) return;
+                GameDownloadProgress.done();
+            });
         }).catch(function(err) {
             console.error('wasm4 URL cart failed:', err);
             setOverlay(false);
+            if (typeof GameDownloadProgress !== 'undefined') {
+                GameDownloadProgress.fail(t('game_wasm4_url_fetch_error'));
+            }
             showToast(t('game_wasm4_url_fetch_error'));
         }).then(function() {
             btn.disabled = false;

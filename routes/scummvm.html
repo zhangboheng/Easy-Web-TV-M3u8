@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <title>ScummVM Player - Easy Web TV</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="author" content="Zhang Boheng">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/emulatorjs.css">
+    <style>
+        .scummvm-wrapper { position: relative; max-width: 960px; margin: 0 auto; background: #000; }
+        .scummvm-wrapper iframe {
+            display: block; width: 100%; height: min(78vh, 720px);
+            border: 2px solid rgba(0,150,136,0.5); border-radius: 10px; background: #111;
+        }
+        .scummvm-wrapper iframe:fullscreen {
+            width: 100vw; height: 100vh; border: none; border-radius: 0; background: #000;
+        }
+        .scummvm-select { width: 100%; margin-top: 16px; }
+        .scummvm-search { width: 100%; margin-top: 14px; }
+        .scummvm-note.hidden { display: none; }
+        .scummvm-label { display: block; text-align: left; margin-top: 18px; }
+    </style>
+    <script src="../js/background-manager.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <div class="header-btn" id="backBtn" title="Back" data-i18n-title="aria_back"><i class="fas fa-arrow-left"></i></div>
+            <div class="header-title">
+                <i class="fas fa-gamepad"></i>
+                <span id="pageTitle"><span data-i18n="game_webgame_page_title">Web Game</span> - ScummVM</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-action-btn" id="fullscreenBtn" style="display: none;">
+                <i class="fas fa-expand"></i><span data-i18n="game_palm_fullscreen">Fullscreen</span>
+            </div>
+            <div class="header-action-btn" id="resetBtn" style="display: none;">
+                <i class="fas fa-redo"></i><span data-i18n="game_diablo_reset">Reset</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="upload-section" id="uploadSection">
+            <div class="search-box" id="demoBox">
+                <div class="upload-icon"><i class="fas fa-gamepad"></i></div>
+                <h2 class="upload-title"><span data-i18n="game_webgame_demo_title">Web Game</span> - ScummVM</h2>
+                <p class="upload-desc" data-i18n="game_webgame_demo_desc">Play open-source web games and interactive works in your browser, embedded by hotlink from each project's official demo site. Nothing is bundled - every work runs directly from its author's hosted build.</p>
+                <input type="search" class="url-input scummvm-search" id="gameSearch" placeholder="Search" data-i18n-placeholder="game_shared_search">
+                <label class="upload-desc scummvm-label" for="gameSelect" data-i18n="game_shared_select">Select</label>
+                <select class="url-input scummvm-select" id="gameSelect"></select>
+                <p class="upload-desc scummvm-note hidden" id="noResults" data-i18n="game_shared_search_no_results">No results found</p>
+                <button class="upload-btn" id="demoOpenBtn" style="margin: 16px auto 0;">
+                    <i class="fas fa-play"></i><span data-i18n="game_ra2_demo_open">Launch Game</span>
+                </button>
+                <p class="upload-desc" style="margin-top:14px;">
+                    <i class="fas fa-info-circle"></i>
+                    <span data-i18n="game_webgame_demo_hint">All works are open source or free-licensed. The list and licenses are in the app README. Not affiliated with any author.</span>
+                </p>
+            </div>
+
+            <div class="instructions-panel" id="instructionsPanel">
+                <div class="instructions-header" id="instructionsHeader">
+                    <h3 class="instructions-title">
+                        <i class="fas fa-info-circle"></i>
+                        <span data-i18n="game_palm_instructions">Instructions</span>
+                    </h3>
+                    <i class="fas fa-chevron-down instructions-toggle" id="instructionsToggle"></i>
+                </div>
+                <div class="instructions-content" id="instructionsContent">
+                    <div class="instruction-card">
+                        <h4><i class="fas fa-keyboard"></i> <span data-i18n="game_palm_controls_title">Controls</span></h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> <span data-i18n="game_webgame_controls_hint1">Most games use the arrow keys plus Space/Enter; some also support touch</span></li>
+                            <li><i class="fas fa-mobile-screen"></i> <span data-i18n="game_webgame_controls_hint2">Click inside the game area first so it receives keyboard input; press Esc or use the Reset button to come back here</span></li>
+                        </ul>
+                    </div>
+                    <div class="instruction-card">
+                        <h4><i class="fas fa-bolt"></i> <span data-i18n="game_palm_about_title">About</span></h4>
+                        <ul>
+                            <li><i class="fas fa-info-circle"></i> <span data-i18n="game_webgame_demo_hint">All works are open source or free-licensed. The list and licenses are in the app README. Not affiliated with any author.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="emulator-section" id="playerSection">
+            <div class="scummvm-wrapper" id="scummvmWrapper">
+                <iframe id="scummvmFrame" title="Web Game - ScummVM" data-i18n-title="game_webgame_page_title" allow="fullscreen; autoplay"></iframe>
+                <div class="loading-overlay hidden" id="loadingOverlay">
+                    <div class="loading-spinner"></div>
+                    <div class="loading-text">
+                        <span data-i18n="game_webgame_loading">Starting the game, please wait...</span>
+                        <small data-i18n="game_webgame_loading_tip">The game loads from its host site; first launch can take a while</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast hidden" id="toast">
+        <i class="fas fa-info-circle"></i><span id="toastMessage"></span>
+    </div>
+
+    <script src="../js/translations.js"></script>
+    <script src="../js/game-translations.js"></script>
+    <script src="../js/translator.js"></script>
+    <script src="../js/game-i18n.js"></script>
+    <script src="../js/hotlink-player.js"></script>
+    <script src="../js/fullscreen-fallback.js"></script>
+    <script src="../js/toscummvm.js"></script>
+</body>
+
+</html>

@@ -1,22 +1,16 @@
-// Version history for the About dialog and the version-history modal (v8.7.4).
+// Version history for the About dialog and the version-history modal (v8.7.5).
 // One "[YYYY-MM-DD] <text>" string per release, newest first. Rendered by
 // js/index.js and validated by scripts/checks/check-settings-p2.js, so the list
 // cannot drift from js/version.js or grow duplicate releases.
 window.EWTV_CHANGELOG = [
+    "[2026-12-20] V8.7.5 Add a searchable hot-linked ScummVM player with 40 public adventure-game demos, add YouTube channel one-click playlists and localized YouTube feedback, show byte/countdown progress for downloaded game files, refresh PET ROM sources, and add a catalogue card",
     "[2026-12-16] V8.7.4 Localize the GAEMBOY 3DS Web page in all 95 game languages, harden rule-driven video and Theater loading, add the official 3DS hot-link card, improve shared module headers, and simplify the README",
-
     "[2026-12-14] V8.7.3 Add TVBox/ZY subscription import for Apple CMS VOD and direct M3U TV sources, move proxy health into Proxy Settings, fix manga all-pages navigation and long playback toolbar titles, and harden source, settings and proxy validation",
-
     "[2026-12-12] V8.7.2 Add unified immersive player controls and focus mode across TV, Comprehensive, Radio, Music and Adult players, add ambient artwork, now-playing/queue cues and consistent keyboard shortcuts, and fix the Video.js hover-time tooltip, queue handle geometry and focus transition timing",
-
     "[2026-12-11] V8.7.1 Stabilize novel and manga list loading states, harden rule-source and HTTPS audiobook playback, add sidebar/fullscreen fallbacks, complete i18n notices, and simplify proxy guidance",
-
     "[2026-12-10] V8.7.0 Add rule-driven music and audiobooks, TV Source Control with custom M3U playlists, single-line custom-source group navigation, and harden rule, search and TV settings state fixes",
-
     "[2026-12-09] V8.6.9 Harden AI rule generation, add a localized generation log, complete rule-source translations and finish Traditional Chinese copy",
-
     "[2026-12-08] V8.6.8 Add a MangaTown rule source and paginated manga/novel reading, improve AI rules and the JSON editor guide, remove Jikan and duplicate gallery rules",
-
     "[2026-12-06] V8.6.7 Add beta Rule Sources with JSON decoding, category/search browsing, shared viewing history and smart player back navigation, and fix rule toggles, stale lists and episode titles",
     "[2026-12-06] V8.6.6 Add Jamendo and Audius music providers with source switching, provider-aware favorites and playback fixes, and shorten newer changelog entries",
     "[2026-12-04] V8.6.5 Add Apple/iTunes podcast discovery, unified header search, complete music/podcast localization and podcast UI fixes",

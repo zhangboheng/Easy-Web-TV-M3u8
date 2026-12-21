@@ -126,5 +126,9 @@
   [
     "js/togaemboy3ds.js",
     "routes/gaemboy3ds.html"
+  ],
+  [
+    "js/toscummvm.js",
+    "routes/scummvm.html"
   ]
 ]

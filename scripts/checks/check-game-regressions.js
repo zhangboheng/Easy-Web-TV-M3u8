@@ -399,18 +399,73 @@ check(/雾锁山门 \(hot-linked embed, AGPL-3\.0\)/.test(readme), 'README has n
 const toComp = read('js/tocomprehensive.js');
 const comp = read('js/comprehensive.js');
 const compHtml = read('catalogues/complay.html');
+const theaterRouteHtml = read('routes/comprehensive.html');
+const ytRssShared = maybeRead('js/youtube-rss.js');
 check(/youtube-nocookie\.com\/embed\//.test(comp), 'comprehensive.js does not use the official YouTube embed endpoint');
 check(/id="youtubeFrame"/.test(compHtml), 'complay.html has no YouTube iframe container');
 check(/youtube-mode/.test(comp) && /favorite-btn/.test(comp),
     'comprehensive.js has no YouTube-mode favourite suppression');
 check(!/tcT\(noResults\)/.test(toComp), 'tocomprehensive.js still has unquoted tcT(noResults) bug');
-check(/function parseYouTubeRss/.test(toComp) && /getElementsByTagName\('yt:videoId'\)/.test(toComp),
-    'tocomprehensive.js has no YouTube RSS videoId parser');
-check(/fetchWithProxy/.test(toComp) && /function fetchYouTubeRss/.test(toComp),
-    'YouTube RSS is not fetched through the shared CORS proxy');
+check(/function parseYouTubeRss/.test(toComp) && /getElementsByTagName\('yt:videoId'\)/.test(ytRssShared),
+    'shared YouTube RSS helper has no videoId parser');
+const ytChannelSandbox = {
+    window: {},
+    localStorage: { getItem: function (key) { return key === 'youtube' ? 'kept' : null; } },
+    console: console
+};
+ytChannelSandbox.window.localStorage = ytChannelSandbox.localStorage;
+ytChannelSandbox.window.SourceConfig = {
+    getBuiltins: function () {
+        return [
+            { id: 'kept', name: 'Kept', url: 'https://feed.example/kept' },
+            { id: 'off', name: 'Disabled', url: 'https://feed.example/off' }
+        ];
+    },
+    getEnabled: function () {
+        return [{ id: 'custom', name: 'Custom', url: 'https://feed.example/custom' }];
+    }
+};
+vm.createContext(ytChannelSandbox);
+vm.runInContext(ytRssShared, ytChannelSandbox, { filename: 'youtube-rss.js' });
+const configuredChannels = ytChannelSandbox.window.YouTubeRss.configuredChannels();
+check(configuredChannels.length === 2 &&
+      configuredChannels.some((c) => c.url === 'https://feed.example/kept') &&
+      configuredChannels.some((c) => c.url === 'https://feed.example/custom') &&
+      !configuredChannels.some((c) => c.url === 'https://feed.example/off'),
+    'configuredChannels() must skip disabled built-ins and include enabled custom channels');
+check(/fetchWithProxy/.test(toComp) && /function fetchYouTubeRss/.test(toComp) && /YouTubeRss\.fetch/.test(toComp),
+    'YouTube RSS is not fetched through the shared helper/proxy');
 check(/function loadYouTubeRssVideo/.test(comp) && /yt-rss:/.test(comp),
     'comprehensive.js has no YouTube RSS playback branch');
-check(/getEnabled\('youtube'\)/.test(toComp), 'Theater does not merge user-added YouTube channel sources');
+const rssVideoFn = (comp.match(/function loadYouTubeRssVideo[\s\S]*?\n}/) || [''])[0];
+check(/links = \[videoId\]/.test(rssVideoFn), 'single-video YouTube row must stay clickable');
+check(/getEnabled\('youtube'\)/.test(ytRssShared) && /getBuiltins\('youtube'\)/.test(ytRssShared),
+    'shared YouTube helper must merge enabled built-in/custom channels');
+check(/YouTubeRss\.configuredChannels\(\)/.test(toComp) && /YouTubeRss\.configuredChannels\(\)/.test(comp),
+    'Theater and play page must share configured-channel resolution');
+const youtubeCardsFn = (toComp.match(/function renderYouTubeRssCards[\s\S]*?\n}/) || [''])[0];
+check(!/ytlist/.test(youtubeCardsFn), 'single-video YouTube cards must stay single-video links');
+check(/yt-channel-play/.test(toComp) && /ytlist=/.test(toComp) && /isAll \? 'all' : 'channel'/.test(toComp),
+    'YouTube categories need one-click play for All and each channel');
+check(/icon: 'fab fa-youtube'/.test(toComp) && !/'fas ' \+ cat\.icon/.test(toComp),
+    'YouTube category icon must use Font Awesome brands family');
+check(/<script src="\.\.\/js\/source-config\.js"><\/script>[\s\S]{0,2000}<script src="\.\.\/js\/comprehensive\.js(?:\?v=[^"]*)?"><\/script>/.test(compHtml),
+    'play page does not load SourceConfig for the All playlist');
+check(/<script src="\.\.\/js\/youtube-rss\.js"><\/script>[\s\S]{0,2000}<script src="\.\.\/js\/comprehensive\.js(?:\?v=[^"]*)?"><\/script>/.test(compHtml),
+    'play page does not load the shared YouTube RSS helper');
+check(/youtube-rss\.js[\s\S]{0,2000}tocomprehensive\.js/.test(theaterRouteHtml),
+    'Theater list page does not load the shared YouTube RSS helper');
+check(/\/js\/youtube-rss\.js/.test(sw), 'service worker does not precache the shared YouTube RSS helper');
+check(/ytlist/.test(comp) && /loadYouTubeVideos/.test(comp) && /mode === 'all'/.test(comp) && /mode === 'channel'/.test(comp),
+    'play page needs both All and channel playlist modes');
+check(/YouTubeRss\.fetch/.test(comp) && /YouTubeRss\.configuredChannels\(\)/.test(comp),
+    'play page must resolve configured channels for the All playlist');
+check(/sidebar\.classList\.remove\('collapsed'\)/.test(comp) && /episodeCount'\)\.textContent = videos\.length/.test(comp),
+    'YouTube playlist mode does not expose the populated sidebar');
+check(/frame\.src\s*=\s*'https:\/\/www\.youtube-nocookie\.com\/embed\/'\s*\+\s*encodeURIComponent\(links\[index\]\)/.test(comp),
+    'YouTube playlist clicks do not switch the embed iframe');
+check(!/if \(wrapper && wrapper\.classList\.contains\('youtube-mode'\)\) return;/.test(comp),
+    'YouTube mode still blocks sidebar click-through');
 // The rule loader must keep the loading placeholder until its request settles.
 const theaterRuleLoader = (toComp.match(/function loadRuleVideos\([\s\S]*?\n}/) || [''])[0];
 const theaterRulePreRequest = theaterRuleLoader.split('request.then')[0];
@@ -437,7 +492,7 @@ check(removedTcKeys.every((k) => dictSources.every((s) => s.indexOf(k + ':') ===
 
 // Recomp cards must label a real platform, not repeat the game title.
 const recompCards = games.filter((g) => g.category === 'recomp');
-check(recompCards.length === 57, 'expected 57 recomp cards, found ' + recompCards.length);
+check(recompCards.length === 58, 'expected 58 recomp cards, found ' + recompCards.length);
 check(recompCards.every((g) => g.name !== g.platform),
     'recomp cards must not use the game name as the platform label');
 check(recompCards.every((g) => g.url.indexOf('n64recomp.html') === -1 || g.platform === 'Nintendo 64'),
@@ -898,13 +953,13 @@ Object.keys(DEDICATED_PLAYER_BACK_CATEGORIES).forEach((rel) => {
 // The script URLs carry a cache-buster so browsers that cached the old bare
 // back link actually fetch the corrected handler after a release.
 const DEDICATED_PLAYER_SCRIPT_TAGS = {
-    'routes/emulatorjs.html': '../js/emulatorjs.js?v=20261205a',
-    'routes/flash.html': '../js/toflash.js?v=20261205a',
-    'routes/dos.html': '../js/todos.js?v=20261205a',
-    'routes/v86.html': '../js/tov86.js?v=20261205a',
+    'routes/emulatorjs.html': '../js/emulatorjs.js?v=20261220a',
+    'routes/flash.html': '../js/toflash.js?v=20261220a',
+    'routes/dos.html': '../js/todos.js?v=20261220a',
+    'routes/v86.html': '../js/tov86.js?v=20261220a',
     'routes/jsbeeb.html': '../js/tojsbeeb.js?v=20261205a',
     'routes/apple2.html': '../js/toapple2js.js?v=20261205a',
-    'routes/wasm4.html': '../js/towasm4.js?v=20261205a',
+    'routes/wasm4.html': '../js/towasm4.js?v=20261220a',
     'routes/webgame.html': '../js/towebgame.js?v=20261205d'
 };
 Object.keys(DEDICATED_PLAYER_SCRIPT_TAGS).forEach((rel) => {
@@ -1120,9 +1175,10 @@ check(/setAttribute\('aria-current'/.test(togame),
     'the selected sidebar category is conveyed by colour only (no aria-current)');
 
 // 16. Game detail i18n migration guards (96-locale unification).
+const gameI18nManifest = JSON.parse(read('scripts/checks/game-i18n-manifest.json'));
 const i18nPairs = JSON.parse(i18nPairsRaw);
-check(i18nPairs.length === 32,
-    'i18n-pairs.json must contain all 32 game detail pairs, found ' + i18nPairs.length);
+check(i18nPairs.length === gameI18nManifest.pages.length,
+    'i18n-pairs.json must cover every game detail page (' + gameI18nManifest.pages.length + '), found ' + i18nPairs.length);
 i18nPairs.forEach(function (pair) {
     const jsRel = pair[0];
     const htmlRel = pair[1];

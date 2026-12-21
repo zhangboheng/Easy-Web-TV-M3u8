@@ -196,6 +196,13 @@ function tryFetchWithProxy(originalUrl, proxyIndex, filename, onFinalError, dire
     
     // Proxied attempts get a longer timeout: free-tier proxies (e.g. Render)
     // can take 30s+ to wake up from a cold start
+    if (typeof GameDownloadProgress !== 'undefined') {
+        GameDownloadProgress.attempt({
+            text: t('game_emulatorjs_url_loading'),
+            badge: viaProxy ? '⇄ ' + (proxyIndex + 1) + '/' + corsProxies.length : '→',
+            timeoutMs: viaProxy ? 30000 : 20000
+        });
+    }
     var controller = new AbortController();
     var fetchTimer = setTimeout(function(){ controller.abort(); }, viaProxy ? 30000 : 20000);
     fetch(fetchUrl, { signal: controller.signal })
@@ -211,7 +218,11 @@ function tryFetchWithProxy(originalUrl, proxyIndex, filename, onFinalError, dire
                 console.log('Proxy returned HTML, trying next...');
                 throw new Error('Proxy returned HTML');
             }
-            return response.blob();
+            return (typeof GameDownloadProgress !== 'undefined')
+                ? GameDownloadProgress.readResponseBlob(response, function (loaded, total) {
+                    GameDownloadProgress.progress(loaded, total);
+                })
+                : response.blob();
         })
         .then(function(blob) {
             // Verify blob size is reasonable (ROM files should be > 1KB)
@@ -237,6 +248,9 @@ function tryFetchWithProxy(originalUrl, proxyIndex, filename, onFinalError, dire
             console.log('ROM downloaded successfully (' + blob.size + ' bytes)');
             cachePutRom(originalUrl, blob);
             processRomBlob(blob, filename);
+            if (typeof GameDownloadProgress !== 'undefined') {
+                GameDownloadProgress.done();
+            }
         })
         .catch(function(error) {
             clearTimeout(fetchTimer);
@@ -251,6 +265,9 @@ function tryFetchWithProxy(originalUrl, proxyIndex, filename, onFinalError, dire
             } else {
                 // All methods failed
                 if (urlLoadBtn) urlLoadBtn.disabled = false;
+                if (typeof GameDownloadProgress !== 'undefined') {
+                    GameDownloadProgress.fail(t('game_emulatorjs_url_fetch_failed'));
+                }
                 console.error('All fetch methods failed for: ' + originalUrl);
                 if (typeof onFinalError === 'function') {
                     onFinalError(originalUrl, filename);
@@ -269,19 +286,24 @@ function handleRomFromUrl(url) {
         return;
     }
     
+    // Extract filename from URL before starting the visible progress UI
+    var filename = url.split('/').pop().split('?')[0] || 'game.nes';
     var urlLoadBtn = document.getElementById('urlLoadBtn');
     urlLoadBtn.disabled = true;
     clearUrlError();
     showToast(t('game_emulatorjs_url_loading'));
-    
-    // Extract filename from URL
-    var filename = url.split('/').pop().split('?')[0] || 'game.nes';
+    if (typeof GameDownloadProgress !== 'undefined') {
+        GameDownloadProgress.start({ text: t('game_emulatorjs_url_loading'), file: filename });
+    }
     
     // Serve previously downloaded ROMs from Cache Storage (no network needed)
     cacheGetRom(url).then(function(cachedBlob) {
         if (cachedBlob && cachedBlob.size > 0) {
             console.log('ROM served from cache (' + cachedBlob.size + ' bytes)');
             processRomBlob(cachedBlob, filename);
+            if (typeof GameDownloadProgress !== 'undefined') {
+                GameDownloadProgress.done();
+            }
             return;
         }
         // Fetch: direct first for CORS-enabled hosts, then CORS proxies

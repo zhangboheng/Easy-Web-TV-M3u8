@@ -255,8 +255,39 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            flex: 1;
         }
-        
+
+        .yt-channel-play {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+            padding: 3px 8px;
+            border: 1px solid rgba(163,0,27,0.6);
+            border-radius: 12px;
+            background: rgba(163,0,27,0.25);
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .yt-channel-play:hover {
+            background: #a3001b;
+        }
+
+        .yt-channel-play i,
+        .category-item:hover .yt-channel-play i,
+        .category-item.active .yt-channel-play i {
+            color: #fff;
+            font-size: 11px;
+        }
+
+        .yt-channel-play em {
+            font-style: normal;
+            font-size: 11px;
+        }
+
         /* Toggle Sidebar Button */
         .toggle-sidebar {
             position: fixed;
@@ -727,17 +758,20 @@
          js/translations.js + js/locales/*.js. translator.js loads the active
          locale and re-applies all data-i18n* attributes on this page. -->
     <script src="../js/translations.js"></script>
+    <script src="../js/game-translations.js"></script>
     <script src="../js/translator.js"></script>
+    <script src="../js/game-i18n.js"></script>
     <script src="../js/proxy-config.js"></script>
     <script src="../js/source-config.js"></script>
     <script src="../js/header-height.js"></script>
     <script src="../js/apiproxy.js"></script>
-    <script src="../js/rule-sources.js"></script>
-    <script src="../js/rule-engine.js"></script>
+    <script src="../js/youtube-rss.js"></script>
+    <script src="../js/rule-sources.js?v=20261220c"></script>
+    <script src="../js/rule-engine.js?v=20261220c"></script>
     <script src="../js/local-media-core.js"></script>
     <script src="../js/local-video.js"></script>
     <script src="../js/media-history.js"></script>
-    <script src="../js/tocomprehensive.js"></script>
+    <script src="../js/tocomprehensive.js?v=20261220c"></script>
     <script src="../js/return-nav.js"></script>
 </body>
 

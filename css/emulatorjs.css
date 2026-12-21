@@ -349,6 +349,107 @@ body {
     display: none;
 }
 
+/* Shared URL download status: countdown + byte/progress bar. Injected by
+   js/game-download-progress.js so every game route gets the same feedback. */
+.url-load-progress {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: rgba(0,0,0,0.55);
+    border: 1px solid rgba(163,0,27,0.55);
+    border-radius: 10px;
+    text-align: left;
+}
+
+.url-load-progress.hidden {
+    display: none;
+}
+
+.udp-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.udp-icon {
+    color: #ff6b81;
+}
+
+.udp-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.udp-badge {
+    font-size: 10px;
+    letter-spacing: .04em;
+    color: rgba(255,255,255,0.65);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 4px;
+    padding: 1px 5px;
+    white-space: nowrap;
+}
+
+.udp-time {
+    min-width: 30px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #ffc93c;
+}
+
+.udp-track {
+    position: relative;
+    height: 5px;
+    margin-top: 10px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.12);
+    overflow: hidden;
+}
+
+.udp-bar {
+    height: 100%;
+    width: 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #a3001b, #ff4d68);
+    transition: width .2s ease;
+}
+
+.udp-track.indeterminate .udp-bar {
+    width: 35%;
+    animation: udp-slide 1.1s ease-in-out infinite;
+}
+
+@keyframes udp-slide {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(310%); }
+}
+
+.udp-detail {
+    margin-top: 7px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.url-load-progress.udp-done .udp-time,
+.url-load-progress.udp-done .udp-icon {
+    color: #7dff7d;
+}
+
+.url-load-progress.udp-failed .udp-time,
+.url-load-progress.udp-failed .udp-icon,
+.url-load-progress.udp-failed .udp-badge {
+    color: #ff9e9e;
+    border-color: rgba(255,158,158,0.4);
+}
+
 .url-tip {
     color: rgba(255,255,255,0.5);
     font-size: 12px;

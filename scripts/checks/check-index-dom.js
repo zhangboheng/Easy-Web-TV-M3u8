@@ -206,7 +206,10 @@ check(/'youtube'/.test(srcConf) && /isValidYouTubeFeedUrl/.test(srcConf),
     'source-config.js lost the YouTube custom-source type/validator');
 check(/channel_id=UCSMOQeBJ2RAnuFungnQOxLg/.test(srcConf) && /channel_id=UCz75RVbH8q2jdBJ4SnwuZZQ/.test(srcConf),
     'source-config.js is missing the two built-in YouTube channel RSS feeds');
-check(/getBuiltins\('youtube'\)/.test(fs.readFileSync(path.join(root, 'js', 'tocomprehensive.js'), 'utf8')),
+const ytRss = fs.readFileSync(path.join(root, 'js', 'youtube-rss.js'), 'utf8');
+const theaterJsForYt = fs.readFileSync(path.join(root, 'js', 'tocomprehensive.js'), 'utf8');
+check(/getBuiltins\('youtube'\)/.test(ytRss) && /getEnabled\('youtube'\)/.test(ytRss) &&
+      /YouTubeRss\.configuredChannels\(\)/.test(theaterJsForYt),
     'Theater does not list the built-in YouTube channels as sidebar categories');
 check(/YT_ALL_SOURCE\s*=\s*'youtube:all'/.test(fs.readFileSync(path.join(root, 'js', 'tocomprehensive.js'), 'utf8')) &&
       /function isYouTubeAllSource/.test(fs.readFileSync(path.join(root, 'js', 'tocomprehensive.js'), 'utf8')),

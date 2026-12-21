@@ -1662,6 +1662,14 @@ var games = [
         category: 'recomp',
         image: 'https://raw.githubusercontent.com/Glenn332/Empire-At-War-Browser-Edition/main/public/icons/share.jpg',
         url: '../routes/webgame.html?game=eawbrowser'
+    },
+    {
+        id: 254,
+        name: 'ScummVM Classic Adventures',
+        platform: 'Multi-platform',
+        category: 'recomp',
+        image: 'https://raw.githubusercontent.com/scummvm/scummvm/master/icons/scummvm.svg',
+        url: '../routes/scummvm.html'
     }
 ];
 

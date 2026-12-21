@@ -984,6 +984,32 @@
         "fullscreen": "game_palm_fullscreen",
         "openInNewTab": "game_browserport_open_in_new_tab"
       }
+    },
+    {
+      "js": "js/toscummvm.js",
+      "html": "routes/scummvm.html",
+      "slug": "scummvm",
+      "keys": {
+        "pageTitle": "game_webgame_page_title",
+        "reset": "game_diablo_reset",
+        "demoTitle": "game_webgame_demo_title",
+        "demoDesc": "game_webgame_demo_desc",
+        "selectGame": "game_shared_select",
+        "search": "game_shared_search",
+        "noResults": "game_shared_search_no_results",
+        "demoHint": "game_webgame_demo_hint",
+        "launch": "game_ra2_demo_open",
+        "loading": "game_webgame_loading",
+        "loadingTip": "game_webgame_loading_tip",
+        "instructions": "game_palm_instructions",
+        "controlsTitle": "game_palm_controls_title",
+        "controlsHint1": "game_webgame_controls_hint1",
+        "controlsHint2": "game_webgame_controls_hint2",
+        "aboutTitle": "game_palm_about_title",
+        "aboutHint": "game_webgame_demo_hint",
+        "playing": "game_palm_playing",
+        "fullscreen": "game_palm_fullscreen"
+      }
     }
   ],
   "hotlink": {
