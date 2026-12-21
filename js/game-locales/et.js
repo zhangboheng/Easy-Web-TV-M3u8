@@ -551,4 +551,13 @@ registerGameLocale("et", {
     "game_3ds_controls_hint1": "Kasutage pärast emulaatoris klõpsamist ekraanil kuvatavaid topeltekraane ja puutetundlikke juhtnuppe hiire/puute abil või klaviatuuri ja mängupuldiga",
     "game_3ds_controls_hint2": "Kasutage emulaatoris mängu Lisa mäng, et importida dekrüpteeritud .3ds/.cci/.cxi/.app dump või homebrew .3dsx/.elf fail; salvestab ja olekud jäävad brauserisse",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo kahe ekraaniga pihuarvuti (2011–2020). Emuleerimine GAEMBOY 3DS Web (GPL-3.0 või uuem), Azahar WebAssembly pordi kaudu koos WebGL2 renderdamise ja SharedArrayBufferiga; ei ole Nintendoga seotud ega kinnitatud.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo emulaator",
+    "game_neogeo_demo_desc": "Käivitage oma brauseris Neo Geo mänge koos Neo-Geo Web Port: EmulatorJS 4.2.3 ja kinnitatud FBNeo WebAssembly tuumaga, mis on lingitud autori ametliku veebirakendusega.",
+    "game_neogeo_demo_hint": "Ühtegi ROM, BIOS ega eelvaadet ei komplekteerita. Linkige emulaatori teegis oma seaduslikult saadud ROM ZIP-id ja neogeo.zip; faile loetakse kohapeal ja neid ei laadita kunagi üles. Püsivaks teegi salvestamiseks kasutage uue vahelehe linki.",
+    "game_neogeo_loading": "Neo-Geo Web Port käivitamine, palun oodake...",
+    "game_neogeo_loading_tip": "Emulaator laadib oma hostsaidilt; esmakordsel käivitamisel on vaja, et teie kohalik ROM ja BIOS oleksid emulaatoris lingitud",
+    "game_neogeo_controls_hint1": "Ühendage oma kaust ROM ja neogeo.zip kohalikus raamatukoguhalduris, seejärel valige mäng 160 pealkirjade kataloogist",
+    "game_neogeo_controls_hint2": "Klaviatuuri fookuse kuvamiseks klõpsake mänguekraanil; klahvide sidumine, mängupult ja täisekraan on emulaatoris konfigureeritavad",
+    "game_neogeo_about_hint": "Neo Geo on SNK mängusaali- ja kodukonsooli platvorm. Neo-Geo Web Port kasutab GPL-3.0-or-later esiosa ja EmulatorJS 4.2.3 (GPL-3); kinnitatud FBNeo tuum on mitteäriline. Mängude pealkirjad ja kaubamärgid kuuluvad nende vastavatele omanikele; siin pole mängufaile koondatud."
 });

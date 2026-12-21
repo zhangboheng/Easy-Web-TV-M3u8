@@ -551,4 +551,13 @@ registerGameLocale("ro", {
     "game_3ds_controls_hint1": "Utilizați ecranele duble de pe ecran și comenzile tactile cu mouse-ul/touch sau tastatura și gamepad după ce faceți clic în interiorul emulatorului",
     "game_3ds_controls_hint2": "Utilizați Adăugați joc în interiorul emulatorului pentru a importa un fișier decriptat .3ds/.cci/.cxi/.app sau un fișier homebrew .3dsx/.elf; salvările și stările rămân în browser",
     "game_3ds_about_hint": "Nintendo 3DS: dispozitivul portabil Nintendo cu ecran dublu (2011-2020). Emulare prin GAEMBOY 3DS Web (GPL-3.0-sau mai târziu), un port Azahar WebAssembly cu redare WebGL2 și SharedArrayBuffer; nu este afiliat sau susținut de Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulator Neo Geo",
+    "game_neogeo_demo_desc": "Rulați jocuri Neo Geo în browser cu Neo-Geo Web Port: EmulatorJS 4.2.3 și un nucleu FBNeo WebAssembly fixat, conectat la aplicația web oficială a autorului.",
+    "game_neogeo_demo_hint": "Nu sunt incluse ROM, BIOS sau previzualizări. Conectați-vă propriile ZIP-uri ROM și neogeo.zip obținute legal în biblioteca de emulator; fișierele sunt citite local și nu sunt încărcate niciodată. Utilizați linkul de filă nouă pentru stocarea persistentă a bibliotecii.",
+    "game_neogeo_loading": "Se începe Neo-Geo Web Port, așteptați...",
+    "game_neogeo_loading_tip": "Emulatorul se încarcă de pe site-ul său gazdă; Prima lansare necesită ROM și BIOS locale conectate în emulator",
+    "game_neogeo_controls_hint1": "Conectați-vă folderul ROM și neogeo.zip în Managerul bibliotecii locale, apoi alegeți un joc din catalogul de titluri 160",
+    "game_neogeo_controls_hint2": "Faceți clic pe ecranul jocului pentru focalizarea tastaturii; legăturile de taste, gamepadul și ecranul complet sunt configurabile în interiorul emulatorului",
+    "game_neogeo_about_hint": "Neo Geo este platforma de arcade și console de acasă a SNK. Neo-Geo Web Port folosește un frontend GPL-3.0-or-later și EmulatorJS 4.2.3 (GPL-3); miezul FBNeo fixat este necomercial. Titlurile jocurilor și mărcile comerciale aparțin proprietarilor respectivi; nu sunt incluse fișiere de joc aici."
 });

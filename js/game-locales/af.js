@@ -551,4 +551,13 @@ registerGameLocale("af", {
     "game_3ds_controls_hint1": "Gebruik die dubbele skerms op die skerm en raakkontroles met muis/aanraking, of sleutelbord en gamepad nadat jy binne die emulator geklik het",
     "game_3ds_controls_hint2": "Gebruik Voeg speletjie by in die emulator om 'n gedekripteerde .3ds/.cci/.cxi/.app-storting of 'n homebrew .3dsx/.elf-lêer in te voer; stoor en state bly in die blaaier",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo se dubbelskerm-handskerm (2011-2020). Emulasie via GAEMBOY 3DS Web (GPL-3.0-of-later), 'n Azahar WebAssembly-poort met WebGL2-weergawe en SharedArrayBuffer; nie geaffilieer met of onderskryf deur Nintendo nie.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo-emulator",
+    "game_neogeo_demo_desc": "Begin Neo Geo-speletjies in jou blaaier met Neo-Geo Web Port: EmulatorJS 4.2.3 en 'n vasgespelde FBNeo WebAssembly-kern, gekoppel aan die skrywer se amptelike webtoepassing.",
+    "game_neogeo_demo_hint": "Geen ROMs, BIOS of voorskoue word gebundel nie. Koppel jou eie wettig verkry ROM zips en neogeo.zip binne die emulator biblioteek; lêers word plaaslik gelees en nooit opgelaai nie. Gebruik die nuwe-oortjie-skakel vir aanhoudende biblioteekberging.",
+    "game_neogeo_loading": "Begin Neo-Geo Web Port, wag asseblief...",
+    "game_neogeo_loading_tip": "Die emulator laai vanaf sy gasheerwebwerf; eerste bekendstelling benodig jou plaaslike ROM en BIOS wat binne die emulator gekoppel is",
+    "game_neogeo_controls_hint1": "Koppel jou ROM-lêergids en neogeo.zip in die Plaaslike Biblioteekbestuurder, kies dan 'n speletjie uit die 160-titelkatalogus",
+    "game_neogeo_controls_hint2": "Klik op die speletjieskerm vir sleutelbordfokus; sleutelbindings, gamepad en volskerm is konfigureerbaar binne die emulator",
+    "game_neogeo_about_hint": "Neo Geo is SNK se arcade en home console platform. Neo-Geo Web Port gebruik 'n GPL-3.0-or-later frontend en EmulatorJS 4.2.3 (GPL-3); die vasgespelde FBNeo-kern is nie-kommersieel. Speltitels en handelsmerke behoort aan hul onderskeie eienaars; geen speletjielêers word hier gebundel nie."
 });

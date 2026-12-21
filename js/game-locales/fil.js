@@ -551,4 +551,13 @@ registerGameLocale("fil", {
     "game_3ds_controls_hint1": "Gamitin ang on-screen na dalawahang screen at mga kontrol sa pagpindot gamit ang mouse/touch, o keyboard at gamepad pagkatapos mag-click sa loob ng emulator",
     "game_3ds_controls_hint2": "Gamitin ang Add game sa loob ng emulator para mag-import ng naka-decrypt na .3ds/.cci/.cxi/.app dump o isang homebrew .3dsx/.elf file; save at states manatili sa browser",
     "game_3ds_about_hint": "Nintendo 3DS: Ang dual-screen na handheld ng Nintendo (2011-2020). Emulation sa pamamagitan ng GAEMBOY 3DS Web (GPL-3.0-o-later), isang Azahar WebAssembly port na may WebGL2 rendering at SharedArrayBuffer; hindi kaakibat o itinataguyod ng Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulator ng Neo Geo",
+    "game_neogeo_demo_desc": "Magpatakbo ng mga larong Neo Geo sa iyong browser gamit ang Neo-Geo Web Port: EmulatorJS 4.2.3 at isang naka-pin na FBNeo WebAssembly core, na hot-link sa opisyal na web app ng may-akda.",
+    "game_neogeo_demo_hint": "Walang mga ROM, BIOS o mga preview ang naka-bundle. I-link ang iyong sariling legal na nakuhang ROM ZIP at neogeo.zip sa loob ng emulator library; lokal na binabasa ang mga file at hindi na-upload. Gamitin ang link na bagong tab para sa patuloy na storage ng library.",
+    "game_neogeo_loading": "Simula sa Neo-Geo Web Port, mangyaring maghintay...",
+    "game_neogeo_loading_tip": "Naglo-load ang emulator mula sa host site nito; Ang unang paglunsad ay nangangailangan ng iyong lokal na ROM at BIOS na naka-link sa loob ng emulator",
+    "game_neogeo_controls_hint1": "Ikonekta ang iyong ROM folder at neogeo.zip sa Local Library Manager, pagkatapos ay pumili ng laro mula sa 160-title catalog",
+    "game_neogeo_controls_hint2": "I-click ang screen ng laro para sa keyboard focus; key bindings, gamepad at fullscreen ay maaaring i-configure sa loob ng emulator",
+    "game_neogeo_about_hint": "Ang Neo Geo ay ang arcade at home console platform ng SNK. Gumagamit ang Neo-Geo Web Port ng GPL-3.0-or-later frontend at EmulatorJS 4.2.3 (GPL-3); ang naka-pin na FBNeo core ay hindi pangkomersyal. Ang mga pamagat at trademark ng laro ay nabibilang sa kani-kanilang mga may-ari; walang mga file ng laro ang naka-bundle dito."
 });

@@ -551,4 +551,13 @@ registerGameLocale("sw", {
     "game_3ds_controls_hint1": "Tumia skrini mbili za skrini na vidhibiti vya kugusa na kipanya/mguso, au kibodi na kipadi cha michezo baada ya kubofya ndani ya kiigaji.",
     "game_3ds_controls_hint2": "Tumia Ongeza mchezo ndani ya emulator ili kuleta dampo lililosimbwa la .3ds/.cci/.cxi/.app au faili ya homebrew .3dsx/.elf; huokoa na hali kukaa kwenye kivinjari",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo's dual-screen handheld (2011-2020). Uigaji kupitia Wavuti wa GAEMBOY 3DS (GPL-3.0-au-baadaye), bandari ya Azahar WebAssembly yenye uwasilishaji wa WebGL2 na SharedArrayBuffer; haihusiani na au kuidhinishwa na Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulatori ya Neo Geo",
+    "game_neogeo_demo_desc": "Endesha michezo ya Neo Geo kwenye kivinjari chako ukitumia Neo-Geo Web Port: EmulatorJS 4.2.3 na msingi uliobandikwa wa FBNeo WebAssembly, unaohusishwa na programu rasmi ya wavuti ya mwandishi.",
+    "game_neogeo_demo_hint": "Hakuna ROMs, BIOS au muhtasari uliounganishwa. Unganisha ZIP zako za ROM zilizopatikana kihalali na neogeo.zip ndani ya maktaba ya kiigaji; faili zinasomwa ndani na hazijapakiwa. Tumia kiungo cha kichupo kipya kwa hifadhi endelevu ya maktaba.",
+    "game_neogeo_loading": "Inaanza Neo-Geo Web Port, tafadhali subiri...",
+    "game_neogeo_loading_tip": "Emulator hupakia kutoka kwa tovuti ya mwenyeji wake; uzinduzi wa kwanza unahitaji ROM na BIOS iliyo karibu nawe ziunganishwe ndani ya kiigaji",
+    "game_neogeo_controls_hint1": "Unganisha folda yako ya ROM na neogeo.zip kwenye Kidhibiti cha Maktaba ya Ndani, kisha uchague mchezo kutoka kwa orodha ya mada ya 160.",
+    "game_neogeo_controls_hint2": "Bofya skrini ya mchezo kwa lengo la kibodi; vifungo muhimu, padi ya mchezo na skrini nzima vinaweza kusanidiwa ndani ya kiigaji",
+    "game_neogeo_about_hint": "Neo Geo ni jukwaa la ukumbi wa michezo la SNK na kiweko cha nyumbani. Neo-Geo Web Port inatumia sehemu ya mbele ya GPL-3.0-or-later na EmulatorJS 4.2.3 (GPL-3); msingi uliobandikwa wa FBNeo si wa kibiashara. Majina ya michezo na alama za biashara ni za wamiliki husika; hakuna faili za mchezo zilizounganishwa hapa."
 });

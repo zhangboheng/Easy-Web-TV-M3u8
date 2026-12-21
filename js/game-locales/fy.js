@@ -551,4 +551,13 @@ registerGameLocale("fy", {
     "game_3ds_controls_hint1": "Brûk de dûbele skermen op it skerm en touchkontrôles mei mûs/touch, as toetseboerd en gamepad nei it klikken yn 'e emulator",
     "game_3ds_controls_hint2": "Brûk Add game binnen de emulator te ymportearjen in decrypted .3ds/.cci/.cxi/.app dump of in homebrew .3dsx/.elf triem; bewarret en steaten bliuwe yn 'e browser",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo's dual-screen handheld (2011-2020). Emulaasje fia GAEMBOY 3DS Web (GPL-3.0-of-later), in Azahar WebAssembly haven mei WebGL2 rendering en SharedArrayBuffer; net oansletten by of ûnderskreaun troch Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo-emulator",
+    "game_neogeo_demo_desc": "Run Neo Geo games yn jo blêder mei Neo-Geo Web Port: EmulatorJS 4.2.3 en in pinned FBNeo WebAssembly kearn, hot-keppele oan de skriuwer syn offisjele web app.",
+    "game_neogeo_demo_hint": "Gjin ROMs, BIOS of previews wurde bondele. Keppelje jo eigen legaal krigen ROM ZIP's en neogeo.zip binnen de emulatorbibleteek; bestannen wurde lokaal lêzen en nea upload. Brûk de nije-ljepperkeppeling foar persistente biblioteekopslach.",
+    "game_neogeo_loading": "Begjin Neo-Geo Web Port, wachtsje asjebleaft ...",
+    "game_neogeo_loading_tip": "De emulator laden fan syn hostside; earste lansearring moat jo lokale ROM en BIOS keppele binnen de emulator",
+    "game_neogeo_controls_hint1": "Ferbine jo ROM-map en neogeo.zip yn 'e Local Library Manager, kies dan in spultsje út' e 160-titelkatalogus",
+    "game_neogeo_controls_hint2": "Klikje op it spultsje skerm foar toetseboerdfokus; kaaibindingen, gamepad en folslein skerm binne ynstelbere binnen de emulator",
+    "game_neogeo_about_hint": "Neo Geo is it arcade- en thúskonsoleplatfoarm fan SNK. Neo-Geo Web Port brûkt in GPL-3.0-or-later frontend en EmulatorJS 4.2.3 (GPL-3); de pinned FBNeo kearn is net-kommersjeel. Game titels en hannelsmerken hearre ta harren respektive eigners; gjin spultsje triemmen wurde bondele hjir."
 });

@@ -551,4 +551,13 @@ registerGameLocale("pt", {
     "game_3ds_controls_hint1": "Use as telas duplas na tela e os controles de toque com mouse/toque ou teclado e gamepad após clicar dentro do emulador",
     "game_3ds_controls_hint2": "Use Adicionar jogo dentro do emulador para importar um dump .3ds/.cci/.cxi/.app descriptografado ou um arquivo homebrew .3dsx/.elf; salva e estados permanecem no navegador",
     "game_3ds_about_hint": "Nintendo 3DS: portátil de tela dupla da Nintendo (2011-2020). Emulação via GAEMBOY 3DS Web (GPL-3.0 ou posterior), uma porta Azahar WebAssembly com renderização WebGL2 e SharedArrayBuffer; não afiliado ou endossado pela Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulador Neo Geo",
+    "game_neogeo_demo_desc": "Execute jogos Neo Geo em seu navegador com Neo-Geo Web Port: EmulatorJS 4.2.3 e um núcleo FBNeo WebAssembly fixado, com link direto para o aplicativo da web oficial do autor.",
+    "game_neogeo_demo_hint": "Nenhum ROM, BIOS ou pré-visualização está incluído. Vincule seus próprios ZIPs ROM e neogeo.zip obtidos legalmente dentro da biblioteca do emulador; os arquivos são lidos localmente e nunca carregados. Use o link de nova guia para armazenamento persistente da biblioteca.",
+    "game_neogeo_loading": "Iniciando o Neo-Geo Web Port, aguarde...",
+    "game_neogeo_loading_tip": "O emulador é carregado a partir do site host; a primeira inicialização precisa de seu ROM e BIOS locais vinculados dentro do emulador",
+    "game_neogeo_controls_hint1": "Conecte sua pasta ROM e neogeo.zip no Local Library Manager e escolha um jogo do catálogo de títulos 160",
+    "game_neogeo_controls_hint2": "Clique na tela do jogo para focar no teclado; atalhos de teclado, gamepad e tela cheia são configuráveis dentro do emulador",
+    "game_neogeo_about_hint": "Neo Geo é a plataforma de arcade e console doméstico do SNK. Neo-Geo Web Port usa um frontend GPL-3.0-or-later e EmulatorJS 4.2.3 (GPL-3); o núcleo FBNeo fixado não é comercial. Os títulos de jogos e marcas registradas pertencem aos seus respectivos proprietários; nenhum arquivo de jogo está incluído aqui."
 });

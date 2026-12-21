@@ -551,4 +551,13 @@ registerGameLocale("ms", {
     "game_3ds_controls_hint1": "Gunakan dwi skrin dan kawalan sentuh pada skrin dengan tetikus/sentuh, atau papan kekunci dan pad permainan selepas mengklik di dalam emulator",
     "game_3ds_controls_hint2": "Gunakan Tambah permainan di dalam emulator untuk mengimport longgokan .3ds/.cci/.cxi/.app yang dinyahsulit atau fail .3dsx/.elf buatan sendiri; menyimpan dan menyatakan kekal dalam penyemak imbas",
     "game_3ds_about_hint": "Nintendo 3DS: Pegang tangan dwi-skrin Nintendo (2011-2020). Emulasi melalui Web GAEMBOY 3DS (GPL-3.0-atau lebih baru), port Azahar WebAssembly dengan pemaparan WebGL2 dan SharedArrayBuffer; tidak bergabung dengan atau disokong oleh Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulator Neo Geo",
+    "game_neogeo_demo_desc": "Jalankan permainan Neo Geo dalam penyemak imbas anda dengan Neo-Geo Web Port: EmulatorJS 4.2.3 dan teras FBNeo WebAssembly yang disematkan, dipautkan panas kepada apl web rasmi pengarang.",
+    "game_neogeo_demo_hint": "Tiada ROM, BIOS atau pratonton digabungkan. Pautkan ZIP ROM dan neogeo.zip anda yang diperoleh secara sah di dalam pustaka emulator; fail dibaca secara tempatan dan tidak pernah dimuat naik. Gunakan pautan tab baharu untuk storan perpustakaan yang berterusan.",
+    "game_neogeo_loading": "Memulakan Neo-Geo Web Port, sila tunggu...",
+    "game_neogeo_loading_tip": "Emulator dimuatkan dari tapak hosnya; pelancaran pertama memerlukan ROM dan BIOS tempatan anda dipautkan di dalam emulator",
+    "game_neogeo_controls_hint1": "Sambungkan folder ROM anda dan neogeo.zip dalam Pengurus Perpustakaan Tempatan, kemudian pilih permainan daripada katalog tajuk 160",
+    "game_neogeo_controls_hint2": "Klik skrin permainan untuk fokus papan kekunci; pengikatan kekunci, pad permainan dan skrin penuh boleh dikonfigurasikan di dalam emulator",
+    "game_neogeo_about_hint": "Neo Geo ialah arked dan platform konsol rumah SNK. Neo-Geo Web Port menggunakan bahagian hadapan GPL-3.0-or-later dan EmulatorJS 4.2.3 (GPL-3); teras FBNeo yang disematkan adalah bukan komersial. Tajuk permainan dan tanda dagangan adalah milik pemilik masing-masing; tiada fail permainan dihimpunkan di sini."
 });

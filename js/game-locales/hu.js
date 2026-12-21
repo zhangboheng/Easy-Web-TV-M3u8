@@ -551,4 +551,13 @@ registerGameLocale("hu", {
     "game_3ds_controls_hint1": "Használja a képernyőn megjelenő kettős képernyőket és az egérrel/érintővel, illetve a billentyűzettel és a játékvezérlővel rendelkező érintővezérlőket, miután az emulátor belsejébe kattintott",
     "game_3ds_controls_hint2": "Az emulátoron belüli Játék hozzáadása funkcióval dekódolt .3ds/.cci/.cxi/.app dump vagy homebrew .3dsx/.elf fájl importálható; mentések és állapotok a böngészőben maradnak",
     "game_3ds_about_hint": "Nintendo 3DS: A Nintendo kétképernyős kéziszámítógépe (2011-2020). Emuláció a GAEMBOY 3DS Weben (GPL-3.0 vagy újabb), egy Azahar WebAssembly porton keresztül WebGL2 rendereléssel és SharedArrayBufferrel; nem áll kapcsolatban a Nintendóval, és nem támogatja azt.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo emulátor",
+    "game_neogeo_demo_desc": "Futtassa az Neo Geo játékokat a böngészőjében az Neo-Geo Web Port: EmulatorJS 4.2.3 segítségével és egy rögzített FBNeo WebAssembly maggal, amely a szerző hivatalos webalkalmazásához kapcsolódik.",
+    "game_neogeo_demo_hint": "Nincsenek csomagban ROM, BIOS vagy előnézetek. Kapcsolja össze saját legálisan szerzett ROM ZIP-jeit és neogeo.zip-jét az emulátorkönyvtárban; a fájlokat helyben olvassa be, és soha nem tölti fel. Használja az új lap hivatkozást a könyvtár állandó tárolására.",
+    "game_neogeo_loading": "Az Neo-Geo Web Port elindítása, kérjük, várjon...",
+    "game_neogeo_loading_tip": "Az emulátor betöltődik a gazdagép helyéről; Az első indításhoz a helyi ROM-et és az BIOS-at össze kell kapcsolni az emulátoron belül",
+    "game_neogeo_controls_hint1": "Csatlakoztassa az ROM mappát és az neogeo.zip-et a Helyi Könyvtárkezelőben, majd válasszon egy játékot az 160 katalógusból",
+    "game_neogeo_controls_hint2": "Kattintson a játék képernyőjére a billentyűzet fókuszához; A billentyűk összerendelése, a játékvezérlő és a teljes képernyő az emulátoron belül konfigurálható",
+    "game_neogeo_about_hint": "Az Neo Geo az SNK játéktermi és otthoni konzolplatformja. Az Neo-Geo Web Port GPL-3.0-or-later frontendet és EmulatorJS 4.2.3-et (GPL-3) használ; a rögzített FBNeo mag nem kereskedelmi. A játékok címei és védjegyei a megfelelő tulajdonosokat illetik; itt nincsenek játékfájlok."
 });

@@ -551,4 +551,13 @@ registerGameLocale("lo", {
     "game_3ds_controls_hint1": "ໃຊ້ໜ້າຈໍຄູ່ເທິງໜ້າຈໍ ແລະການຄວບຄຸມການສຳພັດດ້ວຍເມົ້າ/ສຳຜັດ, ຫຼືແປ້ນພິມ ແລະແຜ່ນເກມຫຼັງຈາກຄລິກພາຍໃນຕົວຈຳລອງ.",
     "game_3ds_controls_hint2": "ໃຊ້ Add game ພາຍໃນຕົວຈຳລອງເພື່ອນຳເຂົ້າໄຟລ໌ .3ds/.cci/.cxi/.app dump ຫຼື homebrew .3dsx/.elf; ບັນທຶກແລະລັດຢູ່ໃນຕົວທ່ອງເວັບ",
     "game_3ds_about_hint": "Nintendo 3DS: ມືຖືສອງໜ້າຈໍຂອງ Nintendo (2011-2020). emulation ຜ່ານ GAEMBOY 3DS Web (GPL-3.0-ຫຼືຕໍ່ມາ), ເປັນພອດ Azahar WebAssembly ທີ່ມີ WebGL2 rendering ແລະ SharedArrayBuffer; ບໍ່ກ່ຽວຂ້ອງກັບ ຫຼືຮັບຮອງໂດຍ Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "ໂປຣແກຣມຈຳລອງ Neo Geo",
+    "game_neogeo_demo_desc": "ເປີດໃຊ້ເກມ Neo Geo ໃນບຣາວເຊີຂອງທ່ານດ້ວຍ Neo-Geo Web Port: EmulatorJS 4.2.3 ແລະຫຼັກ FBNeo WebAssembly ທີ່ຖືກປັກໝຸດ, ເຊື່ອມຕໍ່ຮ້ອນກັບແອັບເວັບຢ່າງເປັນທາງການຂອງຜູ້ຂຽນ.",
+    "game_neogeo_demo_hint": "ບໍ່ມີ ROMs, BIOS ຫຼືຕົວຢ່າງຖືກມັດໄວ້. ເຊື່ອມຕໍ່ ROM ZIPs ແລະ neogeo.zip ທີ່ໄດ້ຮັບຕາມກົດໝາຍຂອງເຈົ້າເອງພາຍໃນຫ້ອງສະໝຸດຕົວຈຳລອງ; ໄຟລ໌ຖືກອ່ານຢູ່ໃນເຄື່ອງ ແລະບໍ່ເຄີຍອັບໂຫຼດ. ໃຊ້ລິ້ງແຖບໃໝ່ສຳລັບການເກັບຮັກສາຫ້ອງສະໝຸດແບບຄົງທີ່.",
+    "game_neogeo_loading": "ກຳລັງເລີ່ມ Neo-Geo Web Port, ກະລຸນາລໍຖ້າ...",
+    "game_neogeo_loading_tip": "emulator ໂຫຼດຈາກເວັບໄຊທ໌ໂຮດຂອງຕົນ; ການເປີດຕົວຄັ້ງທໍາອິດຕ້ອງການ ROM ແລະ BIOS ທ້ອງຖິ່ນຂອງທ່ານທີ່ເຊື່ອມຕໍ່ພາຍໃນ emulator",
+    "game_neogeo_controls_hint1": "ເຊື່ອມຕໍ່ໂຟນເດີ ROM ແລະ neogeo.zip ຂອງທ່ານໃນຕົວຈັດການຫ້ອງສະໝຸດທ້ອງຖິ່ນ, ຈາກນັ້ນເລືອກເກມຈາກລາຍການຊື່ 160.",
+    "game_neogeo_controls_hint2": "ຄລິກທີ່ຫນ້າຈໍເກມສໍາລັບການສຸມໃສ່ແປ້ນພິມ; ການຜູກມັດກະແຈ, ແຜ່ນເກມ ແລະໜ້າຈໍເຕັມແມ່ນສາມາດກຳນົດຄ່າພາຍໃນຕົວຈຳລອງໄດ້",
+    "game_neogeo_about_hint": "Neo Geo ແມ່ນແພລະຕະຟອມອາເຄດ ແລະຄອນໂຊເຮືອນຂອງ SNK. Neo-Geo Web Port ໃຊ້ GPL-3.0-or-later frontend ແລະ EmulatorJS 4.2.3 (GPL-3); ຫຼັກ FBNeo ທີ່ຖືກປັກໝຸດແມ່ນບໍ່ແມ່ນການຄ້າ. ຊື່ເກມ ແລະເຄື່ອງໝາຍການຄ້າເປັນຂອງເຈົ້າຂອງຂອງເຂົາເຈົ້າ; ບໍ່ມີໄຟລ໌ເກມຖືກມັດໄວ້ບ່ອນນີ້."
 });

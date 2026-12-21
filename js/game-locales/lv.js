@@ -551,4 +551,13 @@ registerGameLocale("lv", {
     "game_3ds_controls_hint1": "Izmantojiet ekrānā redzamos dubultos ekrānus un skārienvadības ar peli/skārienu vai tastatūru un spēļu paneli pēc noklikšķināšanas emulatorā",
     "game_3ds_controls_hint2": "Emulatorā izmantojiet iespēju Pievienot spēli, lai importētu atšifrētu .3ds/.cci/.cxi/.app dump vai homebrew .3dsx/.elf failu; saglabā un stāvokļi paliek pārlūkprogrammā",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo divu ekrānu rokas ierīce (2011-2020). Emulācija, izmantojot GAEMBOY 3DS Web (GPL-3.0 vai jaunāku), Azahar WebAssembly portu ar WebGL2 renderēšanu un SharedArrayBuffer; nav saistīts ar Nintendo vai to nav apstiprinājis.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo emulators",
+    "game_neogeo_demo_desc": "Palaidiet Neo Geo spēles savā pārlūkprogrammā, izmantojot Neo-Geo Web Port: EmulatorJS 4.2.3 un piesprausto FBNeo WebAssembly kodolu, kas ir karsti saistīts ar autora oficiālo tīmekļa lietotni.",
+    "game_neogeo_demo_hint": "ROM, BIOS vai priekšskatījumi netiek grupēti. Saistiet savus likumīgi iegūtos ROM ZIP un neogeo.zip emulatora bibliotēkā; faili tiek lasīti lokāli un nekad netiek augšupielādēti. Izmantojiet jaunas cilnes saiti pastāvīgai bibliotēkas glabāšanai.",
+    "game_neogeo_loading": "Tiek palaists Neo-Geo Web Port, lūdzu, uzgaidiet...",
+    "game_neogeo_loading_tip": "Emulators tiek ielādēts no resursdatora vietnes; pirmajai palaišanai ir nepieciešams vietējais ROM un BIOS, kas ir savienoti emulatora iekšpusē",
+    "game_neogeo_controls_hint1": "Savienojiet savu ROM mapi un neogeo.zip vietējās bibliotēkas pārvaldniekā, pēc tam izvēlieties spēli no 160 nosaukumu kataloga",
+    "game_neogeo_controls_hint2": "Noklikšķiniet uz spēles ekrāna, lai fokusētu tastatūru; taustiņu stiprinājumi, spēļu panelis un pilnekrāna režīms ir konfigurējami emulatora iekšpusē",
+    "game_neogeo_about_hint": "Neo Geo ir SNK arkādes un mājas konsoles platforma. Neo-Geo Web Port izmanto GPL-3.0-or-later priekšgalu un EmulatorJS 4.2.3 (GPL-3); piespraustais FBNeo kodols ir nekomerciāls. Spēļu nosaukumi un preču zīmes pieder to attiecīgajiem īpašniekiem; šeit nav apvienoti spēļu faili."
 });

@@ -551,4 +551,13 @@ registerGameLocale("cy", {
     "game_3ds_controls_hint1": "Defnyddiwch y sgriniau deuol ar y sgrin a rheolyddion cyffwrdd gyda llygoden/cyffwrdd, neu fysellfwrdd a gamepad ar ôl clicio y tu mewn i'r efelychydd",
     "game_3ds_controls_hint2": "Defnyddiwch Ychwanegu gêm y tu mewn i'r efelychydd i fewnforio dymp .3ds/.cci/.cxi/.app neu ffeil homebrew .3dsx/.elf; arbed a gwladwriaethau yn aros yn y porwr",
     "game_3ds_about_hint": "Nintendo 3DS: Llaw sgrin ddeuol Nintendo (2011-2020). Efelychiad trwy GAEMBOY 3DS Web (GPL-3.0-neu-yn-ddiweddarach), porthladd Azahar WebAssembly gyda rendro WebGL2 a SharedArrayBuffer; heb fod yn gysylltiedig â neu wedi'i gymeradwyo gan Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Efelychydd Neo Geo",
+    "game_neogeo_demo_desc": "Rhedeg gemau Neo Geo yn eich porwr gydag Neo-Geo Web Port: EmulatorJS 4.2.3 a chraidd FBNeo WebAssembly wedi'i binio, wedi'i gysylltu'n boeth ag ap gwe swyddogol yr awdur.",
+    "game_neogeo_demo_hint": "Nid oes unrhyw ROMs, BIOS na rhagolygon wedi'u bwndelu. Cysylltwch eich ZIPs ROM a gafwyd yn gyfreithiol ac neogeo.zip y tu mewn i'r llyfrgell efelychwyr; mae ffeiliau'n cael eu darllen yn lleol a byth yn cael eu huwchlwytho. Defnyddiwch y ddolen tab newydd ar gyfer storfa barhaus yn y llyfrgell.",
+    "game_neogeo_loading": "Gan ddechrau Neo-Geo Web Port, arhoswch...",
+    "game_neogeo_loading_tip": "Mae'r efelychydd yn llwytho o'i safle gwesteiwr; Mae angen eich ROM ac BIOS lleol wedi'u cysylltu y tu mewn i'r efelychydd ar gyfer y lansiad cyntaf",
+    "game_neogeo_controls_hint1": "Cysylltwch eich ffolder ROM ac neogeo.zip yn y Rheolwr Llyfrgell Leol, yna dewiswch gêm o gatalog teitl 160",
+    "game_neogeo_controls_hint2": "Cliciwch y sgrin gêm ar gyfer ffocws bysellfwrdd; gellir ffurfweddu rhwymiadau bysell, gamepad a sgrin lawn y tu mewn i'r efelychydd",
+    "game_neogeo_about_hint": "Neo Geo yw llwyfan arcêd a chonsol cartref SNK. Mae Neo-Geo Web Port yn defnyddio blaen GPL-3.0-or-later ac EmulatorJS 4.2.3 (GPL-3); mae craidd FBNeo wedi'i binio yn anfasnachol. Mae teitlau gemau a nodau masnach yn perthyn i'w perchnogion priodol; nid oes unrhyw ffeiliau gêm wedi'u bwndelu yma."
 });

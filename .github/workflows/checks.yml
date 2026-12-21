@@ -117,6 +117,6 @@ jobs:
           # bundled, so a syntax error only shows up in the browser. The
           # per-locale dictionaries are guarded too - one broken locale file
           # would only fail when somebody switches to that language.
-          for file in js/*.js js/locales/*.js scripts/checks/*.js scripts/tools/*.js sw.js; do
+          for file in js/*.js js/locales/*.js js/game-locales/*.js scripts/checks/*.js scripts/tools/*.js sw.js; do
             node --check "$file"
           done

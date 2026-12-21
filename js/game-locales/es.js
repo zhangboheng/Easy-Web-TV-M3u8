@@ -551,4 +551,13 @@ registerGameLocale("es", {
     "game_3ds_controls_hint1": "Utilice las pantallas duales en pantalla y los controles táctiles con el mouse/táctil, o el teclado y el gamepad después de hacer clic dentro del emulador.",
     "game_3ds_controls_hint2": "Utilice Agregar juego dentro del emulador para importar un volcado .3ds/.cci/.cxi/.app descifrado o un archivo casero .3dsx/.elf; Los guardados y los estados permanecen en el navegador.",
     "game_3ds_about_hint": "Nintendo 3DS: la computadora de mano de doble pantalla de Nintendo (2011-2020). Emulación a través de GAEMBOY 3DS Web (GPL-3.0 o posterior), un puerto Azahar WebAssembly con renderizado WebGL2 y SharedArrayBuffer; no afiliado ni respaldado por Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulador de Neo Geo",
+    "game_neogeo_demo_desc": "Ejecuta juegos de Neo Geo en el navegador con Neo-Geo Web Port: EmulatorJS 4.2.3 y un núcleo FBNeo WebAssembly fijado, enlazados a la aplicación web oficial del autor.",
+    "game_neogeo_demo_hint": "No se incluyen ROM, BIOS ni vistas previas. Vincula tus propios ZIP de ROM obtenidos legalmente y neogeo.zip en la biblioteca del emulador; los archivos se leen localmente y nunca se suben. Usa el enlace «abrir en una pestaña nueva» para conservar la biblioteca.",
+    "game_neogeo_loading": "Iniciando Neo-Geo Web Port, espera un momento...",
+    "game_neogeo_loading_tip": "El emulador se carga desde su sitio oficial; el primer inicio requiere vincular tus ROM y BIOS locales",
+    "game_neogeo_controls_hint1": "Conecta la carpeta de ROM y neogeo.zip en Local Library Manager y elige un juego del catálogo de 160 títulos",
+    "game_neogeo_controls_hint2": "Haz clic en la pantalla de juego para activar el teclado; las teclas, el mando y la pantalla completa se configuran en el emulador",
+    "game_neogeo_about_hint": "Neo Geo es la plataforma de arcade y consola doméstica de SNK. Neo-Geo Web Port usa una interfaz GPL-3.0-or-later y EmulatorJS 4.2.3 (GPL-3); el núcleo FBNeo fijado es de uso no comercial. Los títulos y marcas pertenecen a sus respectivos propietarios; aquí no se incluyen archivos de juego."
 });

@@ -130,5 +130,9 @@
   [
     "js/toscummvm.js",
     "routes/scummvm.html"
+  ],
+  [
+    "js/toneogeo.js",
+    "routes/neogeo.html"
   ]
 ]

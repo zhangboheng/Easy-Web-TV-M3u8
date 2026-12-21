@@ -551,4 +551,13 @@ registerGameLocale("zh-TW", {
     "game_3ds_controls_hint1": "在模擬器內點擊後，使用滑鼠/觸控或鍵盤和遊戲手把來使用螢幕雙螢幕和觸控控制",
     "game_3ds_controls_hint2": "使用模擬器內的「新增遊戲」匯入解密的 .3ds/.cci/.cxi/.app 轉儲或自製 .3dsx/.elf 檔案；儲存並狀態保留在瀏覽器中",
     "game_3ds_about_hint": "任天堂 3DS：任天堂的雙螢幕掌上電腦（2011-2020 年）。透過 GAEMBOY 3DS Web（GPL-3.0 或更高版本）進行仿真，這是一個具有 WebGL2 渲染和 SharedArrayBuffer 的 Azahar WebAssembly 端口；不隸屬於任天堂，也不受任天堂認可。",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo 仿真器",
+    "game_neogeo_demo_desc": "使用 Neo-Geo Web Port：EmulatorJS 4.2.3 和固定的 FBNeo WebAssembly 核心（熱連結到作者的官方 Web 應用程式）在瀏覽器中運行 Neo Geo 遊戲。",
+    "game_neogeo_demo_hint": "不捆綁 ROM、BIOS 或預覽版。將您自己合法取得的 ROM ZIP 和 neogeo.zip 連結到模擬器庫內；檔案在本機讀取，從不上傳。使用新選項卡連結進行持久庫儲存。",
+    "game_neogeo_loading": "正在啟動 Neo-Geo Web Port，請稍候...",
+    "game_neogeo_loading_tip": "模擬器從其主機網站載入；首次啟動需要在模擬器中連結本機 ROM 和 BIOS",
+    "game_neogeo_controls_hint1": "在本機庫管理器中連接 ROM 資料夾和 neogeo.zip，然後從 160 標題目錄中選擇遊戲",
+    "game_neogeo_controls_hint2": "點擊遊戲畫面進行鍵盤焦點；鍵綁定、遊戲手把和全螢幕可在模擬器內配置",
+    "game_neogeo_about_hint": "Neo Geo 是 SNK 的街機和家庭控制台平台。 Neo-Geo Web Port 使用 GPL-3.0-or-later 前端和 EmulatorJS 4.2.3 (GPL-3)；固定的 FBNeo 核心是非商業性的。遊戲名稱和商標屬於其各自所有者；這裡沒有捆綁任何遊戲檔案。"
 });

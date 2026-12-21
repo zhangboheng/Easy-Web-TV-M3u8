@@ -551,4 +551,13 @@ registerGameLocale("tk", {
     "game_3ds_controls_hint1": "Emulýatoryň içine basanyňyzdan soň ekranda goşa ekranlary we sensor dolandyryşlaryny syçanjygyň / degmegiň ýa-da klawiaturanyň we oýun oýnunyň kömegi bilen ulanyň",
     "game_3ds_controls_hint2": "Şifrlenen .3ds / .cci / .cxi / .app zibili ýa-da öý işgäri .3dsx / .elf faýly import etmek üçin emulýatoryň içinde oýun goşuň. tygşytlaýar we ştatlar brauzerde galýar",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo-nyň goşa ekranly el göterijisi (2011-2020). GAEMBOY 3DS Web (GPL-3.0-ýa-da has soňraky), WebGL2 hödürleýän we SharedArrayBuffer bilen Azahar WebAssemble porty arkaly emulýasiýa; bilen baglanyşykly däl ýa-da Nintendo tarapyndan goldanylmaýar.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo Emulýator",
+    "game_neogeo_demo_desc": "Neo Geo oýunlaryny brauzeriňizde Neo-Geo Web Port: EmulatorJS 4.2.3 we awtoryň resmi web programmasy bilen gyzgyn baglanyşdyrylan FBNeo WebAssembly ýadrosy bilen işlediň.",
+    "game_neogeo_demo_hint": "Hiç bir ROM, BIOS ýa-da deslapky syn deslapky däl. Kanuny taýdan alnan ROM ZIP we neogeo.zip emulýator kitaphanasynyň içinde baglanyşdyryň; faýllar ýerli okalýar we hiç haçan ýüklenmeýär. Dowamly kitaphanany saklamak üçin täze goýma baglanyşygyny ulanyň.",
+    "game_neogeo_loading": "Neo-Geo Web Port başlap, garaşyň ...",
+    "game_neogeo_loading_tip": "Emulýator öz ýerinden ýükleýär; ilkinji başlangyç emulýatoryň içinde birleşdirilen ýerli ROM we BIOS zerur",
+    "game_neogeo_controls_hint1": "ROM bukjany we neogeo.zip ýerli kitaphananyň dolandyryjysyna birikdiriň, soňra 160 ady katalogyndan oýun saýlaň",
+    "game_neogeo_controls_hint2": "Klawiaturanyň ünsi üçin oýun ekranyna basyň; esasy baglanyşyklar, oýun paneli we doly ekran emulýatoryň içinde düzülip bilner",
+    "game_neogeo_about_hint": "Neo Geo SNK arka we öý konsol platformasydyr. Neo-Geo Web Port GPL-3.0-or-later öň tarapy we EmulatorJS 4.2.3 (GPL-3) ulanýar; berkidilen FBNeo ýadrosy täjirçilik däl. Oýun atlary we söwda bellikleri degişli eýelerine degişlidir; bu ýerde hiç hili oýun faýly baglanmandyr."
 });

@@ -551,4 +551,13 @@ registerGameLocale("ku", {
     "game_3ds_controls_hint1": "Piştî ku hûn di hundurê emulatorê de bitikînin, ekranên dualî yên li ser ekranê û kontrolên destikê bi mişk/destê, an klavyeyê û lîstikê bikar bînin.",
     "game_3ds_controls_hint2": "Lîstika lê zêde bike di hundurê emulatorê de bikar bînin da ku pelek .3ds/.cci/.cxi/.app deşîfrekirî an pelek homebrew .3dsx/.elf derxînin; tomar dike û dewlet di gerokê de dimîne",
     "game_3ds_about_hint": "Nintendo 3DS: Destê du-ekrana Nintendo (2011-2020). Emulation bi rêya GAEMBOY 3DS Web (GPL-3.0-an-paşê), portek Azahar WebAssembly bi rendering WebGL2 û SharedArrayBuffer; Ne girêdayî ye an ji hêla Nintendo ve hatî pejirandin.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emûlatorê Neo Geo",
+    "game_neogeo_demo_desc": "Lîstikên Neo Geo-ê di geroka xwe de bi Neo-Geo Web Port bimeşînin: EmulatorJS 4.2.3 û bingehek FBNeo WebAssembly-ya pêçakirî, bi sepana webê ya fermî ya nivîskarê ve girêdayî ye.",
+    "game_neogeo_demo_hint": "ROM, BIOS an pêşdîtin nayên berhev kirin. Zipên ROM û neogeo.zip yên ku bi qanûnî hatine wergirtin di hundurê pirtûkxaneya emulatorê de girêdin; pelên herêmî têne xwendin û qet nayên barkirin. Ji bo hilanîna pirtûkxaneyê ya domdar, girêdana tabloya nû bikar bînin.",
+    "game_neogeo_loading": "Neo-Geo Web Port dest pê dike, ji kerema xwe li bendê bin...",
+    "game_neogeo_loading_tip": "Emûlator ji malpera xweya mêvandar bar dike; destpêkirina yekem hewce dike ku ROM û BIOS weya herêmî di hundurê emulatorê de ve girêdayî ye",
+    "game_neogeo_controls_hint1": "Peldanka ROM û neogeo.zip xwe di Gerînendeyê Pirtûkxaneya Herêmî de girêdin, dûv re lîstikek ji kataloga sernavê 160 hilbijêrin",
+    "game_neogeo_controls_hint2": "Ji bo baldariya klavyeyê li ser ekrana lîstikê bikirtînin; girêdanên mifteyê, gamepad û tevahî ekran di hundurê emulatorê de têne mîheng kirin",
+    "game_neogeo_about_hint": "Neo Geo platforma arcade û konsolê malê ya SNK e. Neo-Geo Web Port pêşekek GPL-3.0-or-later û EmulatorJS 4.2.3 (GPL-3) bikar tîne; bingeha FBNeo ya pêçakirî ne-bazirganî ye. Sernav û marqeyên lîstikê yên xwediyên wan ên têkildar in; tu pelên lîstikê li vir têne berhev kirin."
 });

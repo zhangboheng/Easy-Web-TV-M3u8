@@ -551,4 +551,13 @@ registerGameLocale("fr", {
     "game_3ds_controls_hint1": "Utilisez les deux écrans à l'écran et les commandes tactiles avec la souris/le toucher, ou le clavier et la manette de jeu après avoir cliqué à l'intérieur de l'émulateur.",
     "game_3ds_controls_hint2": "Utilisez Ajouter un jeu dans l'émulateur pour importer un dump .3ds/.cci/.cxi/.app décrypté ou un fichier homebrew .3dsx/.elf ; les sauvegardes et les états restent dans le navigateur",
     "game_3ds_about_hint": "Nintendo 3DS : ordinateur de poche à double écran de Nintendo (2011-2020). Émulation via GAEMBOY 3DS Web (GPL-3.0 ou version ultérieure), un port Azahar WebAssembly avec rendu WebGL2 et SharedArrayBuffer ; non affilié ou approuvé par Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Émulateur Neo Geo",
+    "game_neogeo_demo_desc": "Exécutez des jeux Neo Geo dans le navigateur avec Neo-Geo Web Port : EmulatorJS 4.2.3 et un cœur FBNeo WebAssembly figé, liés à l’application officielle de l’auteur.",
+    "game_neogeo_demo_hint": "Aucun ROM, BIOS ou aperçu n’est fourni. Reliez vos propres archives ROM obtenues légalement et neogeo.zip dans la bibliothèque de l’émulateur ; les fichiers restent locaux et ne sont jamais téléversés. Utilisez le lien « nouvel onglet » pour conserver la bibliothèque.",
+    "game_neogeo_loading": "Démarrage de Neo-Geo Web Port, veuillez patienter...",
+    "game_neogeo_loading_tip": "L’émulateur se charge depuis son site officiel ; au premier lancement, reliez vos ROM et BIOS locaux",
+    "game_neogeo_controls_hint1": "Connectez le dossier ROM et neogeo.zip dans le Local Library Manager, puis choisissez un jeu dans le catalogue de 160 titres",
+    "game_neogeo_controls_hint2": "Cliquez sur l’écran de jeu pour activer le clavier ; touches, manette et plein écran se configurent dans l’émulateur",
+    "game_neogeo_about_hint": "Neo Geo est la plateforme d’arcade et de console de SNK. Neo-Geo Web Port utilise une interface GPL-3.0-or-later et EmulatorJS 4.2.3 (GPL-3) ; le cœur FBNeo figé est à usage non commercial. Les titres et marques appartiennent à leurs ayants droit ; aucun fichier de jeu n’est fourni ici."
 });

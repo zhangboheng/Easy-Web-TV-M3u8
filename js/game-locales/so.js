@@ -551,4 +551,13 @@ registerGameLocale("so", {
     "game_3ds_controls_hint1": "Isticmaal labada shaashadood ee shaashadda iyo kontaroolada taabashada jiirka/taabashada, ama kiiboodhka iyo gamepad ka dib markaad gujiso gudaha emulator-ka",
     "game_3ds_controls_hint2": "Isticmaal ku dar ciyaarta gudaha emulator-ka si aad u soo dejiso .3ds/.cci/.cxi/.app qashin-qubka ama feylka homebrew .3dsx/.elf; kaydiya oo goboladu waxay ku jiraan browserka",
     "game_3ds_about_hint": "Nintendo 3DS: Laba-shaashadda gacanta ee Nintendo (2011-2020). Ku dayashada iyada oo loo marayo GAEMBOY 3DS Web (GPL-3.0-ama-ka dambe), deked Azahar WebAssembly ah oo leh samaynta WebGL2 iyo SharedArrayBuffer; aan ku xidhnayn ama taageersanayn Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Barnaamijka Ciyaaraha ee Neo Geo",
+    "game_neogeo_demo_desc": "Ku socodsii ciyaaraha Neo Geo biraawsarkaaga Neo-Geo Web Port: EmulatorJS 4.2.3 iyo FBNeo WebAssembly xudun u ah oo ku xidhan abka webka rasmiga ah ee qoraaga.",
+    "game_neogeo_demo_hint": "Ma jiro ROMs, BIOS ama horudhacyo lama xidhin. Isku xidh ROM ZIP-yadaada si sharci ah loo helay iyo neogeo.zip gudaha maktabadda kombiyuuterka; faylasha waxaa lagu akhriyaa gudaha oo aan waligood la soo gelin Isticmaal isku xirka tab-cusub ee kaydinta maktabadda joogtada ah.",
+    "game_neogeo_loading": "Laga bilaabo Neo-Geo Web Port, fadlan sug...",
+    "game_neogeo_loading_tip": "emulator-ku wuxuu ka soo qaadaa goobta ay martida u tahay; Daahfurka ugu horreeya wuxuu u baahan yahay ROM degaankaaga iyo BIOS ee ku xidhan emulatorka gudihiisa",
+    "game_neogeo_controls_hint1": "Ku xidh faylkaaga ROM iyo neogeo.zip gudaha Maareeyaha Maktabadda Maxaliga ah, ka dibna ka dooro ciyaarta liiska ciwaanka 160",
+    "game_neogeo_controls_hint2": "Guji shaashadda ciyaarta si aad diirada u saarto kiiboodhka; xirmooyinka muhiimka ah, gamepad iyo shaashad buuxa ayaa lagu habeyn karaa gudaha emulator-ka",
+    "game_neogeo_about_hint": "Neo Geo waa SNK's arcade and home console platform. Neo-Geo Web Port waxay isticmaashaa GPL-3.0-or-later hore iyo EmulatorJS 4.2.3 (GPL-3); xudunta FBNeo ee xidhan waa mid aan ganacsi ahayn. Magacyada ciyaaraha iyo calaamadaha ganacsiga waxaa iska leh milkiilayaashooda; ma jiro galal ciyaar oo halkan lagu soo xidhay."
 });

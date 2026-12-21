@@ -551,4 +551,13 @@ registerGameLocale("co", {
     "game_3ds_controls_hint1": "Aduprate i schermi duali nantu à u screnu è i cuntrolli di u toccu cù u mouse / toccu, o u teclatu è u gamepad dopu à cliccà in l'emulatore.",
     "game_3ds_controls_hint2": "Aduprate Add game in l'emulatore per impurtà un dump decriptatu .3ds/.cci/.cxi/.app o un schedariu homebrew .3dsx/.elf; salvate è stati stanu in u navigatore",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo portatile à doppia schermu (2011-2020). Emulazione via GAEMBOY 3DS Web (GPL-3.0-or-later), un portu Azahar WebAssembly cù WebGL2 rendering è SharedArrayBuffer; micca affiliatu o appruvatu da Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulatore Neo Geo",
+    "game_neogeo_demo_desc": "Eseguite i ghjochi Neo Geo in u vostru navigatore cù Neo-Geo Web Port: EmulatorJS 4.2.3 è un core FBNeo WebAssembly pinned, hot-linked à l'app web ufficiale di l'autore.",
+    "game_neogeo_demo_hint": "Nisun ROMs, BIOS o previews sò bundle. Link u vostru propiu ROM ZIP è neogeo.zip ottenuti legalmente in a biblioteca di l'emulatore; i fugliali sò letti in u locu è mai caricati. Aduprate u ligame di a nova tabulazione per u almacenamentu di a biblioteca persistente.",
+    "game_neogeo_loading": "Partendu Neo-Geo Web Port, per piacè aspettate...",
+    "game_neogeo_loading_tip": "L'emulatore carica da u so situ d'ospiti; U primu lanciu hà bisognu di u vostru ROM locale è BIOS cunnessu in l'emulatore",
+    "game_neogeo_controls_hint1": "Cunnette u vostru cartulare ROM è neogeo.zip in u Manager di Biblioteche Locale, dopu sceglite un ghjocu da u catalogu di titulu 160.",
+    "game_neogeo_controls_hint2": "Cliccate nantu à u screnu di u ghjocu per u focus di u teclatu; associazioni chjave, gamepad è fullscreen sò configurabili in l'emulatore",
+    "game_neogeo_about_hint": "Neo Geo hè a piattaforma arcade è cunsola di casa di SNK. Neo-Geo Web Port usa un frontend GPL-3.0-or-later è EmulatorJS 4.2.3 (GPL-3); u core FBNeo pinned ùn hè micca cummerciale. I tituli di u ghjocu è i marchi appartenenu à i so rispettivi pruprietarii; nisun schedariu di ghjocu hè bundle quì."
 });

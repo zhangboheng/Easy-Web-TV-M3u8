@@ -551,4 +551,13 @@ registerGameLocale("hr", {
     "game_3ds_controls_hint1": "Koristite dvostruke zaslone na zaslonu i dodirne kontrole s mišem/dodirom ili tipkovnicom i gamepadom nakon klika unutar emulatora",
     "game_3ds_controls_hint2": "Upotrijebite Dodaj igru unutar emulatora za uvoz dešifrirane .3ds/.cci/.cxi/.app datoteke ili domaće .3dsx/.elf datoteke; sprema i stanja ostaju u pregledniku",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendovo ručno računalo s dva zaslona (2011.-2020.). Emulacija putem GAEMBOY 3DS Web (GPL-3.0 ili noviji), Azahar WebAssembly priključka s WebGL2 renderiranjem i SharedArrayBufferom; nije povezan s Nintendom niti ga podržava.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulator Neo Geo",
+    "game_neogeo_demo_desc": "Pokrenite Neo Geo igre u svom pregledniku s Neo-Geo Web Port: EmulatorJS 4.2.3 i prikvačenom FBNeo WebAssembly jezgrom, vrućom vezom na autorovu službenu web aplikaciju.",
+    "game_neogeo_demo_hint": "ROMs, BIOS ili pregledi nisu u paketu. Povežite svoje legalno dobivene ROM ZIP-ove i neogeo.zip unutar biblioteke emulatora; datoteke se čitaju lokalno i nikada se ne učitavaju. Upotrijebite vezu nove kartice za trajnu pohranu knjižnice.",
+    "game_neogeo_loading": "Pokretanje Neo-Geo Web Port, molimo pričekajte...",
+    "game_neogeo_loading_tip": "Emulator se učitava sa svog glavnog mjesta; prvo pokretanje zahtijeva vaše lokalne ROM i BIOS povezane unutar emulatora",
+    "game_neogeo_controls_hint1": "Povežite svoju mapu ROM i neogeo.zip u upravitelju lokalne biblioteke, zatim odaberite igru iz kataloga naslova 160",
+    "game_neogeo_controls_hint2": "Pritisnite zaslon igre za fokus tipkovnice; vezanje tipki, gamepad i fullscreen mogu se konfigurirati unutar emulatora",
+    "game_neogeo_about_hint": "Neo Geo je platforma za arkadne i kućne konzole SNK. Neo-Geo Web Port koristi GPL-3.0-or-later sučelje i EmulatorJS 4.2.3 (GPL-3); prikvačena jezgra FBNeo je nekomercijalna. Nazivi igara i zaštitni znakovi pripadaju njihovim vlasnicima; ovdje nema datoteka igre."
 });

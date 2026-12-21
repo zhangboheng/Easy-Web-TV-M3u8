@@ -551,4 +551,13 @@ registerGameLocale("sk", {
     "game_3ds_controls_hint1": "Použite dve obrazovky na obrazovke a dotykové ovládanie pomocou myši/dotyku alebo klávesnice a gamepadu po kliknutí do emulátora",
     "game_3ds_controls_hint2": "Pomocou možnosti Pridať hru v emulátore importujte dešifrovaný súbor .3ds/.cci/.cxi/.app alebo homebrew súbor .3dsx/.elf; ukladá a stavy zostávajú v prehliadači",
     "game_3ds_about_hint": "Nintendo 3DS: vreckový počítač Nintendo s dvoma obrazovkami (2011-2020). Emulácia cez GAEMBOY 3DS Web (GPL-3.0 alebo novšia), port Azahar WebAssembly s vykresľovaním WebGL2 a SharedArrayBuffer; nie sú pridružené ani neschválené spoločnosťou Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulátor Neo Geo",
+    "game_neogeo_demo_desc": "Spúšťajte hry Neo Geo vo svojom prehliadači pomocou Neo-Geo Web Port: EmulatorJS 4.2.3 a pripojeného jadra FBNeo WebAssembly, ktoré je priamo prepojené s oficiálnou webovou aplikáciou autora.",
+    "game_neogeo_demo_hint": "Nie sú pribalené žiadne ROM, BIOS ani ukážky. Prepojte svoje vlastné legálne získané ROM ZIP a neogeo.zip v rámci knižnice emulátora; súbory sa čítajú lokálne a nikdy sa neodovzdávajú. Pre trvalé uloženie knižnice použite odkaz na novú kartu.",
+    "game_neogeo_loading": "Spúšťa sa Neo-Geo Web Port, čakajte prosím...",
+    "game_neogeo_loading_tip": "Emulátor sa načíta zo svojej hostiteľskej lokality; prvé spustenie vyžaduje vaše lokálne ROM a BIOS prepojené vo vnútri emulátora",
+    "game_neogeo_controls_hint1": "Prepojte priečinok ROM a neogeo.zip v správcovi miestnej knižnice a potom vyberte hru z katalógu titulov 160",
+    "game_neogeo_controls_hint2": "Kliknite na hernú obrazovku pre zameranie klávesnice; klávesové skratky, gamepad a celá obrazovka sú konfigurovateľné vo vnútri emulátora",
+    "game_neogeo_about_hint": "Neo Geo je arkádová a domáca konzolová platforma SNK. Neo-Geo Web Port používa rozhranie GPL-3.0-or-later a EmulatorJS 4.2.3 (GPL-3); pripojené jadro FBNeo je nekomerčné. Herné tituly a ochranné známky patria ich príslušným vlastníkom; tu nie sú pribalené žiadne herné súbory."
 });

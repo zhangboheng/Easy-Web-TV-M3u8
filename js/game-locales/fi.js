@@ -551,4 +551,13 @@ registerGameLocale("fi", {
     "game_3ds_controls_hint1": "Käytä näytön kaksoisnäyttöjä ja kosketusohjaimia hiirellä/kosketuksella tai näppäimistöllä ja peliohjaimella, kun olet napsauttanut emulaattorin sisällä",
     "game_3ds_controls_hint2": "Käytä Lisää peli emulaattorissa tuodaksesi salauksen purettu .3ds/.cci/.cxi/.app vedos tai homebrew .3dsx/.elf -tiedosto; tallentaa ja tilat pysyvät selaimessa",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendon kahden näytön kämmenlaite (2011-2020). Emulointi GAEMBOY 3DS Webin (GPL-3.0 tai uudempi) kautta, Azahar WebAssembly -portti WebGL2-renderöinnillä ja SharedArrayBufferilla; ei ole sidoksissa Nintendoon tai ole sen tukema.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo-emulaattori",
+    "game_neogeo_demo_desc": "Suorita Neo Geo-pelejä selaimessasi Neo-Geo Web Port: EmulatorJS 4.2.3:n ja kiinnitetyn FBNeo WebAssembly -ytimen avulla, joka on linkitetty kirjoittajan viralliseen verkkosovellukseen.",
+    "game_neogeo_demo_hint": "ROM-, BIOS- tai esikatseluita ei ole niputettu. Yhdistä omat laillisesti hankitut ROM ZIP -osoitteet ja neogeo.zip emulaattorikirjastoon; tiedostot luetaan paikallisesti, eikä niitä koskaan ladata. Käytä uusi välilehti -linkkiä kirjaston jatkuvaan tallennustilaan.",
+    "game_neogeo_loading": "Alkaen Neo-Geo Web Port, odota...",
+    "game_neogeo_loading_tip": "Emulaattori latautuu isäntäsivustostaan; Ensimmäinen käynnistys vaatii paikallisen ROM:n ja BIOS:n, jotka on linkitetty emulaattorin sisällä",
+    "game_neogeo_controls_hint1": "Yhdistä ROM-kansiosi ja neogeo.zip Local Library Managerissa ja valitse sitten peli 160-nimikeluettelosta",
+    "game_neogeo_controls_hint2": "Napsauta pelinäyttöä tarkentaaksesi näppäimistöä; näppäinsidokset, peliohjain ja koko näyttö ovat konfiguroitavissa emulaattorin sisällä",
+    "game_neogeo_about_hint": "Neo Geo on SNK:n pelihalli- ja kotikonsolialusta. Neo-Geo Web Port käyttää GPL-3.0-or-later-käyttöliittymää ja EmulatorJS 4.2.3:tä (GPL-3); kiinnitetty FBNeo-ydin on ei-kaupallinen. Pelien nimet ja tavaramerkit kuuluvat vastaaville omistajilleen; pelitiedostoja ei ole niputettu tähän."
 });

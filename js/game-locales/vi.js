@@ -551,4 +551,13 @@ registerGameLocale("vi", {
     "game_3ds_controls_hint1": "Sử dụng màn hình kép trên màn hình và điều khiển cảm ứng bằng chuột/chạm hoặc bàn phím và gamepad sau khi nhấp vào bên trong trình mô phỏng",
     "game_3ds_controls_hint2": "Sử dụng Thêm trò chơi bên trong trình mô phỏng để nhập kết xuất .3ds/.cci/.cxi/.app đã được giải mã hoặc tệp homebrew .3dsx/.elf; lưu và trạng thái ở lại trong trình duyệt",
     "game_3ds_about_hint": "Nintendo 3DS: Máy cầm tay màn hình kép của Nintendo (2011-2020). Mô phỏng qua GAEMBOY 3DS Web (GPL-3.0 trở lên), cổng Azahar WebAssugging với kết xuất WebGL2 và SharedArrayBuffer; không liên kết với hoặc xác nhận bởi Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Trình giả lập Neo Geo",
+    "game_neogeo_demo_desc": "Chạy các trò chơi Neo Geo trong trình duyệt của bạn với Neo-Geo Web Port: EmulatorJS 4.2.3 và lõi FBNeo WebAssembly được ghim, liên kết nóng với ứng dụng web chính thức của tác giả.",
+    "game_neogeo_demo_hint": "Không có ROM, BIOS hoặc bản xem trước nào được đóng gói. Liên kết các ZIP ROM và neogeo.zip có được một cách hợp pháp của riêng bạn bên trong thư viện trình mô phỏng; các tập tin được đọc cục bộ và không bao giờ được tải lên. Sử dụng liên kết tab mới để lưu trữ thư viện liên tục.",
+    "game_neogeo_loading": "Đang khởi động Neo-Geo Web Port, vui lòng đợi...",
+    "game_neogeo_loading_tip": "Trình mô phỏng tải từ trang chủ của nó; lần khởi chạy đầu tiên cần liên kết ROM và BIOS cục bộ của bạn bên trong trình mô phỏng",
+    "game_neogeo_controls_hint1": "Kết nối thư mục ROM của bạn và neogeo.zip trong Trình quản lý thư viện cục bộ, sau đó chọn trò chơi từ danh mục tiêu đề 160",
+    "game_neogeo_controls_hint2": "Nhấp vào màn hình trò chơi để tập trung vào bàn phím; các tổ hợp phím, gamepad và toàn màn hình có thể được cấu hình bên trong trình mô phỏng",
+    "game_neogeo_about_hint": "Neo Geo là nền tảng bảng điều khiển gia đình và arcade của SNK. Neo-Geo Web Port sử dụng giao diện GPL-3.0-or-later và EmulatorJS 4.2.3 (GPL-3); lõi FBNeo được ghim là phi thương mại. Tiêu đề trò chơi và nhãn hiệu thuộc về chủ sở hữu tương ứng của họ; không có tập tin trò chơi nào được gói ở đây."
 });

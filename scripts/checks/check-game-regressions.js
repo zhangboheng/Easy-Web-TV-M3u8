@@ -1348,6 +1348,64 @@ check(hotlinkPages.some((p) => p.route === 'routes/gaemboy3ds.html' &&
       p.frameId === 'gaemboy3dsFrame' && p.script === 'js/togaemboy3ds.js' && p.isolated === false),
     'hotlink-pages.json has no non-isolated Nintendo 3DS page entry');
 
+// Neo Geo hotlink: Neo-Geo Web Port (GPL-3.0-or-later), EmulatorJS 4.2.3 plus
+// a pinned noncommercial FBNeo/WASM core. The legacy core needs no threads, so
+// the parent page must stay NON-isolated. ROMs and neogeo.zip are linked by the
+// user inside the upstream library manager; nothing is bundled here.
+const neogeoJs = maybeRead('js/toneogeo.js');
+const neogeoHtml = maybeRead('routes/neogeo.html');
+const neogeoCard = games.filter((g) => g.name === 'Neo Geo Emulator');
+check(neogeoCard.length === 1, 'expected exactly one Neo Geo Emulator card, found ' + neogeoCard.length);
+check(neogeoCard.length === 1 && neogeoCard[0].id === 255, 'Neo Geo card should use id 255');
+check(neogeoCard.length === 1 && neogeoCard[0].platform === 'Neo Geo', 'Neo Geo platform is wrong');
+check(neogeoCard.length === 1 && neogeoCard[0].category === 'emulator', 'Neo Geo is not in the emulator category');
+check(neogeoCard.length === 1 && neogeoCard[0].image === 'https://opengraph.githubassets.com/1/AliAl-ojeely/Neo-Geo-Web',
+    'Neo Geo card image is wrong');
+check(neogeoCard.length === 1 && neogeoCard[0].url === '../routes/neogeo.html', 'Neo Geo route is wrong');
+check(neogeoCard.length === 1 && /^https:\/\//.test(neogeoCard[0].image) &&
+      !/\.svg(?:\?|$)/.test(neogeoCard[0].image),
+    'Neo Geo card image must be a remote non-SVG URL');
+check(/NEOGEO_BASE\s*=\s*'https:\/\/alial-ojeely\.github\.io\/Neo-Geo-Web\/'/.test(neogeoJs),
+    'toneogeo.js has no official NEOGEO_BASE');
+check(!/HotlinkPlayer\.ensureIsolated\(/.test(neogeoJs) && !/crossOriginIsolated/.test(neogeoJs) &&
+      sw.indexOf("'/routes/neogeo.html'") === -1,
+    'Neo Geo page must stay non-isolated: the FBNeo core needs no threads');
+check(/newTabUrl: NEOGEO_BASE/.test(neogeoJs) && /link\.href = NEOGEO_BASE/.test(neogeoJs),
+    'toneogeo.js new-tab link does not use the official build');
+check(/game\.html\?category=emulator/.test(neogeoJs),
+    'Neo Geo player does not return to category=emulator');
+check(/href="https:\/\/alial-ojeely\.github\.io\/Neo-Geo-Web\/"/.test(neogeoHtml),
+    'neogeo.html static new-tab link is not the official build');
+check(/open in a new tab/i.test(neogeoHtml), 'Neo Geo player page lacks static new-tab guidance');
+check(/data-i18n="game_browserport_open_in_new_tab"/.test(neogeoHtml),
+    'Neo Geo new-tab link must use the shared translated label');
+check(/allow="[^"]*fullscreen/.test(neogeoHtml) && !/allowfullscreen/.test(neogeoHtml),
+    'Neo Geo iframe needs fullscreen permission without redundant allowfullscreen');
+check(i18nPairsRaw.indexOf('js/toneogeo.js') !== -1 &&
+      i18nPairsRaw.indexOf('routes/neogeo.html') !== -1,
+    'i18n pairs miss the Neo Geo page');
+check(gameManifest.pages.some((p) => p.slug === 'neogeo' && p.html === 'routes/neogeo.html'),
+    'game-i18n-manifest.json has no neogeo entry');
+const neogeoEntry = gameManifest.pages.find((p) => p.slug === 'neogeo');
+if (neogeoEntry) {
+    Object.keys(neogeoEntry.keys).forEach(function (role) {
+        const key = neogeoEntry.keys[role];
+        check(key in gameEn, 'neogeo uses i18n key missing from gameTranslations.en: ' + key);
+    });
+}
+localeFiles.forEach(function (file) {
+    const src = maybeRead('js/game-locales/' + file);
+    check(src.indexOf('"game_neogeo_page_title"') !== -1 && src.indexOf('"game_neogeo_about_hint"') !== -1,
+        file + ' has no Neo Geo i18n fallback keys');
+});
+check(readme.indexOf('| Emulator | Neo Geo (Neo-Geo Web Port, GPL-3.0-or-later; BYO ROM/BIOS) |') !== -1,
+    'README platform table has no Neo Geo row');
+check(readme.indexOf('[Neo-Geo Web Port](https://github.com/AliAl-ojeely/Neo-Geo-Web)') !== -1,
+    'README has no Neo-Geo Web Port credit');
+check(hotlinkPages.some((p) => p.route === 'routes/neogeo.html' &&
+      p.frameId === 'neogeoFrame' && p.script === 'js/toneogeo.js' && p.isolated === false),
+    'hotlink-pages.json has no non-isolated Neo Geo page entry');
+
 // Eight module pages render cards in a grid whose container keeps a viewport
 // height. With few search hits, grid's default `align-content: stretch` turns
 // the single short row into tall strips. Every module grid must opt out.

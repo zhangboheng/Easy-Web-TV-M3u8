@@ -551,4 +551,13 @@ registerGameLocale("sn", {
     "game_3ds_controls_hint1": "Shandisa iyo-pa-screen mbiri mbiri uye kubata zvidhinha nembeva/kubata, kana keyboard uye gamepad mushure mekudzvanya mukati meemulator.",
     "game_3ds_controls_hint2": "Shandisa Wedzera game mukati meemulator kuti utore kunze .3ds/.cci/.cxi/.app dump yakabviswa kana homebrew .3dsx/.elf faira; inochengetedza uye inoti gara mubrowser",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo's dual-screen handheld (2011-2020). Emulation kuburikidza neGAEMBOY 3DS Web (GPL-3.0-kana-pashure), Azahar WebAssembly port ine WebGL2 rendering uye SharedArrayBuffer; isina hukama kana kutsigirwa naNintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulator yeNeo Geo",
+    "game_neogeo_demo_desc": "Mhanya Neo Geo mitambo mubrowser yako neNeo-Geo Web Port: EmulatorJS 4.2.3 uye yakapiniwa FBNeo WebAssembly musimboti, inopisa-yakabatana kune yemunyori webhu app.",
+    "game_neogeo_demo_hint": "Hapana ROMs, BIOS kana previews zvakaunganidzwa. Batanidza yako yega yakawanikwa zviri pamutemo ROM ZIPs uye neogeo.zip mukati meraibhurari yeemulator; mafaira anoverengwa munharaunda uye haana kumboiswa. Shandisai new-tab link yekushingirira kuchengetedza raibhurari.",
+    "game_neogeo_loading": "Kutanga Neo-Geo Web Port, ndapota mira...",
+    "game_neogeo_loading_tip": "Iyo emulator inotakura kubva kune yayo saiti saiti; kutanga kutanga kunoda yako yemuno ROM uye BIOS yakabatana mukati meemulator",
+    "game_neogeo_controls_hint1": "Batanidza yako ROM folda uye neogeo.zip muLocal Library Manager, wobva wasarudza mutambo kubva ku160-title katalogi.",
+    "game_neogeo_controls_hint2": "Dzvanya chidzitiro chemutambo kuti utarise keyboard; makiyi ekusunga, gamepad uye yakazara skrini inogadziriswa mukati meemulator",
+    "game_neogeo_about_hint": "Neo Geo ndeye SNK's arcade uye imba yekunyaradza chikuva. Neo-Geo Web Port inoshandisa GPL-3.0-or-later frontend uye EmulatorJS 4.2.3 (GPL-3); iyo yakapiniwa FBNeo musimboti hausi wekutengesa. Mazita emitambo uye zviratidzo ndezvevaridzi vazvo; hapana mafaera emutambo akaunganidzwa pano."
 });

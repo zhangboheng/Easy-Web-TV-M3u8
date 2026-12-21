@@ -551,4 +551,13 @@ registerGameLocale("no", {
     "game_3ds_controls_hint1": "Bruk de doble skjermene på skjermen og berøringskontrollene med mus/berøring, eller tastatur og gamepad etter å ha klikket inne i emulatoren",
     "game_3ds_controls_hint2": "Bruk Legg til spill inne i emulatoren for å importere en dekryptert .3ds/.cci/.cxi/.app-dump eller en homebrew .3dsx/.elf-fil; lagrer og tilstander forblir i nettleseren",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendos håndholdte doble skjerm (2011–2020). Emulering via GAEMBOY 3DS Web (GPL-3.0-eller-later), en Azahar WebAssembly-port med WebGL2-gjengivelse og SharedArrayBuffer; ikke tilknyttet eller godkjent av Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo-emulator",
+    "game_neogeo_demo_desc": "Kjør Neo Geo-spill i nettleseren din med Neo-Geo Web Port: EmulatorJS 4.2.3 og en festet FBNeo WebAssembly-kjerne, hot-linket til forfatterens offisielle nettapp.",
+    "game_neogeo_demo_hint": "Ingen ROMs, BIOS eller forhåndsvisninger er samlet. Koble til dine egne lovlig oppnådde ROM ZIP-er og neogeo.zip inne i emulatorbiblioteket; filer leses lokalt og blir aldri lastet opp. Bruk koblingen ny fane for vedvarende biblioteklagring.",
+    "game_neogeo_loading": "Starter Neo-Geo Web Port, vennligst vent...",
+    "game_neogeo_loading_tip": "Emulatoren laster fra vertssiden; første lansering trenger din lokale ROM og BIOS koblet inne i emulatoren",
+    "game_neogeo_controls_hint1": "Koble ROM-mappen din og neogeo.zip i Local Library Manager, og velg deretter et spill fra 160-tittelkatalogen",
+    "game_neogeo_controls_hint2": "Klikk på spillskjermen for tastaturfokus; tastebindinger, gamepad og fullskjerm kan konfigureres inne i emulatoren",
+    "game_neogeo_about_hint": "Neo Geo er SNKs arkade- og hjemmekonsollplattform. Neo-Geo Web Port bruker en GPL-3.0-or-later frontend og EmulatorJS 4.2.3 (GPL-3); den festede FBNeo-kjernen er ikke-kommersiell. Spilltitler og varemerker tilhører deres respektive eiere; ingen spillfiler er samlet her."
 });

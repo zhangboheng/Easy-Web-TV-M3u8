@@ -551,4 +551,13 @@ registerGameLocale("id", {
     "game_3ds_controls_hint1": "Gunakan layar ganda di layar dan kontrol sentuh dengan mouse/sentuh, atau keyboard dan gamepad setelah mengklik di dalam emulator",
     "game_3ds_controls_hint2": "Gunakan Tambahkan game di dalam emulator untuk mengimpor dump .3ds/.cci/.cxi/.app yang didekripsi atau file .3dsx/.elf buatan sendiri; menyimpan dan menyatakan tetap berada di browser",
     "game_3ds_about_hint": "Nintendo 3DS: perangkat genggam layar ganda Nintendo (2011-2020). Emulasi melalui GAEMBOY 3DS Web (GPL-3.0-atau-yang lebih baru), port Azahar WebAssembly dengan rendering WebGL2 dan SharedArrayBuffer; tidak berafiliasi atau didukung oleh Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulator Neo Geo",
+    "game_neogeo_demo_desc": "Jalankan game Neo Geo di browser Anda dengan Neo-Geo Web Port: EmulatorJS 4.2.3 dan inti FBNeo WebAssembly yang disematkan, tertaut langsung ke aplikasi web resmi penulis.",
+    "game_neogeo_demo_hint": "Tidak ada ROM, BIOS, atau pratinjau yang dibundel. Tautkan ZIP ROM dan neogeo.zip yang Anda peroleh secara sah di dalam perpustakaan emulator; file dibaca secara lokal dan tidak pernah diunggah. Gunakan tautan tab baru untuk penyimpanan perpustakaan persisten.",
+    "game_neogeo_loading": "Memulai Neo-Geo Web Port, harap tunggu...",
+    "game_neogeo_loading_tip": "Emulator memuat dari situs hostnya; peluncuran pertama memerlukan ROM dan BIOS lokal Anda yang ditautkan di dalam emulator",
+    "game_neogeo_controls_hint1": "Hubungkan folder ROM Anda dan neogeo.zip di Manajer Perpustakaan Lokal, lalu pilih game dari katalog judul 160",
+    "game_neogeo_controls_hint2": "Klik layar permainan untuk fokus keyboard; pengikatan kunci, gamepad, dan layar penuh dapat dikonfigurasi di dalam emulator",
+    "game_neogeo_about_hint": "Neo Geo adalah platform arkade dan konsol rumahan dari SNK. Neo-Geo Web Port menggunakan frontend GPL-3.0-or-later dan EmulatorJS 4.2.3 (GPL-3); core FBNeo yang disematkan bersifat nonkomersial. Judul game dan merek dagang adalah milik masing-masing pemiliknya; tidak ada file game yang disertakan di sini."
 });

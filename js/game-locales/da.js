@@ -551,4 +551,13 @@ registerGameLocale("da", {
     "game_3ds_controls_hint1": "Brug de to skærme på skærmen og berøringskontroller med mus/berøring eller tastatur og gamepad efter at have klikket inde i emulatoren",
     "game_3ds_controls_hint2": "Brug Tilføj spil inde i emulatoren til at importere en dekrypteret .3ds/.cci/.cxi/.app-dump eller en homebrew .3dsx/.elf-fil; gemmer og tilstande bliver i browseren",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendos håndholdte med to skærme (2011-2020). Emulering via GAEMBOY 3DS Web (GPL-3.0-eller-later), en Azahar WebAssembly-port med WebGL2-gengivelse og SharedArrayBuffer; ikke tilknyttet eller godkendt af Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo-emulator",
+    "game_neogeo_demo_desc": "Kør Neo Geo-spil i din browser med Neo-Geo Web Port: EmulatorJS 4.2.3 og en fastgjort FBNeo WebAssembly-kerne, hot-linket til forfatterens officielle webapp.",
+    "game_neogeo_demo_hint": "Ingen ROMs, BIOS eller forhåndsvisninger er bundtet. Link dine egne lovligt opnåede ROM ZIPs og neogeo.zip inde i emulatorbiblioteket; filer læses lokalt og uploades aldrig. Brug linket ny fane til vedvarende bibliotekslagring.",
+    "game_neogeo_loading": "Starter Neo-Geo Web Port, vent venligst...",
+    "game_neogeo_loading_tip": "Emulatoren indlæses fra sin værtsside; første lancering kræver din lokale ROM og BIOS forbundet inde i emulatoren",
+    "game_neogeo_controls_hint1": "Forbind din ROM-mappe og neogeo.zip i Local Library Manager, og vælg derefter et spil fra 160-titelkataloget",
+    "game_neogeo_controls_hint2": "Klik på spilskærmen for tastaturfokus; tastebindinger, gamepad og fuldskærm kan konfigureres inde i emulatoren",
+    "game_neogeo_about_hint": "Neo Geo er SNKs arkade- og hjemmekonsolplatform. Neo-Geo Web Port bruger en GPL-3.0-or-later frontend og EmulatorJS 4.2.3 (GPL-3); den fastgjorte FBNeo-kerne er ikke-kommerciel. Spiltitler og varemærker tilhører deres respektive ejere; ingen spilfiler er bundtet her."
 });

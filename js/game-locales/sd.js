@@ -551,4 +551,13 @@ registerGameLocale("sd", {
     "game_3ds_controls_hint1": "آن-اسڪرين ڊبل اسڪرينز استعمال ڪريو ۽ مائوس/ٽچ سان ٽچ ڪنٽرول، يا ڪي بورڊ ۽ گيم پيڊ استعمال ڪريو ايموليٽر جي اندر ڪلڪ ڪرڻ کان پوءِ",
     "game_3ds_controls_hint2": "ڊيڪرپٹ ٿيل .3ds/.cci/.cxi/.app ڊمپ يا هڪ homebrew .3dsx/.elf فائل درآمد ڪرڻ لاءِ ايموليٽر جي اندر راند شامل ڪريو استعمال ڪريو؛ محفوظ ۽ رياستون برائوزر ۾ رهنديون آهن",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo's Dual-screen handheld (2011-2020). ايموليشن ذريعي GAEMBOY 3DS ويب (GPL-3.0-يا-بعد ۾)، هڪ Azahar WebAssembly پورٽ WebGL2 رينڊنگ ۽ SharedArrayBuffer سان؛ Nintendo سان لاڳاپيل يا تصديق ٿيل ناهي.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo ايموليٽر",
+    "game_neogeo_demo_desc": "Neo Geo رانديون پنھنجي برائوزر ۾ Neo-Geo Web Port: EmulatorJS 4.2.3 ۽ پن ٿيل FBNeo WebAssembly ڪور سان ھلايو، ليکڪ جي آفيشل ويب ايپ سان گرم سان ڳنڍيل.",
+    "game_neogeo_demo_hint": "ڪوبه ROMs، BIOS يا پريويو بنڊل ٿيل نه آهن. پنهنجو پاڻ کي قانوني طور تي حاصل ڪيل ROM ZIPs ۽ neogeo.zip ايموليٽر لائبريري اندر ڳنڍيو؛ فائلون مقامي طور تي پڙهيا ويندا آهن ۽ ڪڏهن به اپ لوڊ نه ٿينديون آهن. مسلسل لائبريري اسٽوريج لاء نئين ٽيب لنڪ استعمال ڪريو.",
+    "game_neogeo_loading": "Neo-Geo Web Port شروع ٿي رهيو آهي، مهرباني ڪري انتظار ڪريو...",
+    "game_neogeo_loading_tip": "ايموليٽر پنهنجي ميزبان سائيٽ تان لوڊ ڪري ٿو؛ پهرين لانچ جي ضرورت آهي توهان جي مقامي ROM ۽ BIOS ايموليٽر جي اندر ڳنڍيل",
+    "game_neogeo_controls_hint1": "پنهنجي ROM فولڊر ۽ neogeo.zip کي مقامي لائبريري مئنيجر ۾ ڳنڍيو، پوءِ 160-عنوان جي فهرست مان هڪ راند چونڊيو",
+    "game_neogeo_controls_hint2": "ڪيبورڊ فوڪس لاءِ راند اسڪرين تي ڪلڪ ڪريو؛ اهم بائنڊنگ، گيم پيڊ ۽ فل اسڪرين ايموليٽر اندر ترتيب ڏئي سگهجن ٿا",
+    "game_neogeo_about_hint": "Neo Geo SNK جو آرڪيڊ ۽ گهر ڪنسول پليٽ فارم آهي. Neo-Geo Web Port استعمال ڪري ٿو GPL-3.0-or-later فرنٽ اينڊ ۽ EmulatorJS 4.2.3 (GPL-3)؛ پن ٿيل FBNeo ڪور غير تجارتي آهي. راندين جا عنوان ۽ ٽريڊ مارڪ انهن جي لاڳاپيل مالڪن سان تعلق رکن ٿا؛ ڪابه راند فائلون هتي نه آهن."
 });

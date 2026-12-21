@@ -551,4 +551,13 @@ registerGameLocale("lt", {
     "game_3ds_controls_hint1": "Spustelėję emuliatoriaus viduje naudokite dvigubus ekranus ir jutiklinius valdiklius su pele / lietimu arba klaviatūra ir žaidimų pultu",
     "game_3ds_controls_hint2": "Naudokite Pridėti žaidimą emuliatoriuje, kad importuotumėte iššifruotą .3ds/.cci/.cxi/.app dump arba homebrew .3dsx/.elf failą; išsaugo ir būsenos lieka naršyklėje",
     "game_3ds_about_hint": "„Nintendo 3DS“: „Nintendo“ dviejų ekranų delninis kompiuteris (2011–2020 m.). Emuliacija per GAEMBOY 3DS Web (GPL-3.0 arba naujesnė versija), Azahar WebAssembly prievadą su WebGL2 atvaizdavimu ir SharedArrayBuffer; nesusijęs su „Nintendo“ arba jo nepatvirtintas.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo emuliatorius",
+    "game_neogeo_demo_desc": "Paleiskite Neo Geo žaidimus savo naršyklėje naudodami Neo-Geo Web Port: EmulatorJS 4.2.3 ir prisegtą FBNeo WebAssembly branduolį, susietą su oficialia autoriaus žiniatinklio programa.",
+    "game_neogeo_demo_hint": "Jokie ROM, BIOS ar peržiūros nėra sugrupuoti. Susiekite savo teisėtai gautus ROM ZIP ir neogeo.zip emuliatoriaus bibliotekoje; failai skaitomi vietoje ir niekada neįkeliami. Norėdami nuolat saugoti biblioteką, naudokite naujo skirtuko nuorodą.",
+    "game_neogeo_loading": "Pradedama Neo-Geo Web Port, palaukite...",
+    "game_neogeo_loading_tip": "Emuliatorius įkeliamas iš pagrindinės svetainės; pirmam paleidimui reikalingas vietinis ROM ir BIOS, susietas emuliatoriaus viduje",
+    "game_neogeo_controls_hint1": "Vietinės bibliotekos tvarkyklėje prijunkite savo ROM aplanką ir neogeo.zip, tada pasirinkite žaidimą iš 160 pavadinimų katalogo",
+    "game_neogeo_controls_hint2": "Spustelėkite žaidimo ekraną, kad fokusuotumėte klaviatūrą; klavišų susiejimas, žaidimų pultas ir viso ekrano ekranas yra konfigūruojami emuliatoriaus viduje",
+    "game_neogeo_about_hint": "Neo Geo yra SNK arkadinė ir namų konsolės platforma. Neo-Geo Web Port naudoja GPL-3.0-or-later sąsają ir EmulatorJS 4.2.3 (GPL-3); prisegtas FBNeo branduolys yra nekomercinis. Žaidimų pavadinimai ir prekių ženklai priklauso atitinkamiems jų savininkams; čia nėra sugrupuoti žaidimo failai."
 });

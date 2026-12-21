@@ -551,4 +551,13 @@ registerGameLocale("pl", {
     "game_3ds_controls_hint1": "Korzystaj z podwójnych ekranów ekranowych i elementów sterujących dotykiem za pomocą myszy/dotyku lub klawiatury i gamepada po kliknięciu wewnątrz emulatora",
     "game_3ds_controls_hint2": "Użyj opcji Dodaj grę w emulatorze, aby zaimportować odszyfrowany zrzut .3ds/.cci/.cxi/.app lub plik homebrew .3dsx/.elf; zapisuje i stwierdza, że pozostaje w przeglądarce",
     "game_3ds_about_hint": "Nintendo 3DS: przenośny komputer przenośny Nintendo z dwoma ekranami (2011–2020). Emulacja przez GAEMBOY 3DS Web (GPL-3.0 lub nowszy), port Azahar WebAssembly z renderowaniem WebGL2 i SharedArrayBuffer; niepowiązane z Nintendo ani przez nią wspierane.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulator Neo Geo",
+    "game_neogeo_demo_desc": "Uruchom gry Neo Geo w przeglądarce za pomocą Neo-Geo Web Port: EmulatorJS 4.2.3 i przypiętego rdzenia FBNeo WebAssembly, połączonego z oficjalną aplikacją internetową autora.",
+    "game_neogeo_demo_hint": "W pakiecie nie ma ROM, BIOS ani podglądów. Połącz własne, legalnie uzyskane pliki ZIP ROM i neogeo.zip w bibliotece emulatora; pliki są odczytywane lokalnie i nigdy nie przesyłane. Użyj łącza nowej karty, aby uzyskać trwałe miejsce do przechowywania bibliotek.",
+    "game_neogeo_loading": "Uruchamiam Neo-Geo Web Port, proszę czekać...",
+    "game_neogeo_loading_tip": "Emulator ładuje się ze strony hosta; pierwsze uruchomienie wymaga połączenia lokalnego ROM i BIOS w emulatorze",
+    "game_neogeo_controls_hint1": "Połącz folder ROM i neogeo.zip w Menedżerze bibliotek lokalnych, a następnie wybierz grę z katalogu tytułów 160",
+    "game_neogeo_controls_hint2": "Kliknij ekran gry, aby ustawić fokus klawiatury; powiązania klawiszy, gamepad i tryb pełnoekranowy można konfigurować w emulatorze",
+    "game_neogeo_about_hint": "Neo Geo to platforma do gier i konsoli domowych SNK. Neo-Geo Web Port wykorzystuje nakładkę GPL-3.0-or-later i EmulatorJS 4.2.3 (GPL-3); przypięty rdzeń FBNeo jest niekomercyjny. Tytuły gier i znaki towarowe należą do ich odpowiednich właścicieli; żadne pliki gry nie są tutaj dołączone."
 });

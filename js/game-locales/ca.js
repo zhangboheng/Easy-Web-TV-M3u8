@@ -551,4 +551,13 @@ registerGameLocale("ca", {
     "game_3ds_controls_hint1": "Utilitzeu les pantalles duals a la pantalla i els controls tàctils amb el ratolí/tàctil o el teclat i el control de joc després de fer clic dins de l'emulador",
     "game_3ds_controls_hint2": "Utilitzeu Afegeix un joc dins de l'emulador per importar un desxifrat .3ds/.cci/.cxi/.app o un fitxer homebrew .3dsx/.elf; desa i els estats romanen al navegador",
     "game_3ds_about_hint": "Nintendo 3DS: portàtil de doble pantalla de Nintendo (2011-2020). Emulació mitjançant GAEMBOY 3DS Web (GPL-3.0-o posterior), un port Azahar WebAssembly amb renderització WebGL2 i SharedArrayBuffer; no està afiliat ni avalat per Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulador Neo Geo",
+    "game_neogeo_demo_desc": "Executeu jocs Neo Geo al vostre navegador amb Neo-Geo Web Port: EmulatorJS 4.2.3 i un nucli FBNeo WebAssembly fixat, enllaçat a l'aplicació web oficial de l'autor.",
+    "game_neogeo_demo_hint": "No s'agrupen ROM, BIOS ni previsualitzacions. Enllaceu els vostres propis ZIPs ROM i neogeo.zip obtinguts legalment dins de la biblioteca de l'emulador; els fitxers es llegeixen localment i mai es pengen. Utilitzeu l'enllaç de la pestanya nova per a l'emmagatzematge persistent de la biblioteca.",
+    "game_neogeo_loading": "S'està iniciant Neo-Geo Web Port, espereu...",
+    "game_neogeo_loading_tip": "L'emulador es carrega des del seu lloc amfitrió; El primer llançament necessita els vostres ROM i BIOS locals enllaçats dins de l'emulador",
+    "game_neogeo_controls_hint1": "Connecteu la vostra carpeta ROM i neogeo.zip al Gestor de biblioteques locals i, a continuació, trieu un joc del catàleg de títols 160",
+    "game_neogeo_controls_hint2": "Feu clic a la pantalla del joc per enfocar el teclat; les combinacions de tecles, el gamepad i la pantalla completa es poden configurar dins de l'emulador",
+    "game_neogeo_about_hint": "Neo Geo és la plataforma arcade i consola domèstica d'SNK. Neo-Geo Web Port utilitza una interfície GPL-3.0-or-later i EmulatorJS 4.2.3 (GPL-3); el nucli FBNeo fixat no és comercial. Els títols de jocs i les marques comercials pertanyen als seus respectius propietaris; no s'agrupen fitxers de joc aquí."
 });

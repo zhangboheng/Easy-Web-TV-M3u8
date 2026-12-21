@@ -551,4 +551,13 @@ registerGameLocale("eu", {
     "game_3ds_controls_hint1": "Erabili pantailako pantaila bikoitzak eta ukipen-kontrolak sagua/ukituarekin, edo teklatua eta gamepadarekin emuladorearen barruan klik egin ondoren",
     "game_3ds_controls_hint2": "Erabili Gehitu jokoa emuladorearen barruan deszifratutako .3ds/.cci/.cxi/.app dump edo homebrew .3dsx/.elf fitxategi bat inportatzeko; gordetzen eta egoerak nabigatzailean geratzen dira",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendoren pantaila bikoitzeko eskuko telefonoa (2011-2020). Emulazioa GAEMBOY 3DS Web bidez (GPL-3.0-edo geroago), Azahar WebAssembly ataka WebGL2 errendatzearekin eta SharedArrayBufferrekin; Nintendorekin afiliatuta edo babestuta ez dagoena.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo emuladorea",
+    "game_neogeo_demo_desc": "Exekutatu Neo Geo jokoak zure arakatzailean Neo-Geo Web Port-rekin: EmulatorJS 4.2.3 eta FBNeo WebAssembly nukleo ainguratuta, egilearen web-aplikazio ofizialarekin estekatuta.",
+    "game_neogeo_demo_hint": "Ez dago ROM, BIOS edo aurrebistarik biltzen. Lotu zure legez lortutako ROM ZIPak eta neogeo.zip emulatzaile liburutegiaren barruan; fitxategiak lokalean irakurtzen dira eta inoiz ez dira kargatzen. Erabili fitxa berriko esteka liburutegi iraunkorra biltegiratzeko.",
+    "game_neogeo_loading": "Neo-Geo Web Port hasten, itxaron mesedez...",
+    "game_neogeo_loading_tip": "Emuladorea bere ostalari gunetik kargatzen du; lehen abiarazteak zure tokiko ROM eta BIOS emuladorearen barruan lotuta behar ditu",
+    "game_neogeo_controls_hint1": "Konektatu zure ROM karpeta eta neogeo.zip Tokiko Liburutegien Kudeatzailean, eta, ondoren, aukeratu joko bat 160 izenburuko katalogoko",
+    "game_neogeo_controls_hint2": "Egin klik jokoaren pantailan teklatua fokatzeko; teklak, gamepad eta pantaila osoa emuladorearen barruan konfigura daitezke",
+    "game_neogeo_about_hint": "Neo Geo SNK-ren arcade eta etxeko kontsolaren plataforma da. Neo-Geo Web Port-k GPL-3.0-or-later frontend bat eta EmulatorJS 4.2.3 (GPL-3) erabiltzen ditu; ainguratutako FBNeo nukleoa ez da komertziala. Jokoen tituluak eta marka komertzialak dagozkien jabeenak dira; ez dago joko-fitxategirik hemen biltzen."
 });

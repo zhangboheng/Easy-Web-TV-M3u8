@@ -551,4 +551,13 @@ registerGameLocale("su", {
     "game_3ds_controls_hint1": "Anggo layar ganda dina layar sareng kadali rampa ku beurit/rampa, atanapi keyboard sareng gamepad saatos ngaklik di jero émulator.",
     "game_3ds_controls_hint2": "Paké Tambahkeun kaulinan jero émulator pikeun ngimpor a decrypted .3ds / .cci / .cxi / .app dump atanapi homebrew .3dsx / .elf file; nyimpen jeung kaayaan tetep dina browser nu",
     "game_3ds_about_hint": "Nintendo 3DS: handheld layar ganda Nintendo (2011-2020). Emulation via GAEMBOY 3DS Web (GPL-3.0-atawa-engké), hiji port Azahar WebAssembly kalawan WebGL2 Rendering na SharedArrayBuffer; teu gawe bareng atawa endorsed ku Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo émulator",
+    "game_neogeo_demo_desc": "Jalankeun kaulinan Neo Geo dina panyungsi anjeun nganggo Neo-Geo Web Port: EmulatorJS 4.2.3 sareng inti FBNeo WebAssembly anu disematkeun, dihubungkeun sareng aplikasi wéb resmi panulis.",
+    "game_neogeo_demo_hint": "Henteu aya ROM, BIOS atanapi sawangan anu dibuntel. Numbukeun ROM ZIP sareng neogeo.zip anjeun sacara sah di jero perpustakaan émulator; file dibaca sacara lokal sareng henteu kantos diunggah. Paké link anyar-tab pikeun neundeun perpustakaan pengkuh.",
+    "game_neogeo_loading": "Ngamimitian Neo-Geo Web Port, mangga antosan...",
+    "game_neogeo_loading_tip": "Émulator dimuat tina situs host na; peluncuran munggaran perlu ROM lokal Anjeun tur BIOS numbu jero émulator nu",
+    "game_neogeo_controls_hint1": "Sambungkeun folder ROM anjeun sareng neogeo.zip dina Manajer Perpustakaan Lokal, teras pilih kaulinan tina katalog judul 160.",
+    "game_neogeo_controls_hint2": "Klik layar kaulinan pikeun fokus keyboard; bindings konci, gamepad na salayar anu configurable jero émulator nu",
+    "game_neogeo_about_hint": "Neo Geo mangrupikeun platform arcade sareng konsol bumi SNK. Neo-Geo Web Port ngagunakeun frontend GPL-3.0-or-later na EmulatorJS 4.2.3 (GPL-3); inti FBNeo pinned nyaeta noncommercial. Judul kaulinan sareng mérek dagang milik nu gaduhna; euweuh file kaulinan anu dibuntel dieu."
 });

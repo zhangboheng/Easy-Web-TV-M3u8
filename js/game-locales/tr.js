@@ -551,4 +551,13 @@ registerGameLocale("tr", {
     "game_3ds_controls_hint1": "Emülatörün içine tıkladıktan sonra ekrandaki çift ekranı ve dokunmatik kontrolleri fare/dokunmatik veya klavye ve gamepad ile kullanın",
     "game_3ds_controls_hint2": "Şifresi çözülmüş bir .3ds/.cci/.cxi/.app dökümünü veya bir homebrew .3dsx/.elf dosyasını içe aktarmak için emülatörün içindeki Oyun ekle'yi kullanın; kaydeder ve durumlar tarayıcıda kalır",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo'nun çift ekranlı el bilgisayarı (2011-2020). GAEMBOY 3DS Web (GPL-3.0 veya üzeri), WebGL2 oluşturma ve SharedArrayBuffer özellikli bir Azahar WebAssembly bağlantı noktası aracılığıyla emülasyon; Nintendo'ya bağlı değildir veya Nintendo tarafından desteklenmemektedir.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo Emülatörü",
+    "game_neogeo_demo_desc": "Neo-Geo Web Port: EmulatorJS 4.2.3 ve yazarın resmi web uygulamasına doğrudan bağlantılı sabitlenmiş bir FBNeo WebAssembly çekirdeği ile tarayıcınızda Neo Geo oyunlarını çalıştırın.",
+    "game_neogeo_demo_hint": "Hiçbir ROM, BIOS veya önizleme paketlenmemiştir. Yasal olarak elde ettiğiniz ROM ZIP'lerinizi ve neogeo.zip'ünüzü emülatör kütüphanesine bağlayın; dosyalar yerel olarak okunur ve hiçbir zaman yüklenmez. Kalıcı kitaplık depolaması için yeni sekme bağlantısını kullanın.",
+    "game_neogeo_loading": "Neo-Geo Web Port başlatılıyor, lütfen bekleyin...",
+    "game_neogeo_loading_tip": "Emülatör, ana siteden yüklenir; ilk başlatma için yerel ROM ve BIOS'inizin öykünücünün içine bağlanması gerekir",
+    "game_neogeo_controls_hint1": "ROM klasörünüzü ve neogeo.zip'ü Yerel Kütüphane Yöneticisine bağlayın, ardından 160 başlık kataloğundan bir oyun seçin",
+    "game_neogeo_controls_hint2": "Klavye odağı için oyun ekranına tıklayın; tuş bağlantıları, gamepad ve tam ekran emülatörün içinde yapılandırılabilir",
+    "game_neogeo_about_hint": "Neo Geo, SNK'un atari salonu ve ev konsolu platformudur. Neo-Geo Web Port, bir GPL-3.0-or-later ön ucunu ve EmulatorJS 4.2.3'i (GPL-3) kullanır; sabitlenmiş FBNeo çekirdeği ticari değildir. Oyun başlıkları ve ticari markalar ilgili sahiplerine aittir; Burada hiçbir oyun dosyası paketlenmemiştir."
 });

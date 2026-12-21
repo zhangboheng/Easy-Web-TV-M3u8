@@ -551,4 +551,13 @@ registerGameLocale("sv", {
     "game_3ds_controls_hint1": "Använd de dubbla skärmarna på skärmen och pekkontrollerna med mus/touch, eller tangentbord och gamepad efter att ha klickat inuti emulatorn",
     "game_3ds_controls_hint2": "Använd Lägg till spel i emulatorn för att importera en dekrypterad .3ds/.cci/.cxi/.app-dump eller en homebrew .3dsx/.elf-fil; sparar och tillstånd stannar i webbläsaren",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendos handdator med dubbla skärmar (2011-2020). Emulering via GAEMBOY 3DS Web (GPL-3.0 eller senare), en Azahar WebAssembly-port med WebGL2-rendering och SharedArrayBuffer; inte ansluten till eller godkänd av Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo-emulator",
+    "game_neogeo_demo_desc": "Kör Neo Geo-spel i din webbläsare med Neo-Geo Web Port: EmulatorJS 4.2.3 och en fast FBNeo WebAssembly-kärna, länkad till författarens officiella webbapp.",
+    "game_neogeo_demo_hint": "Inga ROMs, BIOS eller förhandsvisningar är paketerade. Länka dina egna lagligt erhållna ROM ZIP och neogeo.zip inuti emulatorbiblioteket; filer läses lokalt och laddas aldrig upp. Använd länken ny flik för beständig bibliotekslagring.",
+    "game_neogeo_loading": "Startar Neo-Geo Web Port, vänta...",
+    "game_neogeo_loading_tip": "Emulatorn laddas från sin värdplats; första lanseringen behöver din lokala ROM och BIOS länkade inuti emulatorn",
+    "game_neogeo_controls_hint1": "Anslut din ROM-mapp och neogeo.zip i Local Library Manager och välj sedan ett spel från 160-titelkatalogen",
+    "game_neogeo_controls_hint2": "Klicka på spelskärmen för tangentbordsfokus; tangentbindningar, gamepad och helskärm är konfigurerbara inuti emulatorn",
+    "game_neogeo_about_hint": "Neo Geo är SNK:s arkad- och hemmakonsolplattform. Neo-Geo Web Port använder en GPL-3.0-or-later frontend och EmulatorJS 4.2.3 (GPL-3); den stiftade FBNeo-kärnan är icke-kommersiell. Speltitlar och varumärken tillhör sina respektive ägare; inga spelfiler är buntade här."
 });

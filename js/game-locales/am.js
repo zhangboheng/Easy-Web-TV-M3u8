@@ -551,4 +551,13 @@ registerGameLocale("am", {
     "game_3ds_controls_hint1": "ኢምዩላይተሩን ውስጥ ጠቅ ካደረጉ በኋላ የማያ ገጽ ላይ ባለሁለት ስክሪን እና የንክኪ መቆጣጠሪያዎችን በመዳፊት/በንክኪ ወይም በቁልፍ ሰሌዳ እና በጨዋታ ሰሌዳ ይጠቀሙ።",
     "game_3ds_controls_hint2": "ዲክሪፕት የተደረገ .3ds/.cci/.cxi/.app dump ወይም homebrew .3dsx/.elf ፋይል ለማስመጣት በ emulator ውስጥ አክል ጨዋታን ተጠቀም። ያስቀምጣል እና ግዛቶች በአሳሹ ውስጥ ይቆያሉ",
     "game_3ds_about_hint": "ኔንቲዶ 3DS፡ የኒንቲዶ ባለሁለት ስክሪን በእጅ የሚያዝ (2011-2020)። በGAEMBOY 3DS ድር (GPL-3.0-ወይ-በኋላ)፣ የAzahar WebAssembly ወደብ በWebGL2 አተረጓጎም እና SharedArrayBuffer; ከኔንቲዶ ጋር ያልተገናኘ ወይም ያልተደገፈ።",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "የ Neo Geo ኢሙሌተር",
+    "game_neogeo_demo_desc": "Neo Geo ጨዋታዎችን በአሳሽዎ ውስጥ በNeo-Geo Web Port ያሂዱ፡ EmulatorJS 4.2.3 እና በተሰካ FBNeo WebAssembly ኮር፣ ከጸሐፊው ይፋዊ የድር መተግበሪያ ጋር የጠበቀ ግንኙነት።",
+    "game_neogeo_demo_hint": "ምንም ROMs፣ BIOS ወይም ቅድመ እይታዎች አልተጣመሩም። የእራስዎን በህጋዊ መንገድ የተገኙ ROM ዚፕዎችን እና neogeo.zipን በኢሚሌተር ቤተ-መጽሐፍት ውስጥ ያገናኙ; ፋይሎች በአገር ውስጥ ይነበባሉ እና በጭራሽ አይሰቀሉም። ለቋሚ የቤተ-መጽሐፍት ማከማቻ አዲሱን-ትር ማገናኛን ይጠቀሙ።",
+    "game_neogeo_loading": "ከ Neo-Geo Web Port ጀምሮ፣ እባክዎ ይጠብቁ...",
+    "game_neogeo_loading_tip": "የ emulator ከአስተናጋጅ ጣቢያ ይጭናል; በመጀመሪያ ማስጀመር የአካባቢዎን ROM እና BIOS በ emulator ውስጥ የተገናኘ ያስፈልገዋል",
+    "game_neogeo_controls_hint1": "የእርስዎን ROM ማህደር እና neogeo.zip በአከባቢ ቤተ መፃህፍት አስተዳዳሪ ውስጥ ያገናኙ እና ከ160-ርዕስ ካታሎግ ጨዋታ ይምረጡ።",
+    "game_neogeo_controls_hint2": "ለቁልፍ ሰሌዳ ትኩረት የጨዋታውን ማያ ገጽ ጠቅ ያድርጉ; የቁልፍ ማያያዣዎች፣ ጌምፓድ እና ሙሉ ስክሪን በ emulator ውስጥ ሊዋቀሩ ይችላሉ።",
+    "game_neogeo_about_hint": "Neo Geo የSNK የመጫወቻ ማዕከል እና የቤት ኮንሶል መድረክ ነው። Neo-Geo Web Port GPL-3.0-or-later የፊት ለፊት እና EmulatorJS 4.2.3 (GPL-3) ይጠቀማል; የተሰካው FBNeo ኮር ንግድ ያልሆነ ነው። የጨዋታ ርዕሶች እና የንግድ ምልክቶች በየራሳቸው ባለቤቶች ናቸው; እዚህ ምንም የጨዋታ ፋይሎች የሉም።"
 });

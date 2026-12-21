@@ -551,4 +551,13 @@ registerGameLocale("haw", {
     "game_3ds_controls_hint1": "E hoʻohana i nā pale ʻelua ma ka ʻaoʻao a me nā mana hoʻopā me ka ʻiole/pā, a i ʻole ka papa keyboard a me ka gamepad ma hope o ke kaomi ʻana i loko o ka emulator",
     "game_3ds_controls_hint2": "E hoʻohana i ka pāʻani Hoʻohui i loko o ka emulator e hoʻokomo i kahi .3ds/.cci/.cxi/.app dump i decrypted a i ʻole kahi faila homebrew .3dsx/.elf; mālama a noho i ka polokalamu kele pūnaewele",
     "game_3ds_about_hint": "Nintendo 3DS: ʻO ka paʻa lima pālua ʻelua o Nintendo (2011-2020). Emulation ma o GAEMBOY 3DS Web (GPL-3.0-a-ma hope paha), kahi awa ʻo Azahar WebAssembly me ka hoʻopuka WebGL2 a me SharedArrayBuffer; ʻaʻole pili a ʻae ʻia e Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Hoʻohālikelike Neo Geo",
+    "game_neogeo_demo_desc": "E holo i nā pāʻani Neo Geo ma kāu polokalamu kele pūnaewele me Neo-Geo Web Port: EmulatorJS 4.2.3 a me kahi kikoo FBNeo WebAssembly i hoʻopaʻa ʻia, pili wela i ka polokalamu pūnaewele mana o ka mea kākau.",
+    "game_neogeo_demo_hint": "ʻAʻohe ROM, BIOS a i ʻole nā ​​manaʻo i hui pū ʻia. Hoʻopili i kāu ROM ZIP a me neogeo.zip i loaʻa ma ke kānāwai i loko o ka waihona emulator; heluhelu ʻia nā faila ma ka ʻāina a ʻaʻole i hoʻouka ʻia. E hoʻohana i ka loulou papa hou no ka mālama ʻana i ka waihona waihona.",
+    "game_neogeo_loading": "E hoʻomaka ana iā Neo-Geo Web Port, e ʻoluʻolu e kali...",
+    "game_neogeo_loading_tip": "Hoʻouka ka emulator mai kona kahua hoʻokipa; Pono ka hoʻomaka mua ʻana i kāu ROM a me BIOS kūloko i hoʻopili ʻia i loko o ka emulator",
+    "game_neogeo_controls_hint1": "Hoʻohui i kāu waihona ROM a me neogeo.zip i loko o ka Local Library Manager, a laila koho i kahi pāʻani mai ka 160-title catalog",
+    "game_neogeo_controls_hint2": "Kaomi i ka pale pāʻani no ka nānā ʻana i ka keyboard; Hiki ke hoʻonohonoho ʻia nā paʻa kī, gamepad a me ka pale piha i loko o ka emulator",
+    "game_neogeo_about_hint": "ʻO Neo Geo ʻo SNK ka pahu arcade a me ka ʻenehana home console. Hoʻohana ʻo Neo-Geo Web Port i kahi GPL-3.0-or-later mua a me EmulatorJS 4.2.3 (GPL-3); ʻAʻole kūʻai kūʻai ke kumu FBNeo i hoʻopaʻa ʻia. ʻO nā poʻo inoa pāʻani a me nā hōʻailona kālepa no ko lākou mau mea nona; ʻaʻohe faila pāʻani i hui pū ʻia ma aneʻi."
 });

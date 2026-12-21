@@ -551,4 +551,13 @@ registerGameLocale("ko", {
     "game_3ds_controls_hint1": "에뮬레이터 내부를 클릭한 후 마우스/터치 또는 키보드 및 게임 패드를 사용하여 화면 듀얼 스크린 및 터치 컨트롤을 사용하세요.",
     "game_3ds_controls_hint2": "에뮬레이터 내에서 게임 추가를 사용하여 해독된 .3ds/.cci/.cxi/.app 덤프 또는 홈브루 .3dsx/.elf 파일을 가져옵니다. 저장 및 상태는 브라우저에 유지됩니다.",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo의 듀얼 스크린 휴대용 게임기(2011-2020). WebGL2 렌더링 및 SharedArrayBuffer가 포함된 Azahar WebAssembly 포트인 GAEMBOY 3DS 웹(GPL-3.0 이상)을 통한 에뮬레이션 Nintendo와 제휴하거나 보증하지 않습니다.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo 에뮬레이터",
+    "game_neogeo_demo_desc": "Neo-Geo Web Port로 Neo Geo 게임을 브라우저에서 실행합니다. EmulatorJS 4.2.3과 고정된 FBNeo WebAssembly 코어를 사용하며 공식 웹 앱을 핫링크합니다.",
+    "game_neogeo_demo_hint": "ROM, BIOS, 미리보기는 포함되지 않습니다. 에뮬레이터 라이브러리에서 합법적으로 얻은 ROM ZIP과 neogeo.zip을 연결하세요. 파일은 로컬에서만 읽고 업로드하지 않습니다. 라이브러리 설정을 저장하려면 새 탭에서 여세요.",
+    "game_neogeo_loading": "Neo-Geo Web Port를 시작합니다. 잠시 기다려 주세요...",
+    "game_neogeo_loading_tip": "에뮬레이터는 공식 사이트에서 로드됩니다. 첫 실행 시 ROM과 BIOS를 연결해야 합니다",
+    "game_neogeo_controls_hint1": "Local Library Manager에서 ROM 폴더와 neogeo.zip을 연결한 뒤 160개 카탈로그에서 게임을 선택하세요",
+    "game_neogeo_controls_hint2": "게임 화면을 클릭해 키보드 입력을 활성화하세요. 키 설정, 게임패드, 전체 화면은 에뮬레이터에서 설정할 수 있습니다",
+    "game_neogeo_about_hint": "Neo Geo는 SNK의 아케이드/가정용 게임 플랫폼입니다. Neo-Geo Web Port는 GPL-3.0-or-later 프런트엔드와 EmulatorJS 4.2.3(GPL-3)을 사용하며 고정된 FBNeo 코어는 비상업 라이선스입니다. 게임명과 상표는 각 권리자에게 있으며 게임 파일은 포함되지 않습니다."
 });

@@ -551,4 +551,13 @@ registerGameLocale("az", {
     "game_3ds_controls_hint1": "Emulator daxilində kliklədikdən sonra siçan/toxunma və ya klaviatura və gamepad ilə ekrandakı ikili ekranlardan və toxunma idarəetmələrindən istifadə edin",
     "game_3ds_controls_hint2": "Şifrəsi açılmış .3ds/.cci/.cxi/.app dump və ya homebrew .3dsx/.elf faylını idxal etmək üçün emulyator daxilində Oyun əlavə et istifadə edin; saxlayır və dövlətlər brauzerdə qalır",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo-nun iki ekranlı əl cihazı (2011-2020). GAEMBOY 3DS Web (GPL-3.0 və ya daha sonrakı), WebGL2 göstərilməsi və SharedArrayBuffer ilə Azahar WebAssembly portu vasitəsilə emulyasiya; Nintendo ilə əlaqəli deyil və ya onu təsdiqləmir.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo emulyatoru",
+    "game_neogeo_demo_desc": "Neo Geo oyunlarını Neo-Geo Web Port: EmulatorJS 4.2.3 və müəllifin rəsmi veb proqramı ilə qaynar şəkildə əlaqələndirilmiş FBNeo WebAssembly nüvəsi ilə brauzerinizdə işə salın.",
+    "game_neogeo_demo_hint": "Heç bir ROM, BIOS və ya önizləmə paketlənmir. Öz qanuni olaraq əldə edilmiş ROM ZIP-lərinizi və neogeo.zip-ü emulyator kitabxanasında birləşdirin; fayllar yerli olaraq oxunur və heç vaxt yüklənmir. Davamlı kitabxana yaddaşı üçün yeni tab linkindən istifadə edin.",
+    "game_neogeo_loading": "Neo-Geo Web Port başladın, gözləyin...",
+    "game_neogeo_loading_tip": "Emulator öz host saytından yükləyir; ilk işə salınma üçün yerli ROM və BIOS emulator daxilində əlaqələndirilmiş olmalıdır",
+    "game_neogeo_controls_hint1": "Yerli Kitabxana Menecerində ROM qovluğunuzu və neogeo.zip-ü birləşdirin, sonra 160 başlıq kataloqundan oyun seçin",
+    "game_neogeo_controls_hint2": "Klaviatura diqqəti üçün oyun ekranına klikləyin; əsas bağlamalar, gamepad və tam ekran emulyatorun daxilində konfiqurasiya edilə bilər",
+    "game_neogeo_about_hint": "Neo Geo SNK-un arcade və ev konsol platformasıdır. Neo-Geo Web Port GPL-3.0-or-later cəbhəsindən və EmulatorJS 4.2.3 (GPL-3) istifadə edir; bərkidilmiş FBNeo nüvəsi qeyri-kommersiya xarakteri daşıyır. Oyun adları və ticarət nişanları müvafiq sahiblərinə məxsusdur; burada heç bir oyun faylı yığılmayıb."
 });

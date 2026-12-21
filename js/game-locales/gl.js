@@ -551,4 +551,13 @@ registerGameLocale("gl", {
     "game_3ds_controls_hint1": "Use as pantallas dobres en pantalla e os controis táctiles co rato/toque ou o teclado e o gamepad despois de facer clic dentro do emulador",
     "game_3ds_controls_hint2": "Use Engadir xogo dentro do emulador para importar un descifrado .3ds/.cci/.cxi/.app ou un ficheiro homebrew .3dsx/.elf; garda e os estados permanecen no navegador",
     "game_3ds_about_hint": "Nintendo 3DS: dispositivo portátil de pantalla dual de Nintendo (2011-2020). Emulación mediante GAEMBOY 3DS Web (GPL-3.0-ou posterior), un porto Azahar WebAssembly con renderizado WebGL2 e SharedArrayBuffer; non está afiliado nin avalado por Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulador Neo Geo",
+    "game_neogeo_demo_desc": "Executa xogos Neo Geo no teu navegador con Neo-Geo Web Port: EmulatorJS 4.2.3 e un núcleo FBNeo WebAssembly fixado, conectado directamente á aplicación web oficial do autor.",
+    "game_neogeo_demo_hint": "Non se inclúen ROM, BIOS nin vistas previas. Vincula os teus propios ZIPs ROM e neogeo.zip obtidos legalmente dentro da biblioteca do emulador; Os ficheiros lense localmente e nunca se cargan. Use a ligazón da nova pestana para o almacenamento persistente da biblioteca.",
+    "game_neogeo_loading": "Iniciando Neo-Geo Web Port, agarde...",
+    "game_neogeo_loading_tip": "O emulador cárgase desde o seu sitio host; O primeiro lanzamento precisa dos teus ROM e BIOS locais conectados dentro do emulador",
+    "game_neogeo_controls_hint1": "Conecta o teu cartafol ROM e neogeo.zip no Xestor de bibliotecas locais e, a continuación, escolle un xogo do catálogo de títulos 160",
+    "game_neogeo_controls_hint2": "Fai clic na pantalla do xogo para o foco do teclado; as ligazóns de teclas, o gamepad e a pantalla completa son configurables dentro do emulador",
+    "game_neogeo_about_hint": "Neo Geo é a plataforma de arcade e consola doméstica de SNK. Neo-Geo Web Port usa unha interface GPL-3.0-or-later e EmulatorJS 4.2.3 (GPL-3); o núcleo FBNeo fixado non é comercial. Os títulos dos xogos e as marcas rexistradas pertencen aos seus respectivos propietarios; non hai ficheiros de xogo incluídos aquí."
 });

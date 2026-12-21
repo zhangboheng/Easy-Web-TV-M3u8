@@ -551,4 +551,13 @@ registerGameLocale("uz", {
     "game_3ds_controls_hint1": "Emulator ichiga bosgandan so'ng sichqoncha/sensorli yoki klaviatura va geympad yordamida ekrandagi ikkita ekran va sensorli boshqaruvlardan foydalaning.",
     "game_3ds_controls_hint2": "Shifrlangan .3ds/.cci/.cxi/.app dump yoki homebrew .3dsx/.elf faylini import qilish uchun emulyator ichida oʻyin qoʻshishdan foydalaning; saqlaydi va holatlar brauzerda qoladi",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendoning qo'sh ekranli qo'l qurilmasi (2011-2020). GAEMBOY 3DS Web (GPL-3.0 yoki keyingisi), WebGL2 renderlash va SharedArrayBuffer bilan Azahar WebAssembly porti orqali emulyatsiya; bilan bog'liq emas yoki Nintendo tomonidan tasdiqlanmagan.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo emulyatori",
+    "game_neogeo_demo_desc": "Neo Geo oʻyinlarini Neo-Geo Web Port: EmulatorJS 4.2.3 va muallifning rasmiy veb-ilovasi bilan bogʻlangan FBNeo WebAssembly yadrosi bilan brauzeringizda ishga tushiring.",
+    "game_neogeo_demo_hint": "Hech qanday ROM, BIOS yoki oldindan ko'rishlar to'plamga kiritilmagan. O'zingizning qonuniy ravishda olingan ROM ZIP va neogeo.zip-ni emulyator kutubxonasiga bog'lang; fayllar mahalliy sifatida o'qiladi va hech qachon yuklanmaydi. Doimiy kutubxona saqlash uchun yangi tab havolasidan foydalaning.",
+    "game_neogeo_loading": "Neo-Geo Web Port ishga tushirildi, kuting...",
+    "game_neogeo_loading_tip": "Emulyator o'zining xost-saytidan yuklaydi; birinchi ishga tushirish uchun mahalliy ROM va BIOS emulyator ichida bog'langan bo'lishi kerak",
+    "game_neogeo_controls_hint1": "Mahalliy kutubxona menejerida ROM jildini va neogeo.zip ni ulang, so‘ng 160 nomli katalogidan o‘yinni tanlang.",
+    "game_neogeo_controls_hint2": "Klaviatura fokuslari uchun o'yin ekranini bosing; kalit birikmalari, geympad va to'liq ekran emulyator ichida sozlanishi mumkin",
+    "game_neogeo_about_hint": "Neo Geo - SNK-ning arkada va uy konsoli platformasi. Neo-Geo Web Port GPL-3.0-or-later frontend va EmulatorJS 4.2.3 (GPL-3) dan foydalanadi; mahkamlangan FBNeo yadrosi notijorat hisoblanadi. O'yin nomlari va savdo belgilari ularning tegishli egalariga tegishli; Bu yerda hech qanday o'yin fayllari yig'ilmagan."
 });

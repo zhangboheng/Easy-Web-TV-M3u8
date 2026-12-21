@@ -551,4 +551,13 @@ registerGameLocale("fa", {
     "game_3ds_controls_hint1": "پس از کلیک کردن در داخل شبیه ساز از صفحه نمایش دوگانه روی صفحه و کنترل های لمسی با ماوس/لمسی یا صفحه کلید و گیم پد استفاده کنید.",
     "game_3ds_controls_hint2": "از افزودن بازی در داخل شبیه ساز برای وارد کردن یک فایل .3ds/.cci/.cxi/.app رمزگشایی شده یا یک فایل homebrew .3dsx/.elf استفاده کنید. ذخیره می کند و حالت در مرورگر باقی می ماند",
     "game_3ds_about_hint": "Nintendo 3DS: صفحه نمایش دوگانه دستی نینتندو (2011-2020). شبیه سازی از طریق GAEMBOY 3DS Web (GPL-3.0-یا جدیدتر)، یک پورت WebAssembly Azahar با رندر WebGL2 و SharedArrayBuffer. به نینتندو وابسته یا تایید نشده است.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "شبیه ساز Neo Geo",
+    "game_neogeo_demo_desc": "بازی‌های Neo Geo را در مرورگر خود با Neo-Geo Web Port اجرا کنید: EmulatorJS 4.2.3 و هسته پین‌شده FBNeo WebAssembly که به برنامه وب رسمی نویسنده مرتبط است.",
+    "game_neogeo_demo_hint": "هیچ ROM، BIOS یا پیش نمایش همراه نیست. ROM ZIP و neogeo.zip را که به طور قانونی به دست آورده اید را در داخل کتابخانه شبیه ساز پیوند دهید. فایل ها به صورت محلی خوانده می شوند و هرگز آپلود نمی شوند. از پیوند تب جدید برای ذخیره سازی دائمی کتابخانه استفاده کنید.",
+    "game_neogeo_loading": "شروع Neo-Geo Web Port، لطفا صبر کنید...",
+    "game_neogeo_loading_tip": "شبیه ساز از سایت میزبان خود بارگیری می شود. برای اولین بار راه اندازی به ROM و BIOS محلی شما نیاز دارد که در داخل شبیه ساز پیوند داده شوند",
+    "game_neogeo_controls_hint1": "پوشه ROM و neogeo.zip خود را در Local Library Manager متصل کنید، سپس یک بازی را از کاتالوگ عنوان 160 انتخاب کنید.",
+    "game_neogeo_controls_hint2": "برای تمرکز روی صفحه کلید روی صفحه بازی کلیک کنید. اتصالات کلید، گیم پد و تمام صفحه در داخل شبیه ساز قابل تنظیم هستند",
+    "game_neogeo_about_hint": "Neo Geo پلتفرم آرکید و کنسول خانگی SNK است. Neo-Geo Web Port از یک GPL-3.0-or-later frontend و EmulatorJS 4.2.3 (GPL-3) استفاده می کند. هسته پین ​​شده FBNeo غیرتجاری است. عناوین بازی و علائم تجاری متعلق به صاحبان مربوطه می باشند. هیچ فایل بازی در اینجا همراه نیست."
 });

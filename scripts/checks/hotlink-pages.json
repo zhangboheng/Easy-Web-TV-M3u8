@@ -241,5 +241,14 @@
     "resolver": { "type": "const", "name": "GAEMBOY3DS_BASE" },
     "newTabResolver": { "type": "const", "name": "GAEMBOY3DS_BASE" },
     "isolated": false
+  },
+  {
+    "route": "routes/neogeo.html",
+    "script": "js/toneogeo.js",
+    "frameId": "neogeoFrame",
+    "overlayId": "loadingOverlay",
+    "resolver": { "type": "const", "name": "NEOGEO_BASE" },
+    "newTabResolver": { "type": "const", "name": "NEOGEO_BASE" },
+    "isolated": false
   }
 ]

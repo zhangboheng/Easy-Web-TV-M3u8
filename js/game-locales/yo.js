@@ -551,4 +551,13 @@ registerGameLocale("yo", {
     "game_3ds_controls_hint1": "Lo awọn iboju meji loju iboju ati awọn idari ifọwọkan pẹlu Asin/ifọwọkan, tabi keyboard ati paadi ere lẹhin tite inu emulator",
     "game_3ds_controls_hint2": "Lo Fikun ere inu emulator lati gbe decrypted .3ds/.cci/.cxi/.app idalenu tabi homebrew .3dsx/.elf faili; fipamọ ati awọn ipinlẹ duro ni ẹrọ aṣawakiri",
     "game_3ds_about_hint": "Nintendo 3DS: Amusowo iboju meji ti Nintendo (2011-2020). Emulation nipasẹ GAEMBOY 3DS Web (GPL-3.0-tabi-nigbamii), ohun Azahar WebAssembly ibudo pẹlu WebGL2 Rendering ati SharedArrayBuffer; ko to somọ pẹlu tabi ofi nipasẹ Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Ẹ̀rọ̀ àtúnṣe Neo Geo",
+    "game_neogeo_demo_desc": "Ṣiṣe awọn ere Neo Geo ninu ẹrọ aṣawakiri rẹ pẹlu Neo-Geo Web Port: EmulatorJS 4.2.3 ati FBNeo WebAssembly mojuto pinni, ti sopọ mọ ohun elo oju opo wẹẹbu osise ti onkọwe.",
+    "game_neogeo_demo_hint": "Ko si ROMs, BIOS tabi awọn awotẹlẹ ti wa ni akojọpọ. Darapọ mọ awọn ZIP ROM ti o gba labẹ ofin ati neogeo.zip inu ile ikawe emulator; Awọn faili ti wa ni ka ni agbegbe ati ki o ko po si. Lo ọna asopọ taabu tuntun fun ibi ipamọ ile-ikawe ti o tẹsiwaju.",
+    "game_neogeo_loading": "Bibẹrẹ Neo-Geo Web Port, jọwọ duro...",
+    "game_neogeo_loading_tip": "Awọn emulator èyà lati awọn oniwe-ogun Aaye; Ifilọlẹ akọkọ nilo ROM agbegbe rẹ ati BIOS ti o sopọ mọ inu emulator",
+    "game_neogeo_controls_hint1": "So folda ROM rẹ pọ ati neogeo.zip ninu Oluṣakoso Ile-ikawe Agbegbe, lẹhinna yan ere kan lati inu iwe akọọlẹ akọle 160",
+    "game_neogeo_controls_hint2": "Tẹ iboju ere fun idojukọ keyboard; bọtini abuda, gamepad ati fullscreen ni atunto inu awọn emulator",
+    "game_neogeo_about_hint": "Neo Geo ni SNK Olobiri ati ile console Syeed. Neo-Geo Web Port nlo iwaju iwaju GPL-3.0-or-later ati EmulatorJS 4.2.3 (GPL-3); FBNeo mojuto pinned jẹ ti kii-ti owo. Awọn akọle ere ati awọn aami-iṣowo jẹ ti awọn oniwun wọn; ko si game awọn faili ti wa ni lapapo nibi."
 });

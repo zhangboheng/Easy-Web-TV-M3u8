@@ -551,4 +551,13 @@ registerGameLocale("sr", {
     "game_3ds_controls_hint1": "Користите двоструке екране на екрану и контроле на додир помоћу миша/додира или тастатуре и гамепада након што кликнете унутар емулатора",
     "game_3ds_controls_hint2": "Користите Адд гаме унутар емулатора да увезете дешифровани .3дс/.цци/.цки/.апп думп или хомебрев .3дск/.елф фајл; чува и стања остаје у претраживачу",
     "game_3ds_about_hint": "Нинтендо 3ДС: Нинтендо ручни рачунар са два екрана (2011-2020). Емулација преко ГАЕМБОИ 3ДС Веба (ГПЛ-3.0 или новији), Азахар ВебАссембли порта са ВебГЛ2 рендеровањем и СхаредАрраиБуффер; нису повезани са Нинтендо-ом нити их подржава.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulator za Neo Geo",
+    "game_neogeo_demo_desc": "Pokrećite Neo Geo igre u pregledaču pomoću Neo-Geo Web Port-a: EmulatorJS 4.2.3 i prikačenog FBNeo WebAssembly jezgra, direktno povezanog sa zvaničnom veb-aplikacijom autora.",
+    "game_neogeo_demo_hint": "Nisu uključeni ROM-ovi, BIOS ili pregledi. Povežite sopstvene legalno pribavljene ROM ZIP datoteke i datoteku neogeo.zip unutar biblioteke emulatora; datoteke se čitaju lokalno i nikada se ne otpremaju. Koristite link za novu karticu za trajno skladištenje u biblioteci.",
+    "game_neogeo_loading": "Pokreće se Neo-Geo Web Port, sačekajte...",
+    "game_neogeo_loading_tip": "Emulator se učitava sa svog matičnog sajta; za prvo pokretanje potrebno je da vaš lokalni ROM i BIOS budu povezani unutar emulatora",
+    "game_neogeo_controls_hint1": "Povežite svoj ROM folder i neogeo.zip u Local Library Manager-u, a zatim izaberite igru iz kataloga od 160 naslova",
+    "game_neogeo_controls_hint2": "Кликните на екран игре за фокус тастатуре; везе тастера, гамепад и цео екран се могу конфигурисати унутар емулатора",
+    "game_neogeo_about_hint": "Neo Geo je SNK-ova platforma za arkadne i kućne konzole. Neo-Geo Web Port koristi frontend pod licencom GPL-3.0-or-later i EmulatorJS 4.2.3 (GPL-3); prikačeno FBNeo jezgro je nekomercijalno. Nazivi igara i zaštitni znakovi pripadaju njihovim vlasnicima; ovde nisu uključene datoteke igara."
 });

@@ -551,4 +551,13 @@ registerGameLocale("nl", {
     "game_3ds_controls_hint1": "Gebruik de dubbele schermen op het scherm en aanraakbediening met muis/aanraking, of toetsenbord en gamepad nadat je in de emulator hebt geklikt",
     "game_3ds_controls_hint2": "Gebruik Game toevoegen in de emulator om een gedecodeerde .3ds/.cci/.cxi/.app-dump of een zelfgemaakt .3dsx/.elf-bestand te importeren; opgeslagen en statussen blijven in de browser",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo's handheld met twee schermen (2011-2020). Emulatie via GAEMBOY 3DS Web (GPL-3.0 of hoger), een Azahar WebAssembly-poort met WebGL2-rendering en SharedArrayBuffer; niet gelieerd aan of goedgekeurd door Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo-emulator",
+    "game_neogeo_demo_desc": "Voer Neo Geo-games uit in uw browser met Neo-Geo Web Port: EmulatorJS 4.2.3 en een vastgezette FBNeo WebAssembly-kern, gekoppeld aan de officiële webapp van de auteur.",
+    "game_neogeo_demo_hint": "Er zijn geen ROM's, BIOS of previews gebundeld. Koppel uw eigen legaal verkregen ROM ZIP's en neogeo.zip in de emulatorbibliotheek; bestanden worden lokaal gelezen en nooit geüpload. Gebruik de link naar een nieuw tabblad voor permanente bibliotheekopslag.",
+    "game_neogeo_loading": "Neo-Geo Web Port starten, even geduld a.u.b....",
+    "game_neogeo_loading_tip": "De emulator laadt vanaf zijn hostsite; voor de eerste lancering zijn uw lokale ROM en BIOS nodig die in de emulator zijn gekoppeld",
+    "game_neogeo_controls_hint1": "Verbind uw ROM-map en neogeo.zip in de Local Library Manager en kies vervolgens een game uit de 160-titelcatalogus",
+    "game_neogeo_controls_hint2": "Klik op het spelscherm voor toetsenbordfocus; toetsbindingen, gamepad en volledig scherm zijn configureerbaar in de emulator",
+    "game_neogeo_about_hint": "Neo Geo is het arcade- en thuisconsoleplatform van SNK. Neo-Geo Web Port gebruikt een GPL-3.0-or-later frontend en EmulatorJS 4.2.3 (GPL-3); de vastgezette FBNeo-kern is niet-commercieel. Speltitels en handelsmerken zijn eigendom van hun respectievelijke eigenaren; er zijn hier geen gamebestanden gebundeld."
 });

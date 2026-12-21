@@ -551,4 +551,13 @@ registerGameLocale("ha", {
     "game_3ds_controls_hint1": "Yi amfani da fuska biyu akan allo da ikon taɓawa tare da linzamin kwamfuta / taɓawa, ko madannai da gamepad bayan danna cikin emulator.",
     "game_3ds_controls_hint2": "Yi amfani da Ƙara wasa a cikin abin koyi don shigo da ɓarnar .3ds/.cci/.cxi/.app juji ko fayil ɗin gida .3dsx/.elf; yana ajiyewa kuma jihohi suna zama a cikin mai lilo",
     "game_3ds_about_hint": "Nintendo 3DS: Hannun allo biyu na Nintendo (2011-2020). Kwaikwayi ta hanyar Gidan Yanar Gizon GAEMBOY 3DS (GPL-3.0-ko-daga baya), tashar tashar Azahar WebAssembly tare da ma'anar WebGL2 da SharedArrayBuffer; ba shi da alaƙa da ko amincewa ta Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulator na Neo Geo",
+    "game_neogeo_demo_desc": "Gudanar da wasannin Neo Geo a cikin burauzar ku tare da Neo-Geo Web Port: EmulatorJS 4.2.3 da madaidaicin FBNeo WebAssembly, mai alaƙa mai zafi da ƙa'idar gidan yanar gizon marubucin.",
+    "game_neogeo_demo_hint": "Babu ROMs, BIOS ko samfoti da aka haɗa. Haɗa naku ROM ZIPs bisa doka da neogeo.zip a cikin ɗakin karatu na kwaikwayo; ana karanta fayiloli a gida kuma ba a taɓa ɗora su ba. Yi amfani da sabon hanyar haɗin yanar gizo don ci gaba da ajiyar ɗakin karatu.",
+    "game_neogeo_loading": "Fara Neo-Geo Web Port, da fatan za a jira...",
+    "game_neogeo_loading_tip": "Mai kwaikwayo yana lodi daga rukunin yanar gizon sa; ƙaddamar da farko yana buƙatar ROM na gida da BIOS da aka haɗa su a cikin kwailin",
+    "game_neogeo_controls_hint1": "Haɗa babban fayil ɗin ku na ROM da neogeo.zip a cikin Manajan Laburare na Gida, sannan zaɓi wasa daga kundin taken 160",
+    "game_neogeo_controls_hint2": "Danna allon wasan don mayar da hankali kan madannai; makullin daurin, gamepad da cikakken allo ana iya daidaita su a cikin kwaikwayo",
+    "game_neogeo_about_hint": "Neo Geo shine SNK's Arcade da kuma dandalin wasan bidiyo na gida. Neo-Geo Web Port yana amfani da gaban GPL-3.0-or-later da EmulatorJS 4.2.3 (GPL-3); ainihin FBNeo da aka liƙa ba ciniki bane. lakabin wasa da alamun kasuwanci na masu su ne; babu fayilolin wasan da aka haɗa a nan."
 });

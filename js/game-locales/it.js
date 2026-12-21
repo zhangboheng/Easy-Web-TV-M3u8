@@ -551,4 +551,13 @@ registerGameLocale("it", {
     "game_3ds_controls_hint1": "Utilizza i doppi schermi sullo schermo e i controlli touch con mouse/touch o tastiera e gamepad dopo aver fatto clic all'interno dell'emulatore",
     "game_3ds_controls_hint2": "Utilizza Aggiungi gioco all'interno dell'emulatore per importare un dump .3ds/.cci/.cxi/.app decodificato o un file homebrew .3dsx/.elf; i salvataggi e gli stati rimangono nel browser",
     "game_3ds_about_hint": "Nintendo 3DS: il palmare a doppio schermo di Nintendo (2011-2020). Emulazione tramite GAEMBOY 3DS Web (GPL-3.0-o successivo), un port Azahar WebAssembly con rendering WebGL2 e SharedArrayBuffer; non affiliato o approvato da Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulatore Neo Geo",
+    "game_neogeo_demo_desc": "Esegui i giochi Neo Geo nel tuo browser con Neo-Geo Web Port: EmulatorJS 4.2.3 e un core FBNeo WebAssembly bloccato, collegato a caldo all'app Web ufficiale dell'autore.",
+    "game_neogeo_demo_hint": "Non sono inclusi ROM, BIOS o anteprime. Collega i tuoi ZIP ROM e neogeo.zip ottenuti legalmente all'interno della libreria dell'emulatore; i file vengono letti localmente e mai caricati. Utilizza il collegamento nuova scheda per l'archiviazione persistente della libreria.",
+    "game_neogeo_loading": "Avvio Neo-Geo Web Port, attendere...",
+    "game_neogeo_loading_tip": "L'emulatore viene caricato dal suo sito host; il primo avvio richiede i tuoi ROM e BIOS locali collegati all'interno dell'emulatore",
+    "game_neogeo_controls_hint1": "Collega la tua cartella ROM e neogeo.zip nel Gestore della libreria locale, quindi scegli un gioco dal catalogo dei titoli 160",
+    "game_neogeo_controls_hint2": "Fai clic sulla schermata di gioco per attivare la tastiera; associazioni di tasti, gamepad e schermo intero sono configurabili all'interno dell'emulatore",
+    "game_neogeo_about_hint": "Neo Geo è la piattaforma arcade e console domestica di SNK. Neo-Geo Web Port utilizza un frontend GPL-3.0-or-later e EmulatorJS 4.2.3 (GPL-3); il core FBNeo bloccato non è commerciale. I titoli dei giochi e i marchi appartengono ai rispettivi proprietari; nessun file di gioco è raggruppato qui."
 });

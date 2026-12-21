@@ -551,4 +551,13 @@ registerGameLocale("si", {
     "game_3ds_controls_hint1": "ඉමුලේටරය තුළ ක්ලික් කිරීමෙන් පසු මූසිකය/ස්පර්ශය හෝ යතුරුපුවරුව සහ ගේම් පෑඩ් සමඟ තිරයේ ද්විත්ව තිර සහ ස්පර්ශ පාලන භාවිත කරන්න",
     "game_3ds_controls_hint2": "විකේතනය කළ .3ds/.cci/.cxi/.app dump එකක් හෝ homebrew .3dsx/.elf ගොනුවක් ආයාත කිරීමට ඉමුලේටරය තුළ එක් කරන්න ක්‍රීඩාව භාවිත කරන්න; සුරකින සහ ප්‍රාන්ත බ්‍රවුසරයේ රැඳී සිටින්න",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo's dual-screen handheld (2011-2020). GAEMBOY 3DS Web (GPL-3.0-හෝ-පසුව) හරහා අනුකරණය, WebGL2 විදැහුම්කරණය සහ SharedArrayBuffer සමඟ Azahar WebAssembly port; Nintendo විසින් අනුබද්ධිත හෝ අනුමත කර නැත.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo ඉමුලේටරය",
+    "game_neogeo_demo_desc": "Neo-Geo Web Port: EmulatorJS 4.2.3 සහ අමුණන ලද FBNeo WebAssembly හරය සමඟින් ඔබේ බ්‍රවුසරයේ Neo Geo ක්‍රීඩා ධාවනය කරන්න, කර්තෘගේ නිල වෙබ් යෙදුම වෙත උණුසුම්-සම්බන්ධිත.",
+    "game_neogeo_demo_hint": "ROMs, BIOS හෝ පෙරදසුන් එකතු කර නොමැත. ඔබේම නීත්‍යානුකූලව ලබාගත් ROM ZIPs සහ neogeo.zip ඉමුලේටර් පුස්තකාලය තුළ සම්බන්ධ කරන්න; ගොනු දේශීයව කියවන අතර කිසි විටෙක උඩුගත නොකෙරේ. ස්ථීර පුස්තකාල ගබඩා කිරීම සඳහා නව ටැබ් සබැඳිය භාවිතා කරන්න.",
+    "game_neogeo_loading": "Neo-Geo Web Port ආරම්භ කරමින්, කරුණාකර රැඳී සිටින්න...",
+    "game_neogeo_loading_tip": "ඉමුලේටරය එහි සත්කාරක අඩවියෙන් පටවනු ලැබේ; පළමු දියත් කිරීමට ඔබේ දේශීය ROM සහ BIOS ඉමුලේටරය තුළ සම්බන්ධ කිරීම අවශ්‍ය වේ",
+    "game_neogeo_controls_hint1": "දේශීය පුස්තකාල කළමනාකරු තුළ ඔබේ ROM ෆෝල්ඩරය සහ neogeo.zip සම්බන්ධ කරන්න, ඉන්පසු 160-මාතෘකා නාමාවලියෙන් ක්‍රීඩාවක් තෝරන්න",
+    "game_neogeo_controls_hint2": "යතුරුපුවරු අවධානය සඳහා ක්‍රීඩා තිරය ක්ලික් කරන්න; යතුරු බන්ධන, ගේම් පෑඩ් සහ සම්පූර්ණ තිරය ඉමුලේටරය තුළ වින්‍යාසගත කළ හැකිය",
+    "game_neogeo_about_hint": "Neo Geo යනු SNK හි ආකේඩ් සහ නිවාස කොන්සෝල වේදිකාවයි. Neo-Geo Web Port GPL-3.0-or-later ඉදිරිපස සහ EmulatorJS 4.2.3 (GPL-3) භාවිතා කරයි; අමුණන ලද FBNeo හරය වාණිජ නොවන ය. ක්‍රීඩා මාතෘකා සහ වෙළඳ ලකුණු ඔවුන්ගේ අයිතිකරුවන්ට අයත් වේ; මෙහි කිසිදු ක්‍රීඩා ගොනුවක් බණ්ඩල් කර නොමැත."
 });

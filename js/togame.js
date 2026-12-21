@@ -1670,6 +1670,18 @@ var games = [
         category: 'recomp',
         image: 'https://raw.githubusercontent.com/scummvm/scummvm/master/icons/scummvm.svg',
         url: '../routes/scummvm.html'
+    },
+    // Neo Geo (Neo-Geo Web Port, GPL-3.0-or-later): hot-linked to the author's
+    // official GitHub Pages static app. EmulatorJS 4.2.3 + pinned FBNeo/WASM;
+    // users link their own legally obtained ROM ZIPs and neogeo.zip in the
+    // upstream library UI. No ROM, BIOS or firmware is bundled here.
+    {
+        id: 255,
+        name: 'Neo Geo Emulator',
+        platform: 'Neo Geo',
+        category: 'emulator',
+        image: 'https://opengraph.githubassets.com/1/AliAl-ojeely/Neo-Geo-Web',
+        url: '../routes/neogeo.html'
     }
 ];
 

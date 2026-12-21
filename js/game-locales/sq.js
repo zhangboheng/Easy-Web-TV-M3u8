@@ -551,4 +551,13 @@ registerGameLocale("sq", {
     "game_3ds_controls_hint1": "Përdorni ekranet e dyfishtë në ekran dhe kontrollet me prekje me miun/prekjen, ose tastierën dhe tastierën e lojës pasi të klikoni brenda emulatorit",
     "game_3ds_controls_hint2": "Përdorni \"Shto lojën\" brenda emulatorit për të importuar një skedar të deshifruar .3ds/.cci/.cxi/.app ose një skedar homebrew .3dsx/.elf; kursen dhe gjendjet qëndrojnë në shfletues",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo dore me ekran të dyfishtë (2011-2020). Emulation nëpërmjet GAEMBOY 3DS Web (GPL-3.0-ose më vonë), një port Azahar WebAssembly me rendering WebGL2 dhe SharedArrayBuffer; nuk është i lidhur me ose i miratuar nga Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulator Neo Geo",
+    "game_neogeo_demo_desc": "Ekzekutoni lojërat Neo Geo në shfletuesin tuaj me Neo-Geo Web Port: EmulatorJS 4.2.3 dhe një bërthamë të gozhduar FBNeo WebAssembly, të lidhur me aplikacionin zyrtar të uebit të autorit.",
+    "game_neogeo_demo_hint": "Nuk ka ROM, BIOS ose pamje paraprake. Lidhni ROM ZIP dhe neogeo.zip të marrë ligjërisht brenda bibliotekës së emulatorit; skedarët lexohen në nivel lokal dhe nuk ngarkohen kurrë. Përdor lidhjen e skedës së re për ruajtjen e vazhdueshme të bibliotekës.",
+    "game_neogeo_loading": "Duke filluar Neo-Geo Web Port, ju lutemi prisni...",
+    "game_neogeo_loading_tip": "Emulatori ngarkon nga faqja e tij pritëse; nisja e parë ka nevojë për ROM dhe BIOS lokale të lidhura brenda emulatorit",
+    "game_neogeo_controls_hint1": "Lidhni dosjen tuaj ROM dhe neogeo.zip në Menaxherin e Bibliotekës Lokale, më pas zgjidhni një lojë nga katalogu me titull 160",
+    "game_neogeo_controls_hint2": "Klikoni në ekranin e lojës për fokusin e tastierës; lidhjet e çelësave, tastiera e lojës dhe ekrani i plotë janë të konfigurueshme brenda emulatorit",
+    "game_neogeo_about_hint": "Neo Geo është platforma arcade dhe e konsolës shtëpiake e SNK. Neo-Geo Web Port përdor një frontend GPL-3.0-or-later dhe EmulatorJS 4.2.3 (GPL-3); bërthama e fiksuar FBNeo është jokomerciale. Titujt e lojërave dhe markat tregtare u përkasin pronarëve të tyre përkatës; asnjë skedar i lojës nuk është i paketuar këtu."
 });

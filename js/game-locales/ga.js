@@ -551,4 +551,13 @@ registerGameLocale("ga", {
     "game_3ds_controls_hint1": "Úsáid na scáileáin dhúbailte ar an scáileán agus na rialtáin tadhaill le luch/dteagmháil, nó méarchlár agus gamepad tar éis duit cliceáil laistigh den aithriseoir",
     "game_3ds_controls_hint2": "Úsáid Cuir cluiche taobh istigh den aithriseoir chun dumpáil díchriptithe .3ds/.cci/.cxi/.app nó comhad homebrew .3dsx/.elf a allmhairiú; sábhálann agus fanann stáit sa bhrabhsálaí",
     "game_3ds_about_hint": "Nintendo 3DS: ríomhaire boise dé-scáileáin Nintendo (2011-2020). Aithriseoireacht trí GAEMBOY 3DS Web (GPL-3.0-nó-níos déanaí), calafort Azahar WebAssembly le rindreáil WebGL2 agus SharedArrayBuffer; nach bhfuil cleamhnaithe le nó formhuinithe ag Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Aithriseoir Neo Geo",
+    "game_neogeo_demo_desc": "Rith cluichí Neo Geo i do bhrabhsálaí le Neo-Geo Web Port: EmulatorJS 4.2.3 agus croí FBNeo WebAssembly pinnáilte, te-nasctha le haip gréasáin oifigiúil an údair.",
+    "game_neogeo_demo_hint": "Níl aon ROMs, BIOS nó réamhamhairc cuachta. Nasc do ZIPs ROM féin a fuarthas go dleathach agus neogeo.zip taobh istigh den leabharlann aithriseoir; léitear comhaid go háitiúil agus ní uaslódáiltear iad riamh. Úsáid an nasc cluaisín nua le haghaidh stórála leabharlainne marthanach.",
+    "game_neogeo_loading": "Ag tosú Neo-Geo Web Port, fan go fóill...",
+    "game_neogeo_loading_tip": "Luchtaíonn an aithriseoir óna shuíomh óstach; Teastaíonn do ROM áitiúil agus BIOS don chéad seoladh atá nasctha laistigh den aithriseoir",
+    "game_neogeo_controls_hint1": "Ceangail d'fhillteán ROM agus neogeo.zip sa Bhainisteoir Leabharlann Áitiúil, ansin roghnaigh cluiche ón gcatalóg teidil 160",
+    "game_neogeo_controls_hint2": "Cliceáil ar an scáileán cluiche le haghaidh fócas méarchlár; is féidir eochaircheangail, gamepad agus lánscáileán a chumrú laistigh den aithriseoir",
+    "game_neogeo_about_hint": "Is é Neo Geo ardán stua agus consól baile SNK. Úsáideann Neo-Geo Web Port aghaidh GPL-3.0-or-later agus EmulatorJS 4.2.3 (GPL-3); tá croí FBNeo pinned neamhthráchtála. Baineann teidil cluichí agus trádmharcanna lena n-úinéirí faoi seach; níl aon chomhaid cluiche cuachta anseo."
 });

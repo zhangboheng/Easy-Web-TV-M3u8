@@ -551,4 +551,13 @@ registerGameLocale("zu", {
     "game_3ds_controls_hint1": "Sebenzisa izikrini ezikabili ezikusikrini nezilawuli zokuthinta ngegundane/ngokuthinta, noma ikhibhodi nephedi yegeyimu ngemva kokuchofoza ngaphakathi kwesifanisi.",
     "game_3ds_controls_hint2": "Sebenzisa okuthi Engeza igeyimu ngaphakathi kwesifanisi ukuze ungenise ifayela lokulahlwa le-.3ds/.cci/.cxi/.app elisuswe ukubethela noma ifayela le-homebrew .3dsx/.elf; igcina futhi ithi ukuhlala kusiphequluli",
     "game_3ds_about_hint": "I-Nintendo 3DS: I-Nintendo's dual-screen handheld (2011-2020). Ukulingisa nge-GAEMBOY 3DS Web (GPL-3.0-noma-kamuva), imbobo ye-Azahar WebAssembly enokunikezela nge-WebGL2 kanye ne-SharedArrayBuffer; ayixhunyanisiwe noma ivunyelwe iNintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "I-Neo Geo Emulator",
+    "game_neogeo_demo_desc": "Qalisa imidlalo ye-Neo Geo esipheqululini sakho nge-Neo-Geo Web Port: EmulatorJS 4.2.3 kanye nengqikithi ephiniwe ye-FBNeo WebAssembly, exhumene kakhulu nohlelo lokusebenza lwewebhu lombhali.",
+    "game_neogeo_demo_hint": "Awekho ama-ROM, BIOS noma ukuhlola kuqala okuhlanganisiwe. Xhumanisa owakho ngokusemthethweni ama-ROM ZIPs kanye ne-neogeo.zip ngaphakathi kwelabhulali yokulingisa; amafayela afundwa endaweni futhi awalayishwa. Sebenzisa isixhumanisi sethebhu entsha ukuze uthole isitoreji selabhulali eqhubekayo.",
+    "game_neogeo_loading": "Iqala i-Neo-Geo Web Port, sicela ulinde...",
+    "game_neogeo_loading_tip": "I-emulator ilayisha kusuka kusayithi layo lokusingatha; Ukwethulwa kokuqala kudinga i-ROM yakho yasendaweni kanye ne-BIOS exhunywe ngaphakathi kusifanisi",
+    "game_neogeo_controls_hint1": "Xhuma ifolda yakho ye-ROM kanye ne-neogeo.zip kokuthi Umphathi Welabhulali Yasekhaya, bese ukhetha umdlalo kukhathalogi yesihloko esithi 160",
+    "game_neogeo_controls_hint2": "Chofoza isikrini segeyimu ukuze uthole ukugxila kwekhibhodi; ukubophezela kokhiye, i-gamepad nesikrini esigcwele kuyalungiseka ngaphakathi kwesilingisi",
+    "game_neogeo_about_hint": "I-Neo Geo iyinkundla yokudlala ye-SNK kanye nenkundla yekhonsoli yasekhaya. I-Neo-Geo Web Port isebenzisa i-GPL-3.0-or-later frontend kanye ne-EmulatorJS 4.2.3 (GPL-3); i-FBNeo core ephiniwe ayikona ukuhweba. Izihloko zemidlalo nezimpawu zokuhweba kungokwabanikazi abafanele; awekho amafayela egeyimu anqwabelene lapha."
 });

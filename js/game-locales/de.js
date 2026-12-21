@@ -551,4 +551,13 @@ registerGameLocale("de", {
     "game_3ds_controls_hint1": "Verwenden Sie die Doppelbildschirme auf dem Bildschirm und die Touch-Steuerung mit Maus/Touch oder Tastatur und Gamepad, nachdem Sie in den Emulator geklickt haben",
     "game_3ds_controls_hint2": "Verwenden Sie „Spiel hinzufügen“ im Emulator, um einen entschlüsselten .3ds/.cci/.cxi/.app-Dump oder eine Homebrew-.3dsx/.elf-Datei zu importieren; Speicherungen und Zustände bleiben im Browser",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendos Dual-Screen-Handheld (2011–2020). Emulation über GAEMBOY 3DS Web (GPL-3.0 oder höher), einen Azahar WebAssembly-Port mit WebGL2-Rendering und SharedArrayBuffer; nicht mit Nintendo verbunden oder von Nintendo unterstützt.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo-Emulator",
+    "game_neogeo_demo_desc": "Spiele Neo Geo-Titel im Browser mit Neo-Geo Web Port: EmulatorJS 4.2.3 und ein festgelegter FBNeo-WebAssembly-Kern, verlinkt zur offiziellen Web-App des Autors.",
+    "game_neogeo_demo_hint": "Es werden keine ROMs, BIOS oder Vorschauen gebündelt. Verbinde deine rechtmäßig erworbenen ROM-ZIPs und neogeo.zip in der Emulator-Bibliothek; Dateien bleiben lokal und werden nie hochgeladen. Für dauerhaft gespeicherte Bibliotheken den Link in einem neuen Tab nutzen.",
+    "game_neogeo_loading": "Neo-Geo Web Port wird gestartet, bitte warten...",
+    "game_neogeo_loading_tip": "Der Emulator lädt von der offiziellen Seite; beim ersten Start müssen lokale ROMs und BIOS verbunden werden",
+    "game_neogeo_controls_hint1": "ROM-Ordner und neogeo.zip im Local Library Manager verbinden und dann ein Spiel aus dem Katalog mit 160 Titeln wählen",
+    "game_neogeo_controls_hint2": "Auf den Spielbildschirm klicken, um Tastatureingaben zu aktivieren; Tastenbelegung, Gamepad und Vollbild werden im Emulator eingestellt",
+    "game_neogeo_about_hint": "Neo Geo ist SNKs Arcade- und Heimkonsolenplattform. Neo-Geo Web Port nutzt ein GPL-3.0-or-later-Frontend und EmulatorJS 4.2.3 (GPL-3); der festgelegte FBNeo-Kern ist nichtkommerziell. Spieltitel und Marken gehören den jeweiligen Inhabern; hier sind keine Spieldateien enthalten."
 });

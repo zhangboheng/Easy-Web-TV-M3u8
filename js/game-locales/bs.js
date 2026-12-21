@@ -551,4 +551,13 @@ registerGameLocale("bs", {
     "game_3ds_controls_hint1": "Koristite dvostruke ekrane na ekranu i dodirne kontrole s mišem/dodirom ili tastaturom i gamepadom nakon što kliknete unutar emulatora",
     "game_3ds_controls_hint2": "Koristite Add game unutar emulatora da uvezete dešifrovani .3ds/.cci/.cxi/.app dump ili homebrew .3dsx/.elf fajl; čuva i stanja ostaje u pretraživaču",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo ručni uređaj s dva ekrana (2011-2020). Emulacija preko GAEMBOY 3DS Weba (GPL-3.0 ili noviji), Azahar WebAssembly porta sa WebGL2 renderiranjem i SharedArrayBuffer; nisu povezani ili podržani od strane Nintenda.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulator za Neo Geo",
+    "game_neogeo_demo_desc": "Pokreni igre Neo Geo u svom pretraživaču sa Neo-Geo Web Port: EmulatorJS 4.2.3 i zakačenom jezgrom FBNeo WebAssembly, direktno povezanom sa zvaničnom veb aplikacijom autora.",
+    "game_neogeo_demo_hint": "Nema ROM, BIOS ili pregleda. Povežite svoje legalno dobijene ROM ZIP-ove i neogeo.zip unutar biblioteke emulatora; datoteke se čitaju lokalno i nikada se ne postavljaju. Koristite vezu nove kartice za trajnu pohranu biblioteke.",
+    "game_neogeo_loading": "Pokretanje Neo-Geo Web Port, sačekajte...",
+    "game_neogeo_loading_tip": "Emulator se učitava sa svog glavnog mjesta; za prvo pokretanje potrebni su vaši lokalni ROM i BIOS povezani unutar emulatora",
+    "game_neogeo_controls_hint1": "Povežite svoju mapu ROM i neogeo.zip u Local Library Manager, a zatim odaberite igru iz kataloga 160-title",
+    "game_neogeo_controls_hint2": "Kliknite na ekran igre za fokus tastature; Vezivanje tastera, gamepad i ceo ekran se mogu konfigurisati unutar emulatora",
+    "game_neogeo_about_hint": "Neo Geo je platforma za arkadne i kućne konzole SNK. Neo-Geo Web Port koristi GPL-3.0-or-later frontend i EmulatorJS 4.2.3 (GPL-3); zakačena jezgra FBNeo je nekomercijalna. Naslovi igara i zaštitni znakovi pripadaju njihovim vlasnicima; ovdje nema paketa igara."
 });

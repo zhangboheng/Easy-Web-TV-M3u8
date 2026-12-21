@@ -551,4 +551,13 @@ registerGameLocale("he", {
     "game_3ds_controls_hint1": "השתמש במסכים הכפולים שעל המסך ובפקדי המגע עם עכבר/מגע, או מקלדת ולוח משחק לאחר לחיצה בתוך האמולטור",
     "game_3ds_controls_hint2": "השתמש ב-Add game בתוך האמולטור כדי לייבא קובץ .3ds/.cci/.cxi/.app מפוענח או קובץ homebrew .3dsx/.elf; שמירות ומצבים נשארים בדפדפן",
     "game_3ds_about_hint": "Nintendo 3DS: מחשב כף יד בעל מסך כפול של נינטנדו (2011-2020). אמולציה באמצעות GAEMBOY 3DS Web (GPL-3.0 או מאוחר יותר), יציאת Azahar WebAssembly עם עיבוד WebGL2 ו-SharedArrayBuffer; אינו מזוהה עם או מאושר על ידי נינטנדו.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "אמולטור Neo Geo",
+    "game_neogeo_demo_desc": "הפעל משחקי Neo Geo בדפדפן שלך עם Neo-Geo Web Port: EmulatorJS 4.2.3 וליבת FBNeo WebAssembly מוצמדת, עם קישור חם לאפליקציית האינטרנט הרשמית של המחבר.",
+    "game_neogeo_demo_hint": "אין ROMs, BIOS או תצוגות מקדימות מקובצות. קשר את ROM ZIP ו-neogeo.zip שהושגו באופן חוקי בתוך ספריית האמולטור; קבצים נקראים באופן מקומי ולעולם לא מועלים. השתמש בקישור הכרטיסייה החדשה לאחסון ספרייה מתמשך.",
+    "game_neogeo_loading": "מתחיל את Neo-Geo Web Port, אנא המתן...",
+    "game_neogeo_loading_tip": "האמולטור נטען מהאתר המארח שלו; ההשקה הראשונה צריכה את ROM ו-BIOS המקומיים שלך מקושרים בתוך האמולטור",
+    "game_neogeo_controls_hint1": "חבר את תיקיית ה-ROM שלך ל-neogeo.zip במנהל הספרייה המקומית, ולאחר מכן בחר משחק מקטלוג הכותרות של 160",
+    "game_neogeo_controls_hint2": "לחץ על מסך המשחק כדי להתמקד במקלדת; כריכות מקשים, gamepad ומסך מלא ניתנים להגדרה בתוך האמולטור",
+    "game_neogeo_about_hint": "Neo Geo היא פלטפורמת הארקייד והקונסולות הביתיות של SNK. Neo-Geo Web Port משתמש בחזית GPL-3.0-or-later וב-EmulatorJS 4.2.3 (GPL-3); הליבה המוצמדת של FBNeo אינה מסחרית. כותרות המשחק והסימנים המסחריים שייכים לבעליהם בהתאמה; אין קבצי משחק מקובצים כאן."
 });

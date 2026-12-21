@@ -551,4 +551,13 @@ registerGameLocale("mt", {
     "game_3ds_controls_hint1": "Uża l-iskrins doppji fuq l-iskrin u l-kontrolli tal-mess bil-maws/mess, jew it-tastiera u l-gamepad wara li tikklikkja ġewwa l-emulatur",
     "game_3ds_controls_hint2": "Uża Żid logħba ġewwa l-emulator biex timporta decrypted .3ds/.cci/.cxi/.app dump jew homebrew .3dsx/.elf file; jiffranka u l-istati jibqgħu fil-browser",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo's dual-screen handheld (2011-2020). Emulazzjoni permezz tal-GAEMBOY 3DS Web (GPL-3.0-or-later), port Azahar WebAssembly b'rendi WebGL2 u SharedArrayBuffer; mhux affiljat ma' jew approvat minn Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulatur Neo Geo",
+    "game_neogeo_demo_desc": "Mexxi logħob Neo Geo fil-browser tiegħek b'Neo-Geo Web Port: EmulatorJS 4.2.3 u qalba FBNeo WebAssembly ippinjat, hot-linked mal-app web uffiċjali tal-awtur.",
+    "game_neogeo_demo_hint": "L-ebda ROMs, BIOS jew previews ma huma miġbura. Link tiegħek stess ROM ZIPs miksuba legalment u neogeo.zip ġewwa l-librerija emulator; fajls jinqraw lokalment u qatt ma jittellgħu. Uża l-link tat-tab il-ġdida għal ħażna persistenti tal-librerija.",
+    "game_neogeo_loading": "Nibda Neo-Geo Web Port, jekk jogħġbok stenna...",
+    "game_neogeo_loading_tip": "L-emulatur jgħabbi mis-sit ospitanti tiegħu; l-ewwel tnedija teħtieġ ROM u BIOS lokali tiegħek marbuta ġewwa l-emulator",
+    "game_neogeo_controls_hint1": "Qabbad il-folder ROM tiegħek u neogeo.zip fil-Maniġer tal-Librerija Lokali, imbagħad agħżel logħba mill-katalgu tat-titlu 160",
+    "game_neogeo_controls_hint2": "Ikklikkja l-iskrin tal-logħba għall-fokus tat-tastiera; rbit taċ-ċavetta, gamepad u fullscreen huma konfigurabbli ġewwa l-emulator",
+    "game_neogeo_about_hint": "Neo Geo hija l-pjattaforma tal-arcade u tal-console tad-dar ta' SNK. Neo-Geo Web Port juża frontend GPL-3.0-or-later u EmulatorJS 4.2.3 (GPL-3); il-qalba FBNeo ippinjat mhix kummerċjali. It-titli tal-logħob u t-trademarks jappartjenu lis-sidien rispettivi tagħhom; l-ebda fajls tal-logħob ma huma miġbura hawn."
 });

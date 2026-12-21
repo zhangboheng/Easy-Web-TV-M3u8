@@ -551,4 +551,13 @@ registerGameLocale("is", {
     "game_3ds_controls_hint1": "Notaðu tvöfalda skjái á skjánum og snertistýringar með mús/snertingu, eða lyklaborði og spilaborði eftir að hafa smellt inn í keppinautinn",
     "game_3ds_controls_hint2": "Notaðu Bæta við leik inni í keppinautnum til að flytja inn afkóðaða .3ds/.cci/.cxi/.app dump eða heimabruggað .3dsx/.elf skrá; vistar og ástand haldast í vafranum",
     "game_3ds_about_hint": "Nintendo 3DS: Tveggja skjár handtölva frá Nintendo (2011-2020). Eftirlíking í gegnum GAEMBOY 3DS Web (GPL-3.0-eða síðar), Azahar WebAssembly tengi með WebGL2 flutningi og SharedArrayBuffer; ekki tengt eða samþykkt af Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Neo Geo keppinautur",
+    "game_neogeo_demo_desc": "Keyrðu Neo Geo leiki í vafranum þínum með Neo-Geo Web Port: EmulatorJS 4.2.3 og festum FBNeo WebAssembly kjarna, heittengdur við opinbera vefforrit höfundarins.",
+    "game_neogeo_demo_hint": "Engar ROMs, BIOS eða forsýningar eru settar saman. Tengdu þína eigin löglega fengna ROM ZIP og neogeo.zip inni í keppinautasafninu; skrár eru lesnar á staðnum og aldrei hlaðið upp. Notaðu nýja flipa tengilinn fyrir viðvarandi bókasafnsgeymslu.",
+    "game_neogeo_loading": "Byrjar Neo-Geo Web Port, vinsamlegast bíddu...",
+    "game_neogeo_loading_tip": "Hermirinn hleðst af hýsingarsíðu sinni; Fyrsta ræsing þarf staðbundna ROM og BIOS tengda inni í keppinautnum",
+    "game_neogeo_controls_hint1": "Tengdu ROM möppuna þína og neogeo.zip í Local Library Manager, veldu síðan leik úr 160 titlalistanum",
+    "game_neogeo_controls_hint2": "Smelltu á leikskjáinn fyrir lyklaborðsfókus; takkabindingar, spilaborð og fullskjár er hægt að stilla inni í hermi",
+    "game_neogeo_about_hint": "Neo Geo er spilasalur og heimaleikjapallur SNK. Neo-Geo Web Port notar GPL-3.0-or-later framenda og EmulatorJS 4.2.3 (GPL-3); festi FBNeo kjarninn er óviðskiptalegur. Leikjatitlar og vörumerki tilheyra viðkomandi eigendum; engar leikjaskrár eru settar saman hér."
 });

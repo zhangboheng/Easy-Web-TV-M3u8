@@ -551,4 +551,13 @@ registerGameLocale("ar", {
     "game_3ds_controls_hint1": "استخدم الشاشات المزدوجة التي تظهر على الشاشة وعناصر التحكم باللمس باستخدام الماوس/اللمس، أو لوحة المفاتيح ولوحة الألعاب بعد النقر داخل المحاكي",
     "game_3ds_controls_hint2": "استخدم إضافة لعبة داخل المحاكي لاستيراد ملف تفريغ .3ds/.cci/.cxi/.app الذي تم فك تشفيره أو ملف homebrew .3dsx/.elf؛ يحفظ ويبقى الحالات في المتصفح",
     "game_3ds_about_hint": "نينتندو 3 دي إس: جهاز نينتندو المحمول ذو الشاشة المزدوجة (2011-2020). المحاكاة عبر GAEMBOY 3DS Web (GPL-3.0 أو الأحدث)، ومنفذ Azahar WebAssembly مع عرض WebGL2 وSharedArrayBuffer؛ ليست تابعة أو معتمدة من نينتندو.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "محاكي Neo Geo",
+    "game_neogeo_demo_desc": "قم بتشغيل ألعاب Neo Geo في متصفحك باستخدام Neo-Geo Web Port: EmulatorJS 4.2.3 ونواة FBNeo WebAssembly المثبتة، المرتبطة بتطبيق الويب الرسمي للمؤلف.",
+    "game_neogeo_demo_hint": "لا يتم تجميع ROMs أو BIOS أو المعاينات. قم بربط ملفات ROM ZIPs و neogeo.zip التي تم الحصول عليها بشكل قانوني داخل مكتبة المحاكي؛ تتم قراءة الملفات محليًا ولا يتم تحميلها مطلقًا. استخدم رابط علامة التبويب الجديدة لتخزين المكتبة المستمر.",
+    "game_neogeo_loading": "بدء تشغيل Neo-Geo Web Port، يرجى الانتظار...",
+    "game_neogeo_loading_tip": "يتم تحميل المحاكي من موقعه المضيف؛ يحتاج الإطلاق الأول إلى ربط ROM وBIOS المحلي داخل المحاكي",
+    "game_neogeo_controls_hint1": "قم بتوصيل مجلد ROM وneogeo.zip في Local Library Manager، ثم اختر لعبة من كتالوج عنوان 160",
+    "game_neogeo_controls_hint2": "انقر فوق شاشة اللعبة للتركيز على لوحة المفاتيح؛ يمكن تكوين روابط المفاتيح ولوحة الألعاب وملء الشاشة داخل المحاكي",
+    "game_neogeo_about_hint": "Neo Geo هي منصة الألعاب ووحدة التحكم المنزلية الخاصة بـ SNK. يستخدم Neo-Geo Web Port الواجهة الأمامية لـ GPL-3.0-or-later وEmulatorJS 4.2.3 (GPL-3)؛ نواة FBNeo المثبتة غير تجارية. عناوين الألعاب والعلامات التجارية مملوكة لأصحابها؛ لا توجد ملفات لعبة مجمعة هنا."
 });

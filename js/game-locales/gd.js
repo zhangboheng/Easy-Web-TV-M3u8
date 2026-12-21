@@ -551,4 +551,13 @@ registerGameLocale("gd", {
     "game_3ds_controls_hint1": "Cleachd na scrionaichean dùbailte air-sgrion agus smachdan suathaidh le luchag / suathadh, no meur-chlàr agus gamepad às deidh dhut briogadh taobh a-staigh an emuladair",
     "game_3ds_controls_hint2": "Cleachd Cuir geama ris taobh a-staigh an emuladair gus dump .3ds/.cci/.cxi/.app neo-chrioptaichte no faidhle homebrew .3dsx/.elf a thoirt a-steach; sàbhaladh agus stàitean fuireach sa bhrobhsair",
     "game_3ds_about_hint": "Nintendo 3DS: inneal-làimhe dà-sgrion Nintendo (2011-2020). Emulation tro GAEMBOY 3DS Web (GPL-3.0-no nas fhaide air adhart), port Azahar WebAssembly le WebGL2 a’ toirt seachad agus SharedArrayBuffer; gun a bhith ceangailte ri no air aontachadh le Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulator Neo Geo",
+    "game_neogeo_demo_desc": "Ruith geamannan Neo Geo sa bhrobhsair agad le Neo-Geo Web Port: EmulatorJS 4.2.3 agus cridhe pinnte FBNeo WebAssembly, ceangailte gu teann ri app lìn oifigeil an ùghdair.",
+    "game_neogeo_demo_hint": "Chan eil ROMn, BIOS no ro-sheallaidhean air am pasgadh. Ceangail na ROM ZIPs agad fhèin agus neogeo.zip taobh a-staigh leabharlann an emuladair; thèid faidhlichean a leughadh gu h-ionadail agus cha tèid an luchdachadh suas gu bràth. Cleachd an ceangal taba ùr airson stòradh leabharlainn leantainneach.",
+    "game_neogeo_loading": "A’ tòiseachadh Neo-Geo Web Port, feuch an fuirich thu...",
+    "game_neogeo_loading_tip": "Bidh an emuladair a’ luchdachadh bhon làrach aoigheachd aige; feumaidh a’ chiad fhoillseachadh an ROM ionadail agad agus BIOS ceangailte taobh a-staigh an emuladair",
+    "game_neogeo_controls_hint1": "Ceangail am pasgan ROM agad agus neogeo.zip ann am Manaidsear an Leabharlainn Ionadail, an uairsin tagh geama bho chatalog tiotal 160",
+    "game_neogeo_controls_hint2": "Cliog air scrion a’ gheama airson fòcas meur-chlàr; tha prìomh cheangalaichean, gamepad agus làn-sgrìn comasach air an rèiteachadh taobh a-staigh an emuladair",
+    "game_neogeo_about_hint": "Is e Neo Geo àrd-ùrlar arcade agus consol dachaigh SNK. Bidh Neo-Geo Web Port a’ cleachdadh aghaidh GPL-3.0-or-later agus EmulatorJS 4.2.3 (GPL-3); tha cridhe pinned FBNeo neo-mhalairteach. Buinidh tiotalan geama agus comharran-malairt don luchd-seilbh aca; chan eil faidhlichean geama air am pasgadh an seo."
 });

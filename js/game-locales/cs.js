@@ -551,4 +551,13 @@ registerGameLocale("cs", {
     "game_3ds_controls_hint1": "Po kliknutí do emulátoru použijte dvě obrazovky na obrazovce a dotykové ovládání pomocí myši/dotyku nebo klávesnice a gamepadu",
     "game_3ds_controls_hint2": "Pomocí Přidat hru v emulátoru importujte dešifrovaný soubor .3ds/.cci/.cxi/.app nebo homebrew soubor .3dsx/.elf; uloží a stavy zůstanou v prohlížeči",
     "game_3ds_about_hint": "Nintendo 3DS: Ruční počítač Nintendo s duální obrazovkou (2011-2020). Emulace přes GAEMBOY 3DS Web (GPL-3.0 nebo novější), port Azahar WebAssembly s vykreslováním WebGL2 a SharedArrayBuffer; nejsou přidruženy ani podporovány společností Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulátor Neo Geo",
+    "game_neogeo_demo_desc": "Spouštějte hry Neo Geo ve svém prohlížeči s Neo-Geo Web Port: EmulatorJS 4.2.3 a připojeným jádrem FBNeo WebAssembly, propojeným za provozu s oficiální webovou aplikací autora.",
+    "game_neogeo_demo_hint": "Nejsou přibaleny žádné ROM, BIOS ani náhledy. Propojte své vlastní legálně získané ROM ZIP a neogeo.zip uvnitř knihovny emulátoru; soubory se čtou lokálně a nikdy se neodesílají. Pro trvalé úložiště knihovny použijte odkaz na novou kartu.",
+    "game_neogeo_loading": "Spouští se Neo-Geo Web Port, čekejte prosím...",
+    "game_neogeo_loading_tip": "Emulátor se načte ze svého hostitelského webu; první spuštění vyžaduje vaše místní ROM a BIOS propojené uvnitř emulátoru",
+    "game_neogeo_controls_hint1": "Propojte svou složku ROM a neogeo.zip ve správci místní knihovny a poté vyberte hru z katalogu titulů 160",
+    "game_neogeo_controls_hint2": "Klepněte na herní obrazovku pro zaměření klávesnice; klávesové zkratky, gamepad a celá obrazovka jsou konfigurovatelné uvnitř emulátoru",
+    "game_neogeo_about_hint": "Neo Geo je arkádová a domácí konzolová platforma SNK. Neo-Geo Web Port používá frontend GPL-3.0-or-later a EmulatorJS 4.2.3 (GPL-3); připojené jádro FBNeo je nekomerční. Herní tituly a ochranné známky patří jejich příslušným vlastníkům; zde nejsou přibaleny žádné herní soubory."
 });

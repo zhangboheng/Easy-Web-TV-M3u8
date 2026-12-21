@@ -551,4 +551,13 @@ registerGameLocale("la", {
     "game_3ds_controls_hint1": "Dual screens in screen utere et tactus controllata cum muris/tactu, vel claviaturae et gamepado strepitando intra aemulatorem",
     "game_3ds_controls_hint2": "Utere ludum addere intra aemulatorem importare decryptam .3ds/.cci/.cxi/.app dump aut fasciculum homebrew .3dsx/.elf; salvet ac civitatibus manere in pasco",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo in manubrio duali (2011-2020). Aemulatio per GAEMBOY 3DS Telam (GPL-3.0-vel-later), Azahar WebAssembly portum cum WebGL2 reddens et SharedArrayBuffer; non foederata aut munita Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Aemulator Neo Geo",
+    "game_neogeo_demo_desc": "Ludi Neo Geo curre in navigatro tuo cum Neo-Geo Web Port: EmulatorJS 4.2.3 et FBNeo WebAssembly adfixum nucleum, calido coniunctum cum instrumento officiali auctoris.",
+    "game_neogeo_demo_hint": "Nullus ROMs, BIOS vel Praevius involuti sunt. ROM ZIPs et neogeo.zip intra bibliothecam aemulatorem tuo iure obtenta; files localiter leguntur et numquam uploaded. Novo-tab nexu utere ad bibliothecam permanentem repono.",
+    "game_neogeo_loading": "Incipiens Neo-Geo Web Port, placet expectare...",
+    "game_neogeo_loading_tip": "emulator hospitem e suis oneribus situs; primum launch opus tuum locale ROM et BIOS intra aemulatorem conexum",
+    "game_neogeo_controls_hint1": "Coniunge tuum ROM folder et neogeo.zip in Procurator Bibliothecae Localis, tunc elige ludum ex titulo catalogo 160-",
+    "game_neogeo_controls_hint2": "Click ludum screen pro umbilico claviaturae; ligaturae clavis, gamepadus et fullscreen sunt configurabiles intra aemulatorem",
+    "game_neogeo_about_hint": "Neo Geo est porticus SNK et domus consolatorium tribunal. Neo-Geo Web Port com- para GPL-3.0-or-later frontend et EmulatorJS 4.2.3(GPL-3); nucleum adfixum FBNeo noncommercial. Tituli ludi et negotiatores ad suos quisque dominos pertinent; Non ludi fasciculi hic involuti sunt."
 });

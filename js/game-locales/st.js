@@ -551,4 +551,13 @@ registerGameLocale("st", {
     "game_3ds_controls_hint1": "Sebelisa li-skrini tse peli tse skrineng le li-control tsa ho ama ka toeba/touch, kapa keyboard le gamepad ka mor'a ho tobetsa ka har'a emulator.",
     "game_3ds_controls_hint2": "Sebelisa Eketsa papali ka har'a emulator ho kenya faele e hlakotsoeng ea .3ds/.cci/.cxi/.app kapa faele ea homebrew .3dsx/.elf; boloka le linaha lula sebatli",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendo's dual-screen handheld (2011-2020). Emulation ka GAEMBOY 3DS Web (GPL-3.0-kapa-hamorao), boema-kepe ba Azahar WebAssembly e nang le tlhahiso ea WebGL2 le SharedArrayBuffer; ha e kopane kapa e amohetsoe ke Nintendo.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulator ea Neo Geo",
+    "game_neogeo_demo_desc": "Matha lipapali tsa Neo Geo ho sebatli sa hau ka Neo-Geo Web Port: EmulatorJS 4.2.3 le motheo o kentsoeng oa FBNeo WebAssembly, o hokahaneng le app ea semmuso ea sengoli.",
+    "game_neogeo_demo_hint": "Ha ho li-ROMs, BIOS kapa ponelo-pele tse kopantsoeng. Hokela li-ZIP tsa ROM le neogeo.zip tseo u li fumaneng ka molao ka har'a laeborari ea emulator; lifaele li baloa sebakeng sa heno 'me ha ho mohla li kentsoeng. Sebelisa sehokelo sa \"tabo e ncha\" bakeng sa polokelo e phehellang ea polokelo.",
+    "game_neogeo_loading": "E qala ka Neo-Geo Web Port, ka kopo ema...",
+    "game_neogeo_loading_tip": "The emulator meroalo ho tloha moeti oa eona sebaka; Ho qala ho hloka hore ROM le BIOS li hokahane ka har'a emulator",
+    "game_neogeo_controls_hint1": "Hokela foldara ea hau ea ROM le neogeo.zip ho Local Library Manager, ebe u khetha papali lethathamong la lihlooho tsa 160.",
+    "game_neogeo_controls_hint2": "Tobetsa skrineng sa papali ho sheba keyboard; Litlamo tsa bohlokoa, gamepad le sekirini se felletseng li ka lokisoa ka har'a emulator",
+    "game_neogeo_about_hint": "Neo Geo ke sethala sa SNK sa papali ea boithabiso le sa lapeng. Neo-Geo Web Port e sebelisa GPL-3.0-or-later frontend le EmulatorJS 4.2.3 (GPL-3); motheo oa FBNeo o kentsoeng ha se oa khoebo. Litlotla tsa lipapali le matšoao a khoebo ke a beng ba tsona; ha ho lifaele tsa papali tse kopantsoeng mona."
 });

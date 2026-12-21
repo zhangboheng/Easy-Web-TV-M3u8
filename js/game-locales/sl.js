@@ -551,4 +551,13 @@ registerGameLocale("sl", {
     "game_3ds_controls_hint1": "Uporabite dvojne zaslone na zaslonu in kontrole na dotik z miško/dotikom ali tipkovnico in igralno ploščo po kliku znotraj emulatorja",
     "game_3ds_controls_hint2": "Uporabite Dodaj igro znotraj emulatorja za uvoz dešifrirane datoteke .3ds/.cci/.cxi/.app ali domače datoteke .3dsx/.elf; shrani in stanja ostanejo v brskalniku",
     "game_3ds_about_hint": "Nintendo 3DS: Nintendov dlančnik z dvojnim zaslonom (2011–2020). Emulacija prek GAEMBOY 3DS Web (GPL-3.0 ali novejši), vrata Azahar WebAssembly z upodabljanjem WebGL2 in SharedArrayBuffer; ni povezan z Nintendom ali ga podpira.",
+    "game_neogeo_page_title": "Neo Geo",
+    "game_neogeo_demo_title": "Emulator Neo Geo",
+    "game_neogeo_demo_desc": "Zaženite igre Neo Geo v svojem brskalniku z Neo-Geo Web Port: EmulatorJS 4.2.3 in pripetim jedrom FBNeo WebAssembly, vročo povezano z uradno spletno aplikacijo avtorja.",
+    "game_neogeo_demo_hint": "ROMs, BIOS ali predogledi niso v paketu. Povežite svoje zakonito pridobljene ZIP-je ROM in neogeo.zip v knjižnici emulatorja; datoteke se berejo lokalno in se nikoli ne naložijo. Uporabite povezavo do novega zavihka za trajno shranjevanje knjižnice.",
+    "game_neogeo_loading": "Zagon Neo-Geo Web Port, počakajte ...",
+    "game_neogeo_loading_tip": "Emulator se naloži s svojega gostiteljskega mesta; prvi zagon potrebuje vaš lokalni ROM in BIOS, povezana znotraj emulatorja",
+    "game_neogeo_controls_hint1": "Povežite svojo mapo ROM in neogeo.zip v upravitelju lokalne knjižnice, nato izberite igro iz kataloga naslovov 160",
+    "game_neogeo_controls_hint2": "Kliknite zaslon igre za fokus tipkovnice; vezave tipk, igralna plošča in celozaslonski način so nastavljivi znotraj emulatorja",
+    "game_neogeo_about_hint": "Neo Geo je platforma za arkadne in domače konzole SNK. Neo-Geo Web Port uporablja vmesnik GPL-3.0-or-later in EmulatorJS 4.2.3 (GPL-3); pripeto jedro FBNeo je nekomercialno. Naslovi iger in blagovne znamke pripadajo njihovim lastnikom; nobena datoteka igre ni združena tukaj."
 });
