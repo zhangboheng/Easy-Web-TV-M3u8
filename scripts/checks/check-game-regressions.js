@@ -447,6 +447,12 @@ const youtubeCardsFn = (toComp.match(/function renderYouTubeRssCards[\s\S]*?\n}/
 check(!/ytlist/.test(youtubeCardsFn), 'single-video YouTube cards must stay single-video links');
 check(/yt-channel-play/.test(toComp) && /ytlist=/.test(toComp) && /isAll \? 'all' : 'channel'/.test(toComp),
     'YouTube categories need one-click play for All and each channel');
+check(!/game_ra2_demo_open|tv_play_all|tv_play_group/.test(toComp) &&
+      /<i class="fas fa-play"><\/i><\/button>/.test(toComp),
+    'Theater YouTube play control must not use translated launch labels');
+check(/\.yt-channel-play\s*\{[^}]*border-radius:\s*50%/.test(theaterRouteHtml) &&
+      !/\.yt-channel-play em/.test(theaterRouteHtml),
+    'Theater YouTube play control must use the circular TV-style icon button');
 check(/icon: 'fab fa-youtube'/.test(toComp) && !/'fas ' \+ cat\.icon/.test(toComp),
     'YouTube category icon must use Font Awesome brands family');
 check(/<script src="\.\.\/js\/source-config\.js"><\/script>[\s\S]{0,2000}<script src="\.\.\/js\/comprehensive\.js(?:\?v=[^"]*)?"><\/script>/.test(compHtml),

@@ -268,12 +268,9 @@ function loadCategories(link) {
             item.className = 'category-item' + (idx === 0 ? ' active' : '');
             item.dataset.id = cat.id;
             var isAll = !cat.id;
-            var playLabel = typeof gameT === 'function'
-                ? gameT('game_ra2_demo_open')
-                : (zh ? '启动游戏' : 'Launch Game');
-            var playTitle = playLabel + ' · ' + cat.name;
+            var playTitle = 'Play · ' + cat.name;
             var playButton = '<button type="button" class="yt-channel-play" title="' + escapeHtml(playTitle) +
-                '" aria-label="' + escapeHtml(playTitle) + '"><i class="fas fa-play-circle"></i><em>' + playLabel + '</em></button>';
+                '" aria-label="' + escapeHtml(playTitle) + '"><i class="fas fa-play"></i></button>';
             item.innerHTML = '<i class="' + cat.icon + '"></i><span>' + escapeHtml(cat.name) + '</span>' + playButton;
             item.addEventListener('click', function () {
                 document.querySelectorAll('.category-item').forEach(function (el) { el.classList.remove('active'); });

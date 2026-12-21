@@ -259,33 +259,31 @@
         }
 
         .yt-channel-play {
+            flex: 0 0 auto;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            flex-shrink: 0;
-            padding: 3px 8px;
-            border: 1px solid rgba(163,0,27,0.6);
-            border-radius: 12px;
-            background: rgba(163,0,27,0.25);
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            padding: 0;
+            border: 1px solid rgba(163,0,27,0.35);
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
             color: #fff;
             cursor: pointer;
             transition: background 0.2s ease;
         }
 
         .yt-channel-play:hover {
-            background: #a3001b;
+            background: linear-gradient(135deg, #a3001b 0%, #8a0016 100%);
+            border-color: #a3001b;
         }
 
         .yt-channel-play i,
         .category-item:hover .yt-channel-play i,
         .category-item.active .yt-channel-play i {
             color: #fff;
-            font-size: 11px;
-        }
-
-        .yt-channel-play em {
-            font-style: normal;
-            font-size: 11px;
+            font-size: 10px;
         }
 
         /* Toggle Sidebar Button */
