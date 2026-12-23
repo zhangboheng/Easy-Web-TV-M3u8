@@ -75,6 +75,60 @@
         }
     }
 
+    function snapshot(doc, player) {
+        doc = doc || root.document;
+        player = player || 'complay.html';
+        if (!doc || !doc.addEventListener || !PLAYER_FALLBACKS[player]) return null;
+        var state = {
+            player: player,
+            // Keep an absolute URL: relative paths resolve to the wrong
+            // root when the app is opened directly via file://.
+            from: root.location.href,
+            selects: {},
+            actives: {},
+            inputs: {},
+            scrollY: root.scrollY || 0,
+            savedAt: Date.now()
+        };
+        Array.prototype.forEach.call(doc.querySelectorAll('select[id]'), function (select) {
+            state.selects[select.id] = select.value;
+        });
+        Array.prototype.forEach.call(doc.querySelectorAll('.active[data-id]'), function (el) {
+            state.actives[el.getAttribute('data-id')] = true;
+        });
+        Array.prototype.forEach.call(doc.querySelectorAll('.tab-btn.active[data-tab]'), function (el) {
+            state.actives['tab:' + el.getAttribute('data-tab')] = true;
+        });
+        Array.prototype.forEach.call(doc.querySelectorAll('input[id]'), function (el) {
+            if (el.type === 'text' || el.type === 'search') state.inputs[el.id] = el.value;
+        });
+        write(state);
+        return state;
+    }
+
+    function playerHrefFrom(node) {
+        if (!node || !node.closest) return '';
+        // Controls that act in place (remove-favourite, discovery Add, form
+        // fields, channel play buttons that snapshot explicitly) must not
+        // leave a stale player snapshot behind.
+        if (node.closest('button, input, select, textarea, .remove-fav, .discovery-add-btn')) {
+            return '';
+        }
+        var link = node.closest('a[href]');
+        if (link) return link.target === '_blank' ? '' : link.getAttribute('href');
+        // Delegated card handlers (tv.js, toradio.js) navigate via
+        // location.href = card.querySelector('a').href, and manga favourites
+        // keep the player URL in data-url; the click target is not an <a>.
+        var card = node.closest('.item-card, .favorite-item');
+        if (!card) return '';
+        var inner = card.querySelector('a[href]');
+        if (inner && PLAYER_FALLBACKS[playerName(inner.getAttribute('href'))]) {
+            return inner.getAttribute('href');
+        }
+        var dataUrl = card.getAttribute('data-url');
+        return dataUrl || '';
+    }
+
     function capture(doc) {
         doc = doc || root.document;
         if (!doc || !doc.addEventListener) return;
@@ -82,34 +136,10 @@
             // A player opening another player must not overwrite the original
             // list-page snapshot.
             if (playerName(pathOf(root.location))) return;
-            var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
-            if (!link || link.target === '_blank') return;
-            var player = playerName(link.getAttribute('href'));
+            var href = playerHrefFrom(event && event.target);
+            var player = playerName(href);
             if (!PLAYER_FALLBACKS[player]) return;
-            var state = {
-                player: player,
-                // Keep an absolute URL: relative paths resolve to the wrong
-                // root when the app is opened directly via file://.
-                from: root.location.href,
-                selects: {},
-                actives: {},
-                inputs: {},
-                scrollY: root.scrollY || 0,
-                savedAt: Date.now()
-            };
-            Array.prototype.forEach.call(doc.querySelectorAll('select[id]'), function (select) {
-                state.selects[select.id] = select.value;
-            });
-            Array.prototype.forEach.call(doc.querySelectorAll('.active[data-id]'), function (el) {
-                state.actives[el.getAttribute('data-id')] = true;
-            });
-            Array.prototype.forEach.call(doc.querySelectorAll('.tab-btn.active[data-tab]'), function (el) {
-                state.actives['tab:' + el.getAttribute('data-tab')] = true;
-            });
-            Array.prototype.forEach.call(doc.querySelectorAll('input[id]'), function (el) {
-                if (el.type === 'text' || el.type === 'search') state.inputs[el.id] = el.value;
-            });
-            write(state);
+            snapshot(doc, player);
         }, true);
     }
 
@@ -202,7 +232,7 @@
         doc = doc || root.document;
         if (!doc || !doc.addEventListener) return;
         doc.addEventListener('click', function (event) {
-            var button = event.target && event.target.closest ? event.target.closest('#backBtn') : null;
+            var button = event && event.target && event.target.closest ? event.target.closest('#backBtn') : null;
             if (!button) return;
             var state = read();
             if (!state || !state.player || state.returning) return;
@@ -227,6 +257,25 @@
         }
     }
 
+    function persistSelect(select, key) {
+        if (!select || !key) return;
+        try {
+            var saved = root.localStorage.getItem(key);
+            if (saved && Array.prototype.some.call(select.options, function (o) {
+                return o.value === saved;
+            })) {
+                select.value = saved;
+            }
+        } catch (e) { /* storage blocked */ }
+        // Music refreshes the dropdown on language/tab switches; bind the
+        // persistence listener only once per select+key.
+        if (select.__ewtvPersistKey === key) return;
+        select.__ewtvPersistKey = key;
+        select.addEventListener('change', function () {
+            try { root.localStorage.setItem(key, select.value); } catch (e) { /* storage blocked */ }
+        });
+    }
+
     var ReturnNav = {
         KEY: KEY,
         PLAYER_FALLBACKS: PLAYER_FALLBACKS,
@@ -235,6 +284,8 @@
         read: read,
         write: write,
         clear: clear,
+        snapshot: snapshot,
+        persistSelect: persistSelect,
         capture: capture,
         restore: restore,
         go: go,

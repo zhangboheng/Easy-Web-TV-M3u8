@@ -491,6 +491,10 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
         currentSource = sourceSelect.value;
+        if (window.ReturnNav && window.ReturnNav.persistSelect) {
+            window.ReturnNav.persistSelect(sourceSelect, 'ewtv-manga-source');
+            currentSource = sourceSelect.value;
+        }
     }
 
     loadTags();

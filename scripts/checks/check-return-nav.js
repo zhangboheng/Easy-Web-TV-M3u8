@@ -16,6 +16,12 @@ check(/sessionStorage/.test(helperSrc) && /function capture/.test(helperSrc) &&
     'return-nav.js must capture, restore and intercept Back in capture phase');
 check(/function safeTarget/.test(helperSrc) && /routes\/[A-Za-z0-9_-]+\.html/.test(helperSrc),
     'return targets must be whitelisted to in-app route pages');
+check(/snapshot: snapshot/.test(helperSrc) && /function snapshot/.test(helperSrc),
+    'return-nav.js must expose an explicit snapshot() for programmatic navigation');
+check(/persistSelect: persistSelect/.test(helperSrc) && /function persistSelect/.test(helperSrc) &&
+      /\.item-card,\s*\.favorite-item/.test(helperSrc) &&
+      /\.remove-fav/.test(helperSrc),
+    'return-nav.js must persist source dropdowns and snapshot delegated card clicks without stale control snapshots');
 
 const sourcePages = ['comprehensive', 'manga', 'novel', 'music', 'radio', 'tv', 'adult', 'game'];
 const playerPages = ['complay', 'mangaplay', 'novelplay', 'musicplay', 'podcastplay',
@@ -53,19 +59,27 @@ function makeElement(opts) {
     };
 }
 
+function makeStore() {
+    const data = {};
+    return {
+        data: data,
+        getItem: function (k) { return Object.prototype.hasOwnProperty.call(data, k) ? data[k] : null; },
+        setItem: function (k, v) { data[k] = String(v); },
+        removeItem: function (k) { delete data[k]; }
+    };
+}
+
 function makeHarness(pageUrl) {
-    const stored = {};
+    const sessionStore = makeStore();
+    const localStore = makeStore();
     const listeners = {};
     const location = new URL(pageUrl);
     const win = {
         location: location,
         scrollY: 420,
         scrollTo: function () {},
-        sessionStorage: {
-            getItem: function (k) { return Object.prototype.hasOwnProperty.call(stored, k) ? stored[k] : null; },
-            setItem: function (k, v) { stored[k] = String(v); },
-            removeItem: function (k) { delete stored[k]; }
-        }
+        sessionStorage: sessionStore,
+        localStorage: localStore
     };
     win.document = {
         readyState: 'loading', // prevent auto restore from the install() call
@@ -84,7 +98,8 @@ function makeHarness(pageUrl) {
     win.emit = function (type, event) {
         (listeners[type] || []).forEach(function (fn) { fn(event); });
     };
-    win.stored = stored;
+    win.stored = sessionStore.data;
+    win.localStored = localStore.data;
     global.window = win;
     return win;
 }
@@ -160,6 +175,76 @@ check(restored === true && selected.value === 'rule:ikunzy' &&
       box.value === '武炼' && box.events.indexOf('keypress') !== -1,
     'restore must replay dropdown, active category/tab and search values');
 check(ReturnNav.read() === null, 'restore must consume the snapshot after replaying it');
+
+// All source dropdowns must survive a fresh page load (browser Back without
+// BFCache, or fallback Back) rather than snapping to option #1.
+[['js/tocomprehensive.js', 'THEATER_SOURCE_KEY'],
+ ['js/toadult.js', 'ewtv-adult-source'],
+ ['js/tomanga.js', 'ewtv-manga-source'],
+ ['js/tonovel.js', 'ewtv-novel-source'],
+ ['js/tomusic.js', 'MUSIC_SOURCE_KEY']].forEach(function (pair) {
+    const src = fs.readFileSync(path.join(root, pair[0]), 'utf8');
+    check(src.indexOf(pair[1]) !== -1 && /persistSelect|localStorage\.setItem/.test(src),
+        pair[0] + ' must persist its source dropdown selection');
+});
+check(/localStorage\.setItem\('tv-source'/.test(fs.readFileSync(path.join(root, 'js', 'tv.js'), 'utf8')) &&
+      /localStorage\.setItem\(SORT_KEY/.test(fs.readFileSync(path.join(root, 'js', 'togame.js'), 'utf8')),
+    'TV source and Game sort dropdowns must stay persisted');
+
+// Explicit snapshot covers programmatic navigation (e.g. YouTube channel play
+// buttons) and Theater persists its source so any fresh load keeps YouTube.
+const explicit = ReturnNav.snapshot(win.document, 'complay.html');
+check(explicit && explicit.player === 'complay.html' &&
+      explicit.selects.sourceSelect === 'rule:ikunzy' && explicit.actives['35'] === true,
+    'explicit snapshot() must capture dropdown/category state before programmatic playback');
+
+// persistSelect restores a saved selection and binds its change listener only
+// once even when the page refreshes its dropdown repeatedly.
+const persisted = {
+    value: 'default', options: [{ value: 'default' }, { value: 'youtube:all' }],
+    listeners: [],
+    addEventListener: function (type, fn) { this.listeners.push({ type: type, fn: fn }); }
+};
+win.localStored['ewtv-theater-source'] = 'youtube:all';
+ReturnNav.persistSelect(persisted, 'ewtv-theater-source');
+ReturnNav.persistSelect(persisted, 'ewtv-theater-source');
+check(persisted.value === 'youtube:all' && persisted.listeners.length === 1,
+    'persistSelect must restore saved value and bind its change listener once');
+persisted.value = 'default';
+persisted.listeners[0].fn();
+check(win.localStored['ewtv-theater-source'] === 'default',
+    'persistSelect change listener must persist the new selection');
+
+// In-place controls inside favourites/cards (Remove, Add, buttons) must not
+// capture a stale player snapshot, while delegated card backgrounds still do.
+ReturnNav.clear();
+const controlTarget = {
+    closest: function (selector) {
+        return /button|\.remove-fav|\.discovery-add-btn|input|select|textarea/.test(selector) ? {} : null;
+    }
+};
+win.emit('click', { target: controlTarget });
+check(ReturnNav.read() === null,
+    'clicking an in-place control inside a card must not snapshot a player return state');
+const cardLink = {
+    closest: function (selector) {
+        if (/\.item-card,\s*\.favorite-item/.test(selector)) {
+            return { querySelector: function () { return { getAttribute: function () { return '../catalogues/mangaplay.html?src=xkcd&id=1'; } }; },
+                     getAttribute: function () { return null; } };
+        }
+        return null;
+    }
+};
+win.emit('click', { target: cardLink });
+check(ReturnNav.read() && ReturnNav.read().player === 'mangaplay.html',
+    'clicking a delegated card background must still snapshot the player');
+ReturnNav.clear();
+const theaterSrc = fs.readFileSync(path.join(root, 'js', 'tocomprehensive.js'), 'utf8');
+check(/ReturnNav\.snapshot\s*\(\s*document,\s*'complay\.html'\s*\)/.test(theaterSrc) &&
+      /THEATER_SOURCE_KEY\s*=\s*'ewtv-theater-source'/.test(theaterSrc) &&
+      /localStorage\.setItem\(THEATER_SOURCE_KEY/.test(theaterSrc) &&
+      /localStorage\.getItem\(THEATER_SOURCE_KEY/.test(theaterSrc),
+    'Theater must snapshot before YouTube channel playback and persist its source selection');
 
 if (failed) {
     console.log('return navigation: ' + failed + ' FAILED');

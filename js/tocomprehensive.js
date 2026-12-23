@@ -287,6 +287,12 @@ function loadCategories(link) {
             if (playBtn) {
                 playBtn.addEventListener('click', function (e) {
                     e.stopPropagation();
+                    // Programmatic navigation has no <a href> click for
+                    // ReturnNav.capture(); snapshot explicitly so Back returns
+                    // to this source/channel instead of the default source.
+                    if (window.ReturnNav && window.ReturnNav.snapshot) {
+                        window.ReturnNav.snapshot(document, 'complay.html');
+                    }
                     var playUrl = '../catalogues/complay.html?web=' + encodeURIComponent(isAll ? YT_ALL_SOURCE : YT_RSS_PREFIX + cat.id) +
                         '&ytlist=' + (isAll ? 'all' : 'channel') +
                         (isAll ? '' : '&channel=' + encodeURIComponent(cat.name));
@@ -485,6 +491,7 @@ var YT_RSS_PREFIX = 'yt-rss:';
 // Unified YouTube source: the dropdown has one "YouTube" entry; its channels
 // are listed in the sidebar (like categories of a CMS source).
 var YT_ALL_SOURCE = 'youtube:all';
+var THEATER_SOURCE_KEY = 'ewtv-theater-source';
 
 function isYouTubeRssSource(link) {
     return typeof link === 'string' && link.indexOf(YT_RSS_PREFIX) === 0;
@@ -948,6 +955,17 @@ function initSourceSelect() {
         youtubeOpt.textContent = 'YouTube';
         sourceSelect.appendChild(youtubeOpt);
     }
+    // Remember the last chosen source so returning via browser Back (when
+    // BFCache is unavailable) or the player's fallback Back button keeps the
+    // user's source (e.g. YouTube) instead of resetting to option #1.
+    try {
+        var lastSource = localStorage.getItem(THEATER_SOURCE_KEY);
+        if (lastSource && Array.prototype.some.call(sourceSelect.options, function (o) {
+            return o.value === lastSource;
+        })) {
+            sourceSelect.value = lastSource;
+        }
+    } catch (e) { /* storage blocked */ }
 }
 
 // Map a stage failure reason to its localized message key.
@@ -1075,6 +1093,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Source select change
     document.getElementById('sourceSelect').addEventListener('change', function() {
         currentLink = this.value;
+        try { localStorage.setItem(THEATER_SOURCE_KEY, currentLink); } catch (e) { /* storage blocked */ }
         currentCategory = '';
         pageNum = 1;
         document.getElementById('searchInput').value = '';

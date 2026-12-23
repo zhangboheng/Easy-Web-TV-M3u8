@@ -8,6 +8,7 @@ var pageNum = 1;
 var currentFilter = { type: 'all', value: '-1' };
 // Empty means "follow Source Control order"; the dropdown pins one provider.
 var currentProvider = '';
+var MUSIC_SOURCE_KEY = 'ewtv-music-source';
 var searchQuery = '';
 var isLoading = false;
 var hasMore = true;
@@ -94,6 +95,7 @@ function initMusicSourceSelect() {
     if (!select || typeof MusicProviders === 'undefined') return;
 
     var ids = MusicProviders.activeIds();
+    try { currentProvider = window.localStorage.getItem(MUSIC_SOURCE_KEY) || ''; } catch (e) {}
     if (ids.indexOf(currentProvider) === -1) currentProvider = ids[0] || '';
 
     select.innerHTML = '';
@@ -104,6 +106,9 @@ function initMusicSourceSelect() {
         select.appendChild(option);
     });
     select.value = currentProvider;
+    if (window.ReturnNav && window.ReturnNav.persistSelect) {
+        window.ReturnNav.persistSelect(select, MUSIC_SOURCE_KEY);
+    }
 }
 
 function activeMusicTabId() {

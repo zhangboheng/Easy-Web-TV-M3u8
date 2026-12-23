@@ -105,9 +105,13 @@ function initSourceSelect() {
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize source select from localStorage
     initSourceSelect();
-    
+    var adultSourceSelect = document.getElementById('sourceSelect');
+    if (window.ReturnNav && window.ReturnNav.persistSelect) {
+        window.ReturnNav.persistSelect(adultSourceSelect, 'ewtv-adult-source');
+    }
+
     // Initialize
-    selectSource(document.getElementById('sourceSelect').value);
+    selectSource(adultSourceSelect.value);
     
     // Back button
     document.getElementById('backBtn').addEventListener('click', function() {

@@ -570,6 +570,10 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
         currentSource = sourceSelect.value;
+        if (window.ReturnNav && window.ReturnNav.persistSelect) {
+            window.ReturnNav.persistSelect(sourceSelect, 'ewtv-novel-source');
+            currentSource = sourceSelect.value;
+        }
     }
 
     // Load initial data
