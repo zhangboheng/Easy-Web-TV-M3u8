@@ -677,5 +677,12 @@ registerLocale("te", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "OPMLని దిగుమతి చేయండి",
+    source_import_opml_url: "OPML URL (ఐచ్ఛికం)",
+    source_import_opml_paste: "లేదా OPML XMLని ఇక్కడ అతికించండి",
+    source_import_opml_file: "OPML ఫైల్‌ను లోడ్ చేయండి",
+    source_import_opml_invalid: "OPML చెల్లదు లేదా URLని పొందడంలో విఫలమైంది",
+    source_import_opml_youtube_hint: "OPML నుండి YouTube ఛానెల్ RSS ఫీడ్‌లను దిగుమతి చేస్తుంది; నాన్-YouTube ఫీడ్‌లు దాటవేయబడ్డాయి.",
+    source_import_opml_podcast_hint: "మీ స్థానిక సంగీత సభ్యత్వాలలోకి పోడ్‌కాస్ట్ RSS అవుట్‌లైన్‌లను దిగుమతి చేస్తుంది."
 });

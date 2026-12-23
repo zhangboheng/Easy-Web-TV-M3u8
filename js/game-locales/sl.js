@@ -559,5 +559,21 @@ registerGameLocale("sl", {
     "game_neogeo_loading_tip": "Emulator se naloži s svojega gostiteljskega mesta; prvi zagon potrebuje vaš lokalni ROM in BIOS, povezana znotraj emulatorja",
     "game_neogeo_controls_hint1": "Povežite svojo mapo ROM in neogeo.zip v upravitelju lokalne knjižnice, nato izberite igro iz kataloga naslovov 160",
     "game_neogeo_controls_hint2": "Kliknite zaslon igre za fokus tipkovnice; vezave tipk, igralna plošča in celozaslonski način so nastavljivi znotraj emulatorja",
-    "game_neogeo_about_hint": "Neo Geo je platforma za arkadne in domače konzole SNK. Neo-Geo Web Port uporablja vmesnik GPL-3.0-or-later in EmulatorJS 4.2.3 (GPL-3); pripeto jedro FBNeo je nekomercialno. Naslovi iger in blagovne znamke pripadajo njihovim lastnikom; nobena datoteka igre ni združena tukaj."
+    "game_neogeo_about_hint": "Neo Geo je platforma za arkadne in domače konzole SNK. Neo-Geo Web Port uporablja vmesnik GPL-3.0-or-later in EmulatorJS 4.2.3 (GPL-3); pripeto jedro FBNeo je nekomercialno. Naslovi iger in blagovne znamke pripadajo njihovim lastnikom; nobena datoteka igre ni združena tukaj.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulator GameCube",
+    "game_gamecube_demo_desc": "Zaženite igre GameCube v brskalniku z gamecube-webgpu (vrata Dolphin WebAssembly, GPL-2.0-or-later, vroča povezava z uradno spletno aplikacijo). Prevajalnik PowerPC v WASM in upodabljalnik WebGPU delujeta lokalno.",
+    "game_gamecube_demo_hint": "ROMs, BIOS ali komercialne igre niso priložene. Trije brezplačni domači naslovi prihajajo od zgoraj ali odprite svojo sliko diska lokalno; datoteke se berejo v vašem brskalniku in se nikoli ne naložijo. Za samostojno aplikacijo uporabite povezavo »Odpri v novem zavihku«.",
+    "game_gamecube_loading": "Zagon gamecube-webgpu, počakajte ...",
+    "game_gamecube_controls_hint1": "Izberite vgrajeno domačo igro ali odprite lastno datoteko .iso, .rvz, .gcm ali .dol/.elf, nato pritisnite gumb za vklop za zagon",
+    "game_gamecube_controls_hint2": "Kliknite zaslon igre za fokus tipkovnice; tipkovnico, igralno ploščo in zaslonske kontrole na dotik je mogoče konfigurirati znotraj emulatorja",
+    "game_gamecube_about_hint": "GameCube: domača konzola Nintendo (2001-2007). Emulacija prek gamecube-webgpu (vrata Dolphin WebAssembly, GPL-2.0-or-later), vroča povezava. Zahteva namizni Chrome/Edge z niti WebGPU, WebAssembly in SharedArrayBuffer; Diski Wii niso podprti. Ni povezan z Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Emulator Sharp X68000",
+    "game_x68000_demo_desc": "V brskalniku zaženite 16-bitni osebni računalnik Sharp X68000 (1987) z WebX68k (prenos px68k-libretro na WebAssembly, GPL-2.0), povezanim z uradno spletno aplikacijo. Zažene Human68k s sistemskim diskom iz projekta; lastne programske diske .xdf, .d88 ali .img naložite v emulatorju.",
+    "game_x68000_demo_hint": "Ta gostitelj ne združuje nobenih ROM ali slik diskov; WebX68k streže lastne sistemske datoteke IPLROM/Human68k navzgor. Diski programske opreme se berejo v vašem brskalniku in se nikoli ne naložijo. Za samostojno aplikacijo uporabite povezavo »Odpri v novem zavihku«.",
+    "game_x68000_loading": "Zagon WebX68k, počakajte ...",
+    "game_x68000_controls_hint1": "Kliknite »Začni s sistemsko disketo« ali »Začni brez diska«, nato vstavite disk .xdf, .d88 ali .img iz orodne vrstice ali tako, da ga povleci in spusti",
+    "game_x68000_controls_hint2": "Kliknite zaslon za fokus tipkovnice; tipkovnico, miško, navidezno ploščico, igralne ploščice, stanja shranjevanja in celozaslonski način je mogoče konfigurirati znotraj WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bitni domači računalnik Motorola 68000, izdan na Japonskem leta 1987. Emulacija WebX68k / px68k-libretro (GPL-2.0), vroča povezava. Gornja aplikacija ponuja lasten sistem ROM/disk; v tem skladišču ni nobenih lastniških datotek. Ni povezan z Sharp ali URARA-works."
 });

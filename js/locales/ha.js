@@ -677,5 +677,12 @@ registerLocale("ha", {
     mv_empty_tile: "Babu komai",
     mv_channel: "Tashoshi",
     mv_layout: "Shirye-shiryen kallo da yawa",
-    mv_layout_high_load: "Tsarin gani da yawa - babban nauyi"
+    mv_layout_high_load: "Tsarin gani da yawa - babban nauyi",
+    source_import_opml_title: "Shigo da OPML",
+    source_import_opml_url: "OPML URL (na zaɓi)",
+    source_import_opml_paste: "Ko manna OPML XML nan",
+    source_import_opml_file: "Load da fayil ɗin OPML",
+    source_import_opml_invalid: "OPML mara inganci ko gaza samo URL",
+    source_import_opml_youtube_hint: "Shigo da tashar YouTube ciyarwar RSS daga OPML; Abubuwan da ba YouTube ba an tsallake su.",
+    source_import_opml_podcast_hint: "Ana shigo da kwasfan fayilolin RSS cikin biyan kuɗin Kiɗa na gida."
 });

@@ -2624,7 +2624,7 @@ button.stylebtn:active {
     border-color: #c41f37;
 }
 
-/* TVBox / ZY subscription import (Movie / Porn source control). */
+/* TVBox / ZY subscription import (Movie / Porn source control) + OPML import. */
 .source-import-form {
     margin-top: 12px;
     padding: 12px;
@@ -2632,6 +2632,18 @@ button.stylebtn:active {
     background: rgba(0, 0, 0, 0.04);
 }
 [data-theme="dark"] .source-import-form { background: rgba(255, 255, 255, 0.06); }
+/* The Settings modal is always dark (#1f1f1f); keep the OPML subheading and
+   hint readable in both light and dark themes instead of inheriting body black. */
+.source-import-form .proxy-section-title.proxy-subtitle {
+    color: #fff;
+    margin-top: 0;
+}
+.source-import-form .setting-description {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0 0 8px;
+}
 .source-import-form .settings-input,
 .source-import-form .settings-textarea {
     width: 100%;

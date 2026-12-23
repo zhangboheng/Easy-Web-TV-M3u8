@@ -559,5 +559,21 @@ registerGameLocale("su", {
     "game_neogeo_loading_tip": "Émulator dimuat tina situs host na; peluncuran munggaran perlu ROM lokal Anjeun tur BIOS numbu jero émulator nu",
     "game_neogeo_controls_hint1": "Sambungkeun folder ROM anjeun sareng neogeo.zip dina Manajer Perpustakaan Lokal, teras pilih kaulinan tina katalog judul 160.",
     "game_neogeo_controls_hint2": "Klik layar kaulinan pikeun fokus keyboard; bindings konci, gamepad na salayar anu configurable jero émulator nu",
-    "game_neogeo_about_hint": "Neo Geo mangrupikeun platform arcade sareng konsol bumi SNK. Neo-Geo Web Port ngagunakeun frontend GPL-3.0-or-later na EmulatorJS 4.2.3 (GPL-3); inti FBNeo pinned nyaeta noncommercial. Judul kaulinan sareng mérek dagang milik nu gaduhna; euweuh file kaulinan anu dibuntel dieu."
+    "game_neogeo_about_hint": "Neo Geo mangrupikeun platform arcade sareng konsol bumi SNK. Neo-Geo Web Port ngagunakeun frontend GPL-3.0-or-later na EmulatorJS 4.2.3 (GPL-3); inti FBNeo pinned nyaeta noncommercial. Judul kaulinan sareng mérek dagang milik nu gaduhna; euweuh file kaulinan anu dibuntel dieu.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube émulator",
+    "game_gamecube_demo_desc": "Jalankeun kaulinan GameCube dina panyungsi anjeun nganggo gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later, hot-link ka aplikasi wéb resmi). Penerjemah PowerPC-to-WASM sareng renderer WebGPU dijalankeun sacara lokal.",
+    "game_gamecube_demo_hint": "Taya ROMs, BIOS atawa kaulinan komérsial anu dibuntel. Tilu judul homebrew bébas asalna ti hulu, atawa muka gambar disc sorangan lokal; file dibaca dina panyungsi anjeun sarta pernah diunggah. Anggo tautan \"Buka dina tab énggal\" kanggo aplikasi mandiri.",
+    "game_gamecube_loading": "Ngamimitian gamecube-webgpu, mangga antosan...",
+    "game_gamecube_controls_hint1": "Pilih kaulinan homebrew anu diwangun atanapi buka file .iso, .rvz, .gcm atanapi .dol / .elf anjeun nyalira, teras pencét tombol daya pikeun boot.",
+    "game_gamecube_controls_hint2": "Klik layar kaulinan pikeun fokus keyboard; keyboard, gamepad sareng kadali touch dina layar tiasa dikonfigurasi di jero émulator",
+    "game_gamecube_about_hint": "GameCube: konsol imah Nintendo urang (2001-2007). Emulation via gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later), panas-numbu. Merlukeun desktop Chrome/Edge kalawan WebGPU, WebAssembly threads na SharedArrayBuffer; Cakram Wii teu dirojong. Teu pakait sareng Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Émulator",
+    "game_x68000_demo_desc": "Jalankeun 1987 Sharp X68000 16-bit komputer imah dina panyungsi anjeun kalawan WebX68k (px68k-libretro WebAssembly, GPL-2.0), panas-numbu ka aplikasi wéb resmi. Sapatu Human68k sareng disk sistem anu dibuntel; beban .xdf Anjeun sorangan, .d88 atanapi .img disk software jero émulator nu.",
+    "game_x68000_demo_hint": "host Ieu bundles euweuh ROMs atawa gambar disk; WebX68k ngalayanan file sistem IPLROM/Human68k sorangan di hulu. Disk software dibaca dina panyungsi anjeun sareng henteu kantos diunggah. Anggo tautan \"Buka dina tab énggal\" kanggo aplikasi mandiri.",
+    "game_x68000_loading": "Ngamimitian WebX68k, mangga antosan...",
+    "game_x68000_controls_hint1": "Pencét \"Start with System Disk\" atanapi \"Start Without a Disk\", teras selapkeun disk .xdf, .d88 atanapi .img tina toolbar atanapi ku sered-sareng-leupaskeun",
+    "game_x68000_controls_hint2": "Klik layar pikeun fokus keyboard; keyboard, beurit, pad virtual, gamepads, save states sareng salayar tiasa dikonfigurasi di jero WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bit Motorola 68000 komputer imah dirilis di Jepang dina 1987. Emulation ku WebX68k / px68k-libretro (GPL-2.0), panas-numbu. Aplikasi hulu nyadiakeun sistem sorangan ROM/disk; teu aya file proprietary anu dibuntel dina gudang ieu. Henteu aya hubunganana sareng Sharp atanapi URARA-works."
 });

@@ -677,5 +677,12 @@ registerLocale("is", {
     mv_empty_tile: "Tómt",
     mv_channel: "Rás",
     mv_layout: "Multi-view skipulag",
-    mv_layout_high_load: "Multi-view skipulag - mikið álag"
+    mv_layout_high_load: "Multi-view skipulag - mikið álag",
+    source_import_opml_title: "Flytja inn OPML",
+    source_import_opml_url: "OPML vefslóð (valfrjálst)",
+    source_import_opml_paste: "Eða límdu OPML XML hér",
+    source_import_opml_file: "Hlaða OPML skrá",
+    source_import_opml_invalid: "Ógilt OPML eða ekki tókst að sækja vefslóð",
+    source_import_opml_youtube_hint: "Flytur inn YouTube rás RSS strauma frá OPML; straumum sem ekki eru frá YouTube er sleppt.",
+    source_import_opml_podcast_hint: "Flytur inn podcast RSS útlínur í staðbundnar tónlistaráskriftir þínar."
 });

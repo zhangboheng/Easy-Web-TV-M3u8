@@ -677,5 +677,12 @@ registerLocale("mk", {
     mv_empty_tile: "Празен",
     mv_channel: "Канал",
     mv_layout: "Распоред со повеќекратен преглед",
-    mv_layout_high_load: "Распоред со повеќе прегледи - големо оптоварување"
+    mv_layout_high_load: "Распоред со повеќе прегледи - големо оптоварување",
+    source_import_opml_title: "Увезете OPML",
+    source_import_opml_url: "OPML URL (опционално)",
+    source_import_opml_paste: "Или залепете OPML XML овде",
+    source_import_opml_file: "Вчитајте ја датотеката OPML",
+    source_import_opml_invalid: "Неважечки OPML или не успеа да преземе URL-адреса",
+    source_import_opml_youtube_hint: "Увезува канали на YouTube RSS доводи од OPML; Доводите што не се на YouTube се прескокнуваат.",
+    source_import_opml_podcast_hint: "Увезува објава RSS во вашите локални претплати за музика."
 });

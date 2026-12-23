@@ -559,5 +559,21 @@ registerGameLocale("co", {
     "game_neogeo_loading_tip": "L'emulatore carica da u so situ d'ospiti; U primu lanciu hà bisognu di u vostru ROM locale è BIOS cunnessu in l'emulatore",
     "game_neogeo_controls_hint1": "Cunnette u vostru cartulare ROM è neogeo.zip in u Manager di Biblioteche Locale, dopu sceglite un ghjocu da u catalogu di titulu 160.",
     "game_neogeo_controls_hint2": "Cliccate nantu à u screnu di u ghjocu per u focus di u teclatu; associazioni chjave, gamepad è fullscreen sò configurabili in l'emulatore",
-    "game_neogeo_about_hint": "Neo Geo hè a piattaforma arcade è cunsola di casa di SNK. Neo-Geo Web Port usa un frontend GPL-3.0-or-later è EmulatorJS 4.2.3 (GPL-3); u core FBNeo pinned ùn hè micca cummerciale. I tituli di u ghjocu è i marchi appartenenu à i so rispettivi pruprietarii; nisun schedariu di ghjocu hè bundle quì."
+    "game_neogeo_about_hint": "Neo Geo hè a piattaforma arcade è cunsola di casa di SNK. Neo-Geo Web Port usa un frontend GPL-3.0-or-later è EmulatorJS 4.2.3 (GPL-3); u core FBNeo pinned ùn hè micca cummerciale. I tituli di u ghjocu è i marchi appartenenu à i so rispettivi pruprietarii; nisun schedariu di ghjocu hè bundle quì.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulatore GameCube",
+    "game_gamecube_demo_desc": "Eseguite i ghjochi GameCube in u vostru navigatore cù gamecube-webgpu (un portu Dolphin WebAssembly, GPL-2.0-or-later, hot-linked à l'app web ufficiale). Un traduttore PowerPC-à-WASM è un renderer WebGPU funzionanu in u locu.",
+    "game_gamecube_demo_hint": "Nisun ROMs, BIOS o ghjochi cummirciali sò bundle. Trè tituli homebrew gratuiti venenu da upstream, o apre u vostru propiu disc image in u locu; i schedari sò letti in u vostru navigatore è ùn sò mai caricati. Aduprate u ligame \"Apre in una nova tabulazione\" per l'app standalone.",
+    "game_gamecube_loading": "Partendu gamecube-webgpu, per piacè aspettate...",
+    "game_gamecube_controls_hint1": "Sceglite un ghjocu di homebrew integratu o apre u vostru propiu file .iso, .rvz, .gcm o .dol/.elf, dopu appughjà u buttone d'alimentazione per boot.",
+    "game_gamecube_controls_hint2": "Cliccate nantu à u screnu di u ghjocu per u focus di u teclatu; U teclatu, u gamepad è i cuntrolli tattili nantu à u screnu sò configurabili in l'emulatore",
+    "game_gamecube_about_hint": "GameCube: Consola di casa di Nintendo (2001-2007). Emulazione via gamecube-webgpu (Dolphin WebAssembly portu, GPL-2.0-or-later), hot-linked. Richiede desktop Chrome/Edge cù fili WebGPU, WebAssembly è SharedArrayBuffer; I dischi Wii ùn sò micca supportati. Ùn hè micca affiliatu cù Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Emulatore Sharp X68000",
+    "game_x68000_demo_desc": "Eseguite l'urdinatore di casa 1987 Sharp X68000 16-bit in u vostru navigatore cù WebX68k (px68k-libretro WebAssembly, GPL-2.0), hot-linked à l'app web ufficiale. Boots Human68k cù un discu di sistema bundled; caricate i vostri dischi software .xdf, .d88 o .img in l'emulatore.",
+    "game_x68000_demo_hint": "Questu host ùn include micca ROMs o imagine di discu; WebX68k serve i so propri file di sistema IPLROM/Human68k upstream. I dischi di u software sò letti in u vostru navigatore è ùn sò mai caricati. Aduprate u ligame \"Apre in una nova tabulazione\" per l'app standalone.",
+    "game_x68000_loading": "Partendu WebX68k, per piacè aspettate...",
+    "game_x68000_controls_hint1": "Cliccate \"Start with System Disk\" o \"Start Without Disk\", dopu inserite un discu .xdf, .d88 o .img da a barra di strumenti o trascinate è drop.",
+    "game_x68000_controls_hint2": "Cliccate nantu à u screnu per u focus di u teclatu; tastiera, mouse, pad virtuale, gamepads, salvate stati è fullscreen sò configurabili in WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bit Motorola 68000 home computer isciutu in Japan in 1987. Emulation by WebX68k / px68k-libretro (GPL-2.0), hot-linked. L'app upstream furnisce u so propiu sistema ROM/disk; nisun schedariu pruprietariu hè bundle in stu repository. Ùn hè micca affiliatu cù Sharp o URARA-works."
 });

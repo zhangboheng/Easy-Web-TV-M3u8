@@ -559,5 +559,21 @@ registerGameLocale("ro", {
     "game_neogeo_loading_tip": "Emulatorul se încarcă de pe site-ul său gazdă; Prima lansare necesită ROM și BIOS locale conectate în emulator",
     "game_neogeo_controls_hint1": "Conectați-vă folderul ROM și neogeo.zip în Managerul bibliotecii locale, apoi alegeți un joc din catalogul de titluri 160",
     "game_neogeo_controls_hint2": "Faceți clic pe ecranul jocului pentru focalizarea tastaturii; legăturile de taste, gamepadul și ecranul complet sunt configurabile în interiorul emulatorului",
-    "game_neogeo_about_hint": "Neo Geo este platforma de arcade și console de acasă a SNK. Neo-Geo Web Port folosește un frontend GPL-3.0-or-later și EmulatorJS 4.2.3 (GPL-3); miezul FBNeo fixat este necomercial. Titlurile jocurilor și mărcile comerciale aparțin proprietarilor respectivi; nu sunt incluse fișiere de joc aici."
+    "game_neogeo_about_hint": "Neo Geo este platforma de arcade și console de acasă a SNK. Neo-Geo Web Port folosește un frontend GPL-3.0-or-later și EmulatorJS 4.2.3 (GPL-3); miezul FBNeo fixat este necomercial. Titlurile jocurilor și mărcile comerciale aparțin proprietarilor respectivi; nu sunt incluse fișiere de joc aici.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulator GameCube",
+    "game_gamecube_demo_desc": "Rulați jocuri GameCube în browser cu gamecube-webgpu (un port Dolphin WebAssembly, GPL-2.0-or-later, conectat la aplicația web oficială). Un traducător PowerPC la WASM și un motor de redare WebGPU rulează local.",
+    "game_gamecube_demo_hint": "Nu sunt incluse jocuri ROM, BIOS sau comerciale. Trei titluri homebrew gratuite vin din amonte sau deschideți propria imagine de disc local; fișierele sunt citite în browser și nu sunt încărcate niciodată. Utilizați linkul „Deschideți într-o filă nouă” pentru aplicația autonomă.",
+    "game_gamecube_loading": "Se începe gamecube-webgpu, așteptați...",
+    "game_gamecube_controls_hint1": "Alegeți un joc homebrew încorporat sau deschideți propriul fișier .iso, .rvz, .gcm sau .dol/.elf, apoi apăsați butonul de pornire pentru a porni",
+    "game_gamecube_controls_hint2": "Faceți clic pe ecranul jocului pentru focalizarea tastaturii; Tastatura, gamepad-ul și comenzile tactile de pe ecran sunt configurabile în interiorul emulatorului",
+    "game_gamecube_about_hint": "GameCube: consola de acasă a lui Nintendo (2001-2007). Emulare prin gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later), conectată la cald. Necesită desktop Chrome/Edge cu fire WebGPU, WebAssembly și SharedArrayBuffer; Discurile Wii nu sunt acceptate. Nu este afiliat cu Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Emulator Sharp X68000",
+    "game_x68000_demo_desc": "Rulați computerul de acasă Sharp X68000 pe 16 biți din 1987 în browser cu WebX68k (px68k-libretro WebAssembly, GPL-2.0), conectat la aplicația web oficială. Pornește Human68k cu un disc de sistem inclus; încărcați propriile discuri software .xdf, .d88 sau .img în interiorul emulatorului.",
+    "game_x68000_demo_hint": "Această gazdă nu include ROM sau imagini de disc; WebX68k servește propriile fișiere de sistem IPLROM/Human68k în amonte. Discurile software sunt citite în browser și nu sunt încărcate niciodată. Utilizați linkul „Deschideți într-o filă nouă” pentru aplicația autonomă.",
+    "game_x68000_loading": "Se începe WebX68k, așteptați...",
+    "game_x68000_controls_hint1": "Faceți clic pe „Start with System Disk” sau „Start Without a Disk”, apoi introduceți un disc .xdf, .d88 sau .img din bara de instrumente sau prin glisare și plasare",
+    "game_x68000_controls_hint2": "Faceți clic pe ecran pentru focalizarea tastaturii; tastatura, mouse-ul, pad virtual, gamepad-uri, stări de salvare și ecran complet sunt configurabile în interiorul WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: computer de acasă Motorola 68000 pe 16 biți lansat în Japonia în 1987. Emulare de către WebX68k / px68k-libretro (GPL-2.0), conectat la cald. Aplicația din amonte oferă propriul sistem ROM/disc; niciun fișier proprietar nu este inclus în acest depozit. Nu este afiliat cu Sharp sau URARA-works."
 });

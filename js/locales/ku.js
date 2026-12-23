@@ -677,5 +677,12 @@ registerLocale("ku", {
     mv_empty_tile: "Vala",
     mv_channel: "Qenal",
     mv_layout: "layout Multi-view",
-    mv_layout_high_load: "Plansaziya pir-dîrîn - barkirina bilind"
+    mv_layout_high_load: "Plansaziya pir-dîrîn - barkirina bilind",
+    source_import_opml_title: "OPML împort bike",
+    source_import_opml_url: "URL OPML (vebijarkî)",
+    source_import_opml_paste: "An jî OPML XML li vir bixin",
+    source_import_opml_file: "Pelê OPML bar bike",
+    source_import_opml_invalid: "OPML nederbasdar e an URL-ê nehat girtin",
+    source_import_opml_youtube_hint: "Ji OPML-ê ji kanala YouTube-ê fêkiyên RSS derdixe; Feydeyên ne-YouTube têne avêtin.",
+    source_import_opml_podcast_hint: "Pêşniyarên podcast RSS-ê di nav aboneyên Muzîka weya herêmî de derdixe."
 });

@@ -677,5 +677,12 @@ registerLocale("kn", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "OPML ಆಮದು",
+    source_import_opml_url: "OPML URL (ಐಚ್ಛಿಕ)",
+    source_import_opml_paste: "OPML XML ಅಂಟಿಸಿ",
+    source_import_opml_file: "OPML ಫೈಲ್",
+    source_import_opml_invalid: "ಅಮಾನ್ಯ OPML/URL",
+    source_import_opml_youtube_hint: "OPMLನಿಂದ YouTube RSS ಆಮದು; ಇತರ ಬಿಟ್ಟುಬಿಡಿ",
+    source_import_opml_podcast_hint: "ಪಾಡ್‌ಕ್ಯಾಸ್ಟ್ RSS ಅನ್ನು ಸಂಗೀತ ಚಂದಾದಾರಿಕೆಗೆ ಆಮದು"
 });

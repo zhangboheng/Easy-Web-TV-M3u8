@@ -677,5 +677,12 @@ registerLocale("ne", {
     mv_empty_tile: "खाली",
     mv_channel: "च्यानल",
     mv_layout: "बहु-दृश्य लेआउट",
-    mv_layout_high_load: "बहु-दृश्य लेआउट - उच्च लोड"
+    mv_layout_high_load: "बहु-दृश्य लेआउट - उच्च लोड",
+    source_import_opml_title: "OPML आयात गर्नुहोस्",
+    source_import_opml_url: "OPML URL (वैकल्पिक)",
+    source_import_opml_paste: "वा यहाँ OPML XML टाँस्नुहोस्",
+    source_import_opml_file: "OPML फाइल लोड गर्नुहोस्",
+    source_import_opml_invalid: "अमान्य OPML वा URL ल्याउन असफल भयो",
+    source_import_opml_youtube_hint: "OPML बाट YouTube च्यानल RSS फिडहरू आयात गर्दछ; गैर-YouTube फिडहरू छोडिएका छन्।",
+    source_import_opml_podcast_hint: "तपाईंको स्थानीय संगीत सदस्यताहरूमा पोडकास्ट आरएसएस रूपरेखा आयात गर्दछ।"
 });

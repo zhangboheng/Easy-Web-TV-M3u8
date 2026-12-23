@@ -679,5 +679,12 @@ registerLocale("ko", {
     mv_empty_tile: "비어 있는",
     mv_channel: "채널",
     mv_layout: "멀티뷰 레이아웃",
-    mv_layout_high_load: "멀티뷰 레이아웃 - 고부하"
+    mv_layout_high_load: "멀티뷰 레이아웃 - 고부하",
+    source_import_opml_title: "OPML 가져오기",
+    source_import_opml_url: "OPML URL(선택사항)",
+    source_import_opml_paste: "또는 여기에 OPML XML을 붙여넣으세요.",
+    source_import_opml_file: "OPML 파일 로드",
+    source_import_opml_invalid: "OPML이 잘못되었거나 URL을 가져오지 못했습니다.",
+    source_import_opml_youtube_hint: "OPML에서 YouTube 채널 RSS 피드를 가져옵니다. YouTube가 아닌 피드는 건너뜁니다.",
+    source_import_opml_podcast_hint: "팟캐스트 RSS 개요를 로컬 음악 구독으로 가져옵니다."
 });

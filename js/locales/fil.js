@@ -677,5 +677,12 @@ registerLocale("fil", {
     mv_empty_tile: "Walang laman",
     mv_channel: "Channel",
     mv_layout: "Multi-view na layout",
-    mv_layout_high_load: "Multi-view na layout - mataas na load"
+    mv_layout_high_load: "Multi-view na layout - mataas na load",
+    source_import_opml_title: "Mag-import ng OPML",
+    source_import_opml_url: "OPML URL (opsyonal)",
+    source_import_opml_paste: "O i-paste ang OPML XML dito",
+    source_import_opml_file: "I-load ang OPML file",
+    source_import_opml_invalid: "Di-wastong OPML o nabigong makuha ang URL",
+    source_import_opml_youtube_hint: "Nag-import ng mga RSS feed ng channel sa YouTube mula sa OPML; Nilaktawan ang mga feed na hindi YouTube.",
+    source_import_opml_podcast_hint: "Nag-i-import ng mga podcast RSS outline sa iyong lokal na mga subscription sa Musika."
 });

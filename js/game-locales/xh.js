@@ -559,5 +559,21 @@ registerGameLocale("xh", {
     "game_neogeo_loading_tip": "I-emulator ilayisha kwindawo yayo yokusingatha; Ukuqaliswa kokuqala kufuna i-ROM yakho yasekhaya kunye ne-BIOS edityaniswe ngaphakathi kwe-emulator",
     "game_neogeo_controls_hint1": "Qhagamshela ifolda yakho ye-ROM kunye ne-neogeo.zip kuMphathi weThala leeNcwadi leNgingqi, uze ukhethe umdlalo kwikhathalogu yesihloko se-160",
     "game_neogeo_controls_hint2": "Cofa isikrini somdlalo ukugxila kwibhodi yezitshixo; izibophelelo eziphambili, i-gamepad kunye nescreen esigcweleyo ziqwalaselwe ngaphakathi kwi-emulator",
-    "game_neogeo_about_hint": "I-Neo Geo yi-arcade ye-SNK kunye neqonga lekhonsoli yasekhaya. I-Neo-Geo Web Port isebenzisa i-GPL-3.0-or-later frontend kunye ne-EmulatorJS 4.2.3 (GPL-3); undoqo we-FBNeo ophiniweyo awuyontengiso. Izihloko zemidlalo kunye neempawu zorhwebo zezabanini bazo; akukho fayile zomdlalo ziqokelelwe apha."
+    "game_neogeo_about_hint": "I-Neo Geo yi-arcade ye-SNK kunye neqonga lekhonsoli yasekhaya. I-Neo-Geo Web Port isebenzisa i-GPL-3.0-or-later frontend kunye ne-EmulatorJS 4.2.3 (GPL-3); undoqo we-FBNeo ophiniweyo awuyontengiso. Izihloko zemidlalo kunye neempawu zorhwebo zezabanini bazo; akukho fayile zomdlalo ziqokelelwe apha.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "I-Emulator yeGameCube",
+    "game_gamecube_demo_desc": "Qhuba imidlalo ye-GameCube kwisikhangeli sakho nge-gamecube-webgpu (i-Dolphin WebAssembly port, GPL-2.0-or-later, hot-linked to the official web app). Umguquli we-PowerPC-ukuya-WASM kunye ne-WebGPU umnikeli ziqhutywa ekuhlaleni.",
+    "game_gamecube_demo_hint": "Akukho ROMs, BIOS okanye imidlalo yorhwebo iyadityaniswa. Izihloko ezintathu zasimahla ze-homebrew zivela phezulu, okanye uvule owakho umfanekiso wediski kwindawo; iifayile zifundwa kwisikhangeli sakho kwaye azikaze zilayishwe. Sebenzisa ikhonkco elithi \"Vula kwithebhu entsha\" kusetyenziso oluzimeleyo.",
+    "game_gamecube_loading": "Iqala i-gamecube-webgpu, nceda ulinde...",
+    "game_gamecube_controls_hint1": "Khetha umdlalo owakhelwe ngaphakathi wasekhaya okanye uvule eyakho i-.iso, .rvz, .gcm okanye .dol/.elf ifayile, emva koko ucofe iqhosha lamandla ukuze uqalise",
+    "game_gamecube_controls_hint2": "Cofa isikrini somdlalo ukugxila kwibhodi yezitshixo; ikhibhodi, i-gamepad kunye ne-screen touch controls ziyalungiseka ngaphakathi kwi-emulator",
+    "game_gamecube_about_hint": "GameCube: Ikhonsoli yasekhaya ye-Nintendo (2001-2007). Ukulinganisa nge-gamecube-webgpu (Dolphin WebAssembly port, GPL-2.0-or-later), i-hot-linked. Ifuna i-desktop Chrome/Edge ene-WebGPU, WebAssembly imisonto kunye ne-SharedArrayBuffer; Iidiski ze-Wii azixhaswanga. Ayinxulumananga ne-Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "Qhuba i-1987 Sharp X68000 16-bit yekhompyutha yasekhaya kwisikhangeli sakho nge-WebX68k (px68k-libretro WebAssembly, GPL-2.0), eshushu-iqhagamshelwe kwi-app esemthethweni yewebhu. Iibhutsi Human68k nge disk inkqubo bundled; layisha eyakho .xdf, .d88 okanye .img iidiski zesoftware ngaphakathi kwisilinganisi.",
+    "game_x68000_demo_hint": "Lo mkhosi uqokelela ii-ROMs okanye imifanekiso yedisk; I-WebX68k ibonelela ngeyayo inkqubo ye-IPLROM/Human68k iifayile zenkqubo phezulu. Iidiski zesoftware zifundwa kwisikhangeli sakho kwaye azizange zilayishwe. Sebenzisa ikhonkco elithi \"Vula kwithebhu entsha\" kusetyenziso oluzimeleyo.",
+    "game_x68000_loading": "Iqala i-WebX68k, nceda ulinde...",
+    "game_x68000_controls_hint1": "Cofa \"Qala ngeDiski yeSistim\" okanye \"Qala Ngaphandle kweDiski\", emva koko faka i-.xdf, .d88 okanye .img diski kwi-toolbar okanye ngokutsalwa nokuwisa.",
+    "game_x68000_controls_hint2": "Nqakraza isikrini kugxininiso lwebhodi yezitshixo; ibhodi yezitshixo, imouse, iphedi yenyani, iipads, gcina amazwe kunye nescreen esigcweleyo ziqwalaselwe ngaphakathi WebX68k",
+    "game_x68000_about_hint": "I-Sharp X68000: I-16-bit Motorola 68000 ikhompyutha yasekhaya ekhutshwe e-Japan ngo-1987. Ukulinganisa ngu-WebX68k / px68k-libretro (GPL-2.0), i-hot-linked. I-app enyukayo ibonelela ngenkqubo yayo ROM/disk; akukho zifayile zobunini ziqokelelwe kule ndawo yokugcina. Ayinxulumananga ne-Sharp okanye URARA-works."
 });

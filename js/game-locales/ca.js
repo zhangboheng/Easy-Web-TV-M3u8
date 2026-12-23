@@ -559,5 +559,21 @@ registerGameLocale("ca", {
     "game_neogeo_loading_tip": "L'emulador es carrega des del seu lloc amfitrió; El primer llançament necessita els vostres ROM i BIOS locals enllaçats dins de l'emulador",
     "game_neogeo_controls_hint1": "Connecteu la vostra carpeta ROM i neogeo.zip al Gestor de biblioteques locals i, a continuació, trieu un joc del catàleg de títols 160",
     "game_neogeo_controls_hint2": "Feu clic a la pantalla del joc per enfocar el teclat; les combinacions de tecles, el gamepad i la pantalla completa es poden configurar dins de l'emulador",
-    "game_neogeo_about_hint": "Neo Geo és la plataforma arcade i consola domèstica d'SNK. Neo-Geo Web Port utilitza una interfície GPL-3.0-or-later i EmulatorJS 4.2.3 (GPL-3); el nucli FBNeo fixat no és comercial. Els títols de jocs i les marques comercials pertanyen als seus respectius propietaris; no s'agrupen fitxers de joc aquí."
+    "game_neogeo_about_hint": "Neo Geo és la plataforma arcade i consola domèstica d'SNK. Neo-Geo Web Port utilitza una interfície GPL-3.0-or-later i EmulatorJS 4.2.3 (GPL-3); el nucli FBNeo fixat no és comercial. Els títols de jocs i les marques comercials pertanyen als seus respectius propietaris; no s'agrupen fitxers de joc aquí.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulador GameCube",
+    "game_gamecube_demo_desc": "Executeu jocs GameCube al vostre navegador amb gamecube-webgpu (un port Dolphin WebAssembly, GPL-2.0-or-later, enllaçat a l'aplicació web oficial). Un traductor PowerPC a WASM i un renderitzador WebGPU s'executen localment.",
+    "game_gamecube_demo_hint": "No s'inclouen jocs ROM, BIOS o comercials. Tres títols homebrew gratuïts provenen d'aigües amunt o obriu la vostra pròpia imatge de disc localment; els fitxers es llegeixen al vostre navegador i mai es pengen. Utilitzeu l'enllaç \"Obre en una pestanya nova\" per a l'aplicació autònoma.",
+    "game_gamecube_loading": "S'està iniciant gamecube-webgpu, espereu...",
+    "game_gamecube_controls_hint1": "Trieu un joc homebrew integrat o obriu el vostre propi fitxer .iso, .rvz, .gcm o .dol/.elf i, a continuació, premeu el botó d'engegada per arrencar",
+    "game_gamecube_controls_hint2": "Feu clic a la pantalla del joc per enfocar el teclat; El teclat, el gamepad i els controls tàctils a la pantalla es poden configurar dins de l'emulador",
+    "game_gamecube_about_hint": "GameCube: consola domèstica d'Nintendo (2001-2007). Emulació mitjançant gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later), enllaçat en calent. Requereix Chrome/Edge d'escriptori amb fils WebGPU, WebAssembly i SharedArrayBuffer; Els discos Wii no són compatibles. No està afiliat a Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Emulador Sharp X68000",
+    "game_x68000_demo_desc": "Executeu l'ordinador domèstic Sharp X68000 de 16 bits de 1987 al vostre navegador amb WebX68k (px68k-libretro WebAssembly, GPL-2.0), enllaçat directament a l'aplicació web oficial. Arranca Human68k amb un disc del sistema inclòs; carregueu els vostres propis discs de programari .xdf, .d88 o .img dins de l'emulador.",
+    "game_x68000_demo_hint": "Aquest amfitrió no inclou cap ROM ni imatges de disc; WebX68k ofereix els seus propis fitxers del sistema IPLROM/Human68k aigües amunt. Els discos de programari es llegeixen al vostre navegador i mai es pengen. Utilitzeu l'enllaç \"Obre en una pestanya nova\" per a l'aplicació autònoma.",
+    "game_x68000_loading": "S'està iniciant WebX68k, espereu...",
+    "game_x68000_controls_hint1": "Feu clic a \"Comença amb el disc del sistema\" o \"Comença sense disc\" i, a continuació, inseriu un disc .xdf, .d88 o .img des de la barra d'eines o arrossegant i deixant anar.",
+    "game_x68000_controls_hint2": "Feu clic a la pantalla per al focus del teclat; el teclat, el ratolí, el coixinet virtual, els coixinets de joc, els estats de desat i la pantalla completa es poden configurar dins d'WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: ordinador domèstic Motorola 68000 de 16 bits llançat al Japó el 1987. Emulació per WebX68k / px68k-libretro (GPL-2.0), enllaçat en directe. L'aplicació upstream proporciona el seu propi sistema ROM/disk; no s'inclou cap fitxer propietari en aquest repositori. No està afiliat a Sharp o URARA-works."
 });

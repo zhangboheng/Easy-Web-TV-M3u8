@@ -559,5 +559,21 @@ registerGameLocale("sr", {
     "game_neogeo_loading_tip": "Emulator se učitava sa svog matičnog sajta; za prvo pokretanje potrebno je da vaš lokalni ROM i BIOS budu povezani unutar emulatora",
     "game_neogeo_controls_hint1": "Povežite svoj ROM folder i neogeo.zip u Local Library Manager-u, a zatim izaberite igru iz kataloga od 160 naslova",
     "game_neogeo_controls_hint2": "Кликните на екран игре за фокус тастатуре; везе тастера, гамепад и цео екран се могу конфигурисати унутар емулатора",
-    "game_neogeo_about_hint": "Neo Geo je SNK-ova platforma za arkadne i kućne konzole. Neo-Geo Web Port koristi frontend pod licencom GPL-3.0-or-later i EmulatorJS 4.2.3 (GPL-3); prikačeno FBNeo jezgro je nekomercijalno. Nazivi igara i zaštitni znakovi pripadaju njihovim vlasnicima; ovde nisu uključene datoteke igara."
+    "game_neogeo_about_hint": "Neo Geo je SNK-ova platforma za arkadne i kućne konzole. Neo-Geo Web Port koristi frontend pod licencom GPL-3.0-or-later i EmulatorJS 4.2.3 (GPL-3); prikačeno FBNeo jezgro je nekomercijalno. Nazivi igara i zaštitni znakovi pripadaju njihovim vlasnicima; ovde nisu uključene datoteke igara.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Емулатор за GameCube",
+    "game_gamecube_demo_desc": "Покрените GameCube игре у прегледачу помоћу gamecube-webgpu (Dolphin WebAssembly порт, GPL-2.0-or-later, преко директне везе ка званичној веб апликацији). Преводилац PowerPC→WASM и WebGPU приказ раде локално.",
+    "game_gamecube_demo_hint": "Нису укључени ROM, BIOS ни комерцијалне игре. Три бесплатне homebrew игре долазе од пројекта, или локално отворите сопствени диск-имиџ; датотеке се читају у прегледачу и никада се не отпремају. За самосталну апликацију користите везу „Отвори у новој картици“.",
+    "game_gamecube_loading": "Покретање gamecube-webgpu, сачекајте...",
+    "game_gamecube_controls_hint1": "Изаберите уграђену homebrew игру или отворите сопствени .iso, .rvz, .gcm или .dol/.elf фајл, па притисните дугме за паљење",
+    "game_gamecube_controls_hint2": "Кликните на екран игре за фокус тастатуре; тастатура, гамепад и контроле на додир на екрану се могу конфигурисати унутар емулатора",
+    "game_gamecube_about_hint": "GameCube: Nintendo кућна конзола (2001-2007). Емулација преко gamecube-webgpu (Dolphin WebAssembly порт, GPL-2.0-or-later), преко директне везе. Захтева десктоп Chrome/Edge са WebGPU, WebAssembly нити и SharedArrayBuffer; Wii дискови нису подржани. Није повезано са Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 емулатор",
+    "game_x68000_demo_desc": "Покрените 16-битни кућни рачунар Sharp X68000 из 1987. у прегледачу помоћу WebX68k (px68k-libretro WebAssembly порт, GPL-2.0), преко директне везе ка званичној веб апликацији. Покреће Human68k са системским диском из пројекта; учитајте сопствене софтверске дискове .xdf, .d88 или .img у емулатору.",
+    "game_x68000_demo_hint": "Овај сајт не садржи ROM-ове ни слике дискова; WebX68k сам обезбеђује системске датотеке IPLROM/Human68k. Софтверски дискови се читају у прегледачу и никада се не отпремају. За самосталну апликацију користите везу „Отвори у новој картици“.",
+    "game_x68000_loading": "Покретање WebX68k, сачекајте...",
+    "game_x68000_controls_hint1": "Кликните на „Start with System Disk“ или „Start Without a Disk“, па убаците .xdf, .d88 или .img диск из траке са алаткама или превлачењем",
+    "game_x68000_controls_hint2": "Кликните на екран за фокус тастатуре; тастатура, миш, виртуални џојстик, гејмпадови, снимци стања и цео екран подешавају се у WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-битни домаћи рачунар са Motorola 68000, објављен 1987. у Јапану. Емулација преко WebX68k / px68k-libretro (GPL-2.0), преко директне везе. Апликација узводно обезбеђује сопствени системски ROM/диск; у овом репозиторијуму нема заштићених датотека. Није повезано са Sharp ни URARA-works."
 });

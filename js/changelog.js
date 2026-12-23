@@ -3,7 +3,7 @@
 // js/index.js and validated by scripts/checks/check-settings-p2.js, so the list
 // cannot drift from js/version.js or grow duplicate releases.
 window.EWTV_CHANGELOG = [
-    "[2026-12-20] V8.7.5 Add a searchable hot-linked ScummVM player with 40 public adventure-game demos, add YouTube channel one-click playlists and localized YouTube feedback, show byte/countdown progress for downloaded game files, refresh PET ROM sources, and add a catalogue card",
+    "[2026-12-20] V8.7.5 Add a searchable hot-linked ScummVM player with 40 public adventure-game demos, add YouTube channel one-click playlists and localized YouTube feedback, show byte/progress bar for downloaded game files, refresh PET ROM sources, add a hot-linked GameCube (Dolphin WASM) player, add a catalogue card, add a hot-linked Sharp X68000 (WebX68k) player, and add OPML import for YouTube and podcasts in Source Control",
     "[2026-12-16] V8.7.4 Localize the GAEMBOY 3DS Web page in all 95 game languages, harden rule-driven video and Theater loading, add the official 3DS hot-link card, improve shared module headers, and simplify the README",
     "[2026-12-14] V8.7.3 Add TVBox/ZY subscription import for Apple CMS VOD and direct M3U TV sources, move proxy health into Proxy Settings, fix manga all-pages navigation and long playback toolbar titles, and harden source, settings and proxy validation",
     "[2026-12-12] V8.7.2 Add unified immersive player controls and focus mode across TV, Comprehensive, Radio, Music and Adult players, add ambient artwork, now-playing/queue cues and consistent keyboard shortcuts, and fix the Video.js hover-time tooltip, queue handle geometry and focus transition timing",

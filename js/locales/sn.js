@@ -677,5 +677,12 @@ registerLocale("sn", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "Isai OPML",
+    source_import_opml_url: "OPML URL (iwe sarudzo)",
+    source_import_opml_paste: "Kana kuisa OPML XML pano",
+    source_import_opml_file: "Rodha OPML faira",
+    source_import_opml_invalid: "OPML haisiriyo kana kuti yatadza kutora URL",
+    source_import_opml_youtube_hint: "Inopinza YouTube chiteshi RSS feeds kubva kuOPML; zvisiri zveYouTube zvinodyiswa.",
+    source_import_opml_podcast_hint: "Inopinza podcast RSS maratidziro mune yako yemuno Mimhanzi kunyoreswa."
 });

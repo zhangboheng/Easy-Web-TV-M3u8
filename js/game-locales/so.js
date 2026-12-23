@@ -559,5 +559,21 @@ registerGameLocale("so", {
     "game_neogeo_loading_tip": "emulator-ku wuxuu ka soo qaadaa goobta ay martida u tahay; Daahfurka ugu horreeya wuxuu u baahan yahay ROM degaankaaga iyo BIOS ee ku xidhan emulatorka gudihiisa",
     "game_neogeo_controls_hint1": "Ku xidh faylkaaga ROM iyo neogeo.zip gudaha Maareeyaha Maktabadda Maxaliga ah, ka dibna ka dooro ciyaarta liiska ciwaanka 160",
     "game_neogeo_controls_hint2": "Guji shaashadda ciyaarta si aad diirada u saarto kiiboodhka; xirmooyinka muhiimka ah, gamepad iyo shaashad buuxa ayaa lagu habeyn karaa gudaha emulator-ka",
-    "game_neogeo_about_hint": "Neo Geo waa SNK's arcade and home console platform. Neo-Geo Web Port waxay isticmaashaa GPL-3.0-or-later hore iyo EmulatorJS 4.2.3 (GPL-3); xudunta FBNeo ee xidhan waa mid aan ganacsi ahayn. Magacyada ciyaaraha iyo calaamadaha ganacsiga waxaa iska leh milkiilayaashooda; ma jiro galal ciyaar oo halkan lagu soo xidhay."
+    "game_neogeo_about_hint": "Neo Geo waa SNK's arcade and home console platform. Neo-Geo Web Port waxay isticmaashaa GPL-3.0-or-later hore iyo EmulatorJS 4.2.3 (GPL-3); xudunta FBNeo ee xidhan waa mid aan ganacsi ahayn. Magacyada ciyaaraha iyo calaamadaha ganacsiga waxaa iska leh milkiilayaashooda; ma jiro galal ciyaar oo halkan lagu soo xidhay.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulator-ka GameCube",
+    "game_gamecube_demo_desc": "Ku socodsii ciyaaraha GameCube biraawsarkaaga gamecube-webgpu (dekedda Dolphin WebAssembly, GPL-2.0-or-later, ku xidhan abka shabakadda rasmiga ah). Turjubaanka PowerPC-u-WASM iyo WebGPU ayaa u shaqeeya gudaha.",
+    "game_gamecube_demo_hint": "Ma jiro ROMs, BIOS ama ciyaar ganacsi oo la isku xidho. Saddex cinwaan oo homebrew bilaash ah ayaa ka yimid xagga sare, ama fur sawirkaaga gudaha gudaha; faylasha waxaa lagu akhriyaa biraawsarkaaga oo waligood lama soo dejin. Isticmaal isku xirka \"ku fur tab cusub\" abka goonida ah.",
+    "game_gamecube_loading": "Laga bilaabo gamecube-webgpu, fadlan sug...",
+    "game_gamecube_controls_hint1": "Dooro ciyaarta guriga lagu dhex dhisay ama fur .iso, .rvz, .gcm ama .dol/.elf faylalkaaga, ka dibna taabo badhanka awooda si aad u bootin",
+    "game_gamecube_controls_hint2": "Guji shaashadda ciyaarta si aad diirada u saarto kiiboodhka; Kiiboodhka, gamepad-ka iyo kontaroolada taabashada ee shaashadda ayaa lagu habeyn karaa gudaha emulator-ka",
+    "game_gamecube_about_hint": "GameCube: Qalabka guriga ee Nintendo (2001-2007). Ku dayashada iyada oo loo sii marayo gamecube-webgpu (Dolphin WebAssembly deked, GPL-2.0-or-later), xiriir kulul. Wuxuu u baahan yahay miiska Chrome/Edge oo wata WebGPU, WebAssembly dunta iyo SharedArrayBuffer; saxannada Wii lama taageero. Aan xidhiidh la lahayn Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "Ku socodka kombiyuutarka Sharp X68000 (16-bit, 1987) browser-kaaga adoo isticmaalaya WebX68k (dekedda WebAssembly ee px68k-libretro, GPL-2.0), oo si toos ah ugu xiran app-ka rasmiga ah. Waxay ku bilaabataa Human68k nidaamka disk ee mashruuca; ku shub diskaaga .xdf, .d88 ama .img gudaha emulator-ka.",
+    "game_x68000_demo_hint": "Martigeliyahani ma xidho ROMs ama sawiro saxan; WebX68k waxay u adeegtaa faylalka nidaamka IPLROM/Human68k u gaar ah. Saxannada softiweerka ah waxaa lagu akhriyaa biraawsarkaaga waligood lama soo dejin. Isticmaal isku xirka \"ku fur tab cusub\" abka goonida ah.",
+    "game_x68000_loading": "Laga bilaabo WebX68k, fadlan sug...",
+    "game_x68000_controls_hint1": "Guji “Start with System Disk” ama “Bilow Disk la’aan”, ka dib ka geli saxanka .xdf, .d88 ama .img ka soo saar aaladda ama jiid-iyo-jiid",
+    "game_x68000_controls_hint2": "Guji shaashadda si aad diirada u saarto kiiboodhka; kiiboodhka, jiirka, suufka farsamada gacanta, gamepads, save states iyo screen full screen ayaa lagu habeyn karaa gudaha WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bit Motorola 68000 kombuyuutar guriga ah oo lagu sii daayay Japan 1987. Ku daydaan WebX68k / px68k-libretro (GPL-2.0), xiriir kulul. App-ka sare wuxuu bixiyaa nidaamkiisa ROM / disk; ma jiro faylal gaar ah oo lagu xidho kaydkan Aan xidhiidh la lahayn Sharp ama URARA-works."
 });

@@ -1412,6 +1412,115 @@ check(hotlinkPages.some((p) => p.route === 'routes/neogeo.html' &&
       p.frameId === 'neogeoFrame' && p.script === 'js/toneogeo.js' && p.isolated === false),
     'hotlink-pages.json has no non-isolated Neo Geo page entry');
 
+// GameCube hotlink: gamecube-webgpu (Dolphin WASM, GPL-2.0-or-later). The
+// upstream site needs SharedArrayBuffer for its WebAssembly JIT workers, and
+// a cross-origin iframe cannot become cross-origin isolated from a
+// non-isolated parent. sw.js injects COOP/COEP on /routes/gamecube.html while
+// the iframe uses `credentialless` + `cross-origin-isolated` (the same pattern
+// as PS Vita / PS2) so upstream's CORP: same-origin document loads in an
+// isolated frame instead of hanging on "Loading the emulator core…".
+const gamecubeJs = maybeRead('js/togamecube.js');
+const gamecubeHtml = maybeRead('routes/gamecube.html');
+const gamecubeCard = games.filter((g) => g.name === 'GameCube Emulator');
+check(gamecubeCard.length === 1, 'expected exactly one GameCube Emulator card, found ' + gamecubeCard.length);
+check(gamecubeCard.length === 1 && gamecubeCard[0].id === 256, 'GameCube card should use id 256');
+check(gamecubeCard.length === 1 && gamecubeCard[0].platform === 'GameCube' &&
+      gamecubeCard[0].category === 'emulator' &&
+      gamecubeCard[0].url === '../routes/gamecube.html',
+    'GameCube card metadata is wrong');
+check(gamecubeJs.indexOf("var GAMECUBE_BASE = 'https://gamecube.alishobeiri.com/';") !== -1,
+    'togamecube.js must hot-link the official gamecube-webgpu site');
+check(/HotlinkPlayer\.ensureIsolated\(/.test(gamecubeJs),
+    'GameCube page must bootstrap cross-origin isolation via ensureIsolated');
+check(/credentialless/.test(gamecubeHtml) && /cross-origin-isolated/.test(gamecubeHtml),
+    'GameCube iframe must use credentialless + cross-origin-isolated so upstream CORP loads and gets SharedArrayBuffer');
+check(/allow="fullscreen; autoplay; gamepad; cross-origin-isolated"/.test(gamecubeHtml),
+    'GameCube iframe must allow fullscreen, autoplay, gamepad and cross-origin-isolated');
+check(/link\.href = GAMECUBE_BASE/.test(gamecubeJs),
+    'togamecube.js new-tab link is not wired to GAMECUBE_BASE');
+check(/open in a new tab/i.test(gamecubeHtml),
+    'GameCube static HTML fallback lacks new-tab guidance');
+const gamecubeEntry = gameManifest.pages.find((p) => p.slug === 'gamecube');
+check(!!gamecubeEntry && gamecubeEntry.js === 'js/togamecube.js' &&
+      gamecubeEntry.html === 'routes/gamecube.html',
+    'game-i18n-manifest.json has no gamecube page entry');
+if (gamecubeEntry) {
+    Object.keys(gamecubeEntry.keys).forEach(function (role) {
+        const key = gamecubeEntry.keys[role];
+        check(key in gameEn, 'gamecube uses i18n key missing from gameTranslations.en: ' + key);
+    });
+}
+localeFiles.forEach(function (file) {
+    const src = maybeRead('js/game-locales/' + file);
+    check(src.indexOf('"game_gamecube_page_title"') !== -1 &&
+          src.indexOf('"game_gamecube_about_hint"') !== -1,
+        file + ' has no GameCube i18n fallback keys');
+});
+check(readme.indexOf('| Emulator | GameCube (gamecube-webgpu / Dolphin WASM, GPL-2.0-or-later; BYO disc image) |') !== -1,
+    'README platform table has no GameCube row');
+check(readme.indexOf('[gamecube-webgpu](https://github.com/alishobeiri/gamecube-webgpu)') !== -1,
+    'README has no gamecube-webgpu credit');
+check(hotlinkPages.some((p) => p.route === 'routes/gamecube.html' &&
+      p.frameId === 'gamecubeFrame' && p.script === 'js/togamecube.js' && p.isolated === true),
+    'hotlink-pages.json has no isolated GameCube page entry');
+check(maybeRead('sw.js').indexOf("'/routes/gamecube.html'") !== -1,
+    'sw.js must inject COOP/COEP on /routes/gamecube.html');
+check(/event\.request\.mode === 'navigate' && requestUrl\.origin !== self\.location\.origin/.test(maybeRead('sw.js')),
+    'sw.js must bypass cross-origin document navigations so hot-linked isolated iframes keep COOP/COEP');
+
+// Sharp X68000 (WebX68k / px68k-libretro, GPL-2.0): hot-linked in the
+// `computer` category beside Atari ST / MSX. Its worker does not need
+// SharedArrayBuffer, so a plain cross-origin iframe is used without ISO_PATHS.
+const x68000Js = maybeRead('js/tox68000.js');
+const x68000Html = maybeRead('routes/x68000.html');
+const x68000Card = games.filter((g) => g.platform === 'X68000');
+check(x68000Card.length === 1, 'expected exactly one X68000 card, found ' + x68000Card.length);
+check(x68000Card.length === 1 && x68000Card[0].id === 257, 'X68000 card must use id 257');
+check(x68000Card.length === 1 && x68000Card[0].name === 'Sharp X68000 Emulator', 'X68000 card has unexpected name');
+check(x68000Card.length === 1 && x68000Card[0].category === 'computer', 'X68000 is not in the computer category');
+check(x68000Card.length === 1 && x68000Card[0].url === '../routes/x68000.html', 'X68000 does not point at routes/x68000.html');
+check(x68000Card.length === 1 && x68000Card[0].image === 'https://uraraworks.github.io/WebX68k/x68icon.png',
+    'X68000 card must use the upstream icon');
+check(/X68000_BASE\s*=\s*'https:\/\/uraraworks\.github\.io\/WebX68k\/'/.test(x68000Js),
+    'tox68000.js has no dedicated X68000_BASE');
+check(/link\.href = X68000_BASE/.test(x68000Js), 'tox68000.js new-tab link should point at X68000_BASE');
+check(/newTabUrl:\s*X68000_BASE/.test(x68000Js), 'tox68000.js shared player official link should point at X68000_BASE');
+check(/href="https:\/\/uraraworks\.github\.io\/WebX68k\/"/.test(x68000Html),
+    'x68000.html static new-tab link is not the official WebX68k app');
+check(/game\.html\?category=computer/.test(x68000Js), 'X68000 back link does not use category=computer');
+check(/allow="[^"]*fullscreen/.test(x68000Html), 'x68000.html iframe does not allow fullscreen');
+check(!/allowfullscreen|credentialless|cross-origin-isolated/.test(x68000Html),
+    'x68000.html iframe should stay plain because WebX68k needs no SharedArrayBuffer');
+check(/bundles no ROMs or disk images/.test(x68000Html) && /GPL-2\.0/.test(x68000Html),
+    'x68000.html must state that no ROMs are bundled and credit GPL-2.0 upstream');
+check(i18nPairsRaw.indexOf('js/tox68000.js') !== -1 && i18nPairsRaw.indexOf('routes/x68000.html') !== -1,
+    'checks.yml does not run i18n pairs for the X68000 page');
+check(syntaxGlobOk, 'checks.yml does not syntax-check js/tox68000.js');
+const x68000Entry = gameManifest.pages.find((p) => p.slug === 'x68000');
+check(Boolean(x68000Entry) && x68000Entry.html === 'routes/x68000.html',
+    'game-i18n-manifest.json has no x68000 page entry');
+if (x68000Entry) {
+    Object.keys(x68000Entry.keys).forEach(function (role) {
+        const key = x68000Entry.keys[role];
+        check(key in gameEn, 'x68000 uses i18n key missing from gameTranslations.en: ' + key);
+    });
+}
+localeFiles.forEach(function (file) {
+    const src = maybeRead('js/game-locales/' + file);
+    check(src.indexOf('"game_x68000_page_title"') !== -1 &&
+          src.indexOf('"game_x68000_about_hint"') !== -1,
+        file + ' has no X68000 i18n fallback keys');
+});
+check(readme.indexOf('| Computer | Sharp X68000 (WebX68k / px68k-libretro, GPL-2.0; BYO software disk) |') !== -1,
+    'README platform table has no X68000 row');
+check(readme.indexOf('[WebX68k](https://github.com/uraraworks/WebX68k)') !== -1,
+    'README has no WebX68k credit');
+check(hotlinkPages.some((p) => p.route === 'routes/x68000.html' &&
+      p.frameId === 'x68000Frame' && p.script === 'js/tox68000.js' && p.isolated === false),
+    'hotlink-pages.json has no non-isolated X68000 page entry');
+check(maybeRead('sw.js').indexOf("'/routes/x68000.html'") === -1,
+    'sw.js must not inject COOP/COEP on /routes/x68000.html');
+
 // Eight module pages render cards in a grid whose container keeps a viewport
 // height. With few search hits, grid's default `align-content: stretch` turns
 // the single short row into tall strips. Every module grid must opt out.

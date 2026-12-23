@@ -677,5 +677,12 @@ registerLocale("so", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "Soo deji OPML",
+    source_import_opml_url: "URL OPML (ikhtiyaar)",
+    source_import_opml_paste: "Ama ku dheji OPML XML halkan",
+    source_import_opml_file: "Soo rar faylka OPML",
+    source_import_opml_invalid: "OPML aan sax ahayn ama ku guuldareystay in la keeno URL",
+    source_import_opml_youtube_hint: "Waxa uu kanaalka YouTube ka soo dejiyaa quudinta RSS ee OPML; quudinta aan YouTube-ka ahayn waa la dhaafay.",
+    source_import_opml_podcast_hint: "Waxay u soo dejisaa qoraallada podcast RSS ee ku qoran liiska Muusiga ee deegaankaaga."
 });

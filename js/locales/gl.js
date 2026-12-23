@@ -677,5 +677,12 @@ registerLocale("gl", {
     mv_empty_tile: "Baleiro",
     mv_channel: "Canle",
     mv_layout: "Disposición multivista",
-    mv_layout_high_load: "Disposición de múltiples vistas: alta carga"
+    mv_layout_high_load: "Disposición de múltiples vistas: alta carga",
+    source_import_opml_title: "Importar OPML",
+    source_import_opml_url: "URL OPML (opcional)",
+    source_import_opml_paste: "Ou pegue o XML OPML aquí",
+    source_import_opml_file: "Carga o ficheiro OPML",
+    source_import_opml_invalid: "OPML non válido ou non se puido recuperar o URL",
+    source_import_opml_youtube_hint: "Importa fontes RSS da canle de YouTube desde OPML; Saltanse fontes que non sexan de YouTube.",
+    source_import_opml_podcast_hint: "Importa esquemas RSS de podcast nas túas subscricións locais de Música."
 });

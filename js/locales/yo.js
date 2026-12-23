@@ -677,5 +677,12 @@ registerLocale("yo", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "Gbe OPML wọle",
+    source_import_opml_url: "URL OPML (aṣayan)",
+    source_import_opml_paste: "Tabi lẹẹmọ OPML XML nibi",
+    source_import_opml_file: "Gbe OPML faili",
+    source_import_opml_invalid: "OPML ti ko tọ tabi kuna lati mu URL wa",
+    source_import_opml_youtube_hint: "Ṣe agbewọle ikanni YouTube awọn kikọ sii RSS lati OPML; ti kii-YouTube kikọ sii ti wa ni fo.",
+    source_import_opml_podcast_hint: "Ṣe agbewọle awọn atokọ adarọ-ese RSS sinu awọn ṣiṣe alabapin Orin agbegbe rẹ."
 });

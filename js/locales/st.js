@@ -677,5 +677,12 @@ registerLocale("st", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "Kenya OPML",
+    source_import_opml_url: "OPML URL (ka boikhethelo)",
+    source_import_opml_paste: "Kapa beha OPML XML mona",
+    source_import_opml_file: "Kenya faele ea OPML",
+    source_import_opml_invalid: "OPML e fosahetseng kapa e hlotsoe ho lata URL",
+    source_import_opml_youtube_hint: "E kenya lihlahisoa tsa RSS tsa YouTube ho tsoa ho OPML; Liphepelo tseo e seng tsa YouTube li tlositsoe.",
+    source_import_opml_podcast_hint: "E kenya lintlha tsa podcast RSS lipeeletsong tsa hau tsa 'Mino tsa lehae."
 });

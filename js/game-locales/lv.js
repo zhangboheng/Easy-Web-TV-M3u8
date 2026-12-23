@@ -559,5 +559,21 @@ registerGameLocale("lv", {
     "game_neogeo_loading_tip": "Emulators tiek ielādēts no resursdatora vietnes; pirmajai palaišanai ir nepieciešams vietējais ROM un BIOS, kas ir savienoti emulatora iekšpusē",
     "game_neogeo_controls_hint1": "Savienojiet savu ROM mapi un neogeo.zip vietējās bibliotēkas pārvaldniekā, pēc tam izvēlieties spēli no 160 nosaukumu kataloga",
     "game_neogeo_controls_hint2": "Noklikšķiniet uz spēles ekrāna, lai fokusētu tastatūru; taustiņu stiprinājumi, spēļu panelis un pilnekrāna režīms ir konfigurējami emulatora iekšpusē",
-    "game_neogeo_about_hint": "Neo Geo ir SNK arkādes un mājas konsoles platforma. Neo-Geo Web Port izmanto GPL-3.0-or-later priekšgalu un EmulatorJS 4.2.3 (GPL-3); piespraustais FBNeo kodols ir nekomerciāls. Spēļu nosaukumi un preču zīmes pieder to attiecīgajiem īpašniekiem; šeit nav apvienoti spēļu faili."
+    "game_neogeo_about_hint": "Neo Geo ir SNK arkādes un mājas konsoles platforma. Neo-Geo Web Port izmanto GPL-3.0-or-later priekšgalu un EmulatorJS 4.2.3 (GPL-3); piespraustais FBNeo kodols ir nekomerciāls. Spēļu nosaukumi un preču zīmes pieder to attiecīgajiem īpašniekiem; šeit nav apvienoti spēļu faili.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube emulators",
+    "game_gamecube_demo_desc": "Palaidiet GameCube spēles savā pārlūkprogrammā, izmantojot gamecube-webgpu (Dolphin WebAssembly ports, GPL-2.0-or-later, karstā saite ar oficiālo tīmekļa lietotni). PowerPC-WASM tulkotājs un WebGPU renderētājs darbojas lokāli.",
+    "game_gamecube_demo_hint": "ROM, BIOS vai komerciālās spēles netiek komplektētas. Trīs bezmaksas homebrew nosaukumi nāk no augšpuses vai atveriet savu diska attēlu lokāli; faili tiek lasīti jūsu pārlūkprogrammā un nekad netiek augšupielādēti. Savrupajai lietotnei izmantojiet saiti “Atvērt jaunā cilnē”.",
+    "game_gamecube_loading": "Tiek palaists gamecube-webgpu, lūdzu, uzgaidiet...",
+    "game_gamecube_controls_hint1": "Izvēlieties iebūvēto mājas brūvēšanas spēli vai atveriet savu .iso, .rvz, .gcm vai .dol/.elf failu, pēc tam nospiediet barošanas pogu, lai palaistu.",
+    "game_gamecube_controls_hint2": "Noklikšķiniet uz spēles ekrāna, lai fokusētu tastatūru; tastatūra, spēļu panelis un ekrāna skārienvadības elementi ir konfigurējami emulatora iekšpusē",
+    "game_gamecube_about_hint": "GameCube: Nintendo mājas konsole (2001-2007). Emulācija, izmantojot gamecube-webgpu (Dolphin WebAssembly ports, GPL-2.0-or-later), karstā saite. Nepieciešams darbvirsmas Chrome/Edge ar WebGPU, WebAssembly pavedieniem un SharedArrayBuffer; Wii diski netiek atbalstīti. Nav saistīts ar Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 emulators",
+    "game_x68000_demo_desc": "Palaidiet 1987. gada Sharp X68000 16 bitu mājas datoru savā pārlūkprogrammā ar WebX68k (px68k-libretro WebAssembly, GPL-2.0), kas ir karstā saite ar oficiālo tīmekļa lietotni. Boots Human68k ar komplektā iekļautu sistēmas disku; ievietojiet savus .xdf, .d88 vai .img programmatūras diskus emulatorā.",
+    "game_x68000_demo_hint": "Šis resursdators nesaņem ROM vai diska attēlu komplektus; WebX68k apkalpo savus IPLROM/Human68k sistēmas failus augšup. Programmatūras diski tiek lasīti jūsu pārlūkprogrammā un nekad netiek augšupielādēti. Savrupajai lietotnei izmantojiet saiti “Atvērt jaunā cilnē”.",
+    "game_x68000_loading": "Tiek palaists WebX68k, lūdzu, uzgaidiet...",
+    "game_x68000_controls_hint1": "Noklikšķiniet uz \"Start with System Disk\" vai \"Start Without a Disk\", pēc tam ievietojiet .xdf, .d88 vai .img disku no rīkjoslas vai velkot un nometot.",
+    "game_x68000_controls_hint2": "Noklikšķiniet uz ekrāna, lai fokusētu tastatūru; tastatūra, pele, virtuālais paliktnis, spēļu paneļi, saglabāšanas stāvokļi un pilnekrāna režīms ir konfigurējami WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16 bitu mājas dators Motorola 68000, kas tika izlaists Japānā 1987. gadā. WebX68k / px68k-libretro (GPL-2.0) emulācija, karstā saite. Augšējā lietotne nodrošina savu sistēmu ROM/disks; šajā repozitorijā nav apvienoti patentēti faili. Nav saistīts ar Sharp vai URARA-works."
 });

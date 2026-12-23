@@ -559,5 +559,21 @@ registerGameLocale("fi", {
     "game_neogeo_loading_tip": "Emulaattori latautuu isäntäsivustostaan; Ensimmäinen käynnistys vaatii paikallisen ROM:n ja BIOS:n, jotka on linkitetty emulaattorin sisällä",
     "game_neogeo_controls_hint1": "Yhdistä ROM-kansiosi ja neogeo.zip Local Library Managerissa ja valitse sitten peli 160-nimikeluettelosta",
     "game_neogeo_controls_hint2": "Napsauta pelinäyttöä tarkentaaksesi näppäimistöä; näppäinsidokset, peliohjain ja koko näyttö ovat konfiguroitavissa emulaattorin sisällä",
-    "game_neogeo_about_hint": "Neo Geo on SNK:n pelihalli- ja kotikonsolialusta. Neo-Geo Web Port käyttää GPL-3.0-or-later-käyttöliittymää ja EmulatorJS 4.2.3:tä (GPL-3); kiinnitetty FBNeo-ydin on ei-kaupallinen. Pelien nimet ja tavaramerkit kuuluvat vastaaville omistajilleen; pelitiedostoja ei ole niputettu tähän."
+    "game_neogeo_about_hint": "Neo Geo on SNK:n pelihalli- ja kotikonsolialusta. Neo-Geo Web Port käyttää GPL-3.0-or-later-käyttöliittymää ja EmulatorJS 4.2.3:tä (GPL-3); kiinnitetty FBNeo-ydin on ei-kaupallinen. Pelien nimet ja tavaramerkit kuuluvat vastaaville omistajilleen; pelitiedostoja ei ole niputettu tähän.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube-emulaattori",
+    "game_gamecube_demo_desc": "Suorita GameCube-pelejä selaimessasi gamecube-webgpu:lla (Dolphin WebAssembly -portti, GPL-2.0-or-later, kuumalinkki viralliseen verkkosovellukseen). PowerPC-WASM-kääntäjä ja WebGPU-renderöijä toimivat paikallisesti.",
+    "game_gamecube_demo_hint": "ROM-, BIOS- tai kaupallisia pelejä ei ole mukana. Kolme ilmaista homebrew-nimikettä tulee alkupäästä tai avaa oma levykuvasi paikallisesti; tiedostot luetaan selaimessasi eikä niitä koskaan ladata. Käytä \"Avaa uudessa välilehdessä\" -linkkiä erilliselle sovellukselle.",
+    "game_gamecube_loading": "Alkaen gamecube-webgpu, odota...",
+    "game_gamecube_controls_hint1": "Valitse sisäänrakennettu kotibrew-peli tai avaa oma .iso-, .rvz-, .gcm- tai .dol/.elf-tiedostosi ja käynnistä painamalla virtapainiketta",
+    "game_gamecube_controls_hint2": "Napsauta pelinäyttöä tarkentaaksesi näppäimistöä; näppäimistö, peliohjain ja näytön kosketusohjaimet ovat konfiguroitavissa emulaattorin sisällä",
+    "game_gamecube_about_hint": "GameCube: Nintendo:n kotikonsoli (2001-2007). Emulointi gamecube-webgpu:n kautta (Dolphin WebAssembly-portti, GPL-2.0-or-later), hot-linked. Vaatii työpöydän Chrome/Edge, jossa on WebGPU, WebAssembly ja SharedArrayBuffer; Wii-levyjä ei tueta. Ei sidoksissa Nintendo:een.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 -emulaattori",
+    "game_x68000_demo_desc": "Suorita 1987 Sharp X68000 16-bittinen kotitietokone selaimessasi WebX68k:lla (px68k-libretro WebAssembly, GPL-2.0), joka on linkitetty viralliseen verkkosovellukseen. Käynnistää Human68k:n mukana toimitetulla järjestelmälevyllä; lataa omat .xdf-, .d88- tai .img-ohjelmistolevyt emulaattorin sisään.",
+    "game_x68000_demo_hint": "Tämä isäntä ei niputa ROM-tiedostoja tai levykuvia; WebX68k palvelee omia IPLROM/Human68k-järjestelmätiedostojaan ylävirtaan. Ohjelmistolevyt luetaan selaimessasi, eikä niitä koskaan ladata. Käytä \"Avaa uudessa välilehdessä\" -linkkiä erilliselle sovellukselle.",
+    "game_x68000_loading": "Alkaen WebX68k, odota...",
+    "game_x68000_controls_hint1": "Napsauta \"Start with System Disk\" tai \"Start Without a Disk\" ja aseta sitten .xdf-, .d88- tai .img-levy työkalupalkista tai vetämällä ja pudottamalla.",
+    "game_x68000_controls_hint2": "Napsauta näyttöä näppäimistön tarkentamiseksi; näppäimistö, hiiri, virtuaalinen alusta, peliohjaimet, tallennustilat ja koko näyttö ovat konfiguroitavissa WebX68k:ssa",
+    "game_x68000_about_hint": "Sharp X68000: 16-bittinen Motorola 68000 -kotitietokone julkaistiin Japanissa vuonna 1987. WebX68k / px68k-libretro (GPL-2.0) emulointi, hot-linked. Ylävirran sovellus tarjoaa oman järjestelmänsä ROM/levy; tähän arkistoon ei ole niputettu omia tiedostoja. Ei sidoksissa Sharp:ään tai URARA-works:een."
 });

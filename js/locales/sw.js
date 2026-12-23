@@ -677,5 +677,12 @@ registerLocale("sw", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "Ingiza OPML",
+    source_import_opml_url: "URL ya OPML (si lazima)",
+    source_import_opml_paste: "Au bandika OPML XML hapa",
+    source_import_opml_file: "Pakia faili ya OPML",
+    source_import_opml_invalid: "OPML si sahihi au imeshindwa kuleta URL",
+    source_import_opml_youtube_hint: "Inaleta milisho ya RSS ya kituo cha YouTube kutoka OPML; milisho isiyo ya YouTube imerukwa.",
+    source_import_opml_podcast_hint: "Huleta muhtasari wa podcast RSS kwenye usajili wako wa karibu wa Muziki."
 });

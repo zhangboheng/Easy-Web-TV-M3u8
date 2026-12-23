@@ -559,5 +559,21 @@ registerGameLocale("lt", {
     "game_neogeo_loading_tip": "Emuliatorius įkeliamas iš pagrindinės svetainės; pirmam paleidimui reikalingas vietinis ROM ir BIOS, susietas emuliatoriaus viduje",
     "game_neogeo_controls_hint1": "Vietinės bibliotekos tvarkyklėje prijunkite savo ROM aplanką ir neogeo.zip, tada pasirinkite žaidimą iš 160 pavadinimų katalogo",
     "game_neogeo_controls_hint2": "Spustelėkite žaidimo ekraną, kad fokusuotumėte klaviatūrą; klavišų susiejimas, žaidimų pultas ir viso ekrano ekranas yra konfigūruojami emuliatoriaus viduje",
-    "game_neogeo_about_hint": "Neo Geo yra SNK arkadinė ir namų konsolės platforma. Neo-Geo Web Port naudoja GPL-3.0-or-later sąsają ir EmulatorJS 4.2.3 (GPL-3); prisegtas FBNeo branduolys yra nekomercinis. Žaidimų pavadinimai ir prekių ženklai priklauso atitinkamiems jų savininkams; čia nėra sugrupuoti žaidimo failai."
+    "game_neogeo_about_hint": "Neo Geo yra SNK arkadinė ir namų konsolės platforma. Neo-Geo Web Port naudoja GPL-3.0-or-later sąsają ir EmulatorJS 4.2.3 (GPL-3); prisegtas FBNeo branduolys yra nekomercinis. Žaidimų pavadinimai ir prekių ženklai priklauso atitinkamiems jų savininkams; čia nėra sugrupuoti žaidimo failai.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube emuliatorius",
+    "game_gamecube_demo_desc": "Paleiskite GameCube žaidimus savo naršyklėje naudodami gamecube-webgpu (Dolphin WebAssembly prievadas, GPL-2.0-or-later, susietas su oficialia žiniatinklio programa). PowerPC į WASM vertėjas ir WebGPU atvaizdavimo priemonė veikia vietoje.",
+    "game_gamecube_demo_hint": "Jokie ROM, BIOS ar komerciniai žaidimai nėra susieti. Trys nemokami homebrew pavadinimai yra iš prieš srovę arba atidarykite savo disko vaizdą vietoje; failai nuskaitomi jūsų naršyklėje ir niekada neįkeliami. Naudokite atskiros programos nuorodą „Atidaryti naujame skirtuke“.",
+    "game_gamecube_loading": "Pradedama gamecube-webgpu, palaukite...",
+    "game_gamecube_controls_hint1": "Pasirinkite integruotą namų ruošimo žaidimą arba atidarykite savo .iso, .rvz, .gcm arba .dol / .elf failą, tada paspauskite maitinimo mygtuką, kad paleistumėte",
+    "game_gamecube_controls_hint2": "Spustelėkite žaidimo ekraną, kad fokusuotumėte klaviatūrą; klaviatūra, žaidimų pultas ir jutikliniai valdikliai ekrane yra konfigūruojami emuliatoriaus viduje",
+    "game_gamecube_about_hint": "GameCube: Nintendo namų konsolė (2001–2007). Emuliacija per gamecube-webgpu (Dolphin WebAssembly prievadas, GPL-2.0-or-later), susieta karštuoju ryšiu. Reikia darbalaukio Chrome/Edge su WebGPU, WebAssembly gijomis ir SharedArrayBuffer; Wii diskai nepalaikomi. Nesusijęs su Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 emuliatorius",
+    "game_x68000_demo_desc": "Paleiskite 1987 m. Sharp X68000 16 bitų namų kompiuterį savo naršyklėje naudodami WebX68k (px68k-libretro WebAssembly, GPL-2.0), susietą su oficialia žiniatinklio programa. Įkrauna Human68k su komplektuojamu sistemos disku; į emuliatorių įkelkite savo .xdf, .d88 arba .img programinės įrangos diskus.",
+    "game_x68000_demo_hint": "Šis pagrindinis kompiuteris nesujungia ROM ar disko vaizdų; WebX68k aptarnauja savo IPLROM/Human68k sistemos failus prieš srovę. Programinės įrangos diskai nuskaitomi jūsų naršyklėje ir niekada neįkeliami. Naudokite atskiros programos nuorodą „Atidaryti naujame skirtuke“.",
+    "game_x68000_loading": "Pradedama WebX68k, palaukite...",
+    "game_x68000_controls_hint1": "Spustelėkite „Pradėti naudojant sistemos diską“ arba „Pradėti be disko“, tada įrankių juostoje arba vilkdami įdėkite diską .xdf, .d88 arba .img.",
+    "game_x68000_controls_hint2": "Spustelėkite ekraną, kad fokusuotumėte klaviatūrą; WebX68k viduje galima konfigūruoti klaviatūrą, pelę, virtualų kilimėlį, žaidimų pultus, išsaugojimo būsenas ir visą ekraną",
+    "game_x68000_about_hint": "Sharp X68000: 1987 m. Japonijoje išleistas 16 bitų Motorola 68000 namų kompiuteris. WebX68k / px68k-libretro (GPL-2.0) emuliacija, susieta su karštuoju ryšiu. Prieš srovę programėlė suteikia savo sistemą ROM / diską; šioje saugykloje nėra jokių patentuotų failų. Nesusijęs su Sharp ar URARA-works."
 });

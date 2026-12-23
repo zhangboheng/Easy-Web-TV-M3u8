@@ -677,5 +677,12 @@ registerLocale("si", {
     mv_empty_tile: "හිස්",
     mv_channel: "නාලිකාව",
     mv_layout: "බහු-දර්ශන පිරිසැලසුම",
-    mv_layout_high_load: "බහු-දර්ශන පිරිසැලසුම - ඉහළ බරක්"
+    mv_layout_high_load: "බහු-දර්ශන පිරිසැලසුම - ඉහළ බරක්",
+    source_import_opml_title: "OPML ආයාත කරන්න",
+    source_import_opml_url: "OPML URL (විකල්ප)",
+    source_import_opml_paste: "නැතහොත් OPML XML මෙහි අලවන්න",
+    source_import_opml_file: "OPML ගොනුව පූරණය කරන්න",
+    source_import_opml_invalid: "වලංගු නොවන OPML හෝ URL ලබා ගැනීමට අසමත් විය",
+    source_import_opml_youtube_hint: "OPML වෙතින් YouTube නාලිකා RSS සංග්‍රහ ආයාත කරයි; YouTube නොවන සංග්‍රහ මඟ හරිනු ලැබේ.",
+    source_import_opml_podcast_hint: "ඔබගේ දේශීය සංගීත දායකත්වයන් වෙත පොඩ්කාස්ට් RSS දළ සටහන් ආයාත කරන්න."
 });

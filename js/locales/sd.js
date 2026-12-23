@@ -677,5 +677,12 @@ registerLocale("sd", {
     mv_empty_tile: "خالي",
     mv_channel: "چينل",
     mv_layout: "گھڻن-ڏسڻ واري ترتيب",
-    mv_layout_high_load: "گھڻن-ڏسڻ واري ترتيب - اعلي لوڊ"
+    mv_layout_high_load: "گھڻن-ڏسڻ واري ترتيب - اعلي لوڊ",
+    source_import_opml_title: "OPML درآمد ڪريو",
+    source_import_opml_url: "OPML URL (اختياري)",
+    source_import_opml_paste: "يا پيسٽ ڪريو OPML XML هتي",
+    source_import_opml_file: "OPML فائل لوڊ ڪريو",
+    source_import_opml_invalid: "غلط OPML يا URL آڻڻ ۾ ناڪام ٿيو",
+    source_import_opml_youtube_hint: "OPML مان يوٽيوب چينل آر ايس ايس فيڊز درآمد ڪري ٿو؛ غير يوٽيوب فيڊز ڇڏيا ويا آهن.",
+    source_import_opml_podcast_hint: "توهان جي مقامي ميوزڪ سبسڪرپشن ۾ پوڊ ڪاسٽ آر ايس ايس جو خاڪو درآمد ڪري ٿو."
 });

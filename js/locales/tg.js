@@ -677,5 +677,12 @@ registerLocale("tg", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "Воридоти OPML",
+    source_import_opml_url: "URL OPML (ихтиёрӣ)",
+    source_import_opml_paste: "Ё OPML XML-ро дар ин ҷо часбонед",
+    source_import_opml_file: "Файли OPML-ро бор кунед",
+    source_import_opml_invalid: "OPML беэътибор ё URL-ро гирифта натавонист",
+    source_import_opml_youtube_hint: "Воридоти канали YouTube RSS аз OPML; каналҳои ғайриYouTube гузаронида мешаванд.",
+    source_import_opml_podcast_hint: "Консепсияи подкастҳои RSS-ро ба обунаҳои мусиқии маҳаллии шумо ворид мекунад."
 });

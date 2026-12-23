@@ -677,5 +677,12 @@ registerLocale("ro", {
     mv_empty_tile: "Gol",
     mv_channel: "Canal",
     mv_layout: "Aspect cu mai multe vizualizări",
-    mv_layout_high_load: "Aspect cu mai multe vederi - sarcină mare"
+    mv_layout_high_load: "Aspect cu mai multe vederi - sarcină mare",
+    source_import_opml_title: "Importă fișier OPML",
+    source_import_opml_url: "URL OPML (opțional)",
+    source_import_opml_paste: "Sau inserați OPML XML aici",
+    source_import_opml_file: "Încărcați fișierul OPML",
+    source_import_opml_invalid: "OPML nevalid sau nu s-a putut prelua adresa URL",
+    source_import_opml_youtube_hint: "Importă fluxuri RSS ale canalului YouTube din OPML; feedurile non-YouTube sunt omise.",
+    source_import_opml_podcast_hint: "Importă contururile RSS de podcast în abonamentele tale locale pentru muzică."
 });

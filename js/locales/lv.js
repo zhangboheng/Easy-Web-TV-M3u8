@@ -677,5 +677,12 @@ registerLocale("lv", {
     mv_empty_tile: "Tukšs",
     mv_channel: "Kanāls",
     mv_layout: "Vairāku skatu izkārtojums",
-    mv_layout_high_load: "Vairāku skatu izkārtojums - liela slodze"
+    mv_layout_high_load: "Vairāku skatu izkārtojums - liela slodze",
+    source_import_opml_title: "Importēt OPML",
+    source_import_opml_url: "OPML URL (neobligāti)",
+    source_import_opml_paste: "Vai ielīmējiet OPML XML šeit",
+    source_import_opml_file: "Ielādējiet OPML failu",
+    source_import_opml_invalid: "Nederīgs OPML vai neizdevās izgūt URL",
+    source_import_opml_youtube_hint: "Importē YouTube kanālu RSS plūsmas no OPML; plūsmas, kas nav YouTube plūsmas, tiek izlaistas.",
+    source_import_opml_podcast_hint: "Importē aplādes RSS kontūras jūsu vietējos mūzikas abonementos."
 });

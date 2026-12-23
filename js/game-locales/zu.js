@@ -559,5 +559,21 @@ registerGameLocale("zu", {
     "game_neogeo_loading_tip": "I-emulator ilayisha kusuka kusayithi layo lokusingatha; Ukwethulwa kokuqala kudinga i-ROM yakho yasendaweni kanye ne-BIOS exhunywe ngaphakathi kusifanisi",
     "game_neogeo_controls_hint1": "Xhuma ifolda yakho ye-ROM kanye ne-neogeo.zip kokuthi Umphathi Welabhulali Yasekhaya, bese ukhetha umdlalo kukhathalogi yesihloko esithi 160",
     "game_neogeo_controls_hint2": "Chofoza isikrini segeyimu ukuze uthole ukugxila kwekhibhodi; ukubophezela kokhiye, i-gamepad nesikrini esigcwele kuyalungiseka ngaphakathi kwesilingisi",
-    "game_neogeo_about_hint": "I-Neo Geo iyinkundla yokudlala ye-SNK kanye nenkundla yekhonsoli yasekhaya. I-Neo-Geo Web Port isebenzisa i-GPL-3.0-or-later frontend kanye ne-EmulatorJS 4.2.3 (GPL-3); i-FBNeo core ephiniwe ayikona ukuhweba. Izihloko zemidlalo nezimpawu zokuhweba kungokwabanikazi abafanele; awekho amafayela egeyimu anqwabelene lapha."
+    "game_neogeo_about_hint": "I-Neo Geo iyinkundla yokudlala ye-SNK kanye nenkundla yekhonsoli yasekhaya. I-Neo-Geo Web Port isebenzisa i-GPL-3.0-or-later frontend kanye ne-EmulatorJS 4.2.3 (GPL-3); i-FBNeo core ephiniwe ayikona ukuhweba. Izihloko zemidlalo nezimpawu zokuhweba kungokwabanikazi abafanele; awekho amafayela egeyimu anqwabelene lapha.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "I-GameCube Emulator",
+    "game_gamecube_demo_desc": "Qalisa imidlalo ye-GameCube esipheqululini sakho nge-gamecube-webgpu (imbobo Dolphin WebAssembly, GPL-2.0-or-later, exhunywe kuhlelo lokusebenza lwewebhu olusemthethweni). Umhumushi we-PowerPC-to-WASM kanye nesinikezeli se-WebGPU sisebenza endaweni.",
+    "game_gamecube_demo_hint": "Awekho ama-ROMs, BIOS noma imidlalo yezentengiso eqoqiwe. Izihloko ezintathu zamahhala ze-homebrew zivela phezulu nomfula, noma vula isithombe sakho sediski endaweni; amafayela afundwa esipheqululini sakho futhi awakaze alayishwe. Sebenzisa isixhumanisi \"Vula kuthebhu entsha\" kuhlelo lokusebenza oluzimele.",
+    "game_gamecube_loading": "Iqala i-gamecube-webgpu, sicela ulinde...",
+    "game_gamecube_controls_hint1": "Khetha umdlalo owakhelwe ngaphakathi we-homebrew noma uvule eyakho i-.iso, .rvz, .gcm noma ifayela le-.dol/.elf, bese ucindezela inkinobho yamandla ukuze uqalise",
+    "game_gamecube_controls_hint2": "Chofoza isikrini segeyimu ukuze uthole ukugxila kwekhibhodi; ikhibhodi, i-gamepad nezilawuli zokuthinta ezisesikrinini ziyalungiseka ngaphakathi kwesilingisi",
+    "game_gamecube_about_hint": "I-GameCube: Ikhonsoli yasekhaya ye-Nintendo (2001-2007). Ukulingisa nge-gamecube-webgpu (Dolphin WebAssembly port, GPL-2.0-or-later), okuxhumene kakhulu. Idinga ideskithophu Chrome/Edge ene-WebGPU, WebAssembly imicu kanye ne-SharedArrayBuffer; Amadiski e-Wii awasekelwe. Ayihlangene ne-Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "I-Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "Qalisa 1987 Sharp X68000 16-bit ikhompuyutha yasekhaya esipheqululini sakho nge-WebX68k (px68k-libretro WebAssembly, GPL-2.0), exhunywe kuhlelo lokusebenza lwewebhu olusemthethweni. Amabhuzu Human68k nge disk system izikhwebu; layisha eyakho i-.xdf, .d88 noma .img amadiski esoftware ngaphakathi kwesilingisi.",
+    "game_x68000_demo_hint": "Lo msingathi akazigodli ama-ROMs noma izithombe zediski; I-WebX68k inikezela ngamafayela ayo esistimu ye-IPLROM/Human68k phezulu nomfula. Amadiski esoftware afundwa esipheqululini sakho futhi awalayishwa. Sebenzisa isixhumanisi \"Vula kuthebhu entsha\" kuhlelo lokusebenza oluzimele.",
+    "game_x68000_loading": "Iqala i-WebX68k, sicela ulinde...",
+    "game_x68000_controls_hint1": "Chofoza okuthi “Qala NgeDiski Yesistimu” noma “Qala Ngaphandle KweDiski”, bese ufaka idiski .xdf, .d88 noma .img kubha yamathuluzi noma ngokuhudula bese uphonsa.",
+    "game_x68000_controls_hint2": "Chofoza isikrini ukuze uthole ukugxila kwekhibhodi; ikhibhodi, igundane, i-virtual pad, amaphedi egeyimu, izifunda zokulondoloza nesikrini esigcwele kuyalungiseka ngaphakathi kwe-WebX68k",
+    "game_x68000_about_hint": "I-Sharp X68000: Ikhompyutha yasekhaya eyi-16-bit Motorola 68000 ekhishwe e-Japan ngo-1987. Ukulingiswa ngu-WebX68k / px68k-libretro (GPL-2.0), okuxhumene kakhulu. Uhlelo lokusebenza olukhuphuka nomfula luhlinzeka ngesistimu yalo ROM/disk; awekho amafayela okuphathelene ahlanganiswe kuleli gumbi. Ayihlangene ne-Sharp noma i-URARA-works."
 });

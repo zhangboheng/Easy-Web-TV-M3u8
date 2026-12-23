@@ -559,5 +559,21 @@ registerGameLocale("et", {
     "game_neogeo_loading_tip": "Emulaator laadib oma hostsaidilt; esmakordsel käivitamisel on vaja, et teie kohalik ROM ja BIOS oleksid emulaatoris lingitud",
     "game_neogeo_controls_hint1": "Ühendage oma kaust ROM ja neogeo.zip kohalikus raamatukoguhalduris, seejärel valige mäng 160 pealkirjade kataloogist",
     "game_neogeo_controls_hint2": "Klaviatuuri fookuse kuvamiseks klõpsake mänguekraanil; klahvide sidumine, mängupult ja täisekraan on emulaatoris konfigureeritavad",
-    "game_neogeo_about_hint": "Neo Geo on SNK mängusaali- ja kodukonsooli platvorm. Neo-Geo Web Port kasutab GPL-3.0-or-later esiosa ja EmulatorJS 4.2.3 (GPL-3); kinnitatud FBNeo tuum on mitteäriline. Mängude pealkirjad ja kaubamärgid kuuluvad nende vastavatele omanikele; siin pole mängufaile koondatud."
+    "game_neogeo_about_hint": "Neo Geo on SNK mängusaali- ja kodukonsooli platvorm. Neo-Geo Web Port kasutab GPL-3.0-or-later esiosa ja EmulatorJS 4.2.3 (GPL-3); kinnitatud FBNeo tuum on mitteäriline. Mängude pealkirjad ja kaubamärgid kuuluvad nende vastavatele omanikele; siin pole mängufaile koondatud.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube emulaator",
+    "game_gamecube_demo_desc": "Käivitage oma brauseris GameCube mänge rakendusega gamecube-webgpu (Dolphin WebAssembly port, GPL-2.0-or-later, mis on lingitud ametliku veebirakendusega). PowerPC-st WASM-i tõlkija ja WebGPU renderdaja töötavad kohapeal.",
+    "game_gamecube_demo_hint": "Ühtegi ROM, BIOS ega reklaammängu komplekti ei pakuta. Kolm tasuta kodupruulitud pealkirja pärinevad ülesvoolust või avage oma plaadi pilt kohapeal; faile loetakse teie brauseris ja neid ei laadita kunagi üles. Kasutage eraldiseisva rakenduse jaoks linki „Ava uuel vahelehel”.",
+    "game_gamecube_loading": "gamecube-webgpu käivitamine, palun oodake...",
+    "game_gamecube_controls_hint1": "Valige sisseehitatud kodumäng või avage oma .iso, .rvz, .gcm või .dol/.elf fail, seejärel vajutage käivitamiseks toitenuppu",
+    "game_gamecube_controls_hint2": "Klaviatuuri fookuse kuvamiseks klõpsake mänguekraanil; klaviatuur, mängupult ja ekraanil olevad puutetundlikud juhtnupud on emulaatoris konfigureeritavad",
+    "game_gamecube_about_hint": "GameCube: Nintendo kodukonsool (2001-2007). Emuleerimine gamecube-webgpu kaudu (Dolphin WebAssembly port, GPL-2.0-or-later), kuumlingitud. Nõuab töölaua Chrome/Edge koos WebGPU, WebAssembly ja SharedArrayBuffer lõimedega; Wii plaate ei toetata. Ei ole seotud Nintendo-ga.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 emulaator",
+    "game_x68000_demo_desc": "Käivitage 1987. aasta Sharp X68000 16-bitine koduarvuti oma brauseris koos ametliku veebirakendusega lingitud WebX68k-ga (px68k-libretro WebAssembly, GPL-2.0). Käivitab Human68k komplektis oleva süsteemikettaga; laadige emulaatorisse oma .xdf, .d88 või .img tarkvarakettad.",
+    "game_x68000_demo_hint": "See host ei koonda ROM-sid ega kettakujutisi; WebX68k teenindab oma IPLROM/Human68k süsteemifaile ülesvoolu. Tarkvarakettaid loetakse teie brauseris ja neid ei laadita kunagi üles. Kasutage eraldiseisva rakenduse jaoks linki „Ava uuel vahelehel”.",
+    "game_x68000_loading": "WebX68k käivitamine, palun oodake...",
+    "game_x68000_controls_hint1": "Klõpsake nuppu \"Start with System Disk\" või \"Start Without a Disk\", seejärel sisestage .xdf, .d88 või .img ketas tööriistaribalt või pukseerides.",
+    "game_x68000_controls_hint2": "Klaviatuuri fookuse kuvamiseks klõpsake ekraanil; klaviatuur, hiir, virtuaalne pad, mängupuldid, salvestusolekud ja täisekraan on WebX68k sees seadistatavad",
+    "game_x68000_about_hint": "Sharp X68000: 16-bitine Motorola 68000 koduarvuti, mis ilmus Jaapanis 1987. aastal. WebX68k / px68k-libretro (GPL-2.0) emulatsioon, kuumlingitud. Ülesvoolu rakendus pakub oma süsteemi ROM/kettale; selles hoidlas pole omandilisi faile komplekteeritud. Ei ole seotud Sharp ega URARA-works-ga."
 });

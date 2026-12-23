@@ -559,5 +559,21 @@ registerGameLocale("ko", {
     "game_neogeo_loading_tip": "에뮬레이터는 공식 사이트에서 로드됩니다. 첫 실행 시 ROM과 BIOS를 연결해야 합니다",
     "game_neogeo_controls_hint1": "Local Library Manager에서 ROM 폴더와 neogeo.zip을 연결한 뒤 160개 카탈로그에서 게임을 선택하세요",
     "game_neogeo_controls_hint2": "게임 화면을 클릭해 키보드 입력을 활성화하세요. 키 설정, 게임패드, 전체 화면은 에뮬레이터에서 설정할 수 있습니다",
-    "game_neogeo_about_hint": "Neo Geo는 SNK의 아케이드/가정용 게임 플랫폼입니다. Neo-Geo Web Port는 GPL-3.0-or-later 프런트엔드와 EmulatorJS 4.2.3(GPL-3)을 사용하며 고정된 FBNeo 코어는 비상업 라이선스입니다. 게임명과 상표는 각 권리자에게 있으며 게임 파일은 포함되지 않습니다."
+    "game_neogeo_about_hint": "Neo Geo는 SNK의 아케이드/가정용 게임 플랫폼입니다. Neo-Geo Web Port는 GPL-3.0-or-later 프런트엔드와 EmulatorJS 4.2.3(GPL-3)을 사용하며 고정된 FBNeo 코어는 비상업 라이선스입니다. 게임명과 상표는 각 권리자에게 있으며 게임 파일은 포함되지 않습니다.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube 에뮬레이터",
+    "game_gamecube_demo_desc": "gamecube-webgpu(Dolphin의 WebAssembly 이식판, GPL-2.0-or-later, 공식 웹 앱 핫링크)로 브라우저에서 GameCube 게임을 실행합니다. PowerPC→WASM 변환과 WebGPU 렌더링은 로컬에서 수행됩니다.",
+    "game_gamecube_demo_hint": "ROM, BIOS, 상용 게임은 포함되지 않습니다. 업스트림 무료 홈브루 3개를 선택하거나 합법적으로 확보한 디스크 이미지를 로컬에서 열 수 있으며 파일은 업로드되지 않습니다. 독립 실행판은 “새 탭에서 열기” 링크를 사용하세요.",
+    "game_gamecube_loading": "gamecube-webgpu 시작 중...",
+    "game_gamecube_controls_hint1": "내장 홈브루를 선택하거나 직접 .iso, .rvz, .gcm, .dol/.elf 파일을 연 뒤 전원 버튼으로 부팅하세요",
+    "game_gamecube_controls_hint2": "게임 화면을 클릭해 키보드 포커스를 맞추세요. 키 매핑, 게임패드, 화면 터치 컨트롤은 에뮬레이터 내부에서 설정할 수 있습니다",
+    "game_gamecube_about_hint": "GameCube: 닌텐도의 가정용 콘솔(2001-2007). gamecube-webgpu(Dolphin WebAssembly 이식판, GPL-2.0-or-later)를 핫링크로 내장합니다. WebGPU, WebAssembly 스레드, SharedArrayBuffer를 지원하는 데스크톱 Chrome/Edge가 필요하며 Wii 디스크는 지원하지 않습니다. 닌텐도와 무관합니다.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 에뮬레이터",
+    "game_x68000_demo_desc": "공식 WebX68k 웹 앱(px68k-libretro WebAssembly 이식판, GPL-2.0)을 핫링크로 내장해 1987년 Sharp X68000 16비트 가정용 컴퓨터를 브라우저에서 실행합니다. 업스트림 시스템 디스크로 Human68k를 부팅하고 직접 .xdf, .d88, .img 소프트웨어 디스크를 넣을 수 있습니다.",
+    "game_x68000_demo_hint": "이 호스트는 ROM이나 디스크 이미지를 포함하지 않습니다. IPLROM/Human68k 시스템 파일은 업스트림 WebX68k에서 제공하며 소프트웨어 디스크는 브라우저에서만 읽히고 업로드되지 않습니다. 독립 실행판은 “새 탭에서 열기” 링크를 사용하세요.",
+    "game_x68000_loading": "WebX68k 시작 중...",
+    "game_x68000_controls_hint1": "“Start with System Disk” 또는 “Start Without a Disk”를 누른 뒤 도구 모음이나 드래그 앤 드롭으로 .xdf, .d88, .img 디스크를 삽입하세요",
+    "game_x68000_controls_hint2": "화면을 클릭해 키보드 포커스를 맞추세요. 키보드, 마우스, 가상 패드, 게임패드, 세이브 상태 및 전체 화면은 WebX68k 내부에서 설정할 수 있습니다",
+    "game_x68000_about_hint": "Sharp X68000: 1987년 일본에서 출시된 16비트 Motorola 68000 컴퓨터. WebX68k / px68k-libretro(GPL-2.0)를 핫링크로 내장합니다. 업스트림 앱이 시스템 ROM/디스크를 제공하며 이 저장소에는 독점 파일이 포함되지 않습니다. Sharp 및 URARA-works와 무관합니다."
 });

@@ -349,7 +349,7 @@ body {
     display: none;
 }
 
-/* Shared URL download status: countdown + byte/progress bar. Injected by
+/* Shared URL download status: byte/progress bar. Injected by
    js/game-download-progress.js so every game route gets the same feedback. */
 .url-load-progress {
     margin-top: 12px;
@@ -395,13 +395,6 @@ body {
     white-space: nowrap;
 }
 
-.udp-time {
-    min-width: 30px;
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    color: #ffc93c;
-}
-
 .udp-track {
     position: relative;
     height: 5px;
@@ -438,12 +431,11 @@ body {
     white-space: nowrap;
 }
 
-.url-load-progress.udp-done .udp-time,
-.url-load-progress.udp-done .udp-icon {
+.url-load-progress.udp-done .udp-icon,
+.url-load-progress.udp-done .udp-badge {
     color: #7dff7d;
 }
 
-.url-load-progress.udp-failed .udp-time,
 .url-load-progress.udp-failed .udp-icon,
 .url-load-progress.udp-failed .udp-badge {
     color: #ff9e9e;

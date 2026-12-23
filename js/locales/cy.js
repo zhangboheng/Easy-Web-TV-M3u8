@@ -677,5 +677,12 @@ registerLocale("cy", {
     mv_empty_tile: "Gwag",
     mv_channel: "Sianel",
     mv_layout: "Cynllun aml-weld",
-    mv_layout_high_load: "Cynllun aml-weld - llwyth uchel"
+    mv_layout_high_load: "Cynllun aml-weld - llwyth uchel",
+    source_import_opml_title: "Mewnforio OPML",
+    source_import_opml_url: "URL OPML (dewisol)",
+    source_import_opml_paste: "Neu gludwch OPML XML yma",
+    source_import_opml_file: "Llwytho ffeil OPML",
+    source_import_opml_invalid: "OPML annilys neu wedi methu â nôl URL",
+    source_import_opml_youtube_hint: "Mewnforio porthiannau RSS sianel YouTube o OPML; Mae porthwyr nad ydynt yn YouTube yn cael eu hepgor.",
+    source_import_opml_podcast_hint: "Mewnforio amlinelliadau RSS podlediad i'ch tanysgrifiadau Cerddoriaeth lleol."
 });

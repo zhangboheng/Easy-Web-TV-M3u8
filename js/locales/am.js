@@ -678,5 +678,12 @@ registerLocale("am", {
     mv_empty_tile: "ባዶ",
     mv_channel: "ቻናል",
     mv_layout: "ባለብዙ እይታ አቀማመጥ",
-    mv_layout_high_load: "ባለብዙ እይታ አቀማመጥ - ከፍተኛ ጭነት"
+    mv_layout_high_load: "ባለብዙ እይታ አቀማመጥ - ከፍተኛ ጭነት",
+    source_import_opml_title: "OPML አስመጣ",
+    source_import_opml_url: "OPML URL (አማራጭ)",
+    source_import_opml_paste: "ወይም OPML XML እዚህ ይለጥፉ",
+    source_import_opml_file: "የOPML ፋይልን ጫን",
+    source_import_opml_invalid: "ልክ ያልሆነ OPML ወይም URL ማምጣት አልተሳካም።",
+    source_import_opml_youtube_hint: "የዩቲዩብ ቻናል RSS ምግቦችን ከOPML ያስመጣል; የዩቲዩብ ያልሆኑ ምግቦች ተዘለዋል።",
+    source_import_opml_podcast_hint: "የፖድካስት RSS ዝርዝሮችን ወደ የአካባቢዎ የሙዚቃ ምዝገባዎች ያስመጣል።"
 });

@@ -559,5 +559,21 @@ registerGameLocale("he", {
     "game_neogeo_loading_tip": "האמולטור נטען מהאתר המארח שלו; ההשקה הראשונה צריכה את ROM ו-BIOS המקומיים שלך מקושרים בתוך האמולטור",
     "game_neogeo_controls_hint1": "חבר את תיקיית ה-ROM שלך ל-neogeo.zip במנהל הספרייה המקומית, ולאחר מכן בחר משחק מקטלוג הכותרות של 160",
     "game_neogeo_controls_hint2": "לחץ על מסך המשחק כדי להתמקד במקלדת; כריכות מקשים, gamepad ומסך מלא ניתנים להגדרה בתוך האמולטור",
-    "game_neogeo_about_hint": "Neo Geo היא פלטפורמת הארקייד והקונסולות הביתיות של SNK. Neo-Geo Web Port משתמש בחזית GPL-3.0-or-later וב-EmulatorJS 4.2.3 (GPL-3); הליבה המוצמדת של FBNeo אינה מסחרית. כותרות המשחק והסימנים המסחריים שייכים לבעליהם בהתאמה; אין קבצי משחק מקובצים כאן."
+    "game_neogeo_about_hint": "Neo Geo היא פלטפורמת הארקייד והקונסולות הביתיות של SNK. Neo-Geo Web Port משתמש בחזית GPL-3.0-or-later וב-EmulatorJS 4.2.3 (GPL-3); הליבה המוצמדת של FBNeo אינה מסחרית. כותרות המשחק והסימנים המסחריים שייכים לבעליהם בהתאמה; אין קבצי משחק מקובצים כאן.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "אמולטור GameCube",
+    "game_gamecube_demo_desc": "הפעל משחקי GameCube בדפדפן שלך עם gamecube-webgpu (יציאת Dolphin WebAssembly, GPL-2.0-or-later, מקושרת חמה לאפליקציית האינטרנט הרשמית). מתרגם PowerPC ל-WASM ומעבד WebGPU פועלים באופן מקומי.",
+    "game_gamecube_demo_hint": "אין ROMs, BIOS או משחקים מסחריים מצורפים. שלושה כותרים ביתיים בחינם מגיעים ממעלה הזרם, או פתחו תמונת דיסק משלכם באופן מקומי; קבצים נקראים בדפדפן שלך ולא מועלים לעולם. השתמש בקישור \"פתח בכרטיסייה חדשה\" עבור האפליקציה העצמאית.",
+    "game_gamecube_loading": "מתחיל את gamecube-webgpu, אנא המתן...",
+    "game_gamecube_controls_hint1": "בחר משחק ביתי מובנה או פתח קובץ .iso, .rvz, .gcm או .dol/.elf משלך, ולאחר מכן לחץ על לחצן ההפעלה כדי לאתחל",
+    "game_gamecube_controls_hint2": "לחץ על מסך המשחק כדי להתמקד במקלדת; פקדי מקלדת, gamepad ובקרת מגע על המסך ניתנים להגדרה בתוך האמולטור",
+    "game_gamecube_about_hint": "GameCube: הקונסולה הביתית של Nintendo (2001-2007). אמולציה באמצעות gamecube-webgpu (יציאת Dolphin WebAssembly, GPL-2.0-or-later), בקישור חם. דורש Chrome/Edge שולחני עם WebGPU, WebAssembly פתילים ו-SharedArrayBuffer; תקליטורי Wii אינם נתמכים. לא מזוהה עם Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "אמולטור Sharp X68000",
+    "game_x68000_demo_desc": "הפעל את המחשב הביתי Sharp X68000 16 סיביות 1987 בדפדפן שלך עם WebX68k (px68k-libretro WebAssembly, GPL-2.0), עם קישור חם לאפליקציית האינטרנט הרשמית. אתחול Human68k עם דיסק מערכת מצורף; טען את דיסקי התוכנה .xdf, .d88 או .img משלך בתוך האמולטור.",
+    "game_x68000_demo_hint": "מארח זה אינו מאגד ROMs או תמונות דיסק; WebX68k משרת קבצי מערכת IPLROM/Human68k משלו במעלה הזרם. דיסקי תוכנה נקראים בדפדפן שלך ולעולם לא מועלים. השתמש בקישור \"פתח בכרטיסייה חדשה\" עבור האפליקציה העצמאית.",
+    "game_x68000_loading": "מתחיל את WebX68k, אנא המתן...",
+    "game_x68000_controls_hint1": "לחץ על \"התחל עם דיסק מערכת\" או \"התחל ללא דיסק\", ולאחר מכן הכנס דיסק .xdf, .d88 או .img מסרגל הכלים או על ידי גרירה ושחרור",
+    "game_x68000_controls_hint2": "לחץ על המסך למיקוד המקלדת; מקלדת, עכבר, משטח וירטואלי, משטחי משחק, מצבי שמירה ומסך מלא ניתנים להגדרה בתוך WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: מחשב ביתי 16-bit Motorola 68000 שוחרר ביפן בשנת 1987. אמולציה על ידי WebX68k / px68k-libretro (GPL-2.0), עם קישור חם. האפליקציה במעלה הזרם מספקת מערכת משלה ROM/דיסק; אין קבצים קנייניים מאגדים במאגר זה. לא מזוהה עם Sharp או URARA-works."
 });

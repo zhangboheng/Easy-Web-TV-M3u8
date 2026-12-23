@@ -677,5 +677,12 @@ registerLocale("ga", {
     mv_empty_tile: "Folamh",
     mv_channel: "Cainéal",
     mv_layout: "Leagan amach il-amharc",
-    mv_layout_high_load: "Leagan amach il-amharc - ualach ard"
+    mv_layout_high_load: "Leagan amach il-amharc - ualach ard",
+    source_import_opml_title: "Iompórtáil OPML",
+    source_import_opml_url: "URL OPML (roghnach)",
+    source_import_opml_paste: "Nó greamaigh OPML XML anseo",
+    source_import_opml_file: "Íoslódáil an comhad OPML",
+    source_import_opml_invalid: "OPML neamhbhailí nó níor éirigh leis an URL a fháil",
+    source_import_opml_youtube_hint: "Allmhairíonn sé fothaí RSS cainéal YouTube ó OPML; ní dhéantar fothaí neamh-YouTube.",
+    source_import_opml_podcast_hint: "Iompórtálann sé imlíne RSS podchraolta isteach i do shíntiúis Cheoil áitiúil."
 });

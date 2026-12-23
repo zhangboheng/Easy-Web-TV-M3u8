@@ -559,5 +559,21 @@ registerGameLocale("cs", {
     "game_neogeo_loading_tip": "Emulátor se načte ze svého hostitelského webu; první spuštění vyžaduje vaše místní ROM a BIOS propojené uvnitř emulátoru",
     "game_neogeo_controls_hint1": "Propojte svou složku ROM a neogeo.zip ve správci místní knihovny a poté vyberte hru z katalogu titulů 160",
     "game_neogeo_controls_hint2": "Klepněte na herní obrazovku pro zaměření klávesnice; klávesové zkratky, gamepad a celá obrazovka jsou konfigurovatelné uvnitř emulátoru",
-    "game_neogeo_about_hint": "Neo Geo je arkádová a domácí konzolová platforma SNK. Neo-Geo Web Port používá frontend GPL-3.0-or-later a EmulatorJS 4.2.3 (GPL-3); připojené jádro FBNeo je nekomerční. Herní tituly a ochranné známky patří jejich příslušným vlastníkům; zde nejsou přibaleny žádné herní soubory."
+    "game_neogeo_about_hint": "Neo Geo je arkádová a domácí konzolová platforma SNK. Neo-Geo Web Port používá frontend GPL-3.0-or-later a EmulatorJS 4.2.3 (GPL-3); připojené jádro FBNeo je nekomerční. Herní tituly a ochranné známky patří jejich příslušným vlastníkům; zde nejsou přibaleny žádné herní soubory.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulátor GameCube",
+    "game_gamecube_demo_desc": "Spouštějte hry GameCube ve svém prohlížeči pomocí gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later, hot-linked s oficiální webovou aplikací). Překladač PowerPC do WASM a renderer WebGPU běží lokálně.",
+    "game_gamecube_demo_hint": "Žádné ROM, BIOS nebo komerční hry nejsou v balíčku. Tři bezplatné homebrew tituly pocházejí z upstreamu nebo si lokálně otevřete svůj vlastní obraz disku; soubory se čtou ve vašem prohlížeči a nikdy se neodesílají. Pro samostatnou aplikaci použijte odkaz „Otevřít na nové kartě“.",
+    "game_gamecube_loading": "Spouští se gamecube-webgpu, čekejte prosím...",
+    "game_gamecube_controls_hint1": "Vyberte si vestavěnou domácí hru nebo otevřete svůj vlastní soubor .iso, .rvz, .gcm nebo .dol/.elf a stisknutím tlačítka napájení spusťte systém",
+    "game_gamecube_controls_hint2": "Klepněte na herní obrazovku pro zaměření klávesnice; klávesnice, gamepad a dotykové ovládací prvky na obrazovce jsou konfigurovatelné uvnitř emulátoru",
+    "game_gamecube_about_hint": "GameCube: Domácí konzole Nintendo (2001-2007). Emulace přes gamecube-webgpu (Dolphin WebAssembly port, GPL-2.0-or-later), hot-linked. Vyžaduje desktop Chrome/Edge s WebGPU, WebAssembly vlákny a SharedArrayBuffer; Disky Wii nejsou podporovány. Není spojen s Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp Emulátor X68000",
+    "game_x68000_demo_desc": "Spusťte 16bitový domácí počítač Sharp X68000 z roku 1987 ve svém prohlížeči pomocí WebX68k (px68k-libretro WebAssembly, GPL-2.0), připojeného k oficiální webové aplikaci. Spustí Human68k s přibaleným systémovým diskem; nahrajte do emulátoru své vlastní softwarové disky .xdf, .d88 nebo .img.",
+    "game_x68000_demo_hint": "Tento hostitel nesvazuje žádné ROM ani obrazy disků; WebX68k obsluhuje své vlastní systémové soubory IPLROM/Human68k upstream. Disky se softwarem se čtou ve vašem prohlížeči a nikdy se neodesílají. Pro samostatnou aplikaci použijte odkaz „Otevřít na nové kartě“.",
+    "game_x68000_loading": "Spouští se WebX68k, čekejte prosím...",
+    "game_x68000_controls_hint1": "Klikněte na „Spustit se systémovým diskem“ nebo „Spustit bez disku“ a poté vložte disk .xdf, .d88 nebo .img z panelu nástrojů nebo přetažením",
+    "game_x68000_controls_hint2": "Klepněte na obrazovku pro zaměření klávesnice; klávesnice, myš, virtuální podložka, gamepady, stavy uložení a celá obrazovka jsou konfigurovatelné uvnitř WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16bitový domácí počítač Motorola 68000 vydaný v Japonsku v roce 1987. Emulace od WebX68k / px68k-libretro (GPL-2.0), hot-linked. Upstreamová aplikace poskytuje svůj vlastní systém ROM/disk; v tomto úložišti nejsou svázány žádné proprietární soubory. Není přidružen k Sharp nebo URARA-works."
 });

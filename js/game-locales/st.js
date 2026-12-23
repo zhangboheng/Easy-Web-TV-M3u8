@@ -559,5 +559,21 @@ registerGameLocale("st", {
     "game_neogeo_loading_tip": "The emulator meroalo ho tloha moeti oa eona sebaka; Ho qala ho hloka hore ROM le BIOS li hokahane ka har'a emulator",
     "game_neogeo_controls_hint1": "Hokela foldara ea hau ea ROM le neogeo.zip ho Local Library Manager, ebe u khetha papali lethathamong la lihlooho tsa 160.",
     "game_neogeo_controls_hint2": "Tobetsa skrineng sa papali ho sheba keyboard; Litlamo tsa bohlokoa, gamepad le sekirini se felletseng li ka lokisoa ka har'a emulator",
-    "game_neogeo_about_hint": "Neo Geo ke sethala sa SNK sa papali ea boithabiso le sa lapeng. Neo-Geo Web Port e sebelisa GPL-3.0-or-later frontend le EmulatorJS 4.2.3 (GPL-3); motheo oa FBNeo o kentsoeng ha se oa khoebo. Litlotla tsa lipapali le matšoao a khoebo ke a beng ba tsona; ha ho lifaele tsa papali tse kopantsoeng mona."
+    "game_neogeo_about_hint": "Neo Geo ke sethala sa SNK sa papali ea boithabiso le sa lapeng. Neo-Geo Web Port e sebelisa GPL-3.0-or-later frontend le EmulatorJS 4.2.3 (GPL-3); motheo oa FBNeo o kentsoeng ha se oa khoebo. Litlotla tsa lipapali le matšoao a khoebo ke a beng ba tsona; ha ho lifaele tsa papali tse kopantsoeng mona.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulator ea GameCube",
+    "game_gamecube_demo_desc": "Matha lipapali tsa GameCube ho sebatli sa hau ka gamecube-webgpu (e leng Dolphin WebAssembly port, GPL-2.0-or-later, e hokahaneng le app ea semmuso ea tepo). Mofetoleli oa PowerPC-to-WASM le WebGPU renderer li sebetsa sebakeng sa heno.",
+    "game_gamecube_demo_hint": "Ha ho ROMs, BIOS kapa lipapali tsa khoebo tse kopantsoeng. Litlotla tse tharo tsa mahala tsa homebrew li tsoa holimo, kapa bula setšoantšo sa hau sa disc sebakeng sa heno; Lifaele li baloa ho sebatli sa hau 'me ha ho mohla li kentsoeng. Sebelisa sehokelo sa \"Bula ho tab e ncha\" bakeng sa sesebelisoa se ikemetseng.",
+    "game_gamecube_loading": "E qala ka gamecube-webgpu, ka kopo ema...",
+    "game_gamecube_controls_hint1": "Khetha papali e hahelletsoeng ka lapeng kapa u bule .iso, .rvz, .gcm kapa .dol/.elf faele ea hau, ebe o tobetsa konopo ea matla ho qala",
+    "game_gamecube_controls_hint2": "Tobetsa skrineng sa papali ho sheba keyboard; keyboard, gamepad le li-screen touch control li ka lokisoa ka har'a emulator",
+    "game_gamecube_about_hint": "GameCube: Nintendo's home console (2001-2007). Emulation ka gamecube-webgpu (Dolphin WebAssembly port, GPL-2.0-or-later), hot-linked. E hloka komporo ea Chrome/Edge e nang le likhoele tsa WebGPU, WebAssembly le SharedArrayBuffer; Li-disk tsa Wii ha li tšehetsoe. Ha e amane le Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "Matha komporo ea lapeng ea 1987 Sharp X68000 16-bit ho sebatli sa hau ka WebX68k (px68k-libretro WebAssembly, GPL-2.0), e hokahaneng le app ea semmuso ea webo. Boots Human68k ka disk bundled system; kenya lisebelisoa tsa hau tsa software tsa .xdf, .d88 kapa .img ka har'a emulator.",
+    "game_x68000_demo_hint": "Moamoheli enoa ha a na ROM kapa litšoantšo tsa disk; WebX68k e sebeletsa lifaele tsa eona tsa sistimi ea IPLROM/Human68k holimo. Li-software disks li baloa ho sebatli sa hau 'me ha ho mohla li kentsoeng. Sebelisa sehokelo sa \"Bula ho tab e ncha\" bakeng sa sesebelisoa se ikemetseng.",
+    "game_x68000_loading": "E qala ka WebX68k, ka kopo ema...",
+    "game_x68000_controls_hint1": "Tobetsa \"Qala ka System Disk\" kapa \"Qala Ntle le Disk\", ebe u kenya .xdf, .d88 kapa .img disk ho tswa ho toolbar kapa ka ho hula le ho theola.",
+    "game_x68000_controls_hint2": "Tobetsa skrineng ho sheba keyboard; keyboard, mouse, pad ea sebele, li-gamepads, boloka libaka le skrine e feletseng li ka lokisoa ka hare ho WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bit Motorola 68000 home computer e lokollotswe Japan ka 1987. Emulation by WebX68k / px68k-libretro (GPL-2.0), hot-linked. Lenaneo la holimo le fana ka tsamaiso ea eona ROM/disk; ha ho lifaele tsa botho tse bokelletsoeng sebakeng sena sa polokelo. Ha e amane le Sharp kapa URARA-works."
 });

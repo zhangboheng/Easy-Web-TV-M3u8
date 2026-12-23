@@ -677,5 +677,12 @@ registerLocale("hi", {
     mv_empty_tile: "खाली",
     mv_channel: "चैनल",
     mv_layout: "मल्टी-व्यू लेआउट",
-    mv_layout_high_load: "मल्टी-व्यू लेआउट - उच्च भार"
+    mv_layout_high_load: "मल्टी-व्यू लेआउट - उच्च भार",
+    source_import_opml_title: "ओपीएमएल आयात करें",
+    source_import_opml_url: "ओपीएमएल यूआरएल (वैकल्पिक)",
+    source_import_opml_paste: "या यहां ओपीएमएल एक्सएमएल पेस्ट करें",
+    source_import_opml_file: "ओपीएमएल फ़ाइल लोड करें",
+    source_import_opml_invalid: "अमान्य ओपीएमएल या यूआरएल लाने में विफल",
+    source_import_opml_youtube_hint: "ओपीएमएल से यूट्यूब चैनल आरएसएस फ़ीड आयात करता है; गैर-यूट्यूब फ़ीड छोड़ दी जाती हैं।",
+    source_import_opml_podcast_hint: "आपके स्थानीय संगीत सदस्यता में पॉडकास्ट आरएसएस रूपरेखा आयात करता है।"
 });

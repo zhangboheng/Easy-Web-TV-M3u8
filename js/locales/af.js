@@ -678,5 +678,12 @@ registerLocale("af", {
     mv_empty_tile: "Leeg",
     mv_channel: "Kanaal",
     mv_layout: "Multi-aansig uitleg",
-    mv_layout_high_load: "Multi-aansig uitleg - hoë vrag"
+    mv_layout_high_load: "Multi-aansig uitleg - hoë vrag",
+    source_import_opml_title: "Voer OPML in",
+    source_import_opml_url: "OPML URL (opsioneel)",
+    source_import_opml_paste: "Of plak OPML XML hier",
+    source_import_opml_file: "Laai OPML-lêer",
+    source_import_opml_invalid: "Ongeldige OPML of kon nie URL haal nie",
+    source_import_opml_youtube_hint: "Voer YouTube-kanaal RSS-feeds van OPML in; nie-YouTube-strome word oorgeslaan.",
+    source_import_opml_podcast_hint: "Voer podcast RSS uiteensettings in jou plaaslike Musiek-intekeninge in."
 });

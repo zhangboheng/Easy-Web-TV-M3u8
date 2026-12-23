@@ -1402,14 +1402,43 @@ const SourceSettings = {
                     '</div>';
                 }
             }
+            if (type === 'youtube' || type === 'podcast') {
+                var t = function(key, fallback) { return self.escape(ProxySettings.t(key, fallback)); };
+                html += '<div class="source-import-form">' +
+                    '<div class="proxy-section-title proxy-subtitle">' + t('source_import_opml_title', 'Import OPML') + '</div>' +
+                    '<div class="setting-description">' +
+                        t(type === 'youtube' ? 'source_import_opml_youtube_hint' : 'source_import_opml_podcast_hint', '') +
+                    '</div>' +
+                    '<input type="url" id="source-import-url-' + type + '" class="settings-input" placeholder="' + t('source_import_opml_url', 'OPML URL (optional)') + '" spellcheck="false">' +
+                    '<div class="proxy-form-actions">' +
+                        '<button type="button" class="settings-btn" id="source-import-preview-' + type + '">' + t('source_import_preview', 'Preview') + '</button>' +
+                        '<button type="button" class="settings-btn" id="source-import-load-' + type + '">' + t('source_import_opml_file', 'Load OPML file') + '</button>' +
+                        '<input type="file" id="source-import-file-' + type + '" accept=".opml,.xml,text/xml,application/xml" hidden>' +
+                    '</div>' +
+                    '<textarea id="source-import-json-' + type + '" class="settings-textarea" rows="3" placeholder="' + t('source_import_opml_paste', 'Or paste OPML XML here') + '" spellcheck="false"></textarea>' +
+                    '<div id="source-import-list-' + type + '" class="source-import-list" hidden></div>' +
+                    '<div class="proxy-form-actions">' +
+                        '<button type="button" class="settings-btn" id="source-import-confirm-' + type + '" hidden>' + t('source_import_confirm', 'Add selected') + '</button>' +
+                    '</div>' +
+                '</div>';
+            }
             container.innerHTML = html;
         });
     },
 
-    importReason: function(reason) {
+    importReason: function(reason, type) {
         if (reason === 'empty-subscription') return ProxySettings.t('source_custom_empty', 'No custom sources yet.');
         if (reason === 'invalid-url' || reason === 'invalid-json') {
+            if (type === 'youtube' || type === 'podcast') {
+                return ProxySettings.t('source_import_opml_invalid', 'Invalid OPML or failed to fetch URL');
+            }
             return ProxySettings.t('source_import_invalid', 'Invalid URL or JSON');
+        }
+        if (reason === 'invalid-opml' || reason === 'unsupported-opml') {
+            return ProxySettings.t('source_import_opml_invalid', 'Invalid OPML or failed to fetch URL');
+        }
+        if (reason === 'unsupported-feed' || reason === 'unsupported-api') {
+            return ProxySettings.t('source_import_unsupported', 'Unsupported feed');
         }
         if (reason === 'limit-exceeded') return ProxySettings.t('source_import_limit', 'Limit reached');
         if (reason === 'duplicate') return ProxySettings.t('source_import_duplicate', 'Duplicate site');
@@ -1421,9 +1450,25 @@ const SourceSettings = {
         var listEl = DOM.$('#source-import-list-' + type);
         var confirmBtn = DOM.$('#source-import-confirm-' + type);
         if (!listEl || typeof SourceImporter === 'undefined') return;
-        var parsed = type === 'tv'
-            ? SourceImporter.parseTvSubscription(text, sourceUrl)
-            : SourceImporter.parseSubscription(text);
+        var parsed;
+        if (type === 'youtube' || type === 'podcast') {
+            var existingUrls = type === 'youtube'
+                ? SourceConfig.get('youtube').map(function(s) {
+                    return SourceConfig.normalizeYouTubeFeedUrl(s.url) || String(s.url || '').trim();
+                }).concat(SourceConfig.getBuiltins('youtube').map(function(s) { return s.url; }))
+                : (function() {
+                    try {
+                        var raw = window.localStorage.getItem(SourceConfig.PODCAST_KEY);
+                        var list = raw ? JSON.parse(raw) : [];
+                        return Array.isArray(list) ? list.map(function(p) { return p && p.feedUrl; }) : [];
+                    } catch (e) { return []; }
+                })();
+            parsed = SourceImporter.parseOpml(text, type, { existingUrls: existingUrls });
+        } else {
+            parsed = type === 'tv'
+                ? SourceImporter.parseTvSubscription(text, sourceUrl)
+                : SourceImporter.parseSubscription(text);
+        }
         this._importResults[type] = parsed;
         var html = '';
         parsed.sites.forEach(function(site, i) {
@@ -1436,7 +1481,7 @@ const SourceSettings = {
             html += '<div class="source-import-row skipped">' +
                 '<span class="source-import-name">' + self.escape(item.name || '-') + '</span>' +
                 '<span class="source-import-url">' + self.escape(String(item.api || '').slice(0, 120)) + '</span>' +
-                '<span class="source-import-reason">' + self.escape(self.importReason(item.reason)) + '</span></div>';
+                '<span class="source-import-reason">' + self.escape(self.importReason(item.reason, type)) + '</span></div>';
         });
         if (!html) html = '<div class="source-import-empty">' +
             self.escape(this.importReason('empty-subscription')) + '</div>';
@@ -1476,11 +1521,62 @@ const SourceSettings = {
         // would die on the first re-render.
         // Render() builds built-in rows (now draggable) for ALL eight tabs; bind
         // on each static container so novel/manga/music/podcast/tv built-ins are
-        // sortable too. Custom-source form/button logic only exists for SourceConfig.TYPES.
+        // sortable too. Custom-source form/button logic only exists for
+        // SourceConfig.TYPES; OPML import is wired for youtube and podcast.
         ['tv', 'movie', 'novel', 'manga', 'music', 'podcast', 'youtube', 'porn'].forEach(function(type) {
             var container = DOM.$('.source-options[data-source-type="' + type + '"]');
             if (!container) return;
             container.addEventListener('click', function(e) {
+                var isOpmlImport = (type === 'youtube' || type === 'podcast');
+                if (isOpmlImport) {
+                    var loadOpmlBtn = e.target.closest('#source-import-load-' + type);
+                    if (loadOpmlBtn) {
+                        var opmlFileEl = DOM.$('#source-import-file-' + type);
+                        if (opmlFileEl) opmlFileEl.click();
+                        return;
+                    }
+                    var previewOpmlBtn = e.target.closest('#source-import-preview-' + type);
+                    if (previewOpmlBtn) {
+                        var urlOpmlEl = DOM.$('#source-import-url-' + type);
+                        var textOpmlEl = DOM.$('#source-import-json-' + type);
+                        var opmlUrl = String(urlOpmlEl && urlOpmlEl.value || '').trim();
+                        if (opmlUrl) {
+                            previewOpmlBtn.disabled = true;
+                            SettingsProbe.fetchSubscription(opmlUrl).then(function(opmlText) {
+                                if (textOpmlEl) textOpmlEl.value = opmlText;
+                                self.renderImportPreview(type, opmlText, opmlUrl);
+                            }).catch(function() {
+                                ErrorToast.show(ProxySettings.t('source_import_opml_invalid', 'Invalid OPML or failed to fetch URL'));
+                            }).then(function() { previewOpmlBtn.disabled = false; });
+                        } else {
+                            self.renderImportPreview(type, textOpmlEl && textOpmlEl.value || '');
+                        }
+                        return;
+                    }
+                    var confirmOpmlBtn = e.target.closest('#source-import-confirm-' + type);
+                    if (confirmOpmlBtn) {
+                        var parsedOpml = self._importResults[type];
+                        var listOpmlEl = DOM.$('#source-import-list-' + type);
+                        if (!parsedOpml || !listOpmlEl) return;
+                        var checkedOpml = [].map.call(
+                            listOpmlEl.querySelectorAll('input[data-import-index]:checked'),
+                            function(el) { return Number(el.getAttribute('data-import-index')); }
+                        );
+                        var candidatesOpml = checkedOpml.map(function(i) { return parsedOpml.sites[i]; })
+                            .filter(function(x) { return !!x; });
+                        var skippedOpml = parsedOpml.skipped.length + (parsedOpml.sites.length - candidatesOpml.length);
+                        var resultOpml = type === 'youtube'
+                            ? SourceConfig.addMany(type, candidatesOpml)
+                            : SourceConfig.importPodcasts(candidatesOpml);
+                        var msgOpml = ProxySettings.t('source_import_done', 'Imported {n} sources; skipped {m}.')
+                            .replace('{n}', resultOpml.added + resultOpml.updated)
+                            .replace('{m}', skippedOpml);
+                        ErrorToast.show(msgOpml);
+                        self.render();
+                        SettingsModal.loadSavedSources();
+                        return;
+                    }
+                }
                 if (type === 'movie' || type === 'porn' || type === 'tv') {
                     var loadBtn = e.target.closest('#source-import-load-' + type);
                     if (loadBtn) {
@@ -1699,6 +1795,34 @@ const SourceSettings = {
                     else {
                         var reader = new FileReader();
                         reader.onload = function() { useText(String(reader.result || '')); };
+                        reader.readAsText(file);
+                    }
+                });
+            }
+
+            if (type === 'youtube' || type === 'podcast') {
+                container.addEventListener('change', function(e) {
+                    if (!e.target.matches('#source-import-file-' + type)) return;
+                    var file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    e.target.value = '';
+                    if (file.size > 2 * 1024 * 1024) {
+                        ErrorToast.show(ProxySettings.t('source_import_limit', 'Limit reached'));
+                        return;
+                    }
+                    function useOpmlText(text) {
+                        var xmlEl = DOM.$('#source-import-json-' + type);
+                        if (xmlEl) xmlEl.value = text;
+                        self.renderImportPreview(type, text);
+                    }
+                    function onOpmlReadError() {
+                        ErrorToast.show(ProxySettings.t('source_import_opml_invalid', 'Invalid OPML or failed to fetch URL'));
+                    }
+                    if (typeof file.text === 'function') file.text().then(useOpmlText).catch(onOpmlReadError);
+                    else {
+                        var reader = new FileReader();
+                        reader.onload = function() { useOpmlText(String(reader.result || '')); };
+                        reader.onerror = onOpmlReadError;
                         reader.readAsText(file);
                     }
                 });

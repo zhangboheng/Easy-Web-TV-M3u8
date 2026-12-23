@@ -559,5 +559,21 @@ registerGameLocale("sq", {
     "game_neogeo_loading_tip": "Emulatori ngarkon nga faqja e tij pritëse; nisja e parë ka nevojë për ROM dhe BIOS lokale të lidhura brenda emulatorit",
     "game_neogeo_controls_hint1": "Lidhni dosjen tuaj ROM dhe neogeo.zip në Menaxherin e Bibliotekës Lokale, më pas zgjidhni një lojë nga katalogu me titull 160",
     "game_neogeo_controls_hint2": "Klikoni në ekranin e lojës për fokusin e tastierës; lidhjet e çelësave, tastiera e lojës dhe ekrani i plotë janë të konfigurueshme brenda emulatorit",
-    "game_neogeo_about_hint": "Neo Geo është platforma arcade dhe e konsolës shtëpiake e SNK. Neo-Geo Web Port përdor një frontend GPL-3.0-or-later dhe EmulatorJS 4.2.3 (GPL-3); bërthama e fiksuar FBNeo është jokomerciale. Titujt e lojërave dhe markat tregtare u përkasin pronarëve të tyre përkatës; asnjë skedar i lojës nuk është i paketuar këtu."
+    "game_neogeo_about_hint": "Neo Geo është platforma arcade dhe e konsolës shtëpiake e SNK. Neo-Geo Web Port përdor një frontend GPL-3.0-or-later dhe EmulatorJS 4.2.3 (GPL-3); bërthama e fiksuar FBNeo është jokomerciale. Titujt e lojërave dhe markat tregtare u përkasin pronarëve të tyre përkatës; asnjë skedar i lojës nuk është i paketuar këtu.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulator GameCube",
+    "game_gamecube_demo_desc": "Ekzekutoni lojërat GameCube në shfletuesin tuaj me gamecube-webgpu (një port Dolphin WebAssembly, GPL-2.0-or-later, i lidhur me aplikacionin zyrtar të uebit). Një përkthyes nga PowerPC në WASM dhe interpretues WebGPU funksionojnë në nivel lokal.",
+    "game_gamecube_demo_hint": "Nuk ka asnjë lojë ROM, BIOS ose komerciale. Tre tituj pa pagesë homebrew vijnë nga rrjedha e sipërme, ose hapni imazhin tuaj të diskut në vend; skedarët lexohen në shfletuesin tuaj dhe nuk ngarkohen kurrë. Përdorni lidhjen \"Hap në një skedë të re\" për aplikacionin e pavarur.",
+    "game_gamecube_loading": "Duke filluar gamecube-webgpu, ju lutemi prisni...",
+    "game_gamecube_controls_hint1": "Zgjidhni një lojë të integruar në shtëpi ose hapni skedarin tuaj .iso, .rvz, .gcm ose .dol/.elf, më pas shtypni butonin e ndezjes për të nisur",
+    "game_gamecube_controls_hint2": "Klikoni në ekranin e lojës për fokusin e tastierës; tastiera, tastiera e lojës dhe kontrollet me prekje në ekran janë të konfigurueshme brenda emulatorit",
+    "game_gamecube_about_hint": "GameCube: Konsola shtëpiake e Nintendo (2001-2007). Emulimi nëpërmjet gamecube-webgpu (porta Dolphin WebAssembly, GPL-2.0-or-later), me lidhje të nxehtë. Kërkon Chrome/Edge desktop me fije WebGPU, WebAssembly dhe SharedArrayBuffer; Disqet Wii nuk mbështeten. Nuk është i lidhur me Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Emulator Sharp X68000",
+    "game_x68000_demo_desc": "Ekzekutoni kompjuterin shtëpiak 16-bitësh Sharp X68000 1987 në shfletuesin tuaj me WebX68k (px68k-libretro WebAssembly, GPL-2.0), i lidhur me aplikacionin zyrtar të uebit. Çizmet Human68k me një disk sistemi të bashkuar; ngarkoni disqet tuaja të softuerit .xdf, .d88 ose .img brenda emulatorit.",
+    "game_x68000_demo_hint": "Ky host nuk grumbullon ROM ose imazhe disku; WebX68k shërben skedarët e vet të sistemit IPLROM/Human68k në rrjedhën e sipërme. Disqet e softuerit lexohen në shfletuesin tuaj dhe nuk ngarkohen kurrë. Përdorni lidhjen \"Hap në një skedë të re\" për aplikacionin e pavarur.",
+    "game_x68000_loading": "Duke filluar WebX68k, ju lutemi prisni...",
+    "game_x68000_controls_hint1": "Klikoni \"Start with System Disk\" ose \"Start Without a Disk\", më pas futni një disk .xdf, .d88 ose .img nga shiriti i veglave ose duke tërhequr dhe lëshuar",
+    "game_x68000_controls_hint2": "Klikoni në ekran për fokusin e tastierës; tastiera, miu, blloku virtual, tastiera e lojërave, gjendjet e kursimit dhe ekrani i plotë janë të konfigurueshme brenda WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: Kompjuter shtëpiak 16-bit Motorola 68000 i lëshuar në Japoni në 1987. Emulation nga WebX68k / px68k-libretro (GPL-2.0), i lidhur me lidhje të nxehtë. Aplikacioni në rrjedhën e sipërme ofron sistemin e vet ROM/disk; asnjë skedar pronësor nuk është i bashkuar në këtë depo. Nuk është i lidhur me Sharp ose URARA-works."
 });

@@ -677,5 +677,12 @@ registerLocale("km", {
     mv_empty_tile: "ទទេ",
     mv_channel: "ឆានែល",
     mv_layout: "ប្លង់ពហុទិដ្ឋភាព",
-    mv_layout_high_load: "ប្លង់ពហុទិដ្ឋភាព - បន្ទុកខ្ពស់។"
+    mv_layout_high_load: "ប្លង់ពហុទិដ្ឋភាព - បន្ទុកខ្ពស់។",
+    source_import_opml_title: "នាំចូល OPML",
+    source_import_opml_url: "OPML URL (ជាជម្រើស)",
+    source_import_opml_paste: "ឬបិទភ្ជាប់ OPML XML នៅទីនេះ",
+    source_import_opml_file: "ផ្ទុកឯកសារ OPML",
+    source_import_opml_invalid: "OPML មិនត្រឹមត្រូវ ឬបរាជ័យក្នុងការទាញយក URL",
+    source_import_opml_youtube_hint: "នាំចូលបណ្តាញ YouTube RSS feeds ពី OPML; មតិព័ត៌មានដែលមិនមែនជា YouTube ត្រូវបានរំលង។",
+    source_import_opml_podcast_hint: "នាំចូលផតខាស RSS គ្រោងចូលទៅក្នុងការជាវតន្ត្រីក្នុងស្រុករបស់អ្នក។"
 });

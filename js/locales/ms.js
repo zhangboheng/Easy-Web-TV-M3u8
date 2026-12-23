@@ -677,5 +677,12 @@ registerLocale("ms", {
     mv_empty_tile: "kosong",
     mv_channel: "Saluran",
     mv_layout: "Susun atur berbilang paparan",
-    mv_layout_high_load: "Susun atur berbilang paparan - beban tinggi"
+    mv_layout_high_load: "Susun atur berbilang paparan - beban tinggi",
+    source_import_opml_title: "Import OPML",
+    source_import_opml_url: "URL OPML (pilihan)",
+    source_import_opml_paste: "Atau tampal OPML XML di sini",
+    source_import_opml_file: "Muatkan fail OPML",
+    source_import_opml_invalid: "OPML tidak sah atau gagal mengambil URL",
+    source_import_opml_youtube_hint: "Mengimport suapan RSS saluran YouTube daripada OPML; suapan bukan YouTube dilangkau.",
+    source_import_opml_podcast_hint: "Mengimport garis besar RSS podcast ke dalam langganan Muzik tempatan anda."
 });

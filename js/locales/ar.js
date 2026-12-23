@@ -678,5 +678,12 @@ registerLocale("ar", {
     mv_empty_tile: "فارغ",
     mv_channel: "قناة",
     mv_layout: "تخطيط متعدد العرض",
-    mv_layout_high_load: "تخطيط متعدد العرض - تحميل عالي"
+    mv_layout_high_load: "تخطيط متعدد العرض - تحميل عالي",
+    source_import_opml_title: "استيراد OPML",
+    source_import_opml_url: "عنوان URL لـ OPML (اختياري)",
+    source_import_opml_paste: "أو قم بلصق OPML XML هنا",
+    source_import_opml_file: "قم بتحميل ملف OPML",
+    source_import_opml_invalid: "OPML غير صالح أو فشل في جلب عنوان URL",
+    source_import_opml_youtube_hint: "يستورد خلاصات RSS لقناة YouTube من OPML؛ يتم تخطي الخلاصات غير التابعة لموقع YouTube.",
+    source_import_opml_podcast_hint: "يستورد مخططات RSS للبودكاست في اشتراكات الموسيقى المحلية لديك."
 });

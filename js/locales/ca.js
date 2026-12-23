@@ -677,5 +677,12 @@ registerLocale("ca", {
     mv_empty_tile: "Buit",
     mv_channel: "Canal",
     mv_layout: "Disseny de múltiples vistes",
-    mv_layout_high_load: "Disseny de múltiples vistes: càrrega elevada"
+    mv_layout_high_load: "Disseny de múltiples vistes: càrrega elevada",
+    source_import_opml_title: "Importa OPML",
+    source_import_opml_url: "URL OPML (opcional)",
+    source_import_opml_paste: "O enganxeu OPML XML aquí",
+    source_import_opml_file: "Carregueu el fitxer OPML",
+    source_import_opml_invalid: "OPML no vàlid o no s'ha pogut obtenir l'URL",
+    source_import_opml_youtube_hint: "Importa fonts RSS del canal de YouTube des d'OPML; s'ometen els canals que no són de YouTube.",
+    source_import_opml_podcast_hint: "Importa els contorns RSS de podcasts a les vostres subscripcions locals de música."
 });

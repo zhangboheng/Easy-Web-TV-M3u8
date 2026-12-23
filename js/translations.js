@@ -181,6 +181,14 @@ const translations = {
         source_import_limit: "Limit reached",
         source_import_unsupported: "Unsupported site (JS spider / non Apple CMS)",
         source_import_duplicate: "Duplicate site",
+        // OPML import for the YouTube and Podcast Source Control tabs.
+        source_import_opml_title: "Import OPML",
+        source_import_opml_url: "OPML URL (optional)",
+        source_import_opml_paste: "Or paste OPML XML here",
+        source_import_opml_file: "Load OPML file",
+        source_import_opml_invalid: "Invalid OPML or failed to fetch URL",
+        source_import_opml_youtube_hint: "Imports YouTube channel RSS feeds from OPML; non-YouTube feeds are skipped.",
+        source_import_opml_podcast_hint: "Imports podcast RSS outlines into your local Music subscriptions.",
         // v8.6.4 hotfix: data management split + proxy health + update check.
         settings_userdata_label: "Clear History & Favorites",
         settings_userdata_desc: "Delete favorites, recently played entries and local-media reading positions. Sources, proxies and settings are kept.",

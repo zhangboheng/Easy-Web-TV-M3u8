@@ -559,5 +559,21 @@ registerGameLocale("haw", {
     "game_neogeo_loading_tip": "Hoʻouka ka emulator mai kona kahua hoʻokipa; Pono ka hoʻomaka mua ʻana i kāu ROM a me BIOS kūloko i hoʻopili ʻia i loko o ka emulator",
     "game_neogeo_controls_hint1": "Hoʻohui i kāu waihona ROM a me neogeo.zip i loko o ka Local Library Manager, a laila koho i kahi pāʻani mai ka 160-title catalog",
     "game_neogeo_controls_hint2": "Kaomi i ka pale pāʻani no ka nānā ʻana i ka keyboard; Hiki ke hoʻonohonoho ʻia nā paʻa kī, gamepad a me ka pale piha i loko o ka emulator",
-    "game_neogeo_about_hint": "ʻO Neo Geo ʻo SNK ka pahu arcade a me ka ʻenehana home console. Hoʻohana ʻo Neo-Geo Web Port i kahi GPL-3.0-or-later mua a me EmulatorJS 4.2.3 (GPL-3); ʻAʻole kūʻai kūʻai ke kumu FBNeo i hoʻopaʻa ʻia. ʻO nā poʻo inoa pāʻani a me nā hōʻailona kālepa no ko lākou mau mea nona; ʻaʻohe faila pāʻani i hui pū ʻia ma aneʻi."
+    "game_neogeo_about_hint": "ʻO Neo Geo ʻo SNK ka pahu arcade a me ka ʻenehana home console. Hoʻohana ʻo Neo-Geo Web Port i kahi GPL-3.0-or-later mua a me EmulatorJS 4.2.3 (GPL-3); ʻAʻole kūʻai kūʻai ke kumu FBNeo i hoʻopaʻa ʻia. ʻO nā poʻo inoa pāʻani a me nā hōʻailona kālepa no ko lākou mau mea nona; ʻaʻohe faila pāʻani i hui pū ʻia ma aneʻi.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube Emulator",
+    "game_gamecube_demo_desc": "Holo i nā pāʻani GameCube ma kāu polokalamu kele pūnaewele me gamecube-webgpu (he awa Dolphin WebAssembly, GPL-2.0-or-later, pili wela i ka polokalamu kele pūnaewele). E holo ana kahi unuhi PowerPC-to-WASM a me WebGPU ma ka ʻāina.",
+    "game_gamecube_demo_hint": "ʻAʻohe ROMs, BIOS a i ʻole nā ​​pāʻani pāʻani i hui pū ʻia. ʻEkolu mau poʻo inoa homebrew manuahi e hele mai mai luna mai, a i ʻole e wehe i kāu kiʻi diski ma ka ʻāina; heluhelu ʻia nā faila ma kāu polokalamu kele pūnaewele a ʻaʻole i hoʻouka ʻia. E hoʻohana i ka loulou \"Wehe i kahi papa hou\" no ka polokalamu kūʻokoʻa.",
+    "game_gamecube_loading": "E hoʻomaka ana iā gamecube-webgpu, e ʻoluʻolu e kali...",
+    "game_gamecube_controls_hint1": "E koho i kahi pāʻani homebrew i kūkulu ʻia a wehe paha i kāu faila .iso, .rvz, .gcm a i ʻole .dol/.elf, a laila kaomi i ke pihi mana e hoʻomaka ai.",
+    "game_gamecube_controls_hint2": "Kaomi i ka pale pāʻani no ka nānā ʻana i ka keyboard; Hiki ke hoʻonohonoho ʻia ka papa keyboard, gamepad a me nā mana paʻi ma ka pale i loko o ka emulator",
+    "game_gamecube_about_hint": "GameCube: Nintendo's home console (2001-2007). Hoʻolikelike ma o gamecube-webgpu (Dolphin WebAssembly awa, GPL-2.0-or-later), pili wela. Pono ka papapihi Chrome/Edge me nā kaula WebGPU, WebAssembly a me SharedArrayBuffer; ʻAʻole kākoʻo ʻia nā disks Wii. ʻAʻole pili me Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "E holo i ka 1987 Sharp X68000 16-bit computer home ma kāu polokalamu kele pūnaewele me WebX68k (px68k-libretro WebAssembly, GPL-2.0), pili wela i ka polokalamu kele pūnaewele. Nā kāmaʻa Human68k me kahi puʻupuʻu pūnaewele puʻupuʻu; E hoʻouka i kāu mau diski polokalamu .xdf, .d88 a i ʻole .img i loko o ka emulator.",
+    "game_x68000_demo_hint": "ʻAʻohe ROM a i ʻole nā ​​kiʻi diski kēia mea hoʻokipa; Hoʻohana ʻo WebX68k i kāna mau faila ʻōnaehana IPLROM/Human68k i luna. Heluhelu ʻia nā disks lako polokalamu ma kāu polokalamu kele pūnaewele a ʻaʻole hoʻouka ʻia. E hoʻohana i ka loulou \"Wehe i kahi papa hou\" no ka polokalamu kūʻokoʻa.",
+    "game_x68000_loading": "E hoʻomaka ana iā WebX68k, e ʻoluʻolu e kali...",
+    "game_x68000_controls_hint1": "E kaomi i ka \"Start with System Disk\" a i ʻole \"Start Without a Disk\", a laila e hoʻokomo i kahi disk .xdf, .d88 a i ʻole .img mai ka pahu hana a i ʻole ma ke kauo-a-hoʻokuʻu.",
+    "game_x68000_controls_hint2": "Kaomi i ka pale no ka nānā ʻana i ka keyboard; ʻO ka papa keyboard, ka ʻiole, ka pad virtual, gamepads, mālama i nā mokuʻāina a me ka pale piha i hoʻonohonoho ʻia i loko o WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bit Motorola 68000 kamepiula home i hoʻokuʻu ʻia ma Iapana i 1987. Emulation e WebX68k / px68k-libretro (GPL-2.0), pili wela. Hāʻawi ka app upstream i kāna ʻōnaehana ROM/disk; ʻAʻohe faila waiwai i hoʻopili ʻia i kēia waihona. ʻAʻole pili me Sharp a i ʻole URARA-works."
 });

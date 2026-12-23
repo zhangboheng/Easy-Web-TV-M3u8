@@ -677,5 +677,12 @@ registerLocale("pt", {
     mv_empty_tile: "Vazio",
     mv_channel: "Canal",
     mv_layout: "Layout de visualização múltipla",
-    mv_layout_high_load: "Layout multivisualização - alta carga"
+    mv_layout_high_load: "Layout multivisualização - alta carga",
+    source_import_opml_title: "Importar OPML",
+    source_import_opml_url: "URL OPML (opcional)",
+    source_import_opml_paste: "Ou cole o OPML XML aqui",
+    source_import_opml_file: "Carregar arquivo OPML",
+    source_import_opml_invalid: "OPML inválido ou falha ao buscar URL",
+    source_import_opml_youtube_hint: "Importa feeds RSS de canais do YouTube do OPML; feeds que não são do YouTube são ignorados.",
+    source_import_opml_podcast_hint: "Importa contornos RSS de podcast para suas assinaturas de música locais."
 });

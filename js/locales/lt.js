@@ -677,5 +677,12 @@ registerLocale("lt", {
     mv_empty_tile: "Tuščias",
     mv_channel: "Kanalas",
     mv_layout: "Kelių vaizdų išdėstymas",
-    mv_layout_high_load: "Kelių vaizdų išdėstymas – didelė apkrova"
+    mv_layout_high_load: "Kelių vaizdų išdėstymas – didelė apkrova",
+    source_import_opml_title: "Importuoti OPML",
+    source_import_opml_url: "OPML URL (neprivaloma)",
+    source_import_opml_paste: "Arba įklijuokite OPML XML čia",
+    source_import_opml_file: "Įkelti OPML failą",
+    source_import_opml_invalid: "Netinkamas OPML arba nepavyko gauti URL",
+    source_import_opml_youtube_hint: "Importuoja YouTube kanalo RSS kanalus iš OPML; ne „YouTube“ kanalai praleidžiami.",
+    source_import_opml_podcast_hint: "Importuoja podcast RSS kontūrus į vietines muzikos prenumeratas."
 });

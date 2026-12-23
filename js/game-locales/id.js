@@ -559,5 +559,21 @@ registerGameLocale("id", {
     "game_neogeo_loading_tip": "Emulator memuat dari situs hostnya; peluncuran pertama memerlukan ROM dan BIOS lokal Anda yang ditautkan di dalam emulator",
     "game_neogeo_controls_hint1": "Hubungkan folder ROM Anda dan neogeo.zip di Manajer Perpustakaan Lokal, lalu pilih game dari katalog judul 160",
     "game_neogeo_controls_hint2": "Klik layar permainan untuk fokus keyboard; pengikatan kunci, gamepad, dan layar penuh dapat dikonfigurasi di dalam emulator",
-    "game_neogeo_about_hint": "Neo Geo adalah platform arkade dan konsol rumahan dari SNK. Neo-Geo Web Port menggunakan frontend GPL-3.0-or-later dan EmulatorJS 4.2.3 (GPL-3); core FBNeo yang disematkan bersifat nonkomersial. Judul game dan merek dagang adalah milik masing-masing pemiliknya; tidak ada file game yang disertakan di sini."
+    "game_neogeo_about_hint": "Neo Geo adalah platform arkade dan konsol rumahan dari SNK. Neo-Geo Web Port menggunakan frontend GPL-3.0-or-later dan EmulatorJS 4.2.3 (GPL-3); core FBNeo yang disematkan bersifat nonkomersial. Judul game dan merek dagang adalah milik masing-masing pemiliknya; tidak ada file game yang disertakan di sini.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulator GameCube",
+    "game_gamecube_demo_desc": "Jalankan game GameCube di browser Anda dengan gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later, hot-link ke aplikasi web resmi). Penerjemah PowerPC-ke-WASM dan penyaji WebGPU dijalankan secara lokal.",
+    "game_gamecube_demo_hint": "Tidak ada ROM, BIOS, atau game komersial yang dibundel. Tiga judul homebrew gratis berasal dari upstream, atau buka image disk Anda sendiri secara lokal; file dibaca di browser Anda dan tidak pernah diunggah. Gunakan tautan “Buka di tab baru” untuk aplikasi mandiri.",
+    "game_gamecube_loading": "Memulai gamecube-webgpu, harap tunggu...",
+    "game_gamecube_controls_hint1": "Pilih game homebrew bawaan atau buka file .iso, .rvz, .gcm atau .dol/.elf Anda sendiri, lalu tekan tombol daya untuk boot",
+    "game_gamecube_controls_hint2": "Klik layar permainan untuk fokus keyboard; keyboard, gamepad, dan kontrol sentuh di layar dapat dikonfigurasi di dalam emulator",
+    "game_gamecube_about_hint": "GameCube: konsol rumah Nintendo (2001-2007). Emulasi melalui gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later), hot-linked. Membutuhkan Chrome/Edge desktop dengan WebGPU, thread WebAssembly dan SharedArrayBuffer; cakram Wii tidak didukung. Tidak berafiliasi dengan Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Emulator Sharp X68000",
+    "game_x68000_demo_desc": "Jalankan komputer rumahan Sharp X68000 (16-bit, 1987) di peramban dengan WebX68k (port WebAssembly px68k-libretro, GPL-2.0), ditautkan langsung ke aplikasi web resmi. Menjalankan Human68k dengan disk sistem bawaan upstream; muat disk perangkat lunak .xdf, .d88 atau .img Anda sendiri di emulator.",
+    "game_x68000_demo_hint": "Host ini tidak memaketkan ROM atau image disk; WebX68k melayani file sistem IPLROM/Human68k-nya sendiri di bagian hulu. Disk perangkat lunak dibaca di browser Anda dan tidak pernah diunggah. Gunakan tautan “Buka di tab baru” untuk aplikasi mandiri.",
+    "game_x68000_loading": "Memulai WebX68k, harap tunggu...",
+    "game_x68000_controls_hint1": "Klik “Mulai dengan Disk Sistem” atau “Mulai Tanpa Disk”, lalu masukkan disk .xdf, .d88 atau .img dari toolbar atau dengan drag-and-drop",
+    "game_x68000_controls_hint2": "Klik layar untuk fokus keyboard; keyboard, mouse, virtual pad, gamepad, status penyimpanan, dan layar penuh dapat dikonfigurasi di dalam WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: Komputer rumah Motorola 68000 16-bit yang dirilis di Jepang pada tahun 1987. Emulasi oleh WebX68k / px68k-libretro (GPL-2.0), hot-linked. Aplikasi upstream menyediakan sistemnya sendiri ROM/disk; tidak ada file kepemilikan yang dibundel dalam repositori ini. Tidak berafiliasi dengan Sharp atau URARA-works."
 });

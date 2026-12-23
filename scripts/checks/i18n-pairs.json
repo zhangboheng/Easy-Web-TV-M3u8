@@ -134,5 +134,13 @@
   [
     "js/toneogeo.js",
     "routes/neogeo.html"
+  ],
+  [
+    "js/togamecube.js",
+    "routes/gamecube.html"
+  ],
+  [
+    "js/tox68000.js",
+    "routes/x68000.html"
   ]
 ]

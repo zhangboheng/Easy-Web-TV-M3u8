@@ -8,10 +8,11 @@
  *      toadult.js, NOVEL_SOURCES in tonovel.js, MANGA_SOURCES in tomanga.js,
  *      MUSIC_SOURCES in apiproxy.js) so the saved localStorage keys stay
  *      compatible.
- *   2. Custom sources - Apple CMS "vod" collection APIs the user adds for the
- *      movie and porn tabs (the only consumers whose fetch path accepts an
- *      arbitrary endpoint of that shape). Stored in localStorage as
- *      { movie: [{id,name,url,enabled}], porn: [...] }.
+ *   2. Custom sources - Apple CMS "vod" collection APIs added for the movie and
+ *      porn tabs, M3U/M3U8 TV playlists for the TV tab, and YouTube channel RSS
+ *      feeds for the YouTube tab (also importable from OPML). Stored in
+ *      localStorage as { movie: [{id,name,url,enabled}], ... }. Podcast OPML
+ *      imports go to the separate `podcast_subscriptions` key used by tomusic.js.
  *
  * Load this script BEFORE js/index.js and any consumer page script. Plain
  * global, no module system, matching the codebase style.
@@ -65,6 +66,7 @@ const BUILTIN_SOURCES = {
 
 const SourceConfig = {
     KEY: 'ewtv-custom-sources',
+    PODCAST_KEY: 'podcast_subscriptions',
     BUILTIN_ORDER_KEY: 'ewtv-builtin-source-order',
     NETEASE_API_KEY: 'netease-api-base',
     TYPES: ['movie', 'porn', 'youtube', 'tv'],
@@ -244,9 +246,67 @@ const SourceConfig = {
     },
 
     sourceKey: function(type, url) {
+        if (type === 'youtube') return this.normalizeYouTubeFeedUrl(url) || String(url || '').trim();
         return type === 'tv'
             ? (this.normalizeTvApi(url) || String(url || '').trim())
             : this.vodApiKey(url);
+    },
+
+    // YouTube channel RSS feeds are stored verbatim as videos.xml?channel_id=...
+    // URLs; never pass them through normalizeVodApi (which strips query params).
+    normalizeYouTubeFeedUrl: function(url) {
+        var raw = String(url === null || url === undefined ? '' : url).trim();
+        if (!this.isValidYouTubeFeedUrl(raw)) return '';
+        var u = new URL(raw);
+        return 'https://www.youtube.com/feeds/videos.xml?channel_id=' +
+            encodeURIComponent(u.searchParams.get('channel_id'));
+    },
+
+    // Podcast subscriptions live outside ewtv-custom-sources so the Music page's
+    // existing OPML/RSS flow (tomusic.js) sees them immediately.
+    // Dedupe follows tomusic.js normalizeFeedUrl(), but the stored feedUrl keeps
+    // the exact xmlUrl so tomusic.js row removal by dataset.feed still works.
+    normalizePodcastFeedUrl: function(url) {
+        return String(url === null || url === undefined ? '' : url)
+            .trim().replace(/\/+$/, '').toLowerCase();
+    },
+    importPodcasts: function(candidates) {
+        var list = [];
+        var self = this;
+        try {
+            var raw = window.localStorage.getItem(this.PODCAST_KEY);
+            var existing = raw ? JSON.parse(raw) : null;
+            if (Array.isArray(existing)) list = existing;
+        } catch (e) { /* start from an empty subscription list */ }
+        var byUrl = Object.create(null);
+        list.forEach(function(p) {
+            if (p && p.feedUrl) byUrl[self.normalizePodcastFeedUrl(p.feedUrl)] = p;
+        });
+        var added = 0;
+        var updated = 0;
+        (candidates || []).forEach(function(candidate) {
+            if (!candidate) return;
+            var feedUrl = String(candidate.feedUrl || candidate.url || '').trim();
+            if (!feedUrl) return;
+            var key = self.normalizePodcastFeedUrl(feedUrl);
+            var name = String(candidate.name || '').trim() || feedUrl;
+            var category = String(candidate.category || '').trim();
+            if (byUrl[key]) {
+                byUrl[key].name = name;
+                if (category) byUrl[key].category = category;
+                updated += 1;
+            } else {
+                var item = { name: name, feedUrl: feedUrl, category: category, imageUrl: '' };
+                list.push(item);
+                byUrl[key] = item;
+                added += 1;
+            }
+        });
+        if (added || updated) {
+            try { window.localStorage.setItem(this.PODCAST_KEY, JSON.stringify(list)); }
+            catch (e) { return { added: 0, updated: 0, total: list.length }; }
+        }
+        return { added: added, updated: updated, total: list.length };
     },
 
     // Import a batch of subscription candidates. VOD sites use the canonical
@@ -264,7 +324,8 @@ const SourceConfig = {
         var added = 0;
         var updated = 0;
         (candidates || []).forEach(function(candidate) {
-            var normalize = type === 'tv' ? self.normalizeTvApi : self.normalizeVodApi;
+            var normalize = type === 'tv' ? self.normalizeTvApi
+                : (type === 'youtube' ? self.normalizeYouTubeFeedUrl : self.normalizeVodApi);
             var url = normalize.call(self, candidate && candidate.url);
             if (!url) return;
             var key = self.sourceKey(type, url);

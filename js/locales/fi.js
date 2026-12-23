@@ -677,5 +677,12 @@ registerLocale("fi", {
     mv_empty_tile: "Tyhjä",
     mv_channel: "kanava",
     mv_layout: "Usean näkymän asettelu",
-    mv_layout_high_load: "Moninäkymäinen asettelu - suuri kuormitus"
+    mv_layout_high_load: "Moninäkymäinen asettelu - suuri kuormitus",
+    source_import_opml_title: "Tuo OPML",
+    source_import_opml_url: "OPML URL (valinnainen)",
+    source_import_opml_paste: "Tai liitä OPML XML tähän",
+    source_import_opml_file: "Lataa OPML-tiedosto",
+    source_import_opml_invalid: "Virheellinen OPML tai URL-osoitteen nouto epäonnistui",
+    source_import_opml_youtube_hint: "Tuo YouTube-kanavan RSS-syötteitä OPML:stä; muut kuin YouTube-syötteet ohitetaan.",
+    source_import_opml_podcast_hint: "Tuo podcastin RSS-ääriviivat paikallisiin musiikkitilauksiin."
 });

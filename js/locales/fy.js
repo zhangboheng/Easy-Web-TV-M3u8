@@ -677,5 +677,12 @@ registerLocale("fy", {
     mv_empty_tile: "Leech",
     mv_channel: "Kanaal",
     mv_layout: "Multi-view yndieling",
-    mv_layout_high_load: "Multi-view yndieling - hege lading"
+    mv_layout_high_load: "Multi-view yndieling - hege lading",
+    source_import_opml_title: "Ymportearje OPML",
+    source_import_opml_url: "OPML URL (opsjoneel)",
+    source_import_opml_paste: "Of plak OPML XML hjir",
+    source_import_opml_file: "Laad OPML triem",
+    source_import_opml_invalid: "Ûnjildige OPML of koe URL net ophelje",
+    source_import_opml_youtube_hint: "Ymportearret YouTube-kanaal RSS-feeds fan OPML; net-YouTube-feeds wurde oerslein.",
+    source_import_opml_podcast_hint: "Ymportearret podcast RSS-kontrôles yn jo lokale muzykabonneminten."
 });

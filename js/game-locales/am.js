@@ -559,5 +559,21 @@ registerGameLocale("am", {
     "game_neogeo_loading_tip": "የ emulator ከአስተናጋጅ ጣቢያ ይጭናል; በመጀመሪያ ማስጀመር የአካባቢዎን ROM እና BIOS በ emulator ውስጥ የተገናኘ ያስፈልገዋል",
     "game_neogeo_controls_hint1": "የእርስዎን ROM ማህደር እና neogeo.zip በአከባቢ ቤተ መፃህፍት አስተዳዳሪ ውስጥ ያገናኙ እና ከ160-ርዕስ ካታሎግ ጨዋታ ይምረጡ።",
     "game_neogeo_controls_hint2": "ለቁልፍ ሰሌዳ ትኩረት የጨዋታውን ማያ ገጽ ጠቅ ያድርጉ; የቁልፍ ማያያዣዎች፣ ጌምፓድ እና ሙሉ ስክሪን በ emulator ውስጥ ሊዋቀሩ ይችላሉ።",
-    "game_neogeo_about_hint": "Neo Geo የSNK የመጫወቻ ማዕከል እና የቤት ኮንሶል መድረክ ነው። Neo-Geo Web Port GPL-3.0-or-later የፊት ለፊት እና EmulatorJS 4.2.3 (GPL-3) ይጠቀማል; የተሰካው FBNeo ኮር ንግድ ያልሆነ ነው። የጨዋታ ርዕሶች እና የንግድ ምልክቶች በየራሳቸው ባለቤቶች ናቸው; እዚህ ምንም የጨዋታ ፋይሎች የሉም።"
+    "game_neogeo_about_hint": "Neo Geo የSNK የመጫወቻ ማዕከል እና የቤት ኮንሶል መድረክ ነው። Neo-Geo Web Port GPL-3.0-or-later የፊት ለፊት እና EmulatorJS 4.2.3 (GPL-3) ይጠቀማል; የተሰካው FBNeo ኮር ንግድ ያልሆነ ነው። የጨዋታ ርዕሶች እና የንግድ ምልክቶች በየራሳቸው ባለቤቶች ናቸው; እዚህ ምንም የጨዋታ ፋይሎች የሉም።",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "የ GameCube ኢሙሌተር",
+    "game_gamecube_demo_desc": "GameCube ጨዋታዎችን በአሳሽዎ ውስጥ በgamecube-webgpu (የ Dolphin WebAssembly ወደብ፣ GPL-2.0-or-later፣ ከኦፊሴላዊው የድር መተግበሪያ ጋር የተገናኘ) ያሂዱ። ከPowerPC-ወደ-WASM ተርጓሚ እና WebGPU አሰራጭ በአገር ውስጥ ይሰራል።",
+    "game_gamecube_demo_hint": "ምንም ROMs፣ BIOS ወይም የንግድ ጨዋታዎች አልተጣመሩም። ሶስት ነጻ የሆምብሪው አርእስቶች ከወራጅ ወንዞች ይመጣሉ, ወይም የራስዎን የዲስክ ምስል በአካባቢው ይክፈቱ; ፋይሎች በአሳሽዎ ውስጥ ይነበባሉ እና በጭራሽ አይሰቀሉም። ለብቻው ለሚቆመው መተግበሪያ የ\"በአዲስ ትር ክፈት\" የሚለውን አገናኝ ይጠቀሙ።",
+    "game_gamecube_loading": "ከ gamecube-webgpu ጀምሮ፣ እባክዎ ይጠብቁ...",
+    "game_gamecube_controls_hint1": "አብሮ የተሰራ የሆምብሪው ጨዋታ ይምረጡ ወይም የራስዎን .iso፣ .rvz፣ .gcm ወይም .dol/.elf ፋይል ይክፈቱ እና ከዚያ ለመጫን የኃይል ቁልፉን ይጫኑ",
+    "game_gamecube_controls_hint2": "ለቁልፍ ሰሌዳ ትኩረት የጨዋታውን ማያ ገጽ ጠቅ ያድርጉ; የቁልፍ ሰሌዳ፣ ጌምፓድ እና በስክሪኑ ላይ የንክኪ መቆጣጠሪያዎች በኢምሌተር ውስጥ ሊዋቀሩ ይችላሉ።",
+    "game_gamecube_about_hint": "GameCube፡ የNintendo የቤት ኮንሶል (2001-2007)። በgamecube-webgpu (Dolphin WebAssembly ወደብ፣ GPL-2.0-or-later)፣ ሙቅ-የተገናኘ። ዴስክቶፕ Chrome/Edge ከ WebGPU፣ WebAssembly ክሮች እና SharedArrayBuffer ያስፈልገዋል። Wii ዲስኮች አይደገፉም። ከNintendo ጋር ግንኙነት የለውም።",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "የ1987ቱን Sharp X68000 ባለ 16-ቢት የቤት ኮምፒውተር በWebX68k (px68k-libretro WebAssembly፣ GPL-2.0) ከኦፊሴላዊው የድር መተግበሪያ ጋር በጠበቀ ግንኙነት ያሂዱ። ቡትስ Human68k ከተጠቀለለ የስርዓት ዲስክ ጋር; የእራስዎን .xdf፣ .d88 ወይም .img ሶፍትዌር ዲስኮች በ emulator ውስጥ ይጫኑ።",
+    "game_x68000_demo_hint": "ይህ አስተናጋጅ ምንም ROMs ወይም የዲስክ ምስሎችን አያጠቃልልም። WebX68k የራሱን IPLROM/Human68k ስርዓት ፋይሎችን ወደላይ ያገለግላል። የሶፍትዌር ዲስኮች በአሳሽዎ ውስጥ ይነበባሉ እና በጭራሽ አይሰቀሉም። ለብቻው ለሚቆመው መተግበሪያ የ\"በአዲስ ትር ክፈት\" የሚለውን አገናኝ ይጠቀሙ።",
+    "game_x68000_loading": "ከ WebX68k ጀምሮ፣ እባክዎ ይጠብቁ...",
+    "game_x68000_controls_hint1": "“በስርዓት ዲስክ ጀምር” ወይም “ያለ ዲስክ ጀምር” ን ጠቅ ያድርጉ እና ከዚያ .xdf ፣ .d88 ወይም .img ዲስክ ከመሳሪያ አሞሌው ላይ ያስገቡ ወይም በመጎተት እና በመጣል",
+    "game_x68000_controls_hint2": "ለቁልፍ ሰሌዳ ትኩረት ማያ ገጹን ጠቅ ያድርጉ; የቁልፍ ሰሌዳ፣ መዳፊት፣ ምናባዊ ፓድ፣ የጨዋታ ሰሌዳዎች፣ ሴቭ ግዛቶች እና ሙሉ ስክሪን በ WebX68k ውስጥ ሊዋቀሩ ይችላሉ",
+    "game_x68000_about_hint": "Sharp X68000፡ ባለ 16-ቢት Motorola 68000 የቤት ኮምፒውተር በጃፓን በ1987 ተለቀቀ። ኢሙሌሽን በWebX68k/px68k-libretro (GPL-2.0)፣ ትኩስ-የተገናኘ። ወደ ላይ ያለው መተግበሪያ የራሱን ስርዓት ROM / ዲስክ ያቀርባል; በዚህ ማከማቻ ውስጥ ምንም የባለቤትነት ፋይሎች አልተጣመሩም። ከSharp ወይም URARA-works ጋር ግንኙነት የለውም።"
 });

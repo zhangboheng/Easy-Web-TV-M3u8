@@ -175,6 +175,13 @@ registerLocale("zh-TW", {
     source_import_limit: "已達上限",
     source_import_unsupported: "不支援的站點（JS 爬蟲 / 非 Apple CMS）",
     source_import_duplicate: "重複站點",
+    source_import_opml_title: "匯入 OPML",
+    source_import_opml_url: "OPML 網址（選填）",
+    source_import_opml_paste: "或在此貼上 OPML XML",
+    source_import_opml_file: "載入 OPML 檔案",
+    source_import_opml_invalid: "OPML 無效或網址取得失敗",
+    source_import_opml_youtube_hint: "從 OPML 匯入 YouTube 頻道 RSS 訂閱；非 YouTube 來源會被略過。",
+    source_import_opml_podcast_hint: "將 OPML 中的 Podcast RSS 匯入本機音樂訂閱。",
 
     settings_userdata_label: "清除播放記錄與收藏",
     settings_userdata_desc: "刪除收藏、最近播放記錄與本機媒體閱讀進度。來源、代理與設定會保留。",

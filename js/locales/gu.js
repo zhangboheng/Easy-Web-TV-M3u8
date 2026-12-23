@@ -677,5 +677,12 @@ registerLocale("gu", {
     mv_empty_tile: "ખાલી",
     mv_channel: "ચેનલ",
     mv_layout: "મલ્ટિ-વ્યૂ લેઆઉટ",
-    mv_layout_high_load: "મલ્ટી-વ્યુ લેઆઉટ - ઉચ્ચ લોડ"
+    mv_layout_high_load: "મલ્ટી-વ્યુ લેઆઉટ - ઉચ્ચ લોડ",
+    source_import_opml_title: "OPML આયાત કરો",
+    source_import_opml_url: "OPML URL (વૈકલ્પિક)",
+    source_import_opml_paste: "અથવા OPML XML અહીં પેસ્ટ કરો",
+    source_import_opml_file: "OPML ફાઇલ લોડ કરો",
+    source_import_opml_invalid: "અમાન્ય OPML અથવા URL લાવવામાં નિષ્ફળ",
+    source_import_opml_youtube_hint: "OPML માંથી YouTube ચેનલ RSS ફીડ્સ આયાત કરે છે; બિન-YouTube ફીડ્સ છોડવામાં આવે છે.",
+    source_import_opml_podcast_hint: "તમારા સ્થાનિક સંગીત સબ્સ્ક્રિપ્શન્સમાં પોડકાસ્ટ RSS રૂપરેખા આયાત કરે છે."
 });

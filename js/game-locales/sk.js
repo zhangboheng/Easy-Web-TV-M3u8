@@ -559,5 +559,21 @@ registerGameLocale("sk", {
     "game_neogeo_loading_tip": "Emulátor sa načíta zo svojej hostiteľskej lokality; prvé spustenie vyžaduje vaše lokálne ROM a BIOS prepojené vo vnútri emulátora",
     "game_neogeo_controls_hint1": "Prepojte priečinok ROM a neogeo.zip v správcovi miestnej knižnice a potom vyberte hru z katalógu titulov 160",
     "game_neogeo_controls_hint2": "Kliknite na hernú obrazovku pre zameranie klávesnice; klávesové skratky, gamepad a celá obrazovka sú konfigurovateľné vo vnútri emulátora",
-    "game_neogeo_about_hint": "Neo Geo je arkádová a domáca konzolová platforma SNK. Neo-Geo Web Port používa rozhranie GPL-3.0-or-later a EmulatorJS 4.2.3 (GPL-3); pripojené jadro FBNeo je nekomerčné. Herné tituly a ochranné známky patria ich príslušným vlastníkom; tu nie sú pribalené žiadne herné súbory."
+    "game_neogeo_about_hint": "Neo Geo je arkádová a domáca konzolová platforma SNK. Neo-Geo Web Port používa rozhranie GPL-3.0-or-later a EmulatorJS 4.2.3 (GPL-3); pripojené jadro FBNeo je nekomerčné. Herné tituly a ochranné známky patria ich príslušným vlastníkom; tu nie sú pribalené žiadne herné súbory.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulátor GameCube",
+    "game_gamecube_demo_desc": "Spúšťajte hry GameCube vo svojom prehliadači pomocou gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later, prepojený s oficiálnou webovou aplikáciou). Prekladač PowerPC do WASM a renderer WebGPU bežia lokálne.",
+    "game_gamecube_demo_hint": "Nie sú pribalené žiadne hry ROM, BIOS ani komerčné hry. Tri bezplatné homebrew tituly pochádzajú z upstreamu alebo si lokálne otvorte vlastný obraz disku; súbory sa čítajú vo vašom prehliadači a nikdy sa neodovzdávajú. Pre samostatnú aplikáciu použite odkaz „Otvoriť na novej karte“.",
+    "game_gamecube_loading": "Spúšťa sa gamecube-webgpu, čakajte prosím...",
+    "game_gamecube_controls_hint1": "Vyberte si vstavanú domácu hru alebo otvorte svoj vlastný súbor .iso, .rvz, .gcm alebo .dol/.elf a stlačením tlačidla napájania spustite systém",
+    "game_gamecube_controls_hint2": "Kliknite na hernú obrazovku pre zameranie klávesnice; klávesnica, gamepad a dotykové ovládacie prvky na obrazovke sú konfigurovateľné vo vnútri emulátora",
+    "game_gamecube_about_hint": "GameCube: domáca konzola Nintendo (2001-2007). Emulácia cez gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later), hot-linked. Vyžaduje stolný Chrome/Edge s vláknami WebGPU, WebAssembly a SharedArrayBuffer; Disky Wii nie sú podporované. Nie je pridružený k Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp Emulátor X68000",
+    "game_x68000_demo_desc": "Spustite 16-bitový domáci počítač Sharp X68000 z roku 1987 vo svojom prehliadači pomocou WebX68k (px68k-libretro WebAssembly, GPL-2.0), ktorý je prepojený s oficiálnou webovou aplikáciou. Spustí Human68k s pribaleným systémovým diskom; nahrajte do emulátora svoje vlastné softvérové ​​disky .xdf, .d88 alebo .img.",
+    "game_x68000_demo_hint": "Tento hostiteľ nezväzuje žiadne ROM ani obrazy diskov; WebX68k obsluhuje svoje vlastné systémové súbory IPLROM/Human68k upstream. Disky so softvérom sa čítajú vo vašom prehliadači a nikdy sa neodovzdávajú. Pre samostatnú aplikáciu použite odkaz „Otvoriť na novej karte“.",
+    "game_x68000_loading": "Spúšťa sa WebX68k, čakajte prosím...",
+    "game_x68000_controls_hint1": "Kliknite na „Spustiť so systémovým diskom“ alebo „Spustiť bez disku“ a potom vložte disk .xdf, .d88 alebo .img z panela nástrojov alebo presunutím myšou",
+    "game_x68000_controls_hint2": "Kliknite na obrazovku pre zameranie klávesnice; klávesnica, myš, virtuálna podložka, gamepady, stavy uloženia a celá obrazovka sú konfigurovateľné v WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bitový domáci počítač Motorola 68000 uvedený na trh v Japonsku v roku 1987. Emulácia od WebX68k / px68k-libretro (GPL-2.0), hot-linked. Upstream aplikácia poskytuje svoj vlastný systém ROM/disk; v tomto úložisku nie sú pribalené žiadne proprietárne súbory. Nie je pridružený k Sharp alebo URARA-works."
 });

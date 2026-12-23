@@ -559,5 +559,21 @@ registerGameLocale("tk", {
     "game_neogeo_loading_tip": "Emulýator öz ýerinden ýükleýär; ilkinji başlangyç emulýatoryň içinde birleşdirilen ýerli ROM we BIOS zerur",
     "game_neogeo_controls_hint1": "ROM bukjany we neogeo.zip ýerli kitaphananyň dolandyryjysyna birikdiriň, soňra 160 ady katalogyndan oýun saýlaň",
     "game_neogeo_controls_hint2": "Klawiaturanyň ünsi üçin oýun ekranyna basyň; esasy baglanyşyklar, oýun paneli we doly ekran emulýatoryň içinde düzülip bilner",
-    "game_neogeo_about_hint": "Neo Geo SNK arka we öý konsol platformasydyr. Neo-Geo Web Port GPL-3.0-or-later öň tarapy we EmulatorJS 4.2.3 (GPL-3) ulanýar; berkidilen FBNeo ýadrosy täjirçilik däl. Oýun atlary we söwda bellikleri degişli eýelerine degişlidir; bu ýerde hiç hili oýun faýly baglanmandyr."
+    "game_neogeo_about_hint": "Neo Geo SNK arka we öý konsol platformasydyr. Neo-Geo Web Port GPL-3.0-or-later öň tarapy we EmulatorJS 4.2.3 (GPL-3) ulanýar; berkidilen FBNeo ýadrosy täjirçilik däl. Oýun atlary we söwda bellikleri degişli eýelerine degişlidir; bu ýerde hiç hili oýun faýly baglanmandyr.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube Emulýator",
+    "game_gamecube_demo_desc": "GameCube oýunlaryny brauzeriňizde gamecube-webgpu (Dolphin WebAssembly porty, GPL-2.0-or-later, resmi web programmasy bilen gyzgyn baglanyşyk) bilen işlediň. PowerPC-dan WASM terjimeçisi we WebGPU terjimeçisi ýerli işleýär.",
+    "game_gamecube_demo_hint": "Hiç bir ROM, BIOS ýa-da täjirçilik oýunlary birikdirilmedi. Üç sany mugt öý atlary ýokary akymdan gelýär ýa-da ýerli disk şekiliňizi açyň; faýllar brauzeriňizde okalýar we hiç haçan ýüklenmeýär. Özbaşdak programma üçin “Täze goýmada açyň” baglanyşygyny ulanyň.",
+    "game_gamecube_loading": "gamecube-webgpu başlap, garaşyň ...",
+    "game_gamecube_controls_hint1": "Içinde gurlan öý oýnuny saýlaň ýa-da öz .iso, .rvz, .gcm ýa-da .dol / .elf faýly açyň, soňra açmak üçin güýç düwmesini basyň",
+    "game_gamecube_controls_hint2": "Klawiaturanyň ünsi üçin oýun ekranyna basyň; emulýatoryň içinde klawiatura, gamepad we ekranda duýgur dolandyryşlar düzülip bilner",
+    "game_gamecube_about_hint": "GameCube: Nintendo öý konsoly (2001-2007). Gyzgyn baglanyşykda gamecube-webgpu (Dolphin WebAssembly porty, GPL-2.0-or-later) arkaly emulýasiýa. WebGPU, WebAssembly sapaklary we SharedArrayBuffer bilen iş stoly Chrome/Edge talap edýär; Wii diskleri goldanok. Nintendo bilen baglanyşykly däl.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulýator",
+    "game_x68000_demo_desc": "1987-nji ýyldaky Sharp X68000 16 bitli öý kompýuterini resmi web programmasy bilen gyzgyn baglanyşdyrylan WebX68k (px68k-libretro WebAssembly, GPL-2.0) bilen işlediň. Baglanan ulgam diski bilen Human68k aýakgaplary; emulýatoryň içinde öz .xdf, .d88 ýa-da .img programma disklerini ýükläň.",
+    "game_x68000_demo_hint": "Bu öý eýesi ROM ýa-da disk şekillerini baglamaýar; WebX68k ýokary akymda öz IPLROM/Human68k ulgam faýllaryna hyzmat edýär. Programma üpjünçiligi diskleri brauzeriňizde okalýar we hiç haçan ýüklenmeýär. Özbaşdak programma üçin “Täze goýmada açyň” baglanyşygyny ulanyň.",
+    "game_x68000_loading": "WebX68k-dan başlap, garaşyň ...",
+    "game_x68000_controls_hint1": "“Ulgam diski bilen başla” ýa-da “Disksiz başla” düwmesine basyň, soňra gurallar panelinden ýa-da süýräp-basmak arkaly .xdf, .d88 ýa-da .img diskini goýuň.",
+    "game_x68000_controls_hint2": "Klawiaturanyň ünsi üçin ekrana basyň; WebX68k-da klawiatura, syçan, wirtual pad, oýun oýunlary, ýagdaýlary tygşytlamak we doly ekran sazlap bolýar",
+    "game_x68000_about_hint": "Sharp X68000: 16 bitli Motorola 68000 öý kompýuter 1987-nji ýylda Japanaponiýada çykdy. Gyzgyn baglanyşykda WebX68k / px68k-libretro (GPL-2.0) tarapyndan emulýasiýa. Stokarky programma öz ulgamyny ROM / disk bilen üpjün edýär; bu ammarda hiç hili hususy faýl birikdirilmeýär. Sharp ýa-da URARA-works bilen baglanyşykly däl."
 });

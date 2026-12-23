@@ -677,5 +677,12 @@ registerLocale("ka", {
     mv_empty_tile: "ცარიელი",
     mv_channel: "არხი",
     mv_layout: "მრავალმხრივი განლაგება",
-    mv_layout_high_load: "მრავალმხრივი განლაგება - მაღალი დატვირთვა"
+    mv_layout_high_load: "მრავალმხრივი განლაგება - მაღალი დატვირთვა",
+    source_import_opml_title: "OPML იმპორტი",
+    source_import_opml_url: "OPML URL (არასავალდებულო)",
+    source_import_opml_paste: "ან ჩასვით OPML XML აქ",
+    source_import_opml_file: "ჩატვირთეთ OPML ფაილი",
+    source_import_opml_invalid: "არასწორი OPML ან URL-ის მიღება ვერ მოხერხდა",
+    source_import_opml_youtube_hint: "ახდენს YouTube არხის RSS არხის იმპორტს OPML-დან; არა YouTube არხები გამოტოვებულია.",
+    source_import_opml_podcast_hint: "ახდენს პოდკასტის RSS კონტურების იმპორტს თქვენს ადგილობრივ მუსიკალურ გამოწერებში."
 });

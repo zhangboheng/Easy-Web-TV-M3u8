@@ -677,5 +677,12 @@ registerLocale("el", {
     mv_empty_tile: "Αδειάζω",
     mv_channel: "Κανάλι",
     mv_layout: "Διάταξη πολλαπλών προβολών",
-    mv_layout_high_load: "Διάταξη πολλαπλών προβολών - υψηλό φορτίο"
+    mv_layout_high_load: "Διάταξη πολλαπλών προβολών - υψηλό φορτίο",
+    source_import_opml_title: "Εισαγωγή OPML",
+    source_import_opml_url: "URL OPML (προαιρετικό)",
+    source_import_opml_paste: "Ή επικολλήστε το OPML XML εδώ",
+    source_import_opml_file: "Φόρτωση αρχείου OPML",
+    source_import_opml_invalid: "Μη έγκυρο OPML ή απέτυχε η λήψη του URL",
+    source_import_opml_youtube_hint: "Εισάγει ροές RSS καναλιών YouTube από το OPML. Οι ροές εκτός YouTube παραλείπονται.",
+    source_import_opml_podcast_hint: "Εισάγει περιγράμματα RSS podcast στις τοπικές συνδρομές σας στη Μουσική."
 });

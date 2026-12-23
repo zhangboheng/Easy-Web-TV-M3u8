@@ -559,5 +559,21 @@ registerGameLocale("eu", {
     "game_neogeo_loading_tip": "Emuladorea bere ostalari gunetik kargatzen du; lehen abiarazteak zure tokiko ROM eta BIOS emuladorearen barruan lotuta behar ditu",
     "game_neogeo_controls_hint1": "Konektatu zure ROM karpeta eta neogeo.zip Tokiko Liburutegien Kudeatzailean, eta, ondoren, aukeratu joko bat 160 izenburuko katalogoko",
     "game_neogeo_controls_hint2": "Egin klik jokoaren pantailan teklatua fokatzeko; teklak, gamepad eta pantaila osoa emuladorearen barruan konfigura daitezke",
-    "game_neogeo_about_hint": "Neo Geo SNK-ren arcade eta etxeko kontsolaren plataforma da. Neo-Geo Web Port-k GPL-3.0-or-later frontend bat eta EmulatorJS 4.2.3 (GPL-3) erabiltzen ditu; ainguratutako FBNeo nukleoa ez da komertziala. Jokoen tituluak eta marka komertzialak dagozkien jabeenak dira; ez dago joko-fitxategirik hemen biltzen."
+    "game_neogeo_about_hint": "Neo Geo SNK-ren arcade eta etxeko kontsolaren plataforma da. Neo-Geo Web Port-k GPL-3.0-or-later frontend bat eta EmulatorJS 4.2.3 (GPL-3) erabiltzen ditu; ainguratutako FBNeo nukleoa ez da komertziala. Jokoen tituluak eta marka komertzialak dagozkien jabeenak dira; ez dago joko-fitxategirik hemen biltzen.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube emuladorea",
+    "game_gamecube_demo_desc": "Exekutatu GameCube jokoak zure arakatzailean gamecube-webgpu-rekin (Dolphin WebAssembly ataka, GPL-2.0-or-later, web-aplikazio ofizialarekin estekatuta). PowerPC-tik WASM itzultzailea eta WebGPU errendatzailea lokalean exekutatzen dira.",
+    "game_gamecube_demo_hint": "Ez da ROM, BIOS edo joko komertzialik biltzen. Doako hiru homebrew izenburuak gorantik datoz, edo ireki zure diskoaren irudia lokalean; fitxategiak zure arakatzailean irakurtzen dira eta ez dira inoiz kargatzen. Erabili \"Ireki fitxa berri batean\" esteka aplikazio autonomorako.",
+    "game_gamecube_loading": "gamecube-webgpu hasten, itxaron mesedez...",
+    "game_gamecube_controls_hint1": "Aukeratu barneratutako homebrew joko bat edo ireki zure .iso, .rvz, .gcm edo .dol/.elf fitxategia, eta sakatu pizteko botoia abiarazteko.",
+    "game_gamecube_controls_hint2": "Egin klik jokoaren pantailan teklatua fokatzeko; teklatua, gamepad eta pantailako ukipen-kontrolak emuladorearen barruan konfigura daitezke",
+    "game_gamecube_about_hint": "GameCube: Nintendo etxeko kontsola (2001-2007). gamecube-webgpu bidezko emulazioa (Dolphin WebAssembly ataka, GPL-2.0-or-later), hot-linked. Mahaigaineko Chrome/Edge behar du WebGPU, WebAssembly hariak eta SharedArrayBuffer; Wii diskoak ez dira onartzen. Ez dago Nintendo-ekin afiliatuta.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 emuladorea",
+    "game_x68000_demo_desc": "Exekutatu 1987ko Sharp X68000 16 biteko etxeko ordenagailua zure arakatzailean WebX68k-rekin (px68k-libretro WebAssembly, GPL-2.0), web-aplikazio ofizialarekin estekatuta. Human68k sistema-disko bateratu batekin abiarazten du; kargatu zure .xdf, .d88 edo .img software-diskoak emuladorearen barruan.",
+    "game_x68000_demo_hint": "Ostalari honek ez du ROM edo diskoko irudirik biltzen; WebX68k-k bere IPLROM/Human68k sistema-fitxategiak hornitzen ditu. Software-diskoak zure arakatzailean irakurtzen dira eta inoiz ez dira kargatzen. Erabili \"Ireki fitxa berri batean\" esteka aplikazio autonomorako.",
+    "game_x68000_loading": "WebX68k hasten, itxaron mesedez...",
+    "game_x68000_controls_hint1": "Sakatu \"Hasi sistema-diskoarekin\" edo \"Hasi diskorik gabe\", eta sartu .xdf, .d88 edo .img disko bat tresna-barratik edo arrastatu eta jareginez.",
+    "game_x68000_controls_hint2": "Egin klik pantailan teklatua fokatzeko; teklatua, sagua, pad birtuala, gamepadak, gorde-egoerak eta pantaila osoa konfigura daitezke WebX68k barruan",
+    "game_x68000_about_hint": "Sharp X68000: 16 biteko Motorola 68000 etxeko ordenagailua Japonian kaleratu zen 1987an. WebX68k / px68k-libretro (GPL-2.0) emulazioa, bero-lotura. Upstream aplikazioak bere sistema propioa eskaintzen du ROM/disk; ez dago jabedun fitxategirik biltegi honetan. Ez dago Sharp edo URARA-works-rekin afiliatuta."
 });

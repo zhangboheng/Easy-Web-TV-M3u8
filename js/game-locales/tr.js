@@ -559,5 +559,21 @@ registerGameLocale("tr", {
     "game_neogeo_loading_tip": "Emülatör, ana siteden yüklenir; ilk başlatma için yerel ROM ve BIOS'inizin öykünücünün içine bağlanması gerekir",
     "game_neogeo_controls_hint1": "ROM klasörünüzü ve neogeo.zip'ü Yerel Kütüphane Yöneticisine bağlayın, ardından 160 başlık kataloğundan bir oyun seçin",
     "game_neogeo_controls_hint2": "Klavye odağı için oyun ekranına tıklayın; tuş bağlantıları, gamepad ve tam ekran emülatörün içinde yapılandırılabilir",
-    "game_neogeo_about_hint": "Neo Geo, SNK'un atari salonu ve ev konsolu platformudur. Neo-Geo Web Port, bir GPL-3.0-or-later ön ucunu ve EmulatorJS 4.2.3'i (GPL-3) kullanır; sabitlenmiş FBNeo çekirdeği ticari değildir. Oyun başlıkları ve ticari markalar ilgili sahiplerine aittir; Burada hiçbir oyun dosyası paketlenmemiştir."
+    "game_neogeo_about_hint": "Neo Geo, SNK'un atari salonu ve ev konsolu platformudur. Neo-Geo Web Port, bir GPL-3.0-or-later ön ucunu ve EmulatorJS 4.2.3'i (GPL-3) kullanır; sabitlenmiş FBNeo çekirdeği ticari değildir. Oyun başlıkları ve ticari markalar ilgili sahiplerine aittir; Burada hiçbir oyun dosyası paketlenmemiştir.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube Emülatörü",
+    "game_gamecube_demo_desc": "gamecube-webgpu (bir Dolphin WebAssembly bağlantı noktası, GPL-2.0-or-later, resmi web uygulamasına doğrudan bağlantılı) ile tarayıcınızda GameCube oyunlarını çalıştırın. Bir PowerPC'den WASM'ye çevirici ve WebGPU oluşturucu yerel olarak çalışır.",
+    "game_gamecube_demo_hint": "Hiçbir ROM, BIOS veya ticari oyun pakete dahil edilmemiştir. Üç ücretsiz homebrew başlığı yukarı akıştan gelir veya kendi disk görüntünüzü yerel olarak açar; dosyalar tarayıcınızda okunur ve asla yüklenmez. Bağımsız uygulama için \"Yeni sekmede aç\" bağlantısını kullanın.",
+    "game_gamecube_loading": "gamecube-webgpu başlatılıyor, lütfen bekleyin...",
+    "game_gamecube_controls_hint1": "Yerleşik bir homebrew oyunu seçin veya kendi .iso, .rvz, .gcm veya .dol/.elf dosyanızı açın, ardından önyüklemek için güç düğmesine basın",
+    "game_gamecube_controls_hint2": "Klavye odağı için oyun ekranına tıklayın; klavye, gamepad ve ekrandaki dokunmatik kontroller emülatörün içinde yapılandırılabilir",
+    "game_gamecube_about_hint": "GameCube: Nintendo'in ev konsolu (2001-2007). Sıcak bağlantılı gamecube-webgpu (Dolphin WebAssembly bağlantı noktası, GPL-2.0-or-later) aracılığıyla emülasyon. WebGPU, WebAssembly iş parçacıkları ve SharedArrayBuffer içeren masaüstü Chrome/Edge gerektirir; Wii diskleri desteklenmez. Nintendo'e bağlı değildir.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emülatörü",
+    "game_x68000_demo_desc": "1987 Sharp X68000 16 bit ev bilgisayarını, resmi web uygulamasına doğrudan bağlantılı WebX68k (px68k-libretro WebAssembly, GPL-2.0) ile tarayıcınızda çalıştırın. Human68k'ü birlikte verilen sistem diskiyle önyükler; emülatörün içine kendi .xdf, .d88 veya .img yazılım disklerinizi yükleyin.",
+    "game_x68000_demo_hint": "Bu ana bilgisayar hiçbir ROM'ü veya disk görüntüsünü paketlemez; WebX68k, kendi IPLROM/Human68k sistem dosyalarını yukarı yönde sunar. Yazılım diskleri tarayıcınızda okunur ve asla yüklenmez. Bağımsız uygulama için \"Yeni sekmede aç\" bağlantısını kullanın.",
+    "game_x68000_loading": "WebX68k başlatılıyor, lütfen bekleyin...",
+    "game_x68000_controls_hint1": "“Sistem Diskiyle Başlat” veya “Disksiz Başlat”a tıklayın, ardından araç çubuğundan veya sürükleyip bırakarak bir .xdf, .d88 veya .img diski takın",
+    "game_x68000_controls_hint2": "Klavye odağı için ekrana tıklayın; klavye, fare, sanal ped, oyun kumandaları, kaydetme durumları ve tam ekran, WebX68k içerisinde yapılandırılabilir",
+    "game_x68000_about_hint": "Sharp X68000: 1987'de Japonya'da piyasaya sürülen 16 bit Motorola 68000 ev bilgisayarı. WebX68k / px68k-libretro (GPL-2.0) tarafından emülasyon, sıcak bağlantılı. Yukarı akış uygulaması kendi ROM/disk sistemini sağlar; Bu depoda hiçbir özel dosya paketlenmemiştir. Sharp veya URARA-works'e bağlı değildir."
 });

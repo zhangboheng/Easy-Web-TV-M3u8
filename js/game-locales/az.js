@@ -559,5 +559,21 @@ registerGameLocale("az", {
     "game_neogeo_loading_tip": "Emulator öz host saytından yükləyir; ilk işə salınma üçün yerli ROM və BIOS emulator daxilində əlaqələndirilmiş olmalıdır",
     "game_neogeo_controls_hint1": "Yerli Kitabxana Menecerində ROM qovluğunuzu və neogeo.zip-ü birləşdirin, sonra 160 başlıq kataloqundan oyun seçin",
     "game_neogeo_controls_hint2": "Klaviatura diqqəti üçün oyun ekranına klikləyin; əsas bağlamalar, gamepad və tam ekran emulyatorun daxilində konfiqurasiya edilə bilər",
-    "game_neogeo_about_hint": "Neo Geo SNK-un arcade və ev konsol platformasıdır. Neo-Geo Web Port GPL-3.0-or-later cəbhəsindən və EmulatorJS 4.2.3 (GPL-3) istifadə edir; bərkidilmiş FBNeo nüvəsi qeyri-kommersiya xarakteri daşıyır. Oyun adları və ticarət nişanları müvafiq sahiblərinə məxsusdur; burada heç bir oyun faylı yığılmayıb."
+    "game_neogeo_about_hint": "Neo Geo SNK-un arcade və ev konsol platformasıdır. Neo-Geo Web Port GPL-3.0-or-later cəbhəsindən və EmulatorJS 4.2.3 (GPL-3) istifadə edir; bərkidilmiş FBNeo nüvəsi qeyri-kommersiya xarakteri daşıyır. Oyun adları və ticarət nişanları müvafiq sahiblərinə məxsusdur; burada heç bir oyun faylı yığılmayıb.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube emulyatoru",
+    "game_gamecube_demo_desc": "Brauzerinizdə GameCube oyunlarını gamecube-webgpu (rəsmi veb tətbiqinə qaynar əlaqəli Dolphin WebAssembly portu, GPL-2.0-or-later) ilə işə salın. PowerPC-dən WASM-ə tərcüməçi və WebGPU rendereri yerli olaraq işləyir.",
+    "game_gamecube_demo_hint": "Heç bir ROM, BIOS və ya kommersiya oyunları yığılmır. Üç pulsuz homebrew başlığı yuxarıdan gəlir və ya öz disk şəklinizi yerli olaraq açın; fayllar brauzerinizdə oxunur və heç vaxt yüklənmir. Müstəqil proqram üçün \"Yeni tabda aç\" linkindən istifadə edin.",
+    "game_gamecube_loading": "gamecube-webgpu başladın, gözləyin...",
+    "game_gamecube_controls_hint1": "Daxili homebrew oyununu seçin və ya öz .iso, .rvz, .gcm və ya .dol/.elf faylınızı açın, sonra yükləmək üçün güc düyməsini basın.",
+    "game_gamecube_controls_hint2": "Klaviatura diqqəti üçün oyun ekranına klikləyin; klaviatura, gamepad və ekranda toxunma idarəetmələri emulyatorun daxilində konfiqurasiya edilə bilər",
+    "game_gamecube_about_hint": "GameCube: Nintendo-in ev konsolu (2001-2007). gamecube-webgpu (Dolphin WebAssembly portu, GPL-2.0-or-later) vasitəsilə emulyasiya, qaynar əlaqəli. WebGPU, WebAssembly ipləri və SharedArrayBuffer ilə masaüstü Chrome/Edge tələb olunur; Wii diskləri dəstəklənmir. Nintendo ilə əlaqəli deyil.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "1987-ci il Sharp X68000 16 bitlik ev kompüterini brauzerinizdə rəsmi veb tətbiqinə qaynar şəkildə bağlanmış WebX68k (px68k-libretro WebAssembly, GPL-2.0) ilə işə salın. Paketli sistem diski ilə Human68k çəkmələri; emulyatorun daxilində öz .xdf, .d88 və ya .img proqram disklərini yükləyin.",
+    "game_x68000_demo_hint": "Bu host heç bir ROM və ya disk şəkillərini paketləmir; WebX68k öz IPLROM/Human68k sistem fayllarına yuxarıya xidmət edir. Proqram diskləri brauzerinizdə oxunur və heç vaxt yüklənmir. Müstəqil proqram üçün \"Yeni tabda aç\" linkindən istifadə edin.",
+    "game_x68000_loading": "WebX68k başladın, gözləyin...",
+    "game_x68000_controls_hint1": "“Sistem Diski ilə Başlat” və ya “Disksiz Başla” klikləyin, sonra alətlər panelindən və ya sürükləyib buraxmaqla .xdf, .d88 və ya .img diskini daxil edin.",
+    "game_x68000_controls_hint2": "Klaviatura diqqəti üçün ekrana klikləyin; WebX68k daxilində klaviatura, siçan, virtual pad, gamepadlar, saxlama vəziyyətləri və tam ekran konfiqurasiya edilə bilər",
+    "game_x68000_about_hint": "Sharp X68000: 1987-ci ildə Yaponiyada buraxılmış 16 bitlik Motorola 68000 ev kompüteri. WebX68k / px68k-libretro (GPL-2.0) tərəfindən emulyasiya, qaynar əlaqə. Upstream proqramı öz sistemini ROM/disk ilə təmin edir; bu depoda heç bir mülkiyyət faylı yığılmayıb. Sharp və ya URARA-works ilə əlaqəli deyil."
 });

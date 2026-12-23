@@ -285,6 +285,20 @@ var games = [
         image: 'https://opengraph.githubassets.com/1/DomenicoGonnelli/gaemboy-3ds-web',
         url: '../routes/gaemboy3ds.html'
     },
+    // GameCube emulator (gamecube-webgpu / Dolphin WASM, GPL-2.0-or-later):
+    // embedded by hotlink to the author's official hosted web app. The host
+    // page and iframe are cross-origin isolated (credentialless) so upstream
+    // gets SharedArrayBuffer for its Dolphin WASM workers.
+    // Three free homebrew titles come from upstream; bring your own legally
+    // dumped disc images. Needs desktop Chrome/Edge with WebGPU + SAB.
+    {
+        id: 256,
+        name: 'GameCube Emulator',
+        platform: 'GameCube',
+        category: 'emulator',
+        image: 'https://opengraph.githubassets.com/1/alishobeiri/gamecube-webgpu',
+        url: '../routes/gamecube.html'
+    },
     {
         id: 44,
         name: 'ZX Spectrum Emulator',
@@ -480,6 +494,17 @@ var games = [
         category: 'computer',
         image: 'https://cdn.simpleicons.org/atari/ffffff',
         url: '../routes/esty.html'
+    },
+    // Sharp X68000 (WebX68k / px68k-libretro WASM, GPL-2.0): hot-linked to the
+    // official web app. The upstream app provides its own system ROM/disk;
+    // bring your own legally obtained .xdf/.d88/.img software disks locally.
+    {
+        id: 257,
+        name: 'Sharp X68000 Emulator',
+        platform: 'X68000',
+        category: 'computer',
+        image: 'https://uraraworks.github.io/WebX68k/x68icon.png',
+        url: '../routes/x68000.html'
     },
     {
         id: 127,

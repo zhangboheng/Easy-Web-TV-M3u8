@@ -559,5 +559,21 @@ registerGameLocale("pt", {
     "game_neogeo_loading_tip": "O emulador é carregado a partir do site host; a primeira inicialização precisa de seu ROM e BIOS locais vinculados dentro do emulador",
     "game_neogeo_controls_hint1": "Conecte sua pasta ROM e neogeo.zip no Local Library Manager e escolha um jogo do catálogo de títulos 160",
     "game_neogeo_controls_hint2": "Clique na tela do jogo para focar no teclado; atalhos de teclado, gamepad e tela cheia são configuráveis dentro do emulador",
-    "game_neogeo_about_hint": "Neo Geo é a plataforma de arcade e console doméstico do SNK. Neo-Geo Web Port usa um frontend GPL-3.0-or-later e EmulatorJS 4.2.3 (GPL-3); o núcleo FBNeo fixado não é comercial. Os títulos de jogos e marcas registradas pertencem aos seus respectivos proprietários; nenhum arquivo de jogo está incluído aqui."
+    "game_neogeo_about_hint": "Neo Geo é a plataforma de arcade e console doméstico do SNK. Neo-Geo Web Port usa um frontend GPL-3.0-or-later e EmulatorJS 4.2.3 (GPL-3); o núcleo FBNeo fixado não é comercial. Os títulos de jogos e marcas registradas pertencem aos seus respectivos proprietários; nenhum arquivo de jogo está incluído aqui.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulador GameCube",
+    "game_gamecube_demo_desc": "Execute jogos GameCube em seu navegador com gamecube-webgpu (uma porta Dolphin WebAssembly, GPL-2.0-or-later, com link direto para o aplicativo da web oficial). Um tradutor PowerPC para WASM e um renderizador WebGPU são executados localmente.",
+    "game_gamecube_demo_hint": "Nenhum ROMs, BIOS ou jogos comerciais estão incluídos. Três títulos homebrew gratuitos vêm do upstream ou abrem sua própria imagem de disco localmente; os arquivos são lidos em seu navegador e nunca carregados. Use o link “Abrir em uma nova guia” para o aplicativo independente.",
+    "game_gamecube_loading": "Iniciando o gamecube-webgpu, aguarde...",
+    "game_gamecube_controls_hint1": "Escolha um jogo homebrew integrado ou abra seu próprio arquivo .iso, .rvz, .gcm ou .dol/.elf e pressione o botão liga/desliga para inicializar",
+    "game_gamecube_controls_hint2": "Clique na tela do jogo para focar no teclado; teclado, gamepad e controles de toque na tela são configuráveis dentro do emulador",
+    "game_gamecube_about_hint": "GameCube: console doméstico do Nintendo (2001-2007). Emulação via gamecube-webgpu (porta Dolphin WebAssembly, GPL-2.0-or-later), hot-link. Requer desktop Chrome/Edge com threads WebGPU, WebAssembly e SharedArrayBuffer; Os discos Wii não são suportados. Não afiliado ao Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Emulador Sharp X68000",
+    "game_x68000_demo_desc": "Execute o computador doméstico Sharp X68000 de 16 bits 1987 em seu navegador com WebX68k (px68k-libretro WebAssembly, GPL-2.0), com link direto para o aplicativo da web oficial. Inicializa o Human68k com um disco de sistema incluído; carregue seus próprios discos de software .xdf, .d88 ou .img dentro do emulador.",
+    "game_x68000_demo_hint": "Este host não agrupa ROMs ou imagens de disco; WebX68k fornece seus próprios arquivos de sistema IPLROM/Human68k upstream. Os discos de software são lidos no seu navegador e nunca carregados. Use o link “Abrir em uma nova guia” para o aplicativo independente.",
+    "game_x68000_loading": "Iniciando o WebX68k, aguarde...",
+    "game_x68000_controls_hint1": "Clique em “Iniciar com disco do sistema” ou “Iniciar sem disco” e insira um disco .xdf, .d88 ou .img na barra de ferramentas ou arrastando e soltando",
+    "game_x68000_controls_hint2": "Clique na tela para foco do teclado; teclado, mouse, virtual pad, gamepads, save states e tela cheia são configuráveis dentro do WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: computador doméstico Motorola 68000 de 16 bits lançado no Japão em 1987. Emulação por WebX68k / px68k-libretro (GPL-2.0), hot-link. O aplicativo upstream fornece seu próprio sistema ROM/disk; nenhum arquivo proprietário está incluído neste repositório. Não afiliado a Sharp ou URARA-works."
 });

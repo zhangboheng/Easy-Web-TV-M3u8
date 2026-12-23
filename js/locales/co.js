@@ -677,5 +677,12 @@ registerLocale("co", {
     mv_empty_tile: "Viotu",
     mv_channel: "Canale",
     mv_layout: "Disposizione multi-vista",
-    mv_layout_high_load: "Disposizione multi-vista - alta carica"
+    mv_layout_high_load: "Disposizione multi-vista - alta carica",
+    source_import_opml_title: "Importà OPML",
+    source_import_opml_url: "URL OPML (opcional)",
+    source_import_opml_paste: "O incollà OPML XML quì",
+    source_import_opml_file: "Caricà u schedariu OPML",
+    source_import_opml_invalid: "OPML invalidu o ùn hè micca riesciutu à piglià l'URL",
+    source_import_opml_youtube_hint: "Importa i canali RSS di u canali YouTube da OPML; I feed non-YouTube sò saltati.",
+    source_import_opml_podcast_hint: "Importa podcast RSS contorni in i vostri abbonamenti Musica lucali."
 });

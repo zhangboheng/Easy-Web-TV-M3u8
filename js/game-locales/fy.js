@@ -559,5 +559,21 @@ registerGameLocale("fy", {
     "game_neogeo_loading_tip": "De emulator laden fan syn hostside; earste lansearring moat jo lokale ROM en BIOS keppele binnen de emulator",
     "game_neogeo_controls_hint1": "Ferbine jo ROM-map en neogeo.zip yn 'e Local Library Manager, kies dan in spultsje út' e 160-titelkatalogus",
     "game_neogeo_controls_hint2": "Klikje op it spultsje skerm foar toetseboerdfokus; kaaibindingen, gamepad en folslein skerm binne ynstelbere binnen de emulator",
-    "game_neogeo_about_hint": "Neo Geo is it arcade- en thúskonsoleplatfoarm fan SNK. Neo-Geo Web Port brûkt in GPL-3.0-or-later frontend en EmulatorJS 4.2.3 (GPL-3); de pinned FBNeo kearn is net-kommersjeel. Game titels en hannelsmerken hearre ta harren respektive eigners; gjin spultsje triemmen wurde bondele hjir."
+    "game_neogeo_about_hint": "Neo Geo is it arcade- en thúskonsoleplatfoarm fan SNK. Neo-Geo Web Port brûkt in GPL-3.0-or-later frontend en EmulatorJS 4.2.3 (GPL-3); de pinned FBNeo kearn is net-kommersjeel. Game titels en hannelsmerken hearre ta harren respektive eigners; gjin spultsje triemmen wurde bondele hjir.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube-emulator",
+    "game_gamecube_demo_desc": "Run GameCube games yn jo blêder mei gamecube-webgpu (in Dolphin WebAssembly haven, GPL-2.0-or-later, hot-keppele oan de offisjele web app). In PowerPC-nei-WASM-oersetter en WebGPU-renderer rinne lokaal.",
+    "game_gamecube_demo_hint": "Gjin ROMs, BIOS of kommersjele spultsjes wurde bondele. Trije fergese homebrew-titels komme fan streamop, of iepenje jo eigen skiifôfbylding lokaal; triemmen wurde lêzen yn jo blêder en nea uploaded. Brûk de keppeling \"Iepenje yn in nij ljepblêd\" foar de standalone app.",
+    "game_gamecube_loading": "Begjin gamecube-webgpu, wachtsje asjebleaft ...",
+    "game_gamecube_controls_hint1": "Kies in ynboude homebrew-spiel of iepenje jo eigen .iso-, .rvz-, .gcm- of .dol/.elf-bestân, druk dan op de oan / út-knop om te booten",
+    "game_gamecube_controls_hint2": "Klikje op it spultsje skerm foar toetseboerdfokus; toetseboerd, gamepad en touchkontrôles op it skerm binne konfigureare binnen de emulator",
+    "game_gamecube_about_hint": "GameCube: Nintendo's thúskonsole (2001-2007). Emulaasje fia gamecube-webgpu (Dolphin WebAssembly haven, GPL-2.0-or-later), hot-keppele. Fereasket buroblêd Chrome/Edge mei WebGPU, WebAssembly triedden en SharedArrayBuffer; Wii discs wurde net stipe. Net oansletten by Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "Run de 1987 Sharp X68000 16-bit thús kompjûter yn jo blêder mei WebX68k (px68k-libretro WebAssembly, GPL-2.0), hot-keppele oan de offisjele web app. Boots Human68k mei in bondele systeem skiif; lade jo eigen .xdf, .d88 of .img software skiven binnen de emulator.",
+    "game_x68000_demo_hint": "Dizze host bondelt gjin ROMs of skiifôfbyldings; WebX68k tsjinnet syn eigen IPLROM/Human68k systeem triemmen streamop. Software skiven wurde lêzen yn jo blêder en nea uploaded. Brûk de keppeling \"Iepenje yn in nij ljepblêd\" foar de standalone app.",
+    "game_x68000_loading": "Begjin WebX68k, wachtsje asjebleaft ...",
+    "game_x68000_controls_hint1": "Klikje op \"Start with System Disk\" of \"Start Without a Disk\", foegje dan in .xdf-, .d88- of .img-skiif yn fan 'e arkbalke of troch te slepen-en-drop",
+    "game_x68000_controls_hint2": "Klikje op it skerm foar toetseboerdfokus; toetseboerd, mûs, firtuele pad, gamepads, bewarje steaten en folslein skerm binne konfigurearber binnen WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bit Motorola 68000 thús kompjûter útbrocht yn Japan yn 1987. Emulaasje troch WebX68k / px68k-libretro (GPL-2.0), hot-keppele. De streamop app jout syn eigen systeem ROM / skiif; gjin proprietêre bestannen binne bondele yn dit repository. Net oansletten by Sharp of URARA-works."
 });

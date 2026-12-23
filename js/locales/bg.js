@@ -677,5 +677,12 @@ registerLocale("bg", {
     mv_empty_tile: "празна",
     mv_channel: "Канал",
     mv_layout: "Оформление с множество изгледи",
-    mv_layout_high_load: "Оформление с няколко изгледа - високо натоварване"
+    mv_layout_high_load: "Оформление с няколко изгледа - високо натоварване",
+    source_import_opml_title: "Импортирайте OPML",
+    source_import_opml_url: "OPML URL (по избор)",
+    source_import_opml_paste: "Или поставете OPML XML тук",
+    source_import_opml_file: "Заредете OPML файл",
+    source_import_opml_invalid: "Невалиден OPML или неуспешно извличане на URL",
+    source_import_opml_youtube_hint: "Импортира RSS канали на YouTube от OPML; емисиите извън YouTube се пропускат.",
+    source_import_opml_podcast_hint: "Импортира подкаст RSS очертания във вашите местни музикални абонаменти."
 });

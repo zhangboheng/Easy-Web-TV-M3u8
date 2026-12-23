@@ -679,5 +679,12 @@ registerLocale("ja", {
     mv_empty_tile: "空の",
     mv_channel: "チャネル",
     mv_layout: "マルチビューレイアウト",
-    mv_layout_high_load: "マルチビューレイアウト - 高負荷"
+    mv_layout_high_load: "マルチビューレイアウト - 高負荷",
+    source_import_opml_title: "OPMLのインポート",
+    source_import_opml_url: "OPML URL (オプション)",
+    source_import_opml_paste: "または、OPML XML をここに貼り付けます",
+    source_import_opml_file: "OPMLファイルをロードする",
+    source_import_opml_invalid: "OPML が無効か、URL の取得に失敗しました",
+    source_import_opml_youtube_hint: "YouTube チャンネルの RSS フィードを OPML からインポートします。 YouTube 以外のフィードはスキップされます。",
+    source_import_opml_podcast_hint: "OPML のポッドキャスト RSS をローカルの音楽購読に取り込みます。"
 });

@@ -90,6 +90,60 @@ const xml = importer.parseSubscription(JSON.stringify({ sites: [
 check(xml.sites.length === 1 && xml.sites[0].url.includes('/at/json/'),
     'Apple CMS XML endpoints must be normalised to JSON');
 
+// OPML import for the YouTube and Podcast Source Control tabs.
+const ytOpml = [
+    '<?xml version="1.0"?><opml version="2.0"><body><outline text="Channels">',
+    '  <outline text="Blender" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCSMOQeBJ2RAnuFungnQOxLg"/>',
+    '  <outline text="Other Channel" htmlUrl="https://www.youtube.com/channel/UC1234567890abcdefghij"/>',
+    '  <outline text="Podcast feed" xmlUrl="https://pod.example/rss.xml"/>',
+    '  <outline text="Dup Channel" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UC1234567890abcdefghij"/>',
+    '</outline></body></opml>'
+].join('\n');
+const ytParsed = importer.parseOpml(ytOpml, 'youtube', {
+    existingUrls: ['https://www.youtube.com/feeds/videos.xml?channel_id=UCSMOQeBJ2RAnuFungnQOxLg']
+});
+check(ytParsed.sites.length === 1 &&
+      ytParsed.sites[0].url === 'https://www.youtube.com/feeds/videos.xml?channel_id=UC1234567890abcdefghij',
+    'YouTube OPML must canonicalise channel links and skip existing channels');
+check(ytParsed.skipped.some((x) => x.reason === 'duplicate') &&
+      ytParsed.skipped.some((x) => x.reason === 'unsupported-feed') &&
+      !ytParsed.skipped.some((x) => x.name === 'Channels'),
+    'YouTube OPML must report duplicate and non-YouTube feeds, ignoring category outlines');
+check(importer.parseOpml('not xml', 'youtube').skipped[0].reason === 'invalid-opml',
+    'invalid OPML must be reported');
+
+const podOpml = '<?xml version="1.0"?><opml><body>' +
+    '<outline text="Tech"><outline text="A &amp; B" type="rss" xmlUrl="https://pod.example/a.xml"/></outline>' +
+    '<outline text="Bad" xmlUrl="ftp://bad.example/rss"/>' +
+    '<outline text="A &amp; B" type="rss" xmlUrl="https://pod.example/a.xml"/>' +
+    '</body></opml>';
+const podParsed = importer.parseOpml(podOpml, 'podcast', { existingUrls: [] });
+check(podParsed.sites.length === 1 && podParsed.sites[0].name === 'A & B' &&
+      podParsed.sites[0].feedUrl === 'https://pod.example/a.xml' && podParsed.sites[0].category === 'Tech',
+    'Podcast OPML must decode entities, inherit group category and deduplicate RSS outlines');
+check(podParsed.skipped.some((x) => x.reason === 'invalid-url') &&
+      podParsed.skipped.some((x) => x.reason === 'duplicate'),
+    'Podcast OPML must report bad URLs and duplicates as skipped');
+check(importer.parseOpml(podOpml, 'podcast', { existingUrls: ['https://pod.example/a.xml'] }).sites.length === 0,
+    'existing podcast subscriptions must not be imported again');
+check(importer.parseOpml('<div><outline text="A" xmlUrl="https://pod.example/a.xml"/></div>', 'podcast')
+    .skipped[0].reason === 'invalid-opml',
+    'OPML without an <opml> root must be rejected');
+check(importer.parseOpml('<opml><body><!-- <outline text="Fake" xmlUrl="https://pod.example/fake.xml"/> -->'
+    + '<![CDATA[<outline text="Cdata" xmlUrl="https://pod.example/cdata.xml"/>]]>'
+    + '<outline text="News > Tech" xmlUrl="https://pod.example/real.xml"/></body></opml>', 'podcast')
+    .sites[0].name === 'News > Tech' &&
+    importer.parseOpml('<opml><body><!-- <outline text="Fake" xmlUrl="https://pod.example/fake.xml"/> -->'
+    + '<outline text="Real" xmlUrl="https://pod.example/real.xml"/></body></opml>', 'podcast').sites.length === 1,
+    'OPML parser must ignore comments/CDATA and accept > inside quoted attribute values');
+
+check(importer.parseOpml('<opml><body><outline text="A&#99999999;&#xD800;&#0;" xmlUrl="https://pod.example/a.xml"/>'
+    + '</body></opml>', 'podcast').sites[0].name === 'A',
+    'invalid numeric XML entities must not throw while parsing OPML');
+check(importer.parseOpml('<opml><body><outline text="Fake" xmlUrl="https://evil.example/rss?channel_id=UC1234567890abcdefghij"/>'
+    + '</body></opml>', 'youtube').sites.length === 0,
+    'non-YouTube URLs with a channel_id query must not be canonicalised to YouTube');
+
 // Shared URL builder: query params survive and control params are replaced.
 const proxyCtx = { URL: URL, ProxyConfig: { getProxies: () => [] }, console: console };
 vm.runInNewContext(read('js/apiproxy.js'), proxyCtx);
@@ -119,6 +173,18 @@ check(/SourceConfig\.addMany\(type, candidates\)/.test(indexSrc),
     'confirm action must batch-import selected sources');
 check((indexSrc.match(/type === 'movie' \|\| type === 'porn' \|\| type === 'tv'/g) || []).length >= 3,
     'import UI must be wired for Movie, Porn and TV');
+check((indexSrc.match(/type === 'youtube' \|\| type === 'podcast'/g) || []).length >= 4 &&
+      /SourceImporter\.parseOpml\(text, type/.test(indexSrc) &&
+      /SourceConfig\.importPodcasts\(candidatesOpml\)/.test(indexSrc),
+    'Source Control must wire OPML import for YouTube and Podcast');
+const opmlKeys = ['source_import_opml_title', 'source_import_opml_url', 'source_import_opml_file',
+    'source_import_opml_paste', 'source_import_opml_invalid',
+    'source_import_opml_youtube_hint', 'source_import_opml_podcast_hint'];
+opmlKeys.forEach((key) => check(new RegExp(key + ': "').test(read('js/translations.js')), 'translations.js missing ' + key));
+fs.readdirSync(path.join(root, 'js', 'locales')).filter((f) => f.endsWith('.js')).forEach((f) => {
+    const src = read('js/locales/' + f);
+    opmlKeys.forEach((key) => check(new RegExp('\\b' + key + ':').test(src), f + ' missing ' + key));
+});
 check(/parseTvSubscription\(text, sourceUrl\)/.test(indexSrc),
     'TV preview must use the TV subscription parser');
 check(/testSource\(type, source\.url, probeMode\)/.test(indexSrc),
@@ -147,6 +213,29 @@ const tvBatch = SC.addMany('tv', [
 check(tvBatch.added === 1 &&
       SC.getEnabled('tv')[0].url === 'https://tv.example/list.m3u?t=abc&token=t',
       'TV batch import must preserve every query parameter');
+const ytBatch = SC.addMany('youtube', [
+    { name: 'YT', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC1234567890abcdefghij' },
+    { name: 'YT dup', url: 'https://youtube.com/feeds/videos.xml?channel_id=UC1234567890abcdefghij' }
+]);
+check(ytBatch.added === 1 && ytBatch.updated === 1 &&
+      SC.getEnabled('youtube')[0].url === 'https://www.youtube.com/feeds/videos.xml?channel_id=UC1234567890abcdefghij',
+    'YouTube OPML batch import must keep canonical channel RSS URLs');
+const podBatch = SC.importPodcasts([
+    { name: 'Pod A', feedUrl: 'https://pod.example/a.xml' },
+    { name: 'Pod A', feedUrl: 'https://pod.example/a.xml' }
+]);
+check(podBatch.added === 1 && JSON.parse(store['podcast_subscriptions'])[0].name === 'Pod A',
+    'Podcast OPML import must persist subscriptions in the podcast_subscriptions key');
+const podVariantBatch = SC.importPodcasts([
+    { name: 'Pod A refreshed', feedUrl: 'https://POD.EXAMPLE/a.xml/' }
+]);
+check(podVariantBatch.added === 0 && podVariantBatch.updated === 1 &&
+      JSON.parse(store['podcast_subscriptions']).length === 1 &&
+      JSON.parse(store['podcast_subscriptions'])[0].feedUrl === 'https://pod.example/a.xml',
+    'Podcast import must dedupe case/trailing-slash variants like tomusic.js without rewriting the stored URL');
+check(importer.parseOpml('<opml><body><outline text="Pod A" xmlUrl="https://POD.EXAMPLE/a.xml/"/></body></opml>',
+      'podcast', { existingUrls: ['https://pod.example/a.xml'] }).sites.length === 0,
+    'Podcast OPML preview must dedupe case/trailing-slash variants of existing subscriptions');
 
 const probe = read('js/settings-probe.js');
 check(/mode === 'applecms'/.test(probe) && /kind: isAppleCms \? 'json'/.test(probe),
@@ -155,8 +244,15 @@ check(/fetchSubscription: fetchSubscription/.test(probe),
     'SettingsProbe must expose subscription fetching');
 check(/source-import-file-' \+ type/.test(indexSrc) && /file\.text\(\)/.test(indexSrc) && /FileReader/.test(indexSrc),
     'file upload must read the selected JSON (File.text with FileReader fallback)');
+check(/source-import-file-' \+ type/.test(indexSrc) &&
+      /file\.size > 2 \* 1024 \* 1024/.test(indexSrc) &&
+      /onOpmlReadError/.test(indexSrc),
+    'OPML file upload must guard the size limit and report read failures');
 check(/e\.target\.value = ''/.test(indexSrc),
     'file picker must be cleared so reselecting the same file refreshes the preview');
+check(/importReason: function\(reason, type\)/.test(indexSrc) &&
+      /self\.importReason\(item\.reason, type\)/.test(indexSrc),
+    'OPML skip reasons must use OPML-specific wording instead of mentioning JSON');
 
 const importerCss = read('css/style.css');
 check(/\.source-import-list\s*\{[\s\S]*?color: rgba\(255, 255, 255, 0\.9\)/.test(importerCss),
@@ -253,6 +349,19 @@ probeCtx.SettingsProbe.fetchSubscription('https://sub.example/config.json').then
                 check(text === m3u, 'text proxy wrapper must be stripped from raw M3U');
                 check(importer.parseTvSubscription(text, 'https://host.example/list.m3u').sites.length === 1,
                     'unwrapped M3U must be importable as a TV source');
+                const opmlCtx = {
+                    fetch: function () {
+                        return Promise.resolve({ ok: true, text: function () { return Promise.resolve(podOpml); } });
+                    },
+                    setTimeout: setTimeout, clearTimeout: clearTimeout, Date: Date, Promise: Promise,
+                    ProxyConfig: { getProxies: function () { return []; } },
+                    SourceImporter: importer
+                };
+                vm.runInNewContext(probe, opmlCtx);
+                return opmlCtx.SettingsProbe.fetchSubscription('https://host.example/subs.opml').then(function (opmlText) {
+                    check(opmlText === podOpml && importer.parseOpml(opmlText, 'podcast').sites.length === 1,
+                        'subscription URL fetch must pass raw OPML XML through unchanged');
+                });
             });
         });
 }).then(finish).catch(function (e) {

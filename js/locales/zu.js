@@ -677,5 +677,12 @@ registerLocale("zu", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "Ngenisa i-OPML",
+    source_import_opml_url: "I-OPML URL (uyazikhethela)",
+    source_import_opml_paste: "Noma namathisela i-OPML XML lapha",
+    source_import_opml_file: "Layisha ifayela le-OPML",
+    source_import_opml_invalid: "I-OPML engavumelekile noma yehlulekile ukulanda i-URL",
+    source_import_opml_youtube_hint: "Ingenisa izifunzo ze-RSS zesiteshi se-YouTube zisuka ku-OPML; okuphakelayo okungekona kwe-YouTube kweqiwe.",
+    source_import_opml_podcast_hint: "Ingenisa izinhlaka ze-RSS ze-podcast ekubhaliseni kwakho koMculo kwasendaweni."
 });

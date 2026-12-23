@@ -559,5 +559,21 @@ registerGameLocale("ms", {
     "game_neogeo_loading_tip": "Emulator dimuatkan dari tapak hosnya; pelancaran pertama memerlukan ROM dan BIOS tempatan anda dipautkan di dalam emulator",
     "game_neogeo_controls_hint1": "Sambungkan folder ROM anda dan neogeo.zip dalam Pengurus Perpustakaan Tempatan, kemudian pilih permainan daripada katalog tajuk 160",
     "game_neogeo_controls_hint2": "Klik skrin permainan untuk fokus papan kekunci; pengikatan kekunci, pad permainan dan skrin penuh boleh dikonfigurasikan di dalam emulator",
-    "game_neogeo_about_hint": "Neo Geo ialah arked dan platform konsol rumah SNK. Neo-Geo Web Port menggunakan bahagian hadapan GPL-3.0-or-later dan EmulatorJS 4.2.3 (GPL-3); teras FBNeo yang disematkan adalah bukan komersial. Tajuk permainan dan tanda dagangan adalah milik pemilik masing-masing; tiada fail permainan dihimpunkan di sini."
+    "game_neogeo_about_hint": "Neo Geo ialah arked dan platform konsol rumah SNK. Neo-Geo Web Port menggunakan bahagian hadapan GPL-3.0-or-later dan EmulatorJS 4.2.3 (GPL-3); teras FBNeo yang disematkan adalah bukan komersial. Tajuk permainan dan tanda dagangan adalah milik pemilik masing-masing; tiada fail permainan dihimpunkan di sini.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulator GameCube",
+    "game_gamecube_demo_desc": "Jalankan permainan GameCube dalam penyemak imbas anda dengan gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later, dipautkan panas kepada apl web rasmi). Penterjemah PowerPC-ke-WASM dan pemapar WebGPU dijalankan secara tempatan.",
+    "game_gamecube_demo_hint": "Tiada ROM, BIOS atau permainan komersial dihimpunkan. Tiga tajuk homebrew percuma datang dari huluan, atau buka imej cakera anda sendiri secara tempatan; fail dibaca dalam penyemak imbas anda dan tidak pernah dimuat naik. Gunakan pautan \"Buka dalam tab baharu\" untuk apl kendiri.",
+    "game_gamecube_loading": "Memulakan gamecube-webgpu, sila tunggu...",
+    "game_gamecube_controls_hint1": "Pilih permainan buatan sendiri terbina dalam atau buka fail .iso, .rvz, .gcm atau .dol/.elf anda sendiri, kemudian tekan butang kuasa untuk but",
+    "game_gamecube_controls_hint2": "Klik skrin permainan untuk fokus papan kekunci; papan kekunci, pad permainan dan kawalan sentuh pada skrin boleh dikonfigurasikan di dalam emulator",
+    "game_gamecube_about_hint": "GameCube: Konsol rumah Nintendo (2001-2007). Emulasi melalui gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later), berkaitan panas. Memerlukan Chrome/Edge desktop dengan WebGPU, benang WebAssembly dan SharedArrayBuffer; Cakera Wii tidak disokong. Tidak bergabung dengan Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Emulator Sharp X68000",
+    "game_x68000_demo_desc": "Jalankan komputer rumah 16-bit Sharp X68000 1987 dalam penyemak imbas anda dengan WebX68k (px68k-libretro WebAssembly, GPL-2.0), dipautkan panas kepada apl web rasmi. But Human68k dengan cakera sistem yang digabungkan; muatkan cakera perisian .xdf, .d88 atau .img anda sendiri di dalam emulator.",
+    "game_x68000_demo_hint": "Hos ini tidak menggabungkan ROM atau imej cakera; WebX68k menyediakan fail sistem IPLROM/Human68k sendiri di hulu. Cakera perisian dibaca dalam penyemak imbas anda dan tidak pernah dimuat naik. Gunakan pautan \"Buka dalam tab baharu\" untuk apl kendiri.",
+    "game_x68000_loading": "Memulakan WebX68k, sila tunggu...",
+    "game_x68000_controls_hint1": "Klik \"Mulakan dengan Cakera Sistem\" atau \"Mulakan Tanpa Cakera\", kemudian masukkan cakera .xdf, .d88 atau .img daripada bar alat atau dengan seret dan lepas",
+    "game_x68000_controls_hint2": "Klik skrin untuk fokus papan kekunci; papan kekunci, tetikus, pad maya, pad permainan, keadaan simpan dan skrin penuh boleh dikonfigurasikan di dalam WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: Komputer rumah Motorola 68000 16-bit dikeluarkan di Jepun pada tahun 1987. Emulasi oleh WebX68k / px68k-libretro (GPL-2.0), berkaitan panas. Apl huluan menyediakan sistemnya sendiri ROM/cakera; tiada fail proprietari digabungkan dalam repositori ini. Tidak bergabung dengan Sharp atau URARA-works."
 });

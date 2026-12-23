@@ -559,5 +559,21 @@ registerGameLocale("is", {
     "game_neogeo_loading_tip": "Hermirinn hleðst af hýsingarsíðu sinni; Fyrsta ræsing þarf staðbundna ROM og BIOS tengda inni í keppinautnum",
     "game_neogeo_controls_hint1": "Tengdu ROM möppuna þína og neogeo.zip í Local Library Manager, veldu síðan leik úr 160 titlalistanum",
     "game_neogeo_controls_hint2": "Smelltu á leikskjáinn fyrir lyklaborðsfókus; takkabindingar, spilaborð og fullskjár er hægt að stilla inni í hermi",
-    "game_neogeo_about_hint": "Neo Geo er spilasalur og heimaleikjapallur SNK. Neo-Geo Web Port notar GPL-3.0-or-later framenda og EmulatorJS 4.2.3 (GPL-3); festi FBNeo kjarninn er óviðskiptalegur. Leikjatitlar og vörumerki tilheyra viðkomandi eigendum; engar leikjaskrár eru settar saman hér."
+    "game_neogeo_about_hint": "Neo Geo er spilasalur og heimaleikjapallur SNK. Neo-Geo Web Port notar GPL-3.0-or-later framenda og EmulatorJS 4.2.3 (GPL-3); festi FBNeo kjarninn er óviðskiptalegur. Leikjatitlar og vörumerki tilheyra viðkomandi eigendum; engar leikjaskrár eru settar saman hér.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube keppinautur",
+    "game_gamecube_demo_desc": "Keyrðu GameCube leiki í vafranum þínum með gamecube-webgpu (Dolphin WebAssembly tengi, GPL-2.0-or-later, heittengd við opinbera vefforritið). PowerPC-til-WASM þýðandi og WebGPU flutningsmaður keyra á staðnum.",
+    "game_gamecube_demo_hint": "Engir ROMs, BIOS eða auglýsingaleikir eru settir saman. Þrír ókeypis heimabruggunartitlar koma frá andstreymis, eða opnaðu þína eigin diskamynd á staðnum; skrár eru lesnar í vafranum þínum og aldrei hlaðið upp. Notaðu hlekkinn „Opna í nýjum flipa“ fyrir sjálfstæða appið.",
+    "game_gamecube_loading": "Byrjar gamecube-webgpu, vinsamlegast bíddu...",
+    "game_gamecube_controls_hint1": "Veldu innbyggðan heimabruggleik eða opnaðu þína eigin .iso, .rvz, .gcm eða .dol/.elf skrá, ýttu síðan á aflhnappinn til að ræsa",
+    "game_gamecube_controls_hint2": "Smelltu á leikskjáinn fyrir lyklaborðsfókus; Hægt er að stilla lyklaborð, spilaborð og snertistjórntæki á skjánum inni í keppinautnum",
+    "game_gamecube_about_hint": "GameCube: Heimatölva Nintendo (2001-2007). Eftirlíking í gegnum gamecube-webgpu (Dolphin WebAssembly tengi, GPL-2.0-or-later), heittengd. Krefst skrifborðs Chrome/Edge með WebGPU, WebAssembly þræði og SharedArrayBuffer; Wii diskar eru ekki studdir. Ekki tengt Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 keppinautur",
+    "game_x68000_demo_desc": "Keyrðu 1987 Sharp X68000 16-bita heimatölvu í vafranum þínum með WebX68k (px68k-libretro WebAssembly, GPL-2.0), heittengd við opinbera vefforritið. Stígvél Human68k með búnt kerfi diskur; hlaðið inn eigin .xdf, .d88 eða .img hugbúnaðardiskum inni í keppinautnum.",
+    "game_x68000_demo_hint": "Þessi gestgjafi inniheldur engar ROMs eða diskamyndir; WebX68k þjónar sínum eigin IPLROM/Human68k kerfisskrám andstreymis. Hugbúnaðardiskar eru lesnir í vafranum þínum og aldrei hlaðið upp. Notaðu hlekkinn „Opna í nýjum flipa“ fyrir sjálfstæða appið.",
+    "game_x68000_loading": "Byrjar WebX68k, vinsamlegast bíddu...",
+    "game_x68000_controls_hint1": "Smelltu á „Start with System Disk“ eða „Start Without a Disk“, settu síðan inn .xdf, .d88 eða .img disk af tækjastikunni eða með því að draga og sleppa",
+    "game_x68000_controls_hint2": "Smelltu á skjáinn fyrir lyklaborðsfókus; lyklaborð, mús, sýndarpúði, leikjatölvur, vistunarstöður og fullur skjár er hægt að stilla inni í WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bita Motorola 68000 heimilistölva gefin út í Japan árið 1987. Eftirlíking eftir WebX68k / px68k-libretro (GPL-2.0), heittengd. Andstreymisforritið býður upp á sitt eigið kerfi ROM/diskur; engar sérskrár eru settar saman í þessari geymslu. Ekki tengt Sharp eða URARA-works."
 });

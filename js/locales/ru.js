@@ -679,5 +679,12 @@ registerLocale("ru", {
     mv_empty_tile: "Пустой",
     mv_channel: "Канал",
     mv_layout: "Многопросмотровый макет",
-    mv_layout_high_load: "Многоракурсная планировка – высокая нагрузка"
+    mv_layout_high_load: "Многоракурсная планировка – высокая нагрузка",
+    source_import_opml_title: "Импортировать OPML",
+    source_import_opml_url: "URL-адрес OPML (необязательно)",
+    source_import_opml_paste: "Или вставьте сюда XML OPML.",
+    source_import_opml_file: "Загрузить файл OPML",
+    source_import_opml_invalid: "Неверный OPML или не удалось получить URL-адрес.",
+    source_import_opml_youtube_hint: "Импортирует RSS-каналы YouTube из OPML; Каналы, не относящиеся к YouTube, пропускаются.",
+    source_import_opml_podcast_hint: "Импортирует RSS-схемы подкастов в ваши локальные подписки на музыку."
 });

@@ -677,5 +677,12 @@ registerLocale("cs", {
     mv_empty_tile: "Prázdný",
     mv_channel: "Kanál",
     mv_layout: "Rozložení s více pohledy",
-    mv_layout_high_load: "Rozložení s více pohledy - vysoká zátěž"
+    mv_layout_high_load: "Rozložení s více pohledy - vysoká zátěž",
+    source_import_opml_title: "Importovat OPML",
+    source_import_opml_url: "OPML URL (volitelné)",
+    source_import_opml_paste: "Nebo sem vložte OPML XML",
+    source_import_opml_file: "Načtěte soubor OPML",
+    source_import_opml_invalid: "Neplatný OPML nebo se nepodařilo načíst adresu URL",
+    source_import_opml_youtube_hint: "Importuje kanály RSS kanálu YouTube z OPML; kanály mimo YouTube jsou přeskočeny.",
+    source_import_opml_podcast_hint: "Importuje obrysy RSS podcastů do vašich místních odběrů Hudby."
 });

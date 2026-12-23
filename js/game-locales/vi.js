@@ -559,5 +559,21 @@ registerGameLocale("vi", {
     "game_neogeo_loading_tip": "Trình mô phỏng tải từ trang chủ của nó; lần khởi chạy đầu tiên cần liên kết ROM và BIOS cục bộ của bạn bên trong trình mô phỏng",
     "game_neogeo_controls_hint1": "Kết nối thư mục ROM của bạn và neogeo.zip trong Trình quản lý thư viện cục bộ, sau đó chọn trò chơi từ danh mục tiêu đề 160",
     "game_neogeo_controls_hint2": "Nhấp vào màn hình trò chơi để tập trung vào bàn phím; các tổ hợp phím, gamepad và toàn màn hình có thể được cấu hình bên trong trình mô phỏng",
-    "game_neogeo_about_hint": "Neo Geo là nền tảng bảng điều khiển gia đình và arcade của SNK. Neo-Geo Web Port sử dụng giao diện GPL-3.0-or-later và EmulatorJS 4.2.3 (GPL-3); lõi FBNeo được ghim là phi thương mại. Tiêu đề trò chơi và nhãn hiệu thuộc về chủ sở hữu tương ứng của họ; không có tập tin trò chơi nào được gói ở đây."
+    "game_neogeo_about_hint": "Neo Geo là nền tảng bảng điều khiển gia đình và arcade của SNK. Neo-Geo Web Port sử dụng giao diện GPL-3.0-or-later và EmulatorJS 4.2.3 (GPL-3); lõi FBNeo được ghim là phi thương mại. Tiêu đề trò chơi và nhãn hiệu thuộc về chủ sở hữu tương ứng của họ; không có tập tin trò chơi nào được gói ở đây.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Trình giả lập GameCube",
+    "game_gamecube_demo_desc": "Chạy trò chơi GameCube trong trình duyệt của bạn bằng gamecube-webgpu (cổng Dolphin WebAssembly, GPL-2.0-or-later, được liên kết nóng với ứng dụng web chính thức). Trình dịch PowerPC-to-WASM và trình kết xuất WebGPU chạy cục bộ.",
+    "game_gamecube_demo_hint": "Không có ROM, BIOS hoặc trò chơi thương mại nào được đóng gói. Ba tựa game homebrew miễn phí đến từ thượng nguồn hoặc mở hình ảnh đĩa của riêng bạn cục bộ; các tập tin được đọc trong trình duyệt của bạn và không bao giờ được tải lên. Sử dụng liên kết “Mở trong tab mới” cho ứng dụng độc lập.",
+    "game_gamecube_loading": "Đang khởi động gamecube-webgpu, vui lòng đợi...",
+    "game_gamecube_controls_hint1": "Chọn một trò chơi homebrew tích hợp sẵn hoặc mở tệp .iso, .rvz, .gcm hoặc .dol/.elf của riêng bạn, sau đó nhấn nút nguồn để khởi động",
+    "game_gamecube_controls_hint2": "Nhấp vào màn hình trò chơi để tập trung vào bàn phím; bàn phím, gamepad và điều khiển cảm ứng trên màn hình có thể định cấu hình bên trong trình mô phỏng",
+    "game_gamecube_about_hint": "GameCube: Máy chơi game gia đình của Nintendo (2001-2007). Giả lập qua gamecube-webgpu (cổng Dolphin WebAssembly, GPL-2.0-or-later), được liên kết nóng. Yêu cầu Chrome/Edge trên máy tính có WebGPU, luồng WebAssembly và SharedArrayBuffer; không hỗ trợ đĩa Wii. Không liên kết với Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Trình giả lập Sharp X68000",
+    "game_x68000_demo_desc": "Chạy máy tính gia đình 16-bit Sharp X68000 1987 trong trình duyệt của bạn với WebX68k (px68k-libretro WebAssembly, GPL-2.0), được liên kết nóng với ứng dụng web chính thức. Khởi động Human68k bằng đĩa hệ thống đi kèm; tải các đĩa phần mềm .xdf, .d88 hoặc .img của riêng bạn vào bên trong trình mô phỏng.",
+    "game_x68000_demo_hint": "Máy chủ này không có gói ROM hoặc ảnh đĩa; WebX68k phục vụ ngược dòng các tệp hệ thống IPLROM/Human68k của chính nó. Đĩa phần mềm được đọc trong trình duyệt của bạn và không bao giờ được tải lên. Sử dụng liên kết “Mở trong tab mới” cho ứng dụng độc lập.",
+    "game_x68000_loading": "Đang khởi động WebX68k, vui lòng đợi...",
+    "game_x68000_controls_hint1": "Nhấp vào “Bắt đầu với đĩa hệ thống” hoặc “Bắt đầu không có đĩa”, sau đó lắp đĩa .xdf, .d88 hoặc .img từ thanh công cụ hoặc bằng cách kéo và thả",
+    "game_x68000_controls_hint2": "Nhấp vào màn hình để lấy nét bằng bàn phím; bàn phím, chuột, bàn phím ảo, gamepad, trạng thái lưu và toàn màn hình có thể được cấu hình bên trong WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: Máy tính gia đình Motorola 68000 16-bit được phát hành tại Nhật Bản vào năm 1987. Mô phỏng bởi WebX68k / px68k-libretro (GPL-2.0), liên kết nóng. Ứng dụng ngược dòng cung cấp hệ thống ROM/đĩa riêng; không có tệp độc quyền nào được gói trong kho lưu trữ này. Không liên kết với Sharp hoặc URARA-works."
 });

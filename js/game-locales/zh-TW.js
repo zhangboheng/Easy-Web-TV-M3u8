@@ -559,5 +559,21 @@ registerGameLocale("zh-TW", {
     "game_neogeo_loading_tip": "模擬器從其主機網站載入；首次啟動需要在模擬器中連結本機 ROM 和 BIOS",
     "game_neogeo_controls_hint1": "在本機庫管理器中連接 ROM 資料夾和 neogeo.zip，然後從 160 標題目錄中選擇遊戲",
     "game_neogeo_controls_hint2": "點擊遊戲畫面進行鍵盤焦點；鍵綁定、遊戲手把和全螢幕可在模擬器內配置",
-    "game_neogeo_about_hint": "Neo Geo 是 SNK 的街機和家庭控制台平台。 Neo-Geo Web Port 使用 GPL-3.0-or-later 前端和 EmulatorJS 4.2.3 (GPL-3)；固定的 FBNeo 核心是非商業性的。遊戲名稱和商標屬於其各自所有者；這裡沒有捆綁任何遊戲檔案。"
+    "game_neogeo_about_hint": "Neo Geo 是 SNK 的街機和家庭控制台平台。 Neo-Geo Web Port 使用 GPL-3.0-or-later 前端和 EmulatorJS 4.2.3 (GPL-3)；固定的 FBNeo 核心是非商業性的。遊戲名稱和商標屬於其各自所有者；這裡沒有捆綁任何遊戲檔案。",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube 模擬器",
+    "game_gamecube_demo_desc": "使用 gamecube-webgpu（Dolphin WebAssembly 端口、GPL-2.0-or-later，热链接到官方 Web 应用程序）在浏览器中运行 GameCube 游戏。 PowerPC 到 WASM 转换器和 WebGPU 渲染器在本地运行。",
+    "game_gamecube_demo_hint": "不捆绑 ROM、BIOS 或商业游戏。三個免費的自製軟體來自上游，或在本地打開您自己的光碟映像；檔案在您的瀏覽器中讀取並且從未上傳。使用獨立應用程式的「在新分頁中開啟」連結。",
+    "game_gamecube_loading": "正在啟動 gamecube-webgpu，請稍候...",
+    "game_gamecube_controls_hint1": "選擇一個內建的自製遊戲或打開您自己的 .iso、.rvz、.gcm 或 .dol/.elf 文件，然後按電源按鈕啟動",
+    "game_gamecube_controls_hint2": "點擊遊戲畫面進行鍵盤焦點；鍵盤、遊戲手把和螢幕觸控控制可在模擬器內進行配置",
+    "game_gamecube_about_hint": "GameCube：Nintendo 的家用控制台（2001-2007）。透過 gamecube-webgpu（Dolphin WebAssembly 連接埠、GPL-2.0-or-later）進行仿真，熱鏈結。需要桌面 Chrome/Edge 以及 WebGPU、WebAssembly 線程和 SharedArrayBuffer；不支援 Wii 光碟。不隸屬於 Nintendo。",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 模擬器",
+    "game_x68000_demo_desc": "使用 WebX68k（px68k-libretro WebAssembly、GPL-2.0）在瀏覽器中運行 1987 Sharp X68000 16 位元家用計算機，熱連結到官方 Web 應用程式。使用捆绑的系统磁盘启动 Human68k；在模拟器中加载您自己的 .xdf、.d88 或 .img 软件磁盘。",
+    "game_x68000_demo_hint": "该主机不捆绑 ROM 或磁盘映像； WebX68k 在上游提供其自己的 IPLROM/Human68k 系统文件。软件磁盘在您的浏览器中读取，并且从不上传。使用獨立應用程式的「在新分頁中開啟」連結。",
+    "game_x68000_loading": "正在啟動 WebX68k，請稍候...",
+    "game_x68000_controls_hint1": "单击“从系统磁盘启动”或“无磁盘启动”，然后从工具栏或通过拖放插入 .xdf、.d88 或 .img 磁盘",
+    "game_x68000_controls_hint2": "单击屏幕获得键盘焦点；键盘、鼠标、虚拟键盘、游戏手柄、保存状态和全屏均可在 WebX68k 内配置",
+    "game_x68000_about_hint": "Sharp X68000：1987 年在日本发布的 16 位 Motorola 68000 家用计算机。通过 WebX68k / px68k-libretro (GPL-2.0) 进行仿真，热链接。上游app提供自己的系统ROM/disk；此存储库中没有捆绑任何专有文件。不隸屬於 Sharp 或 URARA-works。"
 });

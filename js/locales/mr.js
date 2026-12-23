@@ -677,5 +677,12 @@ registerLocale("mr", {
     mv_empty_tile: "रिकामे",
     mv_channel: "चॅनेल",
     mv_layout: "मल्टी-व्ह्यू लेआउट",
-    mv_layout_high_load: "मल्टी-व्ह्यू लेआउट - उच्च भार"
+    mv_layout_high_load: "मल्टी-व्ह्यू लेआउट - उच्च भार",
+    source_import_opml_title: "OPML आयात करा",
+    source_import_opml_url: "OPML URL (पर्यायी)",
+    source_import_opml_paste: "किंवा येथे OPML XML पेस्ट करा",
+    source_import_opml_file: "OPML फाइल लोड करा",
+    source_import_opml_invalid: "अवैध OPML किंवा URL आणण्यात अयशस्वी",
+    source_import_opml_youtube_hint: "OPML वरून YouTube चॅनेल RSS फीड आयात करते; गैर-YouTube फीड वगळले आहेत.",
+    source_import_opml_podcast_hint: "तुमच्या स्थानिक संगीत सदस्यांमध्ये पॉडकास्ट RSS बाह्यरेखा आयात करते."
 });

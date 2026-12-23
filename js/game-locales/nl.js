@@ -559,5 +559,21 @@ registerGameLocale("nl", {
     "game_neogeo_loading_tip": "De emulator laadt vanaf zijn hostsite; voor de eerste lancering zijn uw lokale ROM en BIOS nodig die in de emulator zijn gekoppeld",
     "game_neogeo_controls_hint1": "Verbind uw ROM-map en neogeo.zip in de Local Library Manager en kies vervolgens een game uit de 160-titelcatalogus",
     "game_neogeo_controls_hint2": "Klik op het spelscherm voor toetsenbordfocus; toetsbindingen, gamepad en volledig scherm zijn configureerbaar in de emulator",
-    "game_neogeo_about_hint": "Neo Geo is het arcade- en thuisconsoleplatform van SNK. Neo-Geo Web Port gebruikt een GPL-3.0-or-later frontend en EmulatorJS 4.2.3 (GPL-3); de vastgezette FBNeo-kern is niet-commercieel. Speltitels en handelsmerken zijn eigendom van hun respectievelijke eigenaren; er zijn hier geen gamebestanden gebundeld."
+    "game_neogeo_about_hint": "Neo Geo is het arcade- en thuisconsoleplatform van SNK. Neo-Geo Web Port gebruikt een GPL-3.0-or-later frontend en EmulatorJS 4.2.3 (GPL-3); de vastgezette FBNeo-kern is niet-commercieel. Speltitels en handelsmerken zijn eigendom van hun respectievelijke eigenaren; er zijn hier geen gamebestanden gebundeld.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube-emulator",
+    "game_gamecube_demo_desc": "Voer GameCube-games uit in uw browser met gamecube-webgpu (een Dolphin WebAssembly-poort, GPL-2.0-or-later, hot-linked met de officiële webapp). Een PowerPC-naar-WASM-vertaler en WebGPU-renderer worden lokaal uitgevoerd.",
+    "game_gamecube_demo_hint": "Er worden geen ROM's, BIOS of commerciële games gebundeld. Drie gratis homebrew-titels komen van upstream, of open lokaal uw eigen schijfimage; bestanden worden in uw browser gelezen en nooit geüpload. Gebruik de link 'Openen in een nieuw tabblad' voor de zelfstandige app.",
+    "game_gamecube_loading": "gamecube-webgpu starten, even geduld a.u.b....",
+    "game_gamecube_controls_hint1": "Kies een ingebouwd homebrew-spel of open je eigen .iso-, .rvz-, .gcm- of .dol/.elf-bestand en druk vervolgens op de aan/uit-knop om op te starten",
+    "game_gamecube_controls_hint2": "Klik op het spelscherm voor toetsenbordfocus; toetsenbord, gamepad en aanraakbediening op het scherm zijn configureerbaar in de emulator",
+    "game_gamecube_about_hint": "GameCube: de thuisconsole van Nintendo (2001-2007). Emulatie via gamecube-webgpu (Dolphin WebAssembly-poort, GPL-2.0-or-later), hot-linked. Vereist desktop Chrome/Edge met WebGPU, WebAssembly threads en SharedArrayBuffer; Wii-schijven worden niet ondersteund. Niet aangesloten bij Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000-emulator",
+    "game_x68000_demo_desc": "Voer de Sharp X68000 16-bit homecomputer uit 1987 uit in uw browser met WebX68k (px68k-libretro WebAssembly, GPL-2.0), gekoppeld aan de officiële webapp. Start Human68k op met een gebundelde systeemschijf; laad uw eigen .xdf-, .d88- of .img-softwareschijven in de emulator.",
+    "game_x68000_demo_hint": "Deze host bundelt geen ROM's of schijfimages; WebX68k bedient stroomopwaarts zijn eigen IPLROM/Human68k-systeembestanden. Softwareschijven worden in uw browser gelezen en nooit geüpload. Gebruik de link 'Openen in een nieuw tabblad' voor de zelfstandige app.",
+    "game_x68000_loading": "WebX68k starten, even geduld a.u.b....",
+    "game_x68000_controls_hint1": "Klik op “Start met systeemschijf” of “Start zonder schijf” en plaats vervolgens een .xdf-, .d88- of .img-schijf via de werkbalk of via slepen en neerzetten",
+    "game_x68000_controls_hint2": "Klik op het scherm voor toetsenbordfocus; toetsenbord, muis, virtuele pad, gamepads, opslagstatussen en volledig scherm zijn configureerbaar binnen WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bit Motorola 68000 homecomputer uitgebracht in Japan in 1987. Emulatie door WebX68k / px68k-libretro (GPL-2.0), hot-linked. De upstream-app biedt zijn eigen systeem ROM/schijf; er zijn geen eigen bestanden gebundeld in deze repository. Niet aangesloten bij Sharp of URARA-works."
 });

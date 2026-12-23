@@ -559,5 +559,21 @@ registerGameLocale("yo", {
     "game_neogeo_loading_tip": "Awọn emulator èyà lati awọn oniwe-ogun Aaye; Ifilọlẹ akọkọ nilo ROM agbegbe rẹ ati BIOS ti o sopọ mọ inu emulator",
     "game_neogeo_controls_hint1": "So folda ROM rẹ pọ ati neogeo.zip ninu Oluṣakoso Ile-ikawe Agbegbe, lẹhinna yan ere kan lati inu iwe akọọlẹ akọle 160",
     "game_neogeo_controls_hint2": "Tẹ iboju ere fun idojukọ keyboard; bọtini abuda, gamepad ati fullscreen ni atunto inu awọn emulator",
-    "game_neogeo_about_hint": "Neo Geo ni SNK Olobiri ati ile console Syeed. Neo-Geo Web Port nlo iwaju iwaju GPL-3.0-or-later ati EmulatorJS 4.2.3 (GPL-3); FBNeo mojuto pinned jẹ ti kii-ti owo. Awọn akọle ere ati awọn aami-iṣowo jẹ ti awọn oniwun wọn; ko si game awọn faili ti wa ni lapapo nibi."
+    "game_neogeo_about_hint": "Neo Geo ni SNK Olobiri ati ile console Syeed. Neo-Geo Web Port nlo iwaju iwaju GPL-3.0-or-later ati EmulatorJS 4.2.3 (GPL-3); FBNeo mojuto pinned jẹ ti kii-ti owo. Awọn akọle ere ati awọn aami-iṣowo jẹ ti awọn oniwun wọn; ko si game awọn faili ti wa ni lapapo nibi.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube emulator",
+    "game_gamecube_demo_desc": "Ṣiṣe awọn ere GameCube ninu ẹrọ aṣawakiri rẹ pẹlu gamecube-webgpu (ibudo Dolphin WebAssembly kan, GPL-2.0-or-later, ti sopọ mọ ohun elo wẹẹbu osise). Olutumọ PowerPC-si-WASM ati oluṣe WebGPU nṣiṣẹ ni agbegbe.",
+    "game_gamecube_demo_hint": "Ko si ROMs, BIOS tabi awọn ere iṣowo ti o ni idapọ. Awọn akọle homebrew ọfẹ mẹta wa lati oke, tabi ṣii aworan disiki tirẹ ni agbegbe; Awọn faili ti wa ni kika ninu rẹ browser ati ki o ko po si. Lo ọna asopọ “Ṣi ni taabu tuntun” fun ohun elo adaduro.",
+    "game_gamecube_loading": "Bibẹrẹ gamecube-webgpu, jọwọ duro...",
+    "game_gamecube_controls_hint1": "Yan ere homebrew ti a ṣe sinu rẹ tabi ṣii .iso tirẹ, .rvz, .gcm tabi faili .dol/.elf, lẹhinna tẹ bọtini agbara lati bata",
+    "game_gamecube_controls_hint2": "Tẹ iboju ere fun idojukọ keyboard; keyboard, gamepad ati iboju ifọwọkan idari ni Configurable inu awọn emulator",
+    "game_gamecube_about_hint": "GameCube: Nintendo ká ile console (2001-2007). Emulation nipasẹ gamecube-webgpu (Dolphin WebAssembly ibudo, GPL-2.0-or-later), gbona-ti sopọ mọ. Nilo tabili tabili Chrome/Edge pẹlu WebGPU, awọn okun WebAssembly ati SharedArrayBuffer; Awọn disiki Wii ko ni atilẹyin. Ko somọ pẹlu Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 emulator",
+    "game_x68000_demo_desc": "Ṣiṣe awọn 1987 Sharp X68000 16-bit kọmputa kọmputa ninu rẹ browser pẹlu WebX68k (px68k-libretro WebAssembly, GPL-2.0), gbona-ti sopọ si awọn osise ayelujara app. Awọn bata bata Human68k pẹlu disiki eto ti a ṣajọpọ; fifuye ara rẹ .xdf, .d88 tabi .img software disiki inu awọn emulator.",
+    "game_x68000_demo_hint": "Yi ogun lapapo ko si ROMs tabi disk images; WebX68k nṣe iranṣẹ awọn faili eto IPLROM/Human68k tirẹ ni oke. Awọn disiki sọfitiwia ni a ka ninu ẹrọ aṣawakiri rẹ ati pe ko gbejade rara. Lo ọna asopọ “Ṣi ni taabu tuntun” fun ohun elo adaduro.",
+    "game_x68000_loading": "Bibẹrẹ WebX68k, jọwọ duro...",
+    "game_x68000_controls_hint1": "Tẹ \"Bẹrẹ pẹlu Disiki System\" tabi \"Bẹrẹ Laisi Disk\", lẹhinna fi .xdf, .d88 tabi .img disk lati ọpa irinṣẹ tabi nipasẹ fifa-ati-ju silẹ.",
+    "game_x68000_controls_hint2": "Tẹ iboju fun idojukọ keyboard; keyboard, Asin, foju paadi, gamepads, fi ipinle ati ni kikun iboju jẹ atunto inu WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bit Motorola 68000 kọmputa ile tu ni Japan ni 1987. Emulation nipa WebX68k / px68k-libretro (GPL-2.0), gbona-ti sopọ mọ. Ohun elo ti o wa ni oke pese eto tirẹ ROM / disk; ko si awọn faili ohun-ini ti o ni idapọ ninu ibi ipamọ yii. Ko ṣe ajọṣepọ pẹlu Sharp tabi URARA-works."
 });

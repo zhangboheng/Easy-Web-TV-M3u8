@@ -677,5 +677,12 @@ registerLocale("hy", {
     mv_empty_tile: "Դատարկ",
     mv_channel: "Ալիք",
     mv_layout: "Բազմատեսակ դասավորություն",
-    mv_layout_high_load: "Multi-view դասավորություն - բարձր բեռ"
+    mv_layout_high_load: "Multi-view դասավորություն - բարձր բեռ",
+    source_import_opml_title: "Ներմուծեք OPML",
+    source_import_opml_url: "OPML URL (ըստ ցանկության)",
+    source_import_opml_paste: "Կամ տեղադրեք OPML XML այստեղ",
+    source_import_opml_file: "Բեռնել OPML ֆայլը",
+    source_import_opml_invalid: "Անվավեր OPML կամ չհաջողվեց բեռնել URL-ը",
+    source_import_opml_youtube_hint: "Ներմուծում է YouTube ալիքի RSS հոսքերը OPML-ից; YouTube-ից դուրս հոսքերը բաց են թողնվել:",
+    source_import_opml_podcast_hint: "Ներմուծում է podcast RSS-ի ուրվագծերը ձեր տեղական Երաժշտության բաժանորդագրությունների մեջ:"
 });

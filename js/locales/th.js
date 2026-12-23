@@ -677,5 +677,12 @@ registerLocale("th", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "นำเข้า OPML",
+    source_import_opml_url: "URL OPML (ไม่บังคับ)",
+    source_import_opml_paste: "หรือวาง OPML XML ที่นี่",
+    source_import_opml_file: "โหลดไฟล์ OPML",
+    source_import_opml_invalid: "OPML ไม่ถูกต้องหรือไม่สามารถดึงข้อมูล URL",
+    source_import_opml_youtube_hint: "นำเข้าฟีด RSS ช่อง YouTube จาก OPML; ฟีดที่ไม่ใช่ YouTube จะถูกข้าม",
+    source_import_opml_podcast_hint: "นำเข้าโครงร่าง RSS ของพอดแคสต์ไปยังการสมัครรับข้อมูลเพลงในพื้นที่ของคุณ"
 });

@@ -677,5 +677,12 @@ registerLocale("yi", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "אַרייַנפיר OPML",
+    source_import_opml_url: "OPML URL (אַפּשאַנאַל)",
+    source_import_opml_paste: "אָדער פּאַפּ OPML XML דאָ",
+    source_import_opml_file: "לאָדן די OPML טעקע",
+    source_import_opml_invalid: "אומגילטיק OPML אָדער ניט געקענט ברענגען URL",
+    source_import_opml_youtube_hint: "ימפּאָרץ יאָוטובע קאַנאַל רסס פידז פֿון OPML; ניט-יאָוטובע פידז זענען סקיפּט.",
+    source_import_opml_podcast_hint: "אימפארטירט פּאָדקאַסט RSS אַוטליינז אין אייערע לאָקאַלע מוזיק אַבאָנעמענטן."
 });

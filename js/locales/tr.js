@@ -677,5 +677,12 @@ registerLocale("tr", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "OPML'yi içe aktar",
+    source_import_opml_url: "OPML URL'si (isteğe bağlı)",
+    source_import_opml_paste: "Veya OPML XML'i buraya yapıştırın",
+    source_import_opml_file: "OPML dosyasını yükle",
+    source_import_opml_invalid: "Geçersiz OPML veya URL getirilemedi",
+    source_import_opml_youtube_hint: "YouTube kanalı RSS beslemelerini OPML'den içe aktarır; YouTube dışı yayınlar atlanır.",
+    source_import_opml_podcast_hint: "Podcast RSS ana hatlarını yerel Müzik aboneliklerinize aktarır."
 });

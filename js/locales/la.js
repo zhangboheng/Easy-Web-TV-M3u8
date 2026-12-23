@@ -677,5 +677,12 @@ registerLocale("la", {
     mv_empty_tile: "inanis",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi visum layout - princeps onus"
+    mv_layout_high_load: "Multi visum layout - princeps onus",
+    source_import_opml_title: "Importare OPML",
+    source_import_opml_url: "OPML URL (libitum)",
+    source_import_opml_paste: "Vel crustulum OPML XML hic",
+    source_import_opml_file: "Onus OPML fasciculus",
+    source_import_opml_invalid: "Aliquam OPML vel non arcessere URL",
+    source_import_opml_youtube_hint: "Importat YouTube channel RSS feeds ab OPML; non-YouTube feeds saltantur.",
+    source_import_opml_podcast_hint: "Importat podcasts lineamenta RSS in subscriptionibus musicis localibus tuis."
 });

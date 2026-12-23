@@ -677,5 +677,12 @@ registerLocale("lo", {
     mv_empty_tile: "ຫວ່າງເປົ່າ",
     mv_channel: "ຊ່ອງ",
     mv_layout: "ຮູບແບບຫຼາຍມຸມເບິ່ງ",
-    mv_layout_high_load: "ຮູບແບບຫຼາຍມຸມເບິ່ງ - ໂຫຼດສູງ"
+    mv_layout_high_load: "ຮູບແບບຫຼາຍມຸມເບິ່ງ - ໂຫຼດສູງ",
+    source_import_opml_title: "ນຳເຂົ້າ OPML",
+    source_import_opml_url: "OPML URL (ທາງເລືອກ)",
+    source_import_opml_paste: "ຫຼືວາງ OPML XML ທີ່ນີ້",
+    source_import_opml_file: "ໂຫລດໄຟລ໌ OPML",
+    source_import_opml_invalid: "OPML ບໍ່ຖືກຕ້ອງ ຫຼືບໍ່ສາມາດດຶງຂໍ້ມູນ URL",
+    source_import_opml_youtube_hint: "ນໍາເຂົ້າຊ່ອງ YouTube RSS feeds ຈາກ OPML; ຟີດທີ່ບໍ່ແມ່ນ YouTube ຖືກຂ້າມ.",
+    source_import_opml_podcast_hint: "ນຳເຂົ້າ podcast RSS outlines ເຂົ້າໃນການສະໝັກໃຊ້ເພງທ້ອງຖິ່ນຂອງທ່ານ."
 });

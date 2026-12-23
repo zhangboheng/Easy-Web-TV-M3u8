@@ -677,5 +677,12 @@ source_import_duplicate:"ഡ്യൂപ്ലിക്കേറ്റ് സൈ
     mv_empty_tile: "ശൂന്യം",
     mv_channel: "ചാനൽ",
     mv_layout: "മൾട്ടി-വ്യൂ ലേഔട്ട്",
-    mv_layout_high_load: "മൾട്ടി-വ്യൂ ലേഔട്ട് - ഉയർന്ന ലോഡ്"
+    mv_layout_high_load: "മൾട്ടി-വ്യൂ ലേഔട്ട് - ഉയർന്ന ലോഡ്",
+    source_import_opml_title: "OPML ഇറക്കുമതി ചെയ്യുക",
+    source_import_opml_url: "OPML URL (ഓപ്ഷണൽ)",
+    source_import_opml_paste: "അല്ലെങ്കിൽ OPML XML ഇവിടെ ഒട്ടിക്കുക",
+    source_import_opml_file: "OPML ഫയൽ ലോഡ് ചെയ്യുക",
+    source_import_opml_invalid: "OPML അസാധുവാണ് അല്ലെങ്കിൽ URL ലഭ്യമാക്കുന്നതിൽ പരാജയപ്പെട്ടു",
+    source_import_opml_youtube_hint: "OPML-ൽ നിന്ന് YouTube ചാനൽ RSS ഫീഡുകൾ ഇറക്കുമതി ചെയ്യുന്നു; YouTube ഇതര ഫീഡുകൾ ഒഴിവാക്കിയിരിക്കുന്നു.",
+    source_import_opml_podcast_hint: "നിങ്ങളുടെ പ്രാദേശിക സംഗീത സബ്‌സ്‌ക്രിപ്‌ഷനുകളിലേക്ക് പോഡ്‌കാസ്റ്റ് RSS ഔട്ട്‌ലൈനുകൾ ഇമ്പോർട്ടുചെയ്യുന്നു."
 });

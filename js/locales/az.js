@@ -677,5 +677,12 @@ registerLocale("az", {
     mv_empty_tile: "Boş",
     mv_channel: "Kanal",
     mv_layout: "Çox görünüşlü tərtibat",
-    mv_layout_high_load: "Multi-view layout - yüksək yük"
+    mv_layout_high_load: "Multi-view layout - yüksək yük",
+    source_import_opml_title: "OPML idxal edin",
+    source_import_opml_url: "OPML URL (isteğe bağlı)",
+    source_import_opml_paste: "Və ya OPML XML-i bura yapışdırın",
+    source_import_opml_file: "OPML faylını yükləyin",
+    source_import_opml_invalid: "Yanlış OPML və ya URL-i əldə etmək alınmadı",
+    source_import_opml_youtube_hint: "OPML-dən YouTube kanalının RSS lentlərini idxal edir; qeyri-YouTube lentləri atlanır.",
+    source_import_opml_podcast_hint: "Podcast RSS konturlarını yerli Musiqi abunəliklərinizə idxal edir."
 });

@@ -559,5 +559,21 @@ registerGameLocale("cy", {
     "game_neogeo_loading_tip": "Mae'r efelychydd yn llwytho o'i safle gwesteiwr; Mae angen eich ROM ac BIOS lleol wedi'u cysylltu y tu mewn i'r efelychydd ar gyfer y lansiad cyntaf",
     "game_neogeo_controls_hint1": "Cysylltwch eich ffolder ROM ac neogeo.zip yn y Rheolwr Llyfrgell Leol, yna dewiswch gêm o gatalog teitl 160",
     "game_neogeo_controls_hint2": "Cliciwch y sgrin gêm ar gyfer ffocws bysellfwrdd; gellir ffurfweddu rhwymiadau bysell, gamepad a sgrin lawn y tu mewn i'r efelychydd",
-    "game_neogeo_about_hint": "Neo Geo yw llwyfan arcêd a chonsol cartref SNK. Mae Neo-Geo Web Port yn defnyddio blaen GPL-3.0-or-later ac EmulatorJS 4.2.3 (GPL-3); mae craidd FBNeo wedi'i binio yn anfasnachol. Mae teitlau gemau a nodau masnach yn perthyn i'w perchnogion priodol; nid oes unrhyw ffeiliau gêm wedi'u bwndelu yma."
+    "game_neogeo_about_hint": "Neo Geo yw llwyfan arcêd a chonsol cartref SNK. Mae Neo-Geo Web Port yn defnyddio blaen GPL-3.0-or-later ac EmulatorJS 4.2.3 (GPL-3); mae craidd FBNeo wedi'i binio yn anfasnachol. Mae teitlau gemau a nodau masnach yn perthyn i'w perchnogion priodol; nid oes unrhyw ffeiliau gêm wedi'u bwndelu yma.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Efelychydd GameCube",
+    "game_gamecube_demo_desc": "Rhedeg gemau GameCube yn eich porwr gydag gamecube-webgpu (porthladd Dolphin WebAssembly, GPL-2.0-or-later, wedi'i gysylltu'n boeth â'r app gwe swyddogol). Mae cyfieithydd PowerPC-i-WASM a rendrwr WebGPU yn rhedeg yn lleol.",
+    "game_gamecube_demo_hint": "Nid oes unrhyw ROMs, BIOS na gemau masnachol wedi'u bwndelu. Daw tri theitl homebrew am ddim o i fyny'r afon, neu agorwch eich delwedd disg eich hun yn lleol; caiff ffeiliau eu darllen yn eich porwr a byth eu huwchlwytho. Defnyddiwch y ddolen “Agor mewn tab newydd” ar gyfer yr ap annibynnol.",
+    "game_gamecube_loading": "Gan ddechrau gamecube-webgpu, arhoswch...",
+    "game_gamecube_controls_hint1": "Dewiswch gêm breu cartref adeiledig neu agorwch eich ffeil .iso, .rvz, .gcm neu .dol/.elf eich hun, yna pwyswch y botwm pŵer i gychwyn",
+    "game_gamecube_controls_hint2": "Cliciwch y sgrin gêm ar gyfer ffocws bysellfwrdd; mae modd ffurfweddu rheolyddion bysellfwrdd, gamepad a chyffwrdd ar y sgrin y tu mewn i'r efelychydd",
+    "game_gamecube_about_hint": "GameCube: Consol cartref Nintendo (2001-2007). Efelychu trwy gamecube-webgpu (porthladd Dolphin WebAssembly, GPL-2.0-or-later), cyswllt poeth. Angen bwrdd gwaith Chrome/Edge gydag edafedd WebGPU, WebAssembly ac SharedArrayBuffer; Ni chefnogir disgiau Wii. Ddim yn gysylltiedig ag Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Efelychydd Sharp X68000",
+    "game_x68000_demo_desc": "Rhedeg cyfrifiadur cartref 1987 Sharp X68000 16-bit yn eich porwr gydag WebX68k (px68k-libretro WebAssembly, GPL-2.0), wedi'i gysylltu'n boeth â'r app gwe swyddogol. Boots Human68k gyda disg system bwndelu; llwythwch eich disgiau meddalwedd .xdf, .d88 neu .img eich hun y tu mewn i'r efelychydd.",
+    "game_x68000_demo_hint": "Nid yw'r gwesteiwr hwn yn bwndelu unrhyw ROMs na delweddau disg; Mae WebX68k yn gwasanaethu ei ffeiliau system IPLROM/Human68k ei hun i fyny'r afon. Mae disgiau meddalwedd yn cael eu darllen yn eich porwr ac nid ydynt byth yn cael eu huwchlwytho. Defnyddiwch y ddolen “Agor mewn tab newydd” ar gyfer yr ap annibynnol.",
+    "game_x68000_loading": "Gan ddechrau WebX68k, arhoswch...",
+    "game_x68000_controls_hint1": "Cliciwch “Start with System Disk” neu “Start Without a Disk”, yna mewnosodwch ddisg .xdf, .d88 neu .img o'r bar offer neu drwy lusgo a gollwng",
+    "game_x68000_controls_hint2": "Cliciwch y sgrin ar gyfer ffocws bysellfwrdd; Mae modd ffurfweddu bysellfwrdd, llygoden, pad rhithwir, padiau gêm, cadw cyflyrau a sgrin lawn y tu mewn i WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: Cyfrifiadur cartref Motorola 68000 16-did a ryddhawyd yn Japan ym 1987. Efelychu gan WebX68k / px68k-libretro (GPL-2.0), poeth-gysylltiedig. Mae'r ap i fyny'r afon yn darparu ei system ei hun ROM/disg; nid oes unrhyw ffeiliau perchnogol wedi'u bwndelu yn y gadwrfa hon. Ddim yn gysylltiedig ag Sharp nac URARA-works."
 });

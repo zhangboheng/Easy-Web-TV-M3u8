@@ -677,5 +677,12 @@ registerLocale("sr", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "Увези ОПМЛ",
+    source_import_opml_url: "ОПМЛ УРЛ (опционално)",
+    source_import_opml_paste: "Или налепите ОПМЛ КСМЛ овде",
+    source_import_opml_file: "Учитајте ОПМЛ датотеку",
+    source_import_opml_invalid: "Неважећи ОПМЛ или преузимање УРЛ-а није успело",
+    source_import_opml_youtube_hint: "Увози РСС канале ИоуТубе канала из ОПМЛ-а; Не-ИоуТубе фидови се прескачу.",
+    source_import_opml_podcast_hint: "Увози РСС обрисе подкаста у ваше локалне музичке претплате."
 });

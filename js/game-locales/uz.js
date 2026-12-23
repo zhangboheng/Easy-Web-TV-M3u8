@@ -559,5 +559,21 @@ registerGameLocale("uz", {
     "game_neogeo_loading_tip": "Emulyator o'zining xost-saytidan yuklaydi; birinchi ishga tushirish uchun mahalliy ROM va BIOS emulyator ichida bog'langan bo'lishi kerak",
     "game_neogeo_controls_hint1": "Mahalliy kutubxona menejerida ROM jildini va neogeo.zip ni ulang, so‘ng 160 nomli katalogidan o‘yinni tanlang.",
     "game_neogeo_controls_hint2": "Klaviatura fokuslari uchun o'yin ekranini bosing; kalit birikmalari, geympad va to'liq ekran emulyator ichida sozlanishi mumkin",
-    "game_neogeo_about_hint": "Neo Geo - SNK-ning arkada va uy konsoli platformasi. Neo-Geo Web Port GPL-3.0-or-later frontend va EmulatorJS 4.2.3 (GPL-3) dan foydalanadi; mahkamlangan FBNeo yadrosi notijorat hisoblanadi. O'yin nomlari va savdo belgilari ularning tegishli egalariga tegishli; Bu yerda hech qanday o'yin fayllari yig'ilmagan."
+    "game_neogeo_about_hint": "Neo Geo - SNK-ning arkada va uy konsoli platformasi. Neo-Geo Web Port GPL-3.0-or-later frontend va EmulatorJS 4.2.3 (GPL-3) dan foydalanadi; mahkamlangan FBNeo yadrosi notijorat hisoblanadi. O'yin nomlari va savdo belgilari ularning tegishli egalariga tegishli; Bu yerda hech qanday o'yin fayllari yig'ilmagan.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube emulyatori",
+    "game_gamecube_demo_desc": "Brauzeringizda GameCube oʻyinlarini gamecube-webgpu bilan ishga tushiring (Dolphin WebAssembly porti, GPL-2.0-or-later, rasmiy veb-ilovaga issiq ulanish). PowerPC-dan WASMga tarjimon va WebGPU renderi mahalliy sifatida ishlaydi.",
+    "game_gamecube_demo_hint": "Hech qanday ROM, BIOS yoki tijoriy oʻyinlar toʻplami yoʻq. Uchta bepul homebrew nomlari yuqori oqimdan keladi yoki o'zingizning disk tasviringizni mahalliy sifatida oching; fayllar brauzeringizda o'qiladi va hech qachon yuklanmaydi. Mustaqil ilova uchun \"Yangi tabda ochish\" havolasidan foydalaning.",
+    "game_gamecube_loading": "gamecube-webgpu ishga tushirildi, kuting...",
+    "game_gamecube_controls_hint1": "Oʻrnatilgan homebrew oʻyinini tanlang yoki oʻzingizning .iso, .rvz, .gcm yoki .dol/.elf faylingizni oching, soʻngra yuklash uchun quvvat tugmasini bosing.",
+    "game_gamecube_controls_hint2": "Klaviatura fokuslari uchun o'yin ekranini bosing; klaviatura, geympad va ekrandagi sensorli boshqaruv elementlari emulyator ichida sozlanishi mumkin",
+    "game_gamecube_about_hint": "GameCube: Nintendo uy konsoli (2001-2007). gamecube-webgpu (Dolphin WebAssembly porti, GPL-2.0-or-later) orqali emulyatsiya, issiq bog'langan. WebGPU, WebAssembly iplari va SharedArrayBuffer bilan ish stoli Chrome/Edge talab qilinadi; Wii disklari qo'llab-quvvatlanmaydi. Nintendo bilan bog'liq emas.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 emulyatori",
+    "game_x68000_demo_desc": "1987 yilgi Sharp X68000 16 bitli uy kompyuterini brauzeringizda rasmiy veb-ilovaga issiq havolaga ulangan WebX68k (px68k-libretro WebAssembly, GPL-2.0) bilan ishga tushiring. Human68k ni o'rnatilgan tizim diski bilan yuklaydi; emulyator ichida o'zingizning .xdf, .d88 yoki .img dasturiy ta'minot disklarini yuklang.",
+    "game_x68000_demo_hint": "Bu xost hech qanday ROM yoki disk tasvirini to'plamaydi; WebX68k o'zining IPLROM/Human68k tizim fayllariga yuqori oqimda xizmat qiladi. Dasturiy ta'minot disklari brauzeringizda o'qiladi va hech qachon yuklanmaydi. Mustaqil ilova uchun \"Yangi tabda ochish\" havolasidan foydalaning.",
+    "game_x68000_loading": "WebX68k ishga tushirildi, kuting...",
+    "game_x68000_controls_hint1": "“Tizim diskidan ishga tushirish” yoki “Disksiz ishga tushirish” tugmasini bosing, so‘ng asboblar panelidan yoki sudrab olib tashlash orqali .xdf, .d88 yoki .img diskini joylashtiring.",
+    "game_x68000_controls_hint2": "Klaviatura fokuslari uchun ekranni bosing; WebX68k ichida klaviatura, sichqoncha, virtual pad, geympadlar, saqlash holati va toʻliq ekranni sozlash mumkin.",
+    "game_x68000_about_hint": "Sharp X68000: 1987-yilda Yaponiyada chiqarilgan 16-bitli Motorola 68000 uy kompyuteri. WebX68k / px68k-libretro (GPL-2.0) tomonidan emulyatsiya, issiq bog'langan. Yuqori oqim ilovasi o'zining ROM/disk tizimini taqdim etadi; bu omborda hech qanday mulkiy fayllar yig'ilmagan. Sharp yoki URARA-works bilan bog'lanmagan."
 });

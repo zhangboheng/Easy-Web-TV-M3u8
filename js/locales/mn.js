@@ -677,5 +677,12 @@ registerLocale("mn", {
     mv_empty_tile: "Хоосон",
     mv_channel: "Суваг",
     mv_layout: "Олон харах байршил",
-    mv_layout_high_load: "Олон харах байршил - өндөр ачаалалтай"
+    mv_layout_high_load: "Олон харах байршил - өндөр ачаалалтай",
+    source_import_opml_title: "OPML импортлох",
+    source_import_opml_url: "OPML URL (заавал биш)",
+    source_import_opml_paste: "Эсвэл OPML XML-г энд буулгана уу",
+    source_import_opml_file: "OPML файлыг ачаална уу",
+    source_import_opml_invalid: "OPML буруу эсвэл URL-г дуудаж чадсангүй",
+    source_import_opml_youtube_hint: "OPML-ээс YouTube сувгийн RSS хангамжийг импортлох; YouTube-н бус хангамжийг алгассан.",
+    source_import_opml_podcast_hint: "Подкаст RSS тоймыг таны орон нутгийн Хөгжмийн захиалгад импортлох."
 });

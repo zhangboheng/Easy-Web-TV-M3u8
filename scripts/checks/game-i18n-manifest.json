@@ -1035,6 +1035,56 @@
         "fullscreen": "game_palm_fullscreen",
         "openInNewTab": "game_browserport_open_in_new_tab"
       }
+    },
+    {
+      "js": "js/togamecube.js",
+      "html": "routes/gamecube.html",
+      "slug": "gamecube",
+      "keys": {
+        "pageTitle": "game_gamecube_page_title",
+        "reset": "game_palm_reset",
+        "tabDemo": "game_palm_tab_demo",
+        "demoTitle": "game_gamecube_demo_title",
+        "demoDesc": "game_gamecube_demo_desc",
+        "demoOpen": "game_palm_demo_open",
+        "demoHint": "game_gamecube_demo_hint",
+        "loading": "game_gamecube_loading",
+        "loadingTip": "game_palm_loading_tip",
+        "instructions": "game_palm_instructions",
+        "controlsTitle": "game_palm_controls_title",
+        "controlsHint1": "game_gamecube_controls_hint1",
+        "controlsHint2": "game_gamecube_controls_hint2",
+        "aboutTitle": "game_palm_about_title",
+        "aboutHint": "game_gamecube_about_hint",
+        "playing": "game_palm_playing",
+        "fullscreen": "game_palm_fullscreen",
+        "openInNewTab": "game_browserport_open_in_new_tab"
+      }
+    },
+    {
+      "js": "js/tox68000.js",
+      "html": "routes/x68000.html",
+      "slug": "x68000",
+      "keys": {
+        "pageTitle": "game_x68000_page_title",
+        "reset": "game_palm_reset",
+        "tabDemo": "game_palm_tab_demo",
+        "demoTitle": "game_x68000_demo_title",
+        "demoDesc": "game_x68000_demo_desc",
+        "demoOpen": "game_palm_demo_open",
+        "demoHint": "game_x68000_demo_hint",
+        "loading": "game_x68000_loading",
+        "loadingTip": "game_palm_loading_tip",
+        "instructions": "game_palm_instructions",
+        "controlsTitle": "game_palm_controls_title",
+        "controlsHint1": "game_x68000_controls_hint1",
+        "controlsHint2": "game_x68000_controls_hint2",
+        "aboutTitle": "game_palm_about_title",
+        "aboutHint": "game_x68000_about_hint",
+        "playing": "game_palm_playing",
+        "fullscreen": "game_palm_fullscreen",
+        "openInNewTab": "game_browserport_open_in_new_tab"
+      }
     }
   ],
   "hotlink": {

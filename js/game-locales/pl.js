@@ -559,5 +559,21 @@ registerGameLocale("pl", {
     "game_neogeo_loading_tip": "Emulator ładuje się ze strony hosta; pierwsze uruchomienie wymaga połączenia lokalnego ROM i BIOS w emulatorze",
     "game_neogeo_controls_hint1": "Połącz folder ROM i neogeo.zip w Menedżerze bibliotek lokalnych, a następnie wybierz grę z katalogu tytułów 160",
     "game_neogeo_controls_hint2": "Kliknij ekran gry, aby ustawić fokus klawiatury; powiązania klawiszy, gamepad i tryb pełnoekranowy można konfigurować w emulatorze",
-    "game_neogeo_about_hint": "Neo Geo to platforma do gier i konsoli domowych SNK. Neo-Geo Web Port wykorzystuje nakładkę GPL-3.0-or-later i EmulatorJS 4.2.3 (GPL-3); przypięty rdzeń FBNeo jest niekomercyjny. Tytuły gier i znaki towarowe należą do ich odpowiednich właścicieli; żadne pliki gry nie są tutaj dołączone."
+    "game_neogeo_about_hint": "Neo Geo to platforma do gier i konsoli domowych SNK. Neo-Geo Web Port wykorzystuje nakładkę GPL-3.0-or-later i EmulatorJS 4.2.3 (GPL-3); przypięty rdzeń FBNeo jest niekomercyjny. Tytuły gier i znaki towarowe należą do ich odpowiednich właścicieli; żadne pliki gry nie są tutaj dołączone.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulator GameCube",
+    "game_gamecube_demo_desc": "Uruchom gry GameCube w przeglądarce za pomocą gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later, połączony z oficjalną aplikacją internetową). Translator PowerPC na WASM i moduł renderujący WebGPU działają lokalnie.",
+    "game_gamecube_demo_hint": "W zestawie nie ma gier ROM, BIOS ani gier komercyjnych. Trzy bezpłatne tytuły homebrew pochodzą od źródła lub otwórz lokalnie własny obraz płyty; pliki są odczytywane w przeglądarce i nigdy nie przesyłane. Użyj łącza „Otwórz w nowej karcie” w przypadku samodzielnej aplikacji.",
+    "game_gamecube_loading": "Uruchamiam gamecube-webgpu, proszę czekać...",
+    "game_gamecube_controls_hint1": "Wybierz wbudowaną grę homebrew lub otwórz własny plik .iso, .rvz, .gcm lub .dol/.elf, a następnie naciśnij przycisk zasilania, aby uruchomić komputer",
+    "game_gamecube_controls_hint2": "Kliknij ekran gry, aby ustawić fokus klawiatury; Klawiatura, gamepad i ekranowe elementy sterujące dotykiem można konfigurować wewnątrz emulatora",
+    "game_gamecube_about_hint": "GameCube: konsola domowa Nintendo (2001-2007). Emulacja przez gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later), połączenie typu hot-link. Wymaga pulpitu Chrome/Edge z wątkami WebGPU, WebAssembly i SharedArrayBuffer; Płyty Wii nie są obsługiwane. Nie powiązany z Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Emulator Sharp X68000",
+    "game_x68000_demo_desc": "Uruchom 16-bitowy komputer domowy 1987 Sharp X68000 w swojej przeglądarce za pomocą WebX68k (px68k-libretro WebAssembly, GPL-2.0), połączonego z oficjalną aplikacją internetową. Uruchamia Human68k z dołączonym dyskiem systemowym; załaduj własne dyski z oprogramowaniem .xdf, .d88 lub .img do emulatora.",
+    "game_x68000_demo_hint": "Ten host nie zawiera żadnych ROM ani obrazów dysków; WebX68k obsługuje własne pliki systemowe IPLROM/Human68k. Dyski z oprogramowaniem są odczytywane w przeglądarce i nigdy nie przesyłane. Użyj łącza „Otwórz w nowej karcie” w przypadku samodzielnej aplikacji.",
+    "game_x68000_loading": "Uruchamiam WebX68k, proszę czekać...",
+    "game_x68000_controls_hint1": "Kliknij „Uruchom z dyskiem systemowym” lub „Uruchom bez dysku”, a następnie włóż dysk .xdf, .d88 lub .img z paska narzędzi lub metodą przeciągnij i upuść",
+    "game_x68000_controls_hint2": "Kliknij ekran, aby ustawić fokus klawiatury; klawiatura, mysz, wirtualny pad, gamepady, stany zapisu i tryb pełnoekranowy można konfigurować w WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bitowy komputer domowy Motorola 68000 wydany w Japonii w 1987 roku. Emulacja przez WebX68k / px68k-libretro (GPL-2.0), połączenie typu hot-link. Aplikacja upstream udostępnia własny system ROM/disk; w tym repozytorium nie znajdują się żadne zastrzeżone pliki. Nie jest powiązany z Sharp ani URARA-works."
 });

@@ -677,5 +677,12 @@ registerLocale("sq", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "Importoni OPML",
+    source_import_opml_url: "URL OPML (opsionale)",
+    source_import_opml_paste: "Ose ngjisni OPML XML këtu",
+    source_import_opml_file: "Ngarko skedarin OPML",
+    source_import_opml_invalid: "OPML e pavlefshme ose marrja e URL-së dështoi",
+    source_import_opml_youtube_hint: "Importon burime RSS të kanalit YouTube nga OPML; furnizimet jo-YouTube janë anashkaluar.",
+    source_import_opml_podcast_hint: "Importon skicat e podkasteve RSS në abonimet tuaja lokale të Muzikës."
 });

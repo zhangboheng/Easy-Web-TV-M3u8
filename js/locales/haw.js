@@ -677,5 +677,12 @@ registerLocale("haw", {
     mv_empty_tile: "Haʻahaʻa",
     mv_channel: "Kanal",
     mv_layout: "Hoʻolālā ʻike nui",
-    mv_layout_high_load: "ʻO ka hoʻolālā ʻike nui - haʻahaʻa kiʻekiʻe"
+    mv_layout_high_load: "ʻO ka hoʻolālā ʻike nui - haʻahaʻa kiʻekiʻe",
+    source_import_opml_title: "Lawe mai iā OPML",
+    source_import_opml_url: "HKH OPML (koho)",
+    source_import_opml_paste: "A i ʻole e hoʻopili iā OPML XML ma aneʻi",
+    source_import_opml_file: "Hoʻouka i ka faila OPML",
+    source_import_opml_invalid: "He kūpono ʻole ka OPML a i ʻole ke kiʻi ʻana i ka URL",
+    source_import_opml_youtube_hint: "Hoʻokomo mai i nā meaʻai RSS kahawai YouTube mai OPML; Hoʻokuʻu ʻia nā hānai ʻaʻole YouTube.",
+    source_import_opml_podcast_hint: "Hoʻokomo i nā ʻōkuhi RSS podcast i kāu kau inoa mele kūloko."
 });

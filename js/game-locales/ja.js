@@ -559,5 +559,21 @@ registerGameLocale("ja", {
     "game_neogeo_loading_tip": "エミュレーターは公式サイトから読み込まれます。初回は ROM と BIOS を接続してください",
     "game_neogeo_controls_hint1": "Local Library Manager で ROM フォルダーと neogeo.zip を接続し、160 件のカタログからゲームを選択してください",
     "game_neogeo_controls_hint2": "ゲーム画面をクリックしてキーボード入力を有効化してください。キー設定、ゲームパッド、全画面はエミュレーター内で設定できます",
-    "game_neogeo_about_hint": "Neo Geo は SNK のアーケード/家庭用ゲーム機です。Neo-Geo Web Port は GPL-3.0-or-later のフロントエンドと EmulatorJS 4.2.3 (GPL-3) を使用し、固定版 FBNeo コアは非商用ライセンスです。ゲーム名と商標は各権利者に属し、ゲームファイルは同梱していません。"
+    "game_neogeo_about_hint": "Neo Geo は SNK のアーケード/家庭用ゲーム機です。Neo-Geo Web Port は GPL-3.0-or-later のフロントエンドと EmulatorJS 4.2.3 (GPL-3) を使用し、固定版 FBNeo コアは非商用ライセンスです。ゲーム名と商標は各権利者に属し、ゲームファイルは同梱していません。",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube エミュレーター",
+    "game_gamecube_demo_desc": "gamecube-webgpu（Dolphin の WebAssembly 移植版、GPL-2.0-or-later、公式 Web アプリへホットリンク）で GameCube ゲームをブラウザーで実行します。PowerPC→WASM 変換と WebGPU 描画はローカルで動作します。",
+    "game_gamecube_demo_hint": "ROM、BIOS、市販ゲームは同梱していません。上流提供の無料 homebrew 3 本、または手持ちのディスクイメージをローカルで開けます。ファイルはブラウザー内で読み込まれアップロードされません。単体版は「新しいタブで開く」からどうぞ。",
+    "game_gamecube_loading": "gamecube-webgpu を起動しています...",
+    "game_gamecube_controls_hint1": "内蔵 homebrew を選ぶか、手持ちの .iso、.rvz、.gcm、.dol/.elf ファイルを開き、電源ボタンで起動します",
+    "game_gamecube_controls_hint2": "画面をクリックしてキーボード入力を有効にします。キー設定、ゲームパッド、画面タッチ操作はエミュレーター内で設定できます",
+    "game_gamecube_about_hint": "GameCube：任天堂の据え置きゲーム機（2001-2007）。gamecube-webgpu（Dolphin の WebAssembly 移植版、GPL-2.0-or-later）によるホットリンク嵌入です。WebGPU・WebAssembly スレッド・SharedArrayBuffer 対応のデスクトップ Chrome/Edge が必要です。Wii ディスクは非対応。任天堂とは無関係です。",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 エミュレーター",
+    "game_x68000_demo_desc": "公式 WebX68k Web アプリ（px68k-libretro の WebAssembly 移植版、GPL-2.0）へホットリンクして、1987 年の Sharp X68000 16 ビットパソコンをブラウザーで実行します。上流同梱のシステムディスクで Human68k が起動し、手持ちの .xdf / .d88 / .img ソフトディスクを読み込めます。",
+    "game_x68000_demo_hint": "当サイトには ROM やディスクイメージを同梱していません。IPLROM / Human68k システムファイルは上流 WebX68k が配信します。ソフトディスクはブラウザー内で読み込まれアップロードされません。単体版は「新しいタブで開く」からどうぞ。",
+    "game_x68000_loading": "WebX68k を起動しています...",
+    "game_x68000_controls_hint1": "「Start with System Disk」または「Start Without a Disk」を押し、ツールバーまたはドラッグ＆ドロップで .xdf / .d88 / .img ディスクを挿入します",
+    "game_x68000_controls_hint2": "画面をクリックしてキーボード入力を有効にします。キーボード、マウス、仮想パッド、ゲームパッド、セーブステート、全画面表示は WebX68k 内で設定できます",
+    "game_x68000_about_hint": "Sharp X68000：1987 年に日本で発売された 16 ビット Motorola 68000 パソコン。WebX68k / px68k-libretro（GPL-2.0）によるホットリンク嵌入です。上流アプリがシステム ROM／ディスクを提供し、当リポジトリには proprietary ファイルを同梱しません。Sharp および URARA-works とは無関係です。"
 });

@@ -559,5 +559,21 @@ registerGameLocale("ha", {
     "game_neogeo_loading_tip": "Mai kwaikwayo yana lodi daga rukunin yanar gizon sa; ƙaddamar da farko yana buƙatar ROM na gida da BIOS da aka haɗa su a cikin kwailin",
     "game_neogeo_controls_hint1": "Haɗa babban fayil ɗin ku na ROM da neogeo.zip a cikin Manajan Laburare na Gida, sannan zaɓi wasa daga kundin taken 160",
     "game_neogeo_controls_hint2": "Danna allon wasan don mayar da hankali kan madannai; makullin daurin, gamepad da cikakken allo ana iya daidaita su a cikin kwaikwayo",
-    "game_neogeo_about_hint": "Neo Geo shine SNK's Arcade da kuma dandalin wasan bidiyo na gida. Neo-Geo Web Port yana amfani da gaban GPL-3.0-or-later da EmulatorJS 4.2.3 (GPL-3); ainihin FBNeo da aka liƙa ba ciniki bane. lakabin wasa da alamun kasuwanci na masu su ne; babu fayilolin wasan da aka haɗa a nan."
+    "game_neogeo_about_hint": "Neo Geo shine SNK's Arcade da kuma dandalin wasan bidiyo na gida. Neo-Geo Web Port yana amfani da gaban GPL-3.0-or-later da EmulatorJS 4.2.3 (GPL-3); ainihin FBNeo da aka liƙa ba ciniki bane. lakabin wasa da alamun kasuwanci na masu su ne; babu fayilolin wasan da aka haɗa a nan.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulator na GameCube",
+    "game_gamecube_demo_desc": "Gudanar da wasannin GameCube a cikin burauzar ku tare da gamecube-webgpu (tashar tashar Dolphin WebAssembly, GPL-2.0-or-later, mai alaƙa mai zafi zuwa ƙa'idar gidan yanar gizon hukuma). Mai fassarar PowerPC-zuwa-WASM da mai fassara WebGPU yana gudana cikin gida.",
+    "game_gamecube_demo_hint": "Babu ROMs, BIOS ko wasannin kasuwanci da aka haɗa. Taken homebrew kyauta guda uku suna fitowa daga sama, ko buɗe hoton diski naku a gida; ana karanta fayiloli a cikin burauzar ku kuma ba a taɓa yin su ba. Yi amfani da hanyar haɗin \"Buɗe a cikin sabon shafin\" don aikace-aikacen kadaici.",
+    "game_gamecube_loading": "Fara gamecube-webgpu, da fatan za a jira...",
+    "game_gamecube_controls_hint1": "Zaɓi wasan da aka gina a cikin gida ko buɗe naku .iso, .rvz, .gcm ko .dol/.elf fayil, sannan danna maɓallin wuta don yin boot.",
+    "game_gamecube_controls_hint2": "Danna allon wasan don mayar da hankali kan madannai; madannai, gamepad da na'urorin taɓawa akan allo ana iya daidaita su a cikin kwailin",
+    "game_gamecube_about_hint": "GameCube: Gidan wasan bidiyo na Nintendo (2001-2007). Kwaikwayo ta hanyar gamecube-webgpu (Dolphin WebAssembly tashar jiragen ruwa, GPL-2.0-or-later), mai alaƙa mai zafi. Yana buƙatar tebur Chrome/Edge tare da WebGPU, WebAssembly zaren da SharedArrayBuffer; Wii fayafai ba su da tallafi. Ba shi da alaƙa da Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "Guda 1987 Sharp X68000 16-bit kwamfutar gida a cikin burauzar ku tare da WebX68k (px68k-libretro WebAssembly, GPL-2.0), mai zafi mai alaƙa da ƙa'idar gidan yanar gizo. Boots Human68k tare da faifan tsarin da aka haɗa; Load da naku .xdf, .d88 ko .img faifan software a cikin na'urar kwaikwayo.",
+    "game_x68000_demo_hint": "Wannan rundunar ba ta haɗa da ROMs ko hotunan diski; WebX68k yana hidimar fayilolin tsarin IPLROM/Human68k na kansa. Ana karanta fayafai na software a cikin burauzar ku kuma ba a taɓa yin loda su ba. Yi amfani da hanyar haɗin \"Buɗe a cikin sabon shafin\" don aikace-aikacen kadaici.",
+    "game_x68000_loading": "Fara WebX68k, da fatan za a jira...",
+    "game_x68000_controls_hint1": "Danna \"Fara da System Disk\" ko \"Fara Ba tare da Disk ba\", sa'an nan kuma saka .xdf, .d88 ko .img faifai daga kayan aiki ko ta ja-da-saukarwa.",
+    "game_x68000_controls_hint2": "Danna allon don mayar da hankali kan madannai; keyboard, linzamin kwamfuta, rumbun kwamfutarka, gamepads, ajiye jihohi da cikakken allo ana iya daidaita su a cikin WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bit Motorola 68000 kwamfutar gida da aka saki a Japan a 1987. Emulation ta WebX68k / px68k-libretro (GPL-2.0), mai haɗin gwiwa. Aikace-aikacen da ke sama suna samar da nasa tsarin ROM / faifai; babu fayilolin mallaka da aka haɗa a cikin wannan ma'ajiyar. Ba shi da alaƙa da Sharp ko URARA-works."
 });

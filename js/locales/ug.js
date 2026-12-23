@@ -677,5 +677,12 @@ registerLocale("ug", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "OPML ئەكىرىڭ",
+    source_import_opml_url: "OPML URL (ئىختىيارىي)",
+    source_import_opml_paste: "ياكى OPML XML نى بۇ يەرگە چاپلاڭ",
+    source_import_opml_file: "OPML ھۆججىتىنى يۈكلەڭ",
+    source_import_opml_invalid: "ئىناۋەتسىز OPML ياكى URL نى ئالالمىدى",
+    source_import_opml_youtube_hint: "OPML دىن YouTube قانىلى RSS يوللايدۇ. YouTube دىن باشقا يەم-خەشەكلەر ئاتلاپ كەتتى.",
+    source_import_opml_podcast_hint: "Podcast RSS تىزىمىنى يەرلىك مۇزىكا مۇشتەرىلىكىڭىزگە ئەكىرىدۇ."
 });

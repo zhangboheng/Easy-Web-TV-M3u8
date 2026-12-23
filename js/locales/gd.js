@@ -677,5 +677,12 @@ registerLocale("gd", {
     mv_empty_tile: "Falamh",
     mv_channel: "Seanail",
     mv_layout: "Cruth ioma-shealladh",
-    mv_layout_high_load: "Cruth ioma-shealladh - luchd àrd"
+    mv_layout_high_load: "Cruth ioma-shealladh - luchd àrd",
+    source_import_opml_title: "Cuir a-steach OPML",
+    source_import_opml_url: "URL OPML (roghainneil)",
+    source_import_opml_paste: "No cuir a-steach OPML XML an seo",
+    source_import_opml_file: "Luchdaich suas faidhle OPML",
+    source_import_opml_invalid: "OPML mì-dhligheach no dh'fhàillig an URL fhaighinn",
+    source_import_opml_youtube_hint: "A’ toirt a-steach biadhan RSS seanail YouTube bho OPML; thèid biadhan neo-YouTube a sheachnadh.",
+    source_import_opml_podcast_hint: "A’ toirt a-steach geàrr-chunntasan RSS podcast a-steach do na fo-sgrìobhaidhean ciùil ionadail agad."
 });

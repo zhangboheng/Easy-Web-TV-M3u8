@@ -677,5 +677,12 @@ registerLocale("su", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "Impor OPML",
+    source_import_opml_url: "URL OPML (opsional)",
+    source_import_opml_paste: "Atanapi témpél OPML XML di dieu",
+    source_import_opml_file: "Muat file OPML",
+    source_import_opml_invalid: "OPML teu valid atanapi gagal nyandak URL",
+    source_import_opml_youtube_hint: "Impor saluran YouTube RSS feed ti OPML; eupan non-YouTube dilewatan.",
+    source_import_opml_podcast_hint: "Impor podcast RSS outlines kana langganan Musik lokal Anjeun."
 });

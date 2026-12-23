@@ -677,5 +677,12 @@ registerLocale("sk", {
     mv_empty_tile: "Prázdny",
     mv_channel: "kanál",
     mv_layout: "Rozloženie s viacerými pohľadmi",
-    mv_layout_high_load: "Rozloženie s viacerými pohľadmi - vysoká záťaž"
+    mv_layout_high_load: "Rozloženie s viacerými pohľadmi - vysoká záťaž",
+    source_import_opml_title: "Importovať OPML",
+    source_import_opml_url: "OPML URL (voliteľné)",
+    source_import_opml_paste: "Alebo sem vložte OPML XML",
+    source_import_opml_file: "Načítať súbor OPML",
+    source_import_opml_invalid: "Neplatný OPML alebo sa nepodarilo načítať adresu URL",
+    source_import_opml_youtube_hint: "Importuje kanály RSS kanála YouTube z OPML; informačné kanály mimo služby YouTube sa preskočia.",
+    source_import_opml_podcast_hint: "Importuje osnovy RSS podcastov do vašich miestnych odberov hudby."
 });

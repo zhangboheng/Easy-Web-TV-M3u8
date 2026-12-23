@@ -161,8 +161,7 @@ function downloadImage(url, progress) {
         if (progress && typeof GameDownloadProgress !== 'undefined' && attempts.length) {
             GameDownloadProgress.attempt({
                 text: progress.text || '',
-                badge: current.viaProxy ? '⇄ ' + idx + '/' + attempts.length : '→',
-                timeoutMs: current.viaProxy ? PROXY_TIMEOUT_MS : DIRECT_TIMEOUT_MS
+                badge: current.viaProxy ? '⇄ ' + idx + '/' + attempts.length : '→'
             });
         }
         var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;

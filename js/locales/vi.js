@@ -677,5 +677,12 @@ registerLocale("vi", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "Nhập OPML",
+    source_import_opml_url: "URL OPML (tùy chọn)",
+    source_import_opml_paste: "Hoặc dán OPML XML vào đây",
+    source_import_opml_file: "Tải tệp OPML",
+    source_import_opml_invalid: "OPML không hợp lệ hoặc không tìm nạp được URL",
+    source_import_opml_youtube_hint: "Nhập nguồn cấp dữ liệu RSS của kênh YouTube từ OPML; các nguồn cấp dữ liệu không phải của YouTube sẽ bị bỏ qua.",
+    source_import_opml_podcast_hint: "Nhập các phác thảo podcast RSS vào đăng ký Âm nhạc cục bộ của bạn."
 });

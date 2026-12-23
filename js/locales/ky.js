@@ -677,5 +677,12 @@ registerLocale("ky", {
     mv_empty_tile: "бош",
     mv_channel: "Канал",
     mv_layout: "Көп көрүү макети",
-    mv_layout_high_load: "Көп көрүү макети - жогорку жүк"
+    mv_layout_high_load: "Көп көрүү макети - жогорку жүк",
+    source_import_opml_title: "OPML импорттоо",
+    source_import_opml_url: "OPML URL (милдеттүү эмес)",
+    source_import_opml_paste: "Же бул жерге OPML XML чаптаңыз",
+    source_import_opml_file: "OPML файлын жүктөө",
+    source_import_opml_invalid: "OPML жараксыз же URL алынбай калды",
+    source_import_opml_youtube_hint: "OPMLден YouTube каналынын RSS каналдарын импорттойт; YouTube эмес түрмөктөр өткөрүлүп жиберилет.",
+    source_import_opml_podcast_hint: "Подкаст RSS контурларын жергиликтүү Музыкага жазылууларыңызга импорттойт."
 });

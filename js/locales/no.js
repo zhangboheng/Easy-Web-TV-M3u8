@@ -677,5 +677,12 @@ registerLocale("no", {
     mv_empty_tile: "Tømme",
     mv_channel: "Kanal",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - høy belastning"
+    mv_layout_high_load: "Multi-view layout - høy belastning",
+    source_import_opml_title: "Importer OPML",
+    source_import_opml_url: "OPML URL (valgfritt)",
+    source_import_opml_paste: "Eller lim inn OPML XML her",
+    source_import_opml_file: "Last inn OPML-fil",
+    source_import_opml_invalid: "Ugyldig OPML eller klarte ikke å hente URL",
+    source_import_opml_youtube_hint: "Importerer YouTube-kanal RSS-feeder fra OPML; ikke-YouTube-feeder hoppes over.",
+    source_import_opml_podcast_hint: "Importerer podcast-RSS-konturer til dine lokale musikkabonnementer."
 });

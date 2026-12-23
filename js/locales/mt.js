@@ -677,5 +677,12 @@ registerLocale("mt", {
     mv_empty_tile: "Vojta",
     mv_channel: "Kanal",
     mv_layout: "Tqassim multi-vista",
-    mv_layout_high_load: "Tqassim multi-vista - tagħbija għolja"
+    mv_layout_high_load: "Tqassim multi-vista - tagħbija għolja",
+    source_import_opml_title: "Importazzjoni OPML",
+    source_import_opml_url: "URL OPML (mhux obbligatorju)",
+    source_import_opml_paste: "Jew paste OPML XML hawn",
+    source_import_opml_file: "Tagħbija fajl OPML",
+    source_import_opml_invalid: "OPML mhux validu jew naqas milli jġib URL",
+    source_import_opml_youtube_hint: "Timporta RSS tal-kanal YouTube minn OPML; feeds mhux ta' YouTube jinqabżu.",
+    source_import_opml_podcast_hint: "Timporta l-podcast RSS fil-qosor fl-abbonamenti tal-Mużika lokali tiegħek."
 });

@@ -677,5 +677,12 @@ registerLocale("fa", {
     mv_empty_tile: "خالی",
     mv_channel: "کانال",
     mv_layout: "طرح چند نمای",
-    mv_layout_high_load: "طرح چند نمای - بار بالا"
+    mv_layout_high_load: "طرح چند نمای - بار بالا",
+    source_import_opml_title: "OPML را وارد کنید",
+    source_import_opml_url: "URL OPML (اختیاری)",
+    source_import_opml_paste: "یا OPML XML را در اینجا جای‌گذاری کنید",
+    source_import_opml_file: "فایل OPML را بارگیری کنید",
+    source_import_opml_invalid: "OPML نامعتبر است یا URL واکشی نشد",
+    source_import_opml_youtube_hint: "فیدهای RSS کانال YouTube را از OPML وارد می کند. فیدهای غیر یوتیوب نادیده گرفته می شوند.",
+    source_import_opml_podcast_hint: "خطوط RSS پادکست را به اشتراک موسیقی محلی شما وارد می کند."
 });

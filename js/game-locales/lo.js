@@ -559,5 +559,21 @@ registerGameLocale("lo", {
     "game_neogeo_loading_tip": "emulator ໂຫຼດຈາກເວັບໄຊທ໌ໂຮດຂອງຕົນ; ການເປີດຕົວຄັ້ງທໍາອິດຕ້ອງການ ROM ແລະ BIOS ທ້ອງຖິ່ນຂອງທ່ານທີ່ເຊື່ອມຕໍ່ພາຍໃນ emulator",
     "game_neogeo_controls_hint1": "ເຊື່ອມຕໍ່ໂຟນເດີ ROM ແລະ neogeo.zip ຂອງທ່ານໃນຕົວຈັດການຫ້ອງສະໝຸດທ້ອງຖິ່ນ, ຈາກນັ້ນເລືອກເກມຈາກລາຍການຊື່ 160.",
     "game_neogeo_controls_hint2": "ຄລິກທີ່ຫນ້າຈໍເກມສໍາລັບການສຸມໃສ່ແປ້ນພິມ; ການຜູກມັດກະແຈ, ແຜ່ນເກມ ແລະໜ້າຈໍເຕັມແມ່ນສາມາດກຳນົດຄ່າພາຍໃນຕົວຈຳລອງໄດ້",
-    "game_neogeo_about_hint": "Neo Geo ແມ່ນແພລະຕະຟອມອາເຄດ ແລະຄອນໂຊເຮືອນຂອງ SNK. Neo-Geo Web Port ໃຊ້ GPL-3.0-or-later frontend ແລະ EmulatorJS 4.2.3 (GPL-3); ຫຼັກ FBNeo ທີ່ຖືກປັກໝຸດແມ່ນບໍ່ແມ່ນການຄ້າ. ຊື່ເກມ ແລະເຄື່ອງໝາຍການຄ້າເປັນຂອງເຈົ້າຂອງຂອງເຂົາເຈົ້າ; ບໍ່ມີໄຟລ໌ເກມຖືກມັດໄວ້ບ່ອນນີ້."
+    "game_neogeo_about_hint": "Neo Geo ແມ່ນແພລະຕະຟອມອາເຄດ ແລະຄອນໂຊເຮືອນຂອງ SNK. Neo-Geo Web Port ໃຊ້ GPL-3.0-or-later frontend ແລະ EmulatorJS 4.2.3 (GPL-3); ຫຼັກ FBNeo ທີ່ຖືກປັກໝຸດແມ່ນບໍ່ແມ່ນການຄ້າ. ຊື່ເກມ ແລະເຄື່ອງໝາຍການຄ້າເປັນຂອງເຈົ້າຂອງຂອງເຂົາເຈົ້າ; ບໍ່ມີໄຟລ໌ເກມຖືກມັດໄວ້ບ່ອນນີ້.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "ເຄື່ອງຈຳລອງ GameCube",
+    "game_gamecube_demo_desc": "ແລ່ນເກມ GameCube ໃນບຣາວເຊີຂອງທ່ານດ້ວຍ gamecube-webgpu (ພອດ Dolphin WebAssembly, GPL-2.0-or-later, ເຊື່ອມຕໍ່ຮ້ອນກັບແອັບເວັບຢ່າງເປັນທາງການ). ຕົວແປ PowerPC ຫາ WASM ແລະຕົວສະແດງ WebGPU ເຮັດວຽກຢູ່ໃນທ້ອງຖິ່ນ.",
+    "game_gamecube_demo_hint": "ບໍ່ມີ ROMs, BIOS ຫຼືເກມການຄ້າຖືກມັດໄວ້. ສາມຫົວຂໍ້ homebrew ຟຣີມາຈາກຕົ້ນນ້ໍາ, ຫຼືເປີດຮູບພາບແຜ່ນຂອງທ່ານເອງຢູ່ໃນທ້ອງຖິ່ນ; ໄຟລ໌ຖືກອ່ານຢູ່ໃນຕົວທ່ອງເວັບຂອງທ່ານແລະບໍ່ເຄີຍອັບໂຫລດ. ໃຊ້ລິ້ງ “ເປີດໃນແຖບໃໝ່” ສຳລັບແອັບສະແຕນອະໂລນ.",
+    "game_gamecube_loading": "ກຳລັງເລີ່ມ gamecube-webgpu, ກະລຸນາລໍຖ້າ...",
+    "game_gamecube_controls_hint1": "ເລືອກເກມ homebrew ໃນຕົວ ຫຼືເປີດໄຟລ໌ .iso, .rvz, .gcm ຫຼື .dol/.elf ຂອງທ່ານເອງ, ຈາກນັ້ນກົດປຸ່ມເປີດປິດເພື່ອເປີດເຄື່ອງ.",
+    "game_gamecube_controls_hint2": "ຄລິກທີ່ຫນ້າຈໍເກມສໍາລັບການສຸມໃສ່ແປ້ນພິມ; ແປ້ນພິມ, gamepad ແລະການຄວບຄຸມການສໍາພັດໃນຫນ້າຈໍແມ່ນສາມາດກໍາຫນົດຄ່າພາຍໃນ emulator ໄດ້",
+    "game_gamecube_about_hint": "GameCube: ຄອນໂຊເຮືອນຂອງ Nintendo (2001-2007). Emulation ຜ່ານ gamecube-webgpu (Dolphin WebAssembly port, GPL-2.0-or-later), hot-linked. ຕ້ອງການ desktop Chrome/Edge ກັບ WebGPU, WebAssembly threads ແລະ SharedArrayBuffer; ບໍ່ຮອງຮັບແຜ່ນ Wii. ບໍ່ກ່ຽວຂ້ອງກັບ Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "ດໍາເນີນການ 1987 Sharp X68000 16-bit ຄອມພິວເຕີຢູ່ເຮືອນໃນຕົວທ່ອງເວັບຂອງທ່ານກັບ WebX68k (px68k-libretro WebAssembly, GPL-2.0), ເຊື່ອມຕໍ່ຮ້ອນກັບ app ເວັບຢ່າງເປັນທາງການ. Boots Human68k ດ້ວຍແຜ່ນລະບົບທີ່ມັດໄວ້; ໂຫຼດແຜ່ນຊອບແວ .xdf, .d88 ຫຼື .img ຂອງທ່ານເອງພາຍໃນຕົວຈຳລອງ.",
+    "game_x68000_demo_hint": "ເຈົ້າພາບນີ້ບໍ່ມີຊຸດຮູບພາບ ROMs ຫຼືແຜ່ນ; WebX68k ໃຫ້ບໍລິການໄຟລ໌ລະບົບ IPLROM/Human68k ຂອງຕົນເອງ. ແຜ່ນຊອບແວໄດ້ຖືກອ່ານຢູ່ໃນຕົວທ່ອງເວັບຂອງທ່ານແລະບໍ່ເຄີຍອັບໂຫລດ. ໃຊ້ລິ້ງ “ເປີດໃນແຖບໃໝ່” ສຳລັບແອັບສະແຕນອະໂລນ.",
+    "game_x68000_loading": "ເລີ່ມ WebX68k, ກະລຸນາລໍຖ້າ...",
+    "game_x68000_controls_hint1": "ຄລິກ \"ເລີ່ມຕົ້ນດ້ວຍລະບົບດິສ\" ຫຼື \"ເລີ່ມຕົ້ນໂດຍບໍ່ມີແຜ່ນ\", ຫຼັງຈາກນັ້ນໃສ່ແຜ່ນ .xdf, .d88 ຫຼື .img ຈາກແຖບເຄື່ອງມື ຫຼືໂດຍການລາກແລະວາງ.",
+    "game_x68000_controls_hint2": "ຄລິກທີ່ໜ້າຈໍເພື່ອເນັ້ນໃສ່ແປ້ນພິມ; ແປ້ນພິມ, ເມົ້າ, ແຜ່ນ virtual, gamepads, save states ແລະ fullscreen ແມ່ນສາມາດຕັ້ງຄ່າໄດ້ພາຍໃນ WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: ຄອມພິວເຕີໃນບ້ານ Motorola 68000 16-bit ປ່ອຍອອກມາໃນຍີ່ປຸ່ນໃນປີ 1987. Emulation ໂດຍ WebX68k / px68k-libretro (GPL-2.0), hot-linked. ແອັບ upstream ໃຫ້ລະບົບຂອງຕົນເອງ ROM/disk; ບໍ່ມີໄຟລ໌ທີ່ເປັນເຈົ້າຂອງຖືກມັດໄວ້ໃນບ່ອນເກັບມ້ຽນນີ້. ບໍ່ກ່ຽວຂ້ອງກັບ Sharp ຫຼື URARA-works."
 });

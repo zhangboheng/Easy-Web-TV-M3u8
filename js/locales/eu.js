@@ -677,5 +677,12 @@ registerLocale("eu", {
     mv_empty_tile: "Hutsik",
     mv_channel: "Kanala",
     mv_layout: "Ikuspegi anitzeko diseinua",
-    mv_layout_high_load: "Ikuspegi anitzeko diseinua - karga handia"
+    mv_layout_high_load: "Ikuspegi anitzeko diseinua - karga handia",
+    source_import_opml_title: "Inportatu OPML",
+    source_import_opml_url: "OPML URL (aukerakoa)",
+    source_import_opml_paste: "Edo itsatsi OPML XML hemen",
+    source_import_opml_file: "Kargatu OPML fitxategia",
+    source_import_opml_invalid: "OPML baliogabea edo ezin izan da URLa eskuratu",
+    source_import_opml_youtube_hint: "YouTube kanaleko RSS jarioak inportatzen ditu OPMLtik; YouTubekoak ez diren jarioak saltatzen dira.",
+    source_import_opml_podcast_hint: "Podcasten RSS eskemak inportatzen ditu tokiko Musika harpidetzetan."
 });

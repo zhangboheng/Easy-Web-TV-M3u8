@@ -677,5 +677,12 @@ source_import_duplicate:"நகல் தளம்",
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "OPML ஐ இறக்குமதி செய்யவும்",
+    source_import_opml_url: "OPML URL (விரும்பினால்)",
+    source_import_opml_paste: "அல்லது OPML XML ஐ இங்கே ஒட்டவும்",
+    source_import_opml_file: "OPML கோப்பை ஏற்றவும்",
+    source_import_opml_invalid: "தவறான OPML அல்லது URL ஐப் பெறுவதில் தோல்வி",
+    source_import_opml_youtube_hint: "OPML இலிருந்து YouTube சேனல் RSS ஊட்டங்களை இறக்குமதி செய்கிறது; யூடியூப் அல்லாத ஊட்டங்கள் தவிர்க்கப்பட்டன.",
+    source_import_opml_podcast_hint: "உங்கள் உள்ளூர் இசை சந்தாக்களில் போட்காஸ்ட் RSS அவுட்லைன்களை இறக்குமதி செய்கிறது."
 });

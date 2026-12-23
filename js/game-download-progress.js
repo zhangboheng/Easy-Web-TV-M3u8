@@ -1,5 +1,5 @@
 // Shared URL-download feedback for game player routes.
-// Shows a status row, a per-attempt countdown and a byte/percentage bar while
+// Shows a status row and a byte/percentage bar while
 // ROMs, packages, SWFs, disk images or carts are fetched through proxy chains.
 // Status copy is supplied by the caller (reusing the page's existing i18n key),
 // and attempt badges use language-neutral arrows/counts, so this helper adds no
@@ -36,7 +36,6 @@
                     '<i class="fas fa-download udp-icon"></i>' +
                     '<span class="udp-text"></span>' +
                     '<span class="udp-badge"></span>' +
-                    '<span class="udp-time"></span>' +
                 '</div>' +
                 '<div class="udp-track"><div class="udp-bar"></div></div>' +
                 '<div class="udp-detail"></div>';
@@ -51,47 +50,29 @@
             root: root,
             textEl: root.querySelector('.udp-text'),
             badgeEl: root.querySelector('.udp-badge'),
-            timeEl: root.querySelector('.udp-time'),
             detailEl: root.querySelector('.udp-detail'),
             trackEl: root.querySelector('.udp-track'),
             barEl: root.querySelector('.udp-bar'),
-            timer: null,
             hideTimer: null,
-            deadline: 0,
             baseText: '',
             file: ''
         };
         return state;
     }
 
-    function clearTimer(s) {
-        if (s.timer) { clearInterval(s.timer); s.timer = null; }
-    }
-
     function clearHideTimer(s) {
         if (s.hideTimer) { clearTimeout(s.hideTimer); s.hideTimer = null; }
-    }
-
-    function tick() {
-        var s = state;
-        if (!s || !s.timeEl) return;
-        var left = Math.max(0, Math.ceil((s.deadline - Date.now()) / 1000));
-        s.timeEl.textContent = left + 's';
-        if (left <= 0) clearTimer(s);
     }
 
     function start(options) {
         var s = ensure();
         var opts = options || {};
-        clearTimer(s);
         clearHideTimer(s);
-        s.deadline = 0;
         s.baseText = opts.text || '';
         s.file = opts.file || '';
         s.root.classList.remove('hidden', 'udp-done', 'udp-failed');
         s.textEl.textContent = s.baseText;
         s.badgeEl.textContent = opts.badge || '';
-        s.timeEl.textContent = '';
         s.detailEl.textContent = s.file;
         s.trackEl.classList.add('indeterminate');
         s.barEl.style.width = '0%';
@@ -101,16 +82,13 @@
     function attempt(options) {
         var s = ensure();
         var opts = options || {};
-        clearTimer(s);
         clearHideTimer(s);
-        s.root.classList.remove('hidden');
-        s.deadline = Date.now() + (Number(opts.timeoutMs) || 0);
+        s.root.classList.remove('hidden', 'udp-done', 'udp-failed');
         s.textEl.textContent = opts.text || s.baseText;
         s.badgeEl.textContent = opts.badge || '';
+        s.detailEl.textContent = s.file;
         s.trackEl.classList.add('indeterminate');
         s.barEl.style.width = '0%';
-        tick();
-        if (s.deadline && !s.timer) s.timer = setInterval(tick, 250);
     }
 
     function progress(loaded, total) {
@@ -130,9 +108,7 @@
 
     function done() {
         var s = ensure();
-        clearTimer(s);
         clearHideTimer(s);
-        s.timeEl.textContent = '';
         s.badgeEl.textContent = '✓';
         s.trackEl.classList.remove('indeterminate');
         s.barEl.style.width = '100%';
@@ -144,12 +120,11 @@
 
     function fail(text) {
         var s = ensure();
-        clearTimer(s);
         clearHideTimer(s);
         s.root.classList.remove('hidden', 'udp-done');
-        s.timeEl.textContent = '';
         s.badgeEl.textContent = '!';
         s.textEl.textContent = text || s.baseText;
+        s.detailEl.textContent = s.file;
         s.trackEl.classList.remove('indeterminate');
         s.barEl.style.width = '0%';
         s.root.classList.add('udp-failed');
@@ -157,7 +132,6 @@
 
     function hide() {
         var s = ensure();
-        clearTimer(s);
         clearHideTimer(s);
         s.root.classList.add('hidden');
     }

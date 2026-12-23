@@ -677,5 +677,12 @@ registerLocale("pa", {
     mv_empty_tile: "ਖਾਲੀ",
     mv_channel: "ਚੈਨਲ",
     mv_layout: "ਮਲਟੀ-ਵਿਊ ਲੇਆਉਟ",
-    mv_layout_high_load: "ਮਲਟੀ-ਵਿਯੂ ਲੇਆਉਟ - ਉੱਚ ਲੋਡ"
+    mv_layout_high_load: "ਮਲਟੀ-ਵਿਯੂ ਲੇਆਉਟ - ਉੱਚ ਲੋਡ",
+    source_import_opml_title: "OPML ਆਯਾਤ ਕਰੋ",
+    source_import_opml_url: "OPML URL (ਵਿਕਲਪਿਕ)",
+    source_import_opml_paste: "ਜਾਂ ਇੱਥੇ OPML XML ਪੇਸਟ ਕਰੋ",
+    source_import_opml_file: "OPML ਫਾਈਲ ਲੋਡ ਕਰੋ",
+    source_import_opml_invalid: "ਅਵੈਧ OPML ਜਾਂ URL ਪ੍ਰਾਪਤ ਕਰਨ ਵਿੱਚ ਅਸਫਲ",
+    source_import_opml_youtube_hint: "OPML ਤੋਂ YouTube ਚੈਨਲ RSS ਫੀਡਾਂ ਨੂੰ ਆਯਾਤ ਕਰਦਾ ਹੈ; ਗੈਰ-YouTube ਫੀਡਾਂ ਨੂੰ ਛੱਡ ਦਿੱਤਾ ਗਿਆ ਹੈ।",
+    source_import_opml_podcast_hint: "ਤੁਹਾਡੀਆਂ ਸਥਾਨਕ ਸੰਗੀਤ ਗਾਹਕੀਆਂ ਵਿੱਚ ਪੋਡਕਾਸਟ RSS ਰੂਪਰੇਖਾ ਨੂੰ ਆਯਾਤ ਕਰਦਾ ਹੈ।"
 });

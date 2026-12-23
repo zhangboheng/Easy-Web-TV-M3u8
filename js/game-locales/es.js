@@ -559,5 +559,21 @@ registerGameLocale("es", {
     "game_neogeo_loading_tip": "El emulador se carga desde su sitio oficial; el primer inicio requiere vincular tus ROM y BIOS locales",
     "game_neogeo_controls_hint1": "Conecta la carpeta de ROM y neogeo.zip en Local Library Manager y elige un juego del catálogo de 160 títulos",
     "game_neogeo_controls_hint2": "Haz clic en la pantalla de juego para activar el teclado; las teclas, el mando y la pantalla completa se configuran en el emulador",
-    "game_neogeo_about_hint": "Neo Geo es la plataforma de arcade y consola doméstica de SNK. Neo-Geo Web Port usa una interfaz GPL-3.0-or-later y EmulatorJS 4.2.3 (GPL-3); el núcleo FBNeo fijado es de uso no comercial. Los títulos y marcas pertenecen a sus respectivos propietarios; aquí no se incluyen archivos de juego."
+    "game_neogeo_about_hint": "Neo Geo es la plataforma de arcade y consola doméstica de SNK. Neo-Geo Web Port usa una interfaz GPL-3.0-or-later y EmulatorJS 4.2.3 (GPL-3); el núcleo FBNeo fijado es de uso no comercial. Los títulos y marcas pertenecen a sus respectivos propietarios; aquí no se incluyen archivos de juego.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulador de GameCube",
+    "game_gamecube_demo_desc": "Ejecuta juegos de GameCube en tu navegador con gamecube-webgpu (un port de Dolphin a WebAssembly, GPL-2.0-or-later, enlazado en caliente a la aplicación web oficial). El traductor PowerPC→WASM y el renderizado WebGPU se ejecutan localmente.",
+    "game_gamecube_demo_hint": "No se incluyen ROM, BIOS ni juegos comerciales. El proyecto original ofrece tres títulos homebrew gratuitos, o abre tu propia imagen de disco localmente; los archivos se leen en el navegador y nunca se suben. Usa el enlace «Abrir en una pestaña nueva» para la aplicación independiente.",
+    "game_gamecube_loading": "Iniciando gamecube-webgpu, espera...",
+    "game_gamecube_controls_hint1": "Elige un homebrew integrado o abre tu propio archivo .iso, .rvz, .gcm o .dol/.elf y pulsa el botón de encendido",
+    "game_gamecube_controls_hint2": "Haz clic en la pantalla del juego para enfocar el teclado; teclas, mando y controles táctiles se configuran dentro del emulador",
+    "game_gamecube_about_hint": "GameCube: consola de sobremesa de Nintendo (2001-2007). Emulación mediante gamecube-webgpu (port WebAssembly de Dolphin, GPL-2.0-or-later), integrada por hotlink. Requiere Chrome/Edge de escritorio con WebGPU, hilos WebAssembly y SharedArrayBuffer; no admite discos de Wii. Sin afiliación con Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Emulador de Sharp X68000",
+    "game_x68000_demo_desc": "Ejecuta el ordenador doméstico Sharp X68000 (16 bits, 1987) en tu navegador con WebX68k (port de px68k-libretro a WebAssembly, GPL-2.0), enlazado en caliente a la aplicación web oficial. Arranca Human68k con un disco del sistema del proyecto; carga tus propios discos de software .xdf, .d88 o .img.",
+    "game_x68000_demo_hint": "Este sitio no incluye ROM ni imágenes de disco; WebX68k sirve sus propios archivos de sistema IPLROM/Human68k. Los discos de software se leen en el navegador y nunca se suben. Usa «Abrir en una pestaña nueva» para la aplicación independiente.",
+    "game_x68000_loading": "Iniciando WebX68k, espera...",
+    "game_x68000_controls_hint1": "Pulsa «Start with System Disk» o «Start Without a Disk» e inserta un disco .xdf, .d88 o .img desde la barra de herramientas o arrastrándolo",
+    "game_x68000_controls_hint2": "Haz clic en la pantalla para enfocar el teclado; teclado, ratón, pad virtual, mandos, estados guardados y pantalla completa se configuran dentro de WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: ordenador doméstico de 16 bits con Motorola 68000 lanzado en Japón en 1987. Emulación mediante WebX68k / px68k-libretro (GPL-2.0), integrada por hotlink. La aplicación original aporta su propio ROM/disco del sistema; no se incluyen archivos propietarios. Sin afiliación con Sharp ni URARA-works."
 });

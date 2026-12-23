@@ -559,5 +559,21 @@ registerGameLocale("ga", {
     "game_neogeo_loading_tip": "Luchtaíonn an aithriseoir óna shuíomh óstach; Teastaíonn do ROM áitiúil agus BIOS don chéad seoladh atá nasctha laistigh den aithriseoir",
     "game_neogeo_controls_hint1": "Ceangail d'fhillteán ROM agus neogeo.zip sa Bhainisteoir Leabharlann Áitiúil, ansin roghnaigh cluiche ón gcatalóg teidil 160",
     "game_neogeo_controls_hint2": "Cliceáil ar an scáileán cluiche le haghaidh fócas méarchlár; is féidir eochaircheangail, gamepad agus lánscáileán a chumrú laistigh den aithriseoir",
-    "game_neogeo_about_hint": "Is é Neo Geo ardán stua agus consól baile SNK. Úsáideann Neo-Geo Web Port aghaidh GPL-3.0-or-later agus EmulatorJS 4.2.3 (GPL-3); tá croí FBNeo pinned neamhthráchtála. Baineann teidil cluichí agus trádmharcanna lena n-úinéirí faoi seach; níl aon chomhaid cluiche cuachta anseo."
+    "game_neogeo_about_hint": "Is é Neo Geo ardán stua agus consól baile SNK. Úsáideann Neo-Geo Web Port aghaidh GPL-3.0-or-later agus EmulatorJS 4.2.3 (GPL-3); tá croí FBNeo pinned neamhthráchtála. Baineann teidil cluichí agus trádmharcanna lena n-úinéirí faoi seach; níl aon chomhaid cluiche cuachta anseo.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Aithriseoir GameCube",
+    "game_gamecube_demo_desc": "Rith cluichí GameCube i do bhrabhsálaí le gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later, atá nasctha go te leis an aip oifigiúil gréasáin). Ritheann aistritheoir PowerPC-go-WASM agus rindreálaí WebGPU go háitiúil.",
+    "game_gamecube_demo_hint": "Níl aon ROMs, BIOS nó cluichí tráchtála cuachta. Tagann trí theideal homebrew saor in aisce ó réamhtheachtacha, nó osclaíonn tú do íomhá diosca féin go háitiúil; léitear comhaid i do bhrabhsálaí agus ní uaslódáiltear iad riamh. Úsáid an nasc “Oscail i gcluaisín nua” don aip neamhspleách.",
+    "game_gamecube_loading": "Ag tosú gamecube-webgpu, fan go fóill...",
+    "game_gamecube_controls_hint1": "Roghnaigh cluiche grúdaireachta baile ionsuite nó oscail do chomhad .iso, .rvz, .gcm nó .dol/.elf féin, ansin brúigh an cnaipe cumhachta chun tosaithe",
+    "game_gamecube_controls_hint2": "Cliceáil ar an scáileán cluiche le haghaidh fócas méarchlár; tá méarchlár, gamepad agus rialuithe tadhaill ar an scáileán inchumraithe laistigh den aithriseoir",
+    "game_gamecube_about_hint": "GameCube: Consól baile Nintendo (2001-2007). Aithriseoireacht trí gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later), te-nasctha. Teastaíonn Chrome/Edge deisce le snáitheanna WebGPU, WebAssembly agus SharedArrayBuffer; Ní thacaítear le dioscaí Wii. Gan cleamhnaithe le Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Aithriseoir Sharp X68000",
+    "game_x68000_demo_desc": "Rith an ríomhaire baile 1987 Sharp X68000 16-giotán i do bhrabhsálaí le WebX68k (px68k-libretro WebAssembly, GPL-2.0), te-nasctha leis an app gréasáin oifigiúil. Buataisí Human68k le diosca córais cuachta; luchtaigh do dhioscaí bogearraí .xdf, .d88 nó .img féin laistigh den aithriseoir.",
+    "game_x68000_demo_hint": "Ní dhéanann an t-óstach seo beart ar bith ROMs nó íomhánna diosca; Freastalaíonn WebX68k ar a chomhaid chórais IPLROM/Human68k féin in aghaidh an tsrutha. Léitear dioscaí bogearraí i do bhrabhsálaí agus ní uaslódáiltear iad riamh. Úsáid an nasc “Oscail i gcluaisín nua” don aip neamhspleách.",
+    "game_x68000_loading": "Ag tosú WebX68k, fan go fóill...",
+    "game_x68000_controls_hint1": "Cliceáil \"Tosaigh le Diosca Córais\" nó \"Tosaigh Gan Diosca\", ansin cuir isteach diosca .xdf, .d88 nó .img ón mbarra uirlisí nó trí tharraingt agus scaoil",
+    "game_x68000_controls_hint2": "Cliceáil ar an scáileán le haghaidh fócas méarchlár; méarchlár, luch, eochaircheap fíorúil, gamepads, stáit shábháil agus scáileán iomlán is féidir a chumrú laistigh WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: ríomhaire baile Motorola 68000 16-giotán a scaoileadh sa tSeapáin i 1987. Aithrise ag WebX68k / px68k-libretro (GPL-2.0), te-nasctha. Soláthraíonn an aip in aghaidh an tsrutha a córas féin ROM/diosca; níl aon chomhaid dhílseánaigh cuachta sa stór seo. Gan cleamhnaithe le Sharp nó URARA-works."
 });

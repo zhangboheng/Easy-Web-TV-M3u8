@@ -559,5 +559,21 @@ registerGameLocale("fil", {
     "game_neogeo_loading_tip": "Naglo-load ang emulator mula sa host site nito; Ang unang paglunsad ay nangangailangan ng iyong lokal na ROM at BIOS na naka-link sa loob ng emulator",
     "game_neogeo_controls_hint1": "Ikonekta ang iyong ROM folder at neogeo.zip sa Local Library Manager, pagkatapos ay pumili ng laro mula sa 160-title catalog",
     "game_neogeo_controls_hint2": "I-click ang screen ng laro para sa keyboard focus; key bindings, gamepad at fullscreen ay maaaring i-configure sa loob ng emulator",
-    "game_neogeo_about_hint": "Ang Neo Geo ay ang arcade at home console platform ng SNK. Gumagamit ang Neo-Geo Web Port ng GPL-3.0-or-later frontend at EmulatorJS 4.2.3 (GPL-3); ang naka-pin na FBNeo core ay hindi pangkomersyal. Ang mga pamagat at trademark ng laro ay nabibilang sa kani-kanilang mga may-ari; walang mga file ng laro ang naka-bundle dito."
+    "game_neogeo_about_hint": "Ang Neo Geo ay ang arcade at home console platform ng SNK. Gumagamit ang Neo-Geo Web Port ng GPL-3.0-or-later frontend at EmulatorJS 4.2.3 (GPL-3); ang naka-pin na FBNeo core ay hindi pangkomersyal. Ang mga pamagat at trademark ng laro ay nabibilang sa kani-kanilang mga may-ari; walang mga file ng laro ang naka-bundle dito.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulator ng GameCube",
+    "game_gamecube_demo_desc": "Magpatakbo ng mga larong GameCube sa iyong browser gamit ang gamecube-webgpu (isang Dolphin WebAssembly port, GPL-2.0-or-later, na hot-link sa opisyal na web app). Lokal na tumatakbo ang isang PowerPC-to-WASM translator at WebGPU renderer.",
+    "game_gamecube_demo_hint": "Walang mga ROM, BIOS o komersyal na laro ang naka-bundle. Tatlong libreng homebrew na pamagat ay nagmumula sa upstream, o buksan ang iyong sariling disc image nang lokal; Ang mga file ay binabasa sa iyong browser at hindi kailanman na-upload. Gamitin ang link na \"Buksan sa bagong tab\" para sa standalone na app.",
+    "game_gamecube_loading": "Simula sa gamecube-webgpu, mangyaring maghintay...",
+    "game_gamecube_controls_hint1": "Pumili ng built-in na homebrew na laro o buksan ang iyong sariling .iso, .rvz, .gcm o .dol/.elf file, pagkatapos ay pindutin ang power button upang mag-boot",
+    "game_gamecube_controls_hint2": "I-click ang screen ng laro para sa keyboard focus; keyboard, gamepad at on-screen touch controls ay maaaring i-configure sa loob ng emulator",
+    "game_gamecube_about_hint": "GameCube: Ang home console ng Nintendo (2001-2007). Emulation sa pamamagitan ng gamecube-webgpu (Dolphin WebAssembly port, GPL-2.0-or-later), hot-linked. Nangangailangan ng desktop Chrome/Edge na may WebGPU, WebAssembly thread at SharedArrayBuffer; Ang mga Wii disc ay hindi suportado. Hindi kaakibat sa Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "Patakbuhin ang 1987 Sharp X68000 16-bit na home computer sa iyong browser gamit ang WebX68k (px68k-libretro WebAssembly, GPL-2.0), na hot-link sa opisyal na web app. Boots Human68k na may naka-bundle na system disk; i-load ang iyong sariling .xdf, .d88 o .img software disk sa loob ng emulator.",
+    "game_x68000_demo_hint": "Walang mga ROM o disk images ang host na ito; Naghahain ang WebX68k ng sarili nitong IPLROM/Human68k system files upstream. Ang mga software disk ay binabasa sa iyong browser at hindi kailanman na-upload. Gamitin ang link na \"Buksan sa bagong tab\" para sa standalone na app.",
+    "game_x68000_loading": "Simula sa WebX68k, mangyaring maghintay...",
+    "game_x68000_controls_hint1": "I-click ang \"Start with System Disk\" o \"Start Without a Disk\", pagkatapos ay magpasok ng .xdf, .d88 o .img disk mula sa toolbar o sa pamamagitan ng drag-and-drop",
+    "game_x68000_controls_hint2": "I-click ang screen para sa keyboard focus; keyboard, mouse, virtual pad, gamepads, save states at fullscreen ay nako-configure sa loob ng WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bit na Motorola 68000 na home computer na inilabas sa Japan noong 1987. Emulation ng WebX68k / px68k-libretro (GPL-2.0), hot-linked. Ang upstream app ay nagbibigay ng sarili nitong sistema na ROM/disk; walang pagmamay-ari na mga file ang naka-bundle sa repositoryong ito. Hindi kaakibat sa Sharp o URARA-works."
 });

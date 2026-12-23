@@ -677,5 +677,12 @@ registerLocale("ps", {
     mv_empty_tile: "خالي",
     mv_channel: "چینل",
     mv_layout: "د څو لید ترتیب",
-    mv_layout_high_load: "د څو لید ترتیب - لوړ بار"
+    mv_layout_high_load: "د څو لید ترتیب - لوړ بار",
+    source_import_opml_title: "OPML وارد کړئ",
+    source_import_opml_url: "OPML URL (اختیاري)",
+    source_import_opml_paste: "یا دلته OPML XML پیسټ کړئ",
+    source_import_opml_file: "د OPML فایل پورته کړئ",
+    source_import_opml_invalid: "غلط OPML یا د URL په راوړلو کې پاتې راغلی",
+    source_import_opml_youtube_hint: "د OPML څخه د یوټیوب چینل RSS فیډونه واردوي؛ غیر یوټیوب فیډونه پریښودل شوي.",
+    source_import_opml_podcast_hint: "ستاسو د محلي میوزیک ګډون کې د پوډکاسټ RSS توضیحات واردوي."
 });

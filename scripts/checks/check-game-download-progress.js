@@ -1,4 +1,4 @@
-// URL Input download feedback regression: countdown + byte/progress bar.
+// URL Input download feedback regression: byte/progress bar.
 // Usage: node scripts/checks/check-game-download-progress.js
 const fs = require('fs');
 const path = require('path');
@@ -32,7 +32,7 @@ routes.forEach(function (entry) {
     check(js.indexOf('GameDownloadProgress.start') !== -1,
         entry.js + ' never starts the download progress UI');
     check(js.indexOf('GameDownloadProgress.attempt') !== -1,
-        entry.js + ' never shows the per-attempt countdown');
+        entry.js + ' never shows the per-attempt badge');
     check(js.indexOf('GameDownloadProgress.progress') !== -1,
         entry.js + ' never updates the byte/progress bar');
     check(js.indexOf('GameDownloadProgress.fail') !== -1,
@@ -63,6 +63,9 @@ check(/loadCart\(buf, name\)\.then\(function\(loaded\)/.test(wasm4Js) &&
     'towasm4.js marks a download done even when the cart fails to boot');
 check(/\.url-load-progress/.test(css) && /\.udp-track\.indeterminate/.test(css) &&
       /@keyframes udp-slide/.test(css), 'game CSS has no determinate/indeterminate progress styles');
+check(!/udp-time|setInterval|deadline/.test(helper),
+      'game download helper still renders a countdown timer');
+check(!/\.udp-time/.test(css), 'game CSS still styles the removed countdown');
 check(/\/js\/game-download-progress\.js/.test(sw),
     'service worker does not precache the shared download progress helper');
 
@@ -153,10 +156,10 @@ check(progressEl && progressEl.classList.contains('url-load-progress') &&
 check(progressEl.querySelector('.udp-text').textContent === 'Downloading ROM' &&
       progressEl.querySelector('.udp-detail').textContent === 'game.nes',
     'start() does not render the status text and filename');
-G.attempt({ text: 'Downloading ROM', badge: 'PROXY 1/2', timeoutMs: 30000 });
+G.attempt({ text: 'Downloading ROM', badge: 'PROXY 1/2' });
 check(progressEl.querySelector('.udp-badge').textContent === 'PROXY 1/2' &&
-      /^\d+s$/.test(progressEl.querySelector('.udp-time').textContent),
-    'attempt() does not show the proxy badge and countdown');
+      progressEl.querySelector('.udp-track').classList.contains('indeterminate'),
+    'attempt() does not show the proxy badge and indeterminate bar');
 G.progress(50, 100);
 check(progressEl.querySelector('.udp-bar').style.width === '50%' &&
       /50%/.test(progressEl.querySelector('.udp-detail').textContent),

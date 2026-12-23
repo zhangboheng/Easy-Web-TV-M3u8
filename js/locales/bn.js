@@ -677,5 +677,12 @@ registerLocale("bn", {
     mv_empty_tile: "খালি",
     mv_channel: "চ্যানেল",
     mv_layout: "মাল্টি-ভিউ লেআউট",
-    mv_layout_high_load: "মাল্টি-ভিউ লেআউট - উচ্চ লোড"
+    mv_layout_high_load: "মাল্টি-ভিউ লেআউট - উচ্চ লোড",
+    source_import_opml_title: "OPML আমদানি করুন",
+    source_import_opml_url: "OPML URL (ঐচ্ছিক)",
+    source_import_opml_paste: "অথবা এখানে OPML XML পেস্ট করুন",
+    source_import_opml_file: "OPML ফাইল লোড করুন",
+    source_import_opml_invalid: "অবৈধ OPML বা URL আনতে ব্যর্থ৷",
+    source_import_opml_youtube_hint: "OPML থেকে YouTube চ্যানেল RSS ফিড আমদানি করে; নন-ইউটিউব ফিড বাদ দেওয়া হয়।",
+    source_import_opml_podcast_hint: "আপনার স্থানীয় সঙ্গীত সদস্যতার মধ্যে পডকাস্ট RSS রূপরেখা আমদানি করে।"
 });

@@ -199,8 +199,7 @@ function tryFetchWithProxy(originalUrl, proxyIndex, filename, onFinalError, dire
     if (typeof GameDownloadProgress !== 'undefined') {
         GameDownloadProgress.attempt({
             text: t('game_emulatorjs_url_loading'),
-            badge: viaProxy ? '⇄ ' + (proxyIndex + 1) + '/' + corsProxies.length : '→',
-            timeoutMs: viaProxy ? 30000 : 20000
+            badge: viaProxy ? '⇄ ' + (proxyIndex + 1) + '/' + corsProxies.length : '→'
         });
     }
     var controller = new AbortController();

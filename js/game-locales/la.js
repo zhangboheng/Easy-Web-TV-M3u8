@@ -559,5 +559,21 @@ registerGameLocale("la", {
     "game_neogeo_loading_tip": "emulator hospitem e suis oneribus situs; primum launch opus tuum locale ROM et BIOS intra aemulatorem conexum",
     "game_neogeo_controls_hint1": "Coniunge tuum ROM folder et neogeo.zip in Procurator Bibliothecae Localis, tunc elige ludum ex titulo catalogo 160-",
     "game_neogeo_controls_hint2": "Click ludum screen pro umbilico claviaturae; ligaturae clavis, gamepadus et fullscreen sunt configurabiles intra aemulatorem",
-    "game_neogeo_about_hint": "Neo Geo est porticus SNK et domus consolatorium tribunal. Neo-Geo Web Port com- para GPL-3.0-or-later frontend et EmulatorJS 4.2.3(GPL-3); nucleum adfixum FBNeo noncommercial. Tituli ludi et negotiatores ad suos quisque dominos pertinent; Non ludi fasciculi hic involuti sunt."
+    "game_neogeo_about_hint": "Neo Geo est porticus SNK et domus consolatorium tribunal. Neo-Geo Web Port com- para GPL-3.0-or-later frontend et EmulatorJS 4.2.3(GPL-3); nucleum adfixum FBNeo noncommercial. Tituli ludi et negotiatores ad suos quisque dominos pertinent; Non ludi fasciculi hic involuti sunt.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Aemulator GameCube",
+    "game_gamecube_demo_desc": "Curre GameCube ludos in navigatro tuo cum gamecube-webgpu (a Dolphin WebAssembly, portum GPL-2.0-or-later, calidum cum app interreti officiali coniunctum). A PowerPC-ad-WASM interpres et WebGPU redditor localiter currunt.",
+    "game_gamecube_demo_hint": "Nullus ROMs, BIOS vel ludi commerciales fasciculi sunt. Tres titulos gratis homebrew proveniunt de flumine, vel aperite discus imaginem suam localiter; tabellae in navigatro tuo leguntur et numquam uploaded. Utere \"aperire in nova tab\" nexum pro stantalone app.",
+    "game_gamecube_loading": "Incipiens gamecube-webgpu, placet expectare...",
+    "game_gamecube_controls_hint1": "Colligunt structum in ludo homebrew vel aperi tuum .iso, .rvz, .gcm vel .dol/.elf fasciculum, deinde puga pyga ut tabernus potentiam premere",
+    "game_gamecube_controls_hint2": "Clica ludum screen pro umbilico claviaturae; keyboard, gamepad and on-screen touch controls are configurable intra emulator",
+    "game_gamecube_about_hint": "GameCube: Nintendo consolatorium domi (2001-2007). Emulation per gamecube-webgpu (Dolphin WebAssembly port, GPL-2.0-or-later), calidum coniungitur. Requirit escritorio Chrome/Edge cum WebGPU, WebAssembly stamina et SharedArrayBuffer ; Wii discs non praebentur. Non foederata Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "Currite 1987 Sharp X68000 16 frenum computatorium in navigatro tuo cum WebX68k (px68k-libretro WebAssembly, GPL-2.0), calido cum instrumento officiali coniungitur. Human68k ocreas cum systemate fasciculo orbis; onera tua .xdf, .d88 vel .img inter emulatorem orbis programmatum.",
+    "game_x68000_demo_hint": "Huius agminis fasciculi nulla ROMs vel disci imagines; WebX68k IPLROM/Human68k ratio imagini adverso flumine inservit. Disci Software in navigatro tuo legunt et numquam uploaded. Utere \"aperire in nova tab\" nexum pro stantalone app.",
+    "game_x68000_loading": "Incipiens WebX68k, sis exspecta...",
+    "game_x68000_controls_hint1": "Deprime \"Incipere cum Systemate Orbis\" vel \"Incipere Sine Orbis\", deinde inserere .xdf, .d88 vel .img disci e toolbar vel per drag et guttam.",
+    "game_x68000_controls_hint2": "Preme screen pro tincidunt focus; claviaturae, muris, codex virtualis, gamepads, salvae civitates et fullscreen sunt configurabiles intus WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bit Motorola 68000 computatorium domesticum in Iaponia in Iaponia anno 1987 emissum est. Certamen ab WebX68k / px68k-libretro (GPL-2.0), calidum coniunctum est. Amnis app systema suum ROM/orbi praebet; nullae fasciculi proprietatis in hoc promptuario sunt involuti. Non foederata Sharp vel URARA-works."
 });

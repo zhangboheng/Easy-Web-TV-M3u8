@@ -250,5 +250,23 @@
     "resolver": { "type": "const", "name": "NEOGEO_BASE" },
     "newTabResolver": { "type": "const", "name": "NEOGEO_BASE" },
     "isolated": false
+  },
+  {
+    "route": "routes/gamecube.html",
+    "script": "js/togamecube.js",
+    "frameId": "gamecubeFrame",
+    "overlayId": "loadingOverlay",
+    "resolver": { "type": "const", "name": "GAMECUBE_BASE" },
+    "newTabResolver": { "type": "const", "name": "GAMECUBE_BASE" },
+    "isolated": true
+  },
+  {
+    "route": "routes/x68000.html",
+    "script": "js/tox68000.js",
+    "frameId": "x68000Frame",
+    "overlayId": "loadingOverlay",
+    "resolver": { "type": "const", "name": "X68000_BASE" },
+    "newTabResolver": { "type": "const", "name": "X68000_BASE" },
+    "isolated": false
   }
 ]

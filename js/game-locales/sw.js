@@ -559,5 +559,21 @@ registerGameLocale("sw", {
     "game_neogeo_loading_tip": "Emulator hupakia kutoka kwa tovuti ya mwenyeji wake; uzinduzi wa kwanza unahitaji ROM na BIOS iliyo karibu nawe ziunganishwe ndani ya kiigaji",
     "game_neogeo_controls_hint1": "Unganisha folda yako ya ROM na neogeo.zip kwenye Kidhibiti cha Maktaba ya Ndani, kisha uchague mchezo kutoka kwa orodha ya mada ya 160.",
     "game_neogeo_controls_hint2": "Bofya skrini ya mchezo kwa lengo la kibodi; vifungo muhimu, padi ya mchezo na skrini nzima vinaweza kusanidiwa ndani ya kiigaji",
-    "game_neogeo_about_hint": "Neo Geo ni jukwaa la ukumbi wa michezo la SNK na kiweko cha nyumbani. Neo-Geo Web Port inatumia sehemu ya mbele ya GPL-3.0-or-later na EmulatorJS 4.2.3 (GPL-3); msingi uliobandikwa wa FBNeo si wa kibiashara. Majina ya michezo na alama za biashara ni za wamiliki husika; hakuna faili za mchezo zilizounganishwa hapa."
+    "game_neogeo_about_hint": "Neo Geo ni jukwaa la ukumbi wa michezo la SNK na kiweko cha nyumbani. Neo-Geo Web Port inatumia sehemu ya mbele ya GPL-3.0-or-later na EmulatorJS 4.2.3 (GPL-3); msingi uliobandikwa wa FBNeo si wa kibiashara. Majina ya michezo na alama za biashara ni za wamiliki husika; hakuna faili za mchezo zilizounganishwa hapa.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Kiigaji cha GameCube",
+    "game_gamecube_demo_desc": "Endesha michezo ya GameCube kwenye kivinjari chako ukitumia gamecube-webgpu (bandari ya Dolphin WebAssembly, GPL-2.0-or-later, iliyounganishwa na programu rasmi ya wavuti). Kitafsiri cha PowerPC-to-WASM na kionyeshi cha WebGPU kinaendeshwa ndani.",
+    "game_gamecube_demo_hint": "Hakuna ROMs, BIOS au michezo ya kibiashara iliyounganishwa. Majina matatu ya bure ya pombe ya nyumbani hutoka juu ya mkondo, au fungua picha yako ya diski ndani ya nchi; faili zinasomwa kwenye kivinjari chako na hazijapakiwa. Tumia kiungo cha \"Fungua katika kichupo kipya\" kwa programu inayojitegemea.",
+    "game_gamecube_loading": "Inaanza gamecube-webgpu, tafadhali subiri...",
+    "game_gamecube_controls_hint1": "Chagua mchezo uliojengewa ndani wa pombe ya nyumbani au ufungue faili yako mwenyewe ya .iso, .rvz, .gcm au .dol/.elf, kisha ubonyeze kitufe cha kuwasha/kuzima ili kuwasha.",
+    "game_gamecube_controls_hint2": "Bofya skrini ya mchezo kwa lengo la kibodi; kibodi, padi ya mchezo na vidhibiti vya kugusa kwenye skrini vinaweza kusanidiwa ndani ya kiigaji",
+    "game_gamecube_about_hint": "GameCube: kiweko cha nyumbani cha Nintendo (2001-2007). Uigaji kupitia gamecube-webgpu (bandari ya Dolphin WebAssembly, GPL-2.0-or-later), iliyounganishwa motomoto. Inahitaji kompyuta ya mezani Chrome/Edge yenye nyuzi za WebGPU, WebAssembly na SharedArrayBuffer; Diski za Wii hazitumiki. Haihusiani na Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Kiigaji cha Sharp X68000",
+    "game_x68000_demo_desc": "Endesha kompyuta ya nyumbani ya 1987 Sharp X68000 16-bit katika kivinjari chako ukitumia WebX68k (px68k-libretro WebAssembly, GPL-2.0), iliyounganishwa na programu rasmi ya wavuti. Boti Human68k na diski ya mfumo iliyounganishwa; pakia diski zako za programu za .xdf, .d88 au .img ndani ya kiigaji.",
+    "game_x68000_demo_hint": "Mpangishi huyu hajumuishi ROMs au picha za diski; WebX68k hutumikia faili zake za mfumo wa IPLROM/Human68k juu ya mkondo. Diski za programu zinasomwa kwenye kivinjari chako na hazijapakiwa. Tumia kiungo cha \"Fungua katika kichupo kipya\" kwa programu inayojitegemea.",
+    "game_x68000_loading": "Inaanza WebX68k, tafadhali subiri...",
+    "game_x68000_controls_hint1": "Bonyeza \"Anza na Diski ya Mfumo\" au \"Anza Bila Diski\", kisha ingiza diski ya .xdf, .d88 au .img kutoka kwa upau wa vidhibiti au kwa kuburuta na kudondosha.",
+    "game_x68000_controls_hint2": "Bofya skrini kwa lengo la kibodi; kibodi, kipanya, pedi pepe, pedi za michezo, hali ya kuokoa na skrini nzima zinaweza kusanidiwa ndani ya WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: Kompyuta ya nyumbani ya 16-bit Motorola 68000 ilitolewa nchini Japani mwaka wa 1987. Uigaji na WebX68k / px68k-libretro (GPL-2.0), iliyounganishwa motomoto. Programu ya juu hutoa mfumo wake wa ROM/disk; hakuna faili za umiliki zilizounganishwa kwenye hazina hii. Haihusiani na Sharp au URARA-works."
 });

@@ -559,5 +559,21 @@ registerGameLocale("hu", {
     "game_neogeo_loading_tip": "Az emulátor betöltődik a gazdagép helyéről; Az első indításhoz a helyi ROM-et és az BIOS-at össze kell kapcsolni az emulátoron belül",
     "game_neogeo_controls_hint1": "Csatlakoztassa az ROM mappát és az neogeo.zip-et a Helyi Könyvtárkezelőben, majd válasszon egy játékot az 160 katalógusból",
     "game_neogeo_controls_hint2": "Kattintson a játék képernyőjére a billentyűzet fókuszához; A billentyűk összerendelése, a játékvezérlő és a teljes képernyő az emulátoron belül konfigurálható",
-    "game_neogeo_about_hint": "Az Neo Geo az SNK játéktermi és otthoni konzolplatformja. Az Neo-Geo Web Port GPL-3.0-or-later frontendet és EmulatorJS 4.2.3-et (GPL-3) használ; a rögzített FBNeo mag nem kereskedelmi. A játékok címei és védjegyei a megfelelő tulajdonosokat illetik; itt nincsenek játékfájlok."
+    "game_neogeo_about_hint": "Az Neo Geo az SNK játéktermi és otthoni konzolplatformja. Az Neo-Geo Web Port GPL-3.0-or-later frontendet és EmulatorJS 4.2.3-et (GPL-3) használ; a rögzített FBNeo mag nem kereskedelmi. A játékok címei és védjegyei a megfelelő tulajdonosokat illetik; itt nincsenek játékfájlok.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube emulátor",
+    "game_gamecube_demo_desc": "Futtasson GameCube játékokat böngészőjében az gamecube-webgpu segítségével (Dolphin WebAssembly port, GPL-2.0-or-later, amely a hivatalos webalkalmazáshoz kapcsolódik). Az PowerPC-WASM fordító és az WebGPU renderer helyben fut.",
+    "game_gamecube_demo_hint": "Nincsenek ROM, BIOS vagy kereskedelmi játékok a csomagban. Három ingyenes homebrew cím származik upstreamből, vagy nyissa meg saját lemezképét helyben; A fájlok beolvasásra kerülnek a böngészőben, és soha nem töltődnek fel. Használja a „Megnyitás új lapon” linket az önálló alkalmazáshoz.",
+    "game_gamecube_loading": "Az gamecube-webgpu elindítása, kérjük, várjon...",
+    "game_gamecube_controls_hint1": "Válasszon egy beépített homebrew játékot, vagy nyissa meg saját .iso, .rvz, .gcm vagy .dol/.elf fájlját, majd nyomja meg a bekapcsológombot a rendszerindításhoz",
+    "game_gamecube_controls_hint2": "Kattintson a játék képernyőjére a billentyűzet fókuszához; A billentyűzet, a játékvezérlő és a képernyőn megjelenő érintésvezérlők az emulátoron belül konfigurálhatók",
+    "game_gamecube_about_hint": "GameCube: Az Nintendo otthoni konzolja (2001-2007). Emuláció az gamecube-webgpu-n keresztül (Dolphin WebAssembly port, GPL-2.0-or-later), hot-linked. Chrome/Edge asztali WebGPU, WebAssembly és SharedArrayBuffer szálakat igényel; Az Wii lemezek nem támogatottak. Nem áll kapcsolatban az Nintendo-tel.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 emulátor",
+    "game_x68000_demo_desc": "Futtassa az 1987-es Sharp X68000 16 bites otthoni számítógépet a böngészőjében az WebX68k (px68k-libretro WebAssembly, GPL-2.0) segítségével, amely a hivatalos webalkalmazáshoz kapcsolódik. Indítja az Human68k-et egy mellékelt rendszerlemezzel; töltse be saját .xdf, .d88 vagy .img szoftverlemezeit az emulátorba.",
+    "game_x68000_demo_hint": "Ez a gazdagép nem köt ROM-eket vagy lemezképeket; Az WebX68k saját IPLROM/Human68k rendszerfájljait szolgálja fel upstream. A szoftverlemezeket a böngésző beolvassa, és soha nem tölti fel. Használja a „Megnyitás új lapon” linket az önálló alkalmazáshoz.",
+    "game_x68000_loading": "Az WebX68k elindítása, kérjük, várjon...",
+    "game_x68000_controls_hint1": "Kattintson a „Start with System Disk” vagy „Start Without a Disk” lehetőségre, majd helyezzen be egy .xdf, .d88 vagy .img lemezt az eszköztárból vagy húzással.",
+    "game_x68000_controls_hint2": "Kattintson a képernyőre a billentyűzet fókuszálásához; A billentyűzet, az egér, a virtuális pad, a játékvezérlők, a mentési állapotok és a teljes képernyő konfigurálható az WebX68k-on belül",
+    "game_x68000_about_hint": "Sharp X68000: 1987-ben Japánban kiadott 16 bites Motorola 68000 otthoni számítógép. WebX68k / px68k-libretro (GPL-2.0) emuláció, hot-linked. Az upstream alkalmazás saját ROM/lemez rendszert biztosít; ebben a tárolóban nincsenek szabadalmaztatott fájlok. Nem kapcsolódik az Sharp-hez vagy az URARA-works-hoz."
 });

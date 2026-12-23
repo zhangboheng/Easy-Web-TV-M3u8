@@ -559,5 +559,21 @@ registerGameLocale("sd", {
     "game_neogeo_loading_tip": "ايموليٽر پنهنجي ميزبان سائيٽ تان لوڊ ڪري ٿو؛ پهرين لانچ جي ضرورت آهي توهان جي مقامي ROM ۽ BIOS ايموليٽر جي اندر ڳنڍيل",
     "game_neogeo_controls_hint1": "پنهنجي ROM فولڊر ۽ neogeo.zip کي مقامي لائبريري مئنيجر ۾ ڳنڍيو، پوءِ 160-عنوان جي فهرست مان هڪ راند چونڊيو",
     "game_neogeo_controls_hint2": "ڪيبورڊ فوڪس لاءِ راند اسڪرين تي ڪلڪ ڪريو؛ اهم بائنڊنگ، گيم پيڊ ۽ فل اسڪرين ايموليٽر اندر ترتيب ڏئي سگهجن ٿا",
-    "game_neogeo_about_hint": "Neo Geo SNK جو آرڪيڊ ۽ گهر ڪنسول پليٽ فارم آهي. Neo-Geo Web Port استعمال ڪري ٿو GPL-3.0-or-later فرنٽ اينڊ ۽ EmulatorJS 4.2.3 (GPL-3)؛ پن ٿيل FBNeo ڪور غير تجارتي آهي. راندين جا عنوان ۽ ٽريڊ مارڪ انهن جي لاڳاپيل مالڪن سان تعلق رکن ٿا؛ ڪابه راند فائلون هتي نه آهن."
+    "game_neogeo_about_hint": "Neo Geo SNK جو آرڪيڊ ۽ گهر ڪنسول پليٽ فارم آهي. Neo-Geo Web Port استعمال ڪري ٿو GPL-3.0-or-later فرنٽ اينڊ ۽ EmulatorJS 4.2.3 (GPL-3)؛ پن ٿيل FBNeo ڪور غير تجارتي آهي. راندين جا عنوان ۽ ٽريڊ مارڪ انهن جي لاڳاپيل مالڪن سان تعلق رکن ٿا؛ ڪابه راند فائلون هتي نه آهن.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube ايموليٽر",
+    "game_gamecube_demo_desc": "GameCube رانديون پنھنجي برائوزر ۾ gamecube-webgpu سان ھلايو (ھڪ Dolphin WebAssembly بندرگاھ، GPL-2.0-or-later، سرڪاري ويب ايپ سان گرم جڙيل). PowerPC-to-WASM مترجم ۽ WebGPU رينڊر مقامي طور تي هلندو آهي.",
+    "game_gamecube_demo_hint": "ڪابه ROMs، BIOS يا تجارتي رانديون بنڊل نه آهن. ٽي مفت homebrew عنوان اپ اسٽريم کان ايندا، يا مقامي طور تي توهان جي پنهنجي ڊسڪ تصوير کوليو؛ فائلون توهان جي برائوزر ۾ پڙهي وينديون آهن ۽ ڪڏهن به اپ لوڊ نه ٿينديون آهن. اسٽينڊل ايپ لاءِ \"نئين ٽيب ۾ کوليو\" لنڪ استعمال ڪريو.",
+    "game_gamecube_loading": "gamecube-webgpu شروع ٿي رهيو آهي، مهرباني ڪري انتظار ڪريو...",
+    "game_gamecube_controls_hint1": "هڪ بلٽ ان هومبرو گيم چونڊيو يا پنهنجو .iso, .rvz, .gcm يا .dol/.elf فائل کوليو، پوءِ بوٽ ڪرڻ لاءِ پاور بٽڻ کي دٻايو",
+    "game_gamecube_controls_hint2": "ڪيبورڊ فوڪس لاءِ راند اسڪرين تي ڪلڪ ڪريو؛ ڪيبورڊ، گيم پيڊ ۽ آن-اسڪرين ٽچ ڪنٽرول ايموليٽر اندر ترتيب ڏئي سگهجن ٿا",
+    "game_gamecube_about_hint": "GameCube: Nintendo جو گهر ڪنسول (2001-2007). gamecube-webgpu ذريعي ايموليشن (Dolphin WebAssembly پورٽ، GPL-2.0-or-later)، گرم سان ڳنڍيل. WebGPU، WebAssembly موضوعن ۽ SharedArrayBuffer سان گڏ ڊيسڪ ٽاپ Chrome/Edge جي ضرورت آهي؛ Wii ڊسڪ سپورٽ نه آهن. Nintendo سان لاڳاپيل ناهي.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 ايموليٽر",
+    "game_x68000_demo_desc": "1987 Sharp X68000 16-bit گهر جو ڪمپيوٽر پنهنجي برائوزر ۾ WebX68k (px68k-libretro WebAssembly, GPL-2.0) سان هلايو، گرم سان ڳنڍيل سرڪاري ويب ايپ سان. بوٽن Human68k هڪ بنڊل سسٽم ڊسڪ سان؛ پنهنجي .xdf، .d88 يا .img سافٽ ويئر ڊسڪ ايموليٽر اندر لوڊ ڪريو.",
+    "game_x68000_demo_hint": "هي ميزبان ڪو به ROMs يا ڊسڪ تصويرن جو بنڊل ناهي. WebX68k پنهنجي IPLROM/Human68k سسٽم فائلن کي اپ اسٽريم جي خدمت ڪري ٿو. سافٽ ويئر ڊسڪ توهان جي برائوزر ۾ پڙهيا ويندا آهن ۽ ڪڏهن به اپ لوڊ نه ٿيندا آهن. اسٽينڊل ايپ لاءِ \"نئين ٽيب ۾ کوليو\" لنڪ استعمال ڪريو.",
+    "game_x68000_loading": "WebX68k شروع ٿي رهيو آهي، مهرباني ڪري انتظار ڪريو...",
+    "game_x68000_controls_hint1": "ڪلڪ ڪريو “Start with System Disk” يا “Start without a Disk”، پوءِ ٽول بار مان يا ڊريگ ۽ ڊراپ ذريعي .xdf, .d88 يا .img ڊسڪ داخل ڪريو.",
+    "game_x68000_controls_hint2": "ڪيبورڊ فوڪس لاءِ اسڪرين تي ڪلڪ ڪريو؛ ڪي بورڊ، ماؤس، ورچوئل پيڊ، گيم پيڊس، رياستون محفوظ ڪريو ۽ فل اسڪرين WebX68k اندر ترتيب ڏئي سگهجن ٿا",
+    "game_x68000_about_hint": "Sharp X68000: 16-bit Motorola 68000 گهر ڪمپيوٽر جاپان ۾ 1987 ۾ جاري ڪيو ويو. WebX68k / px68k-libretro (GPL-2.0) پاران ايموليشن، گرم سان ڳنڍيل. اپ اسٽريم ايپ پنهنجو سسٽم مهيا ڪري ٿي ROM/disk؛ هن مخزن ۾ ڪو به ملڪيتي فائلون بنڊل نه آهن. Sharp يا URARA-works سان لاڳاپيل ناهي."
 });

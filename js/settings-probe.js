@@ -138,12 +138,15 @@ var SettingsProbe = (function () {
 
     function extractSubscription(text) {
         var raw = String(text || '');
+        // OPML XML is already raw text (used by the YouTube/Podcast import tabs).
+        if (/<opml[\s>]/i.test(raw)) return raw;
         var m3u = raw.indexOf('#EXTM3U');
         if (m3u !== -1) return raw.slice(m3u);
         return extractJson(raw);
     }
 
     function isSubscriptionPayload(text) {
+        if (/<opml[\s>]/i.test(text)) return /<outline\b/i.test(text);
         if (/^\s*#EXTM3U/.test(text)) {
             return /#EXTINF/.test(text) && /^https?:\/\/\S+/m.test(text);
         }

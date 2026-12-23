@@ -677,5 +677,12 @@ registerLocale("uk", {
     mv_empty_tile: "Empty",
     mv_channel: "Channel",
     mv_layout: "Multi-view layout",
-    mv_layout_high_load: "Multi-view layout - high load"
+    mv_layout_high_load: "Multi-view layout - high load",
+    source_import_opml_title: "Імпорт OPML",
+    source_import_opml_url: "URL-адреса OPML (необов’язково)",
+    source_import_opml_paste: "Або вставте OPML XML сюди",
+    source_import_opml_file: "Завантажте файл OPML",
+    source_import_opml_invalid: "Недійсний OPML або не вдалося отримати URL-адресу",
+    source_import_opml_youtube_hint: "Імпорт каналу каналу YouTube RSS з OPML; канали, які не належать до YouTube, пропускаються.",
+    source_import_opml_podcast_hint: "Імпортує структуру подкастів RSS у ваші локальні підписки на музику."
 });

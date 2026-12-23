@@ -559,5 +559,21 @@ registerGameLocale("ku", {
     "game_neogeo_loading_tip": "Emûlator ji malpera xweya mêvandar bar dike; destpêkirina yekem hewce dike ku ROM û BIOS weya herêmî di hundurê emulatorê de ve girêdayî ye",
     "game_neogeo_controls_hint1": "Peldanka ROM û neogeo.zip xwe di Gerînendeyê Pirtûkxaneya Herêmî de girêdin, dûv re lîstikek ji kataloga sernavê 160 hilbijêrin",
     "game_neogeo_controls_hint2": "Ji bo baldariya klavyeyê li ser ekrana lîstikê bikirtînin; girêdanên mifteyê, gamepad û tevahî ekran di hundurê emulatorê de têne mîheng kirin",
-    "game_neogeo_about_hint": "Neo Geo platforma arcade û konsolê malê ya SNK e. Neo-Geo Web Port pêşekek GPL-3.0-or-later û EmulatorJS 4.2.3 (GPL-3) bikar tîne; bingeha FBNeo ya pêçakirî ne-bazirganî ye. Sernav û marqeyên lîstikê yên xwediyên wan ên têkildar in; tu pelên lîstikê li vir têne berhev kirin."
+    "game_neogeo_about_hint": "Neo Geo platforma arcade û konsolê malê ya SNK e. Neo-Geo Web Port pêşekek GPL-3.0-or-later û EmulatorJS 4.2.3 (GPL-3) bikar tîne; bingeha FBNeo ya pêçakirî ne-bazirganî ye. Sernav û marqeyên lîstikê yên xwediyên wan ên têkildar in; tu pelên lîstikê li vir têne berhev kirin.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emûlatorê GameCube",
+    "game_gamecube_demo_desc": "Lîstikên GameCube di geroka xwe de bi gamecube-webgpu bimeşînin (portek Dolphin WebAssembly, GPL-2.0-or-later, bi sepana webê ya fermî ve girêdayî ye). Wergêrek PowerPC-to-WASM û rendererek WebGPU li herêmî dimeşîne.",
+    "game_gamecube_demo_hint": "ROM, BIOS an lîstikên bazirganî nayên berhev kirin. Sê sernavên homebrew-a belaş ji jorîn têne, an wêneya dîska xweya xweya herêmî vekin; pelên di geroka we de têne xwendin û qet nayên barkirin. Ji bo sepana serbixwe girêdana \"Di tabloyek nû de veke\" bikar bînin.",
+    "game_gamecube_loading": "gamecube-webgpu dest pê dike, ji kerema xwe li bendê bin...",
+    "game_gamecube_controls_hint1": "Lîstikek homebrew-ya çêkirî hilbijêrin an pelê xweya .iso, .rvz, .gcm an .dol/.elf vekin, dûv re bişkoja hêzê bikirtînin da ku boot bikin.",
+    "game_gamecube_controls_hint2": "Ji bo baldariya klavyeyê li ser ekrana lîstikê bikirtînin; Klavyeya, gamepad û kontrolên desta li ser ekranê di hundurê emulatorê de têne mîheng kirin",
+    "game_gamecube_about_hint": "GameCube: Konsolê malê Nintendo (2001-2007). Emulation bi rêya gamecube-webgpu (Dolphin WebAssembly port, GPL-2.0-or-later), bi germî ve girêdayî ye. Chrome/Edge sermaseyê bi WebGPU, WebAssembly û SharedArrayBuffer re hewce dike; Dîskên Wii nayên piştgirî kirin. Ne bi Nintendo ve girêdayî ye.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "Komputera malê ya 1987 Sharp X68000 16-bit di geroka xwe de bi WebX68k (px68k-libretro WebAssembly, GPL-2.0), ku bi sepana webê ya fermî ve girêdayî ye, bixebitîne. Human68k bi dîskek pergalê ya hevgirtî vedike; dîskên xwe yên nermalava .xdf, .d88 an .img di hundurê emulatorê de bar bikin.",
+    "game_x68000_demo_hint": "Ev mêvandar tu ROM an wêneyên dîskê nagire; WebX68k pelên pergala IPLROM/Human68k-a xwe ya jorîn xizmetê dike. Dîskên nermalavê di geroka we de têne xwendin û qet nayên barkirin. Ji bo sepana serbixwe girêdana \"Di tabloyek nû de veke\" bikar bînin.",
+    "game_x68000_loading": "WebX68k dest pê dike, ji kerema xwe li bendê bin...",
+    "game_x68000_controls_hint1": "Bikirtînin \"Bi Dîska Pergalê Destpê Bikin\" an \"Bê Dîskê Destpêkin\", dûv re dîskek .xdf, .d88 an .img ji darikê amûrê an bi kaş-û-davêjê têxin.",
+    "game_x68000_controls_hint2": "Ji bo baldariya klavyeyê li ser ekranê bikirtînin; Klavyeya, mişk, pad virtual, gamepads, dewletên hilanînê û tevahî ekran di hundurê WebX68k de têne mîheng kirin",
+    "game_x68000_about_hint": "Sharp X68000: Komputera malê ya 16-bit Motorola 68000 li Japonya di 1987 de derket. Emûlasyon ji hêla WebX68k / px68k-libretro (GPL-2.0), bi germî ve girêdayî ye. Serlêdana jorîn pergala xwe ROM/disk peyda dike; tu pelên xwedan di vê depoyê de nayên berhev kirin. Ne bi Sharp an URARA-works ve girêdayî ye."
 });

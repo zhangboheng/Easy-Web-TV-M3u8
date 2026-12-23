@@ -191,11 +191,20 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  const requestUrl = new URL(event.request.url);
+  // Cross-origin document navigations (hot-linked emulator iframes) must
+  // bypass the Service Worker entirely. Calling event.respondWith(fetch(...))
+  // on a cross-origin navigation strips upstream COOP/COEP headers, so the
+  // iframe is not cross-origin isolated and loses SharedArrayBuffer even
+  // though the upstream sends them; the emulator then hangs on loading.
+  if (event.request.mode === 'navigate' && requestUrl.origin !== self.location.origin) {
+    return;
+  }
+
   // Same-origin documents/scripts/stylesheets keep their filenames across
   // releases, so bypass the browser HTTP cache for them before the early
   // proxy/isolation branches. Images, media and Range requests keep the normal
   // cache path; a full revalidation of a video byte range is wasteful.
-  const requestUrl = new URL(event.request.url);
   const bypassDestinations = ['', 'document', 'script', 'style', 'worker', 'manifest'];
   const networkRequest = (function () {
     if (requestUrl.origin !== self.location.origin ||
@@ -282,12 +291,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cross-origin isolation for the PS Vita / PS2 / Classic Mac / rustpal pages
-  // and the two threaded Web Game keys only. Injecting COOP/COEP on these
-  // top-level navigations lets their same-origin proxied frames use
-  // SharedArrayBuffer - without touching any other page's hot-linked frames.
+  // Cross-origin isolation for the PS Vita / PS2 / Classic Mac / rustpal /
+  // GameCube pages and the two threaded Web Game keys only. Injecting COOP/COEP
+  // on these top-level navigations lets their credentialless / proxied frames
+  // use SharedArrayBuffer - without touching any other page's hot-linked frames.
   const isoUrl = requestUrl;
-  const ISO_PATHS = ['/routes/vita.html', '/routes/ps2.html', '/routes/mac.html', '/routes/n64recomp.html', '/routes/rustpal.html'];
+  const ISO_PATHS = ['/routes/vita.html', '/routes/ps2.html', '/routes/mac.html', '/routes/n64recomp.html', '/routes/rustpal.html', '/routes/gamecube.html'];
   const ISO_WEBGAME_KEYS = ['th08web', 'eawbrowser'];
   const needsIso = ISO_PATHS.some((path) => isoUrl.pathname === APP_BASE + path) ||
     (isoUrl.pathname === APP_BASE + '/routes/webgame.html' &&

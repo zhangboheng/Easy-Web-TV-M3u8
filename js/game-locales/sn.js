@@ -559,5 +559,21 @@ registerGameLocale("sn", {
     "game_neogeo_loading_tip": "Iyo emulator inotakura kubva kune yayo saiti saiti; kutanga kutanga kunoda yako yemuno ROM uye BIOS yakabatana mukati meemulator",
     "game_neogeo_controls_hint1": "Batanidza yako ROM folda uye neogeo.zip muLocal Library Manager, wobva wasarudza mutambo kubva ku160-title katalogi.",
     "game_neogeo_controls_hint2": "Dzvanya chidzitiro chemutambo kuti utarise keyboard; makiyi ekusunga, gamepad uye yakazara skrini inogadziriswa mukati meemulator",
-    "game_neogeo_about_hint": "Neo Geo ndeye SNK's arcade uye imba yekunyaradza chikuva. Neo-Geo Web Port inoshandisa GPL-3.0-or-later frontend uye EmulatorJS 4.2.3 (GPL-3); iyo yakapiniwa FBNeo musimboti hausi wekutengesa. Mazita emitambo uye zviratidzo ndezvevaridzi vazvo; hapana mafaera emutambo akaunganidzwa pano."
+    "game_neogeo_about_hint": "Neo Geo ndeye SNK's arcade uye imba yekunyaradza chikuva. Neo-Geo Web Port inoshandisa GPL-3.0-or-later frontend uye EmulatorJS 4.2.3 (GPL-3); iyo yakapiniwa FBNeo musimboti hausi wekutengesa. Mazita emitambo uye zviratidzo ndezvevaridzi vazvo; hapana mafaera emutambo akaunganidzwa pano.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulator yeGameCube",
+    "game_gamecube_demo_desc": "Mhanya GameCube mitambo mubrowser yako negamecube-webgpu (Dolphin WebAssembly port, GPL-2.0-or-later, inopisa-yakabatana kune yepamutemo web app). PowerPC-to-WASM muturikiri uye WebGPU renderer inomhanya munharaunda.",
+    "game_gamecube_demo_hint": "Hapana ROMs, BIOS kana mitambo yekutengesa yakaunganidzwa. Mazita matatu emahara emahara anobva kumusoro, kana kuvhura yako dhisiki mufananidzo munharaunda; mafaera anoverengwa mubrowser yako uye haana kumboiswa. Shandisa \"Vhura mune itsva tebhu\" chinongedzo cheiyo standalone app.",
+    "game_gamecube_loading": "Kutanga gamecube-webgpu, ndapota mira...",
+    "game_gamecube_controls_hint1": "Sarudza mutambo wakavakirwa-mukati memumba kana vhura yako .iso, .rvz, .gcm kana .dol/.elf faira, wobva wadzvanya bhatani remagetsi kuti utange.",
+    "game_gamecube_controls_hint2": "Dzvanya chidzitiro chemutambo kuti utarise keyboard; keyboard, gamepad uye on-screen touch controls inogadziriswa mukati meemulator",
+    "game_gamecube_about_hint": "GameCube: Nintendo's home console (2001-2007). Emulation kuburikidza negamecube-webgpu (Dolphin WebAssembly port, GPL-2.0-or-later), inopisa-yakabatana. Inoda desktop Chrome/Edge ine WebGPU, WebAssembly shinda uye SharedArrayBuffer; Wii discs haitsigirwe. Haina hukama neNintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "Mhanya 1987 Sharp X68000 16-bit komputa yepamba mubrowser yako neWebX68k (px68k-libretro WebAssembly, GPL-2.0), inopisa-yakabatana kune yepamutemo webhu app. Bhutsu Human68k ine bundled system disk; rodha yako .xdf, .d88 kana .img software disks mukati meemulator.",
+    "game_x68000_demo_hint": "Uyu muenzi anounganidza hapana ROMs kana dhisiki mifananidzo; WebX68k inoshandisa yayo IPLROM/Human68k system mafaira kumusoro. Madhisiki esoftware anoverengwa mubrowser yako uye haana kumboiswa. Shandisa \"Vhura mune itsva tebhu\" chinongedzo cheiyo standalone app.",
+    "game_x68000_loading": "Kutanga WebX68k, ndapota mira...",
+    "game_x68000_controls_hint1": "Dzvanya \"Tanga neSystem Disk\" kana \"Tanga Usina Disk\", wobva waisa .xdf, .d88 kana .img dhisiki kubva mubhara rekushandisa kana nekudhonza-uye-kudonhedza.",
+    "game_x68000_controls_hint2": "Dzvanya skrini yekutarisa keyboard; keyboard, mbeva, virtual pad, gamepads, save states uye fullscreen zvinogadziriswa mukati meWebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bit Motorola 68000 komputa yepamba yakaburitswa muJapan muna 1987. Emulation neWebX68k / px68k-libretro (GPL-2.0), inopisa-yakabatana. Iyo yekumusoro app inopa yayo yega system ROM/disk; hapana mafaera evaridzi akaunganidzwa mune ino repository. Haina hukama neSharp kana URARA-works."
 });

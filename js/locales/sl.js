@@ -677,5 +677,12 @@ registerLocale("sl", {
     mv_empty_tile: "prazno",
     mv_channel: "Kanal",
     mv_layout: "Postavitev z več pogledi",
-    mv_layout_high_load: "Večpogledna postavitev - velika obremenitev"
+    mv_layout_high_load: "Večpogledna postavitev - velika obremenitev",
+    source_import_opml_title: "Uvozi OPML",
+    source_import_opml_url: "OPML URL (neobvezno)",
+    source_import_opml_paste: "Ali pa tukaj prilepite OPML XML",
+    source_import_opml_file: "Naloži datoteko OPML",
+    source_import_opml_invalid: "Neveljaven OPML ali ni uspelo pridobiti URL-ja",
+    source_import_opml_youtube_hint: "Uvozi vire RSS kanala YouTube iz OPML; viri, ki niso YouTube, so preskočeni.",
+    source_import_opml_podcast_hint: "Uvozi orise RSS podcasta v vaše lokalne glasbene naročnine."
 });

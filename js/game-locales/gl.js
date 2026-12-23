@@ -559,5 +559,21 @@ registerGameLocale("gl", {
     "game_neogeo_loading_tip": "O emulador cárgase desde o seu sitio host; O primeiro lanzamento precisa dos teus ROM e BIOS locais conectados dentro do emulador",
     "game_neogeo_controls_hint1": "Conecta o teu cartafol ROM e neogeo.zip no Xestor de bibliotecas locais e, a continuación, escolle un xogo do catálogo de títulos 160",
     "game_neogeo_controls_hint2": "Fai clic na pantalla do xogo para o foco do teclado; as ligazóns de teclas, o gamepad e a pantalla completa son configurables dentro do emulador",
-    "game_neogeo_about_hint": "Neo Geo é a plataforma de arcade e consola doméstica de SNK. Neo-Geo Web Port usa unha interface GPL-3.0-or-later e EmulatorJS 4.2.3 (GPL-3); o núcleo FBNeo fixado non é comercial. Os títulos dos xogos e as marcas rexistradas pertencen aos seus respectivos propietarios; non hai ficheiros de xogo incluídos aquí."
+    "game_neogeo_about_hint": "Neo Geo é a plataforma de arcade e consola doméstica de SNK. Neo-Geo Web Port usa unha interface GPL-3.0-or-later e EmulatorJS 4.2.3 (GPL-3); o núcleo FBNeo fixado non é comercial. Os títulos dos xogos e as marcas rexistradas pertencen aos seus respectivos propietarios; non hai ficheiros de xogo incluídos aquí.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulador GameCube",
+    "game_gamecube_demo_desc": "Executa xogos GameCube no teu navegador con gamecube-webgpu (un porto Dolphin WebAssembly, GPL-2.0-or-later, ligado á aplicación web oficial). Un tradutor de PowerPC a WASM e un renderizador WebGPU execútanse localmente.",
+    "game_gamecube_demo_hint": "Non se inclúen xogos ROM, BIOS nin comerciais. Tres títulos homebrew gratuítos veñen de upstream ou abre a túa propia imaxe de disco localmente; Os ficheiros lense no teu navegador e nunca se cargan. Use a ligazón \"Abrir nunha nova pestana\" para a aplicación autónoma.",
+    "game_gamecube_loading": "Iniciando gamecube-webgpu, agarde...",
+    "game_gamecube_controls_hint1": "Escolle un xogo homebrew integrado ou abre o teu propio ficheiro .iso, .rvz, .gcm ou .dol/.elf e, a continuación, preme o botón de acendido para iniciar",
+    "game_gamecube_controls_hint2": "Fai clic na pantalla do xogo para o foco do teclado; O teclado, o gamepad e os controis táctiles na pantalla pódense configurar dentro do emulador",
+    "game_gamecube_about_hint": "GameCube: consola doméstica de Nintendo (2001-2007). Emulación a través de gamecube-webgpu (porto Dolphin WebAssembly, GPL-2.0-or-later), conexión directa. Require Chrome/Edge de escritorio con fíos WebGPU, WebAssembly e SharedArrayBuffer; Os discos Wii non son compatibles. Non está afiliado a Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Emulador Sharp X68000",
+    "game_x68000_demo_desc": "Executa o ordenador doméstico Sharp X68000 de 16 bits de 1987 no teu navegador con WebX68k (px68k-libretro WebAssembly, GPL-2.0), conectado directamente á aplicación web oficial. Arranca Human68k cun disco do sistema incluído; carga os teus propios discos de software .xdf, .d88 ou .img dentro do emulador.",
+    "game_x68000_demo_hint": "Este host non inclúe ROM nin imaxes de disco; WebX68k ofrece os seus propios ficheiros do sistema IPLROM/Human68k. Os discos de software lense no teu navegador e nunca se cargan. Use a ligazón \"Abrir nunha nova pestana\" para a aplicación autónoma.",
+    "game_x68000_loading": "Iniciando WebX68k, agarde...",
+    "game_x68000_controls_hint1": "Fai clic en \"Iniciar co disco do sistema\" ou en \"Iniciar sen disco\" e, a continuación, insira un disco .xdf, .d88 ou .img desde a barra de ferramentas ou arrastrando e soltando",
+    "game_x68000_controls_hint2": "Fai clic na pantalla para o foco do teclado; O teclado, o rato, o teclado virtual, os gamepads, os estados de gardar e a pantalla completa pódense configurar dentro de WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: ordenador doméstico Motorola 68000 de 16 bits lanzado en Xapón en 1987. Emulación por WebX68k / px68k-libretro (GPL-2.0), conexión directa. A aplicación upstream proporciona o seu propio sistema ROM/disco; non hai ficheiros propietarios incluídos neste repositorio. Non está afiliado a Sharp ou URARA-works."
 });

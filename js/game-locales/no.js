@@ -559,5 +559,21 @@ registerGameLocale("no", {
     "game_neogeo_loading_tip": "Emulatoren laster fra vertssiden; første lansering trenger din lokale ROM og BIOS koblet inne i emulatoren",
     "game_neogeo_controls_hint1": "Koble ROM-mappen din og neogeo.zip i Local Library Manager, og velg deretter et spill fra 160-tittelkatalogen",
     "game_neogeo_controls_hint2": "Klikk på spillskjermen for tastaturfokus; tastebindinger, gamepad og fullskjerm kan konfigureres inne i emulatoren",
-    "game_neogeo_about_hint": "Neo Geo er SNKs arkade- og hjemmekonsollplattform. Neo-Geo Web Port bruker en GPL-3.0-or-later frontend og EmulatorJS 4.2.3 (GPL-3); den festede FBNeo-kjernen er ikke-kommersiell. Spilltitler og varemerker tilhører deres respektive eiere; ingen spillfiler er samlet her."
+    "game_neogeo_about_hint": "Neo Geo er SNKs arkade- og hjemmekonsollplattform. Neo-Geo Web Port bruker en GPL-3.0-or-later frontend og EmulatorJS 4.2.3 (GPL-3); den festede FBNeo-kjernen er ikke-kommersiell. Spilltitler og varemerker tilhører deres respektive eiere; ingen spillfiler er samlet her.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "GameCube emulator",
+    "game_gamecube_demo_desc": "Kjør GameCube-spill i nettleseren din med gamecube-webgpu (en Dolphin WebAssembly-port, GPL-2.0-or-later, koblet til den offisielle nettappen). En PowerPC-til-WASM-oversetter og WebGPU-gjengiver kjøres lokalt.",
+    "game_gamecube_demo_hint": "Ingen ROMs, BIOS eller kommersielle spill er samlet. Tre gratis hjemmebryggetitler kommer fra oppstrøms, eller åpne ditt eget platebilde lokalt; filer leses i nettleseren din og lastes aldri opp. Bruk koblingen \"Åpne i en ny fane\" for den frittstående appen.",
+    "game_gamecube_loading": "Starter gamecube-webgpu, vennligst vent...",
+    "game_gamecube_controls_hint1": "Velg et innebygd hjemmebrygg-spill eller åpne din egen .iso-, .rvz-, .gcm- eller .dol/.elf-fil, og trykk deretter på strømknappen for å starte opp",
+    "game_gamecube_controls_hint2": "Klikk på spillskjermen for tastaturfokus; tastatur, gamepad og berøringskontroller på skjermen kan konfigureres inne i emulatoren",
+    "game_gamecube_about_hint": "GameCube: Nintendos hjemmekonsoll (2001-2007). Emulering via gamecube-webgpu (Dolphin WebAssembly-port, GPL-2.0-or-later), hot-linked. Krever stasjonær Chrome/Edge med WebGPU, WebAssembly tråder og SharedArrayBuffer; Wii-plater støttes ikke. Ikke tilknyttet Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "Kjør 1987 Sharp X68000 16-biters hjemmedatamaskin i nettleseren din med WebX68k (px68k-libretro WebAssembly, GPL-2.0), koblet til den offisielle nettappen. Starter Human68k med en medfølgende systemdisk; last inn dine egne .xdf, .d88 eller .img programvaredisker inne i emulatoren.",
+    "game_x68000_demo_hint": "Denne verten pakker ingen ROM-er eller diskbilder; WebX68k serverer sine egne IPLROM/Human68k-systemfiler oppstrøms. Programvaredisker leses i nettleseren din og lastes aldri opp. Bruk koblingen \"Åpne i en ny fane\" for den frittstående appen.",
+    "game_x68000_loading": "Starter WebX68k, vennligst vent...",
+    "game_x68000_controls_hint1": "Klikk \"Start with System Disk\" eller \"Start Without a Disk\", og sett deretter inn en .xdf-, .d88- eller .img-disk fra verktøylinjen eller ved å dra-og-slipp",
+    "game_x68000_controls_hint2": "Klikk på skjermen for tastaturfokus; tastatur, mus, virtuell pute, gamepads, lagringstilstander og fullskjerm kan konfigureres i WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: 16-bits Motorola 68000 hjemmedatamaskin utgitt i Japan i 1987. Emulering av WebX68k / px68k-libretro (GPL-2.0), hot-linked. Oppstrømsappen har sitt eget system ROM/disk; ingen proprietære filer er samlet i dette depotet. Ikke tilknyttet Sharp eller URARA-works."
 });

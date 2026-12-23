@@ -559,5 +559,21 @@ registerGameLocale("mt", {
     "game_neogeo_loading_tip": "L-emulatur jgħabbi mis-sit ospitanti tiegħu; l-ewwel tnedija teħtieġ ROM u BIOS lokali tiegħek marbuta ġewwa l-emulator",
     "game_neogeo_controls_hint1": "Qabbad il-folder ROM tiegħek u neogeo.zip fil-Maniġer tal-Librerija Lokali, imbagħad agħżel logħba mill-katalgu tat-titlu 160",
     "game_neogeo_controls_hint2": "Ikklikkja l-iskrin tal-logħba għall-fokus tat-tastiera; rbit taċ-ċavetta, gamepad u fullscreen huma konfigurabbli ġewwa l-emulator",
-    "game_neogeo_about_hint": "Neo Geo hija l-pjattaforma tal-arcade u tal-console tad-dar ta' SNK. Neo-Geo Web Port juża frontend GPL-3.0-or-later u EmulatorJS 4.2.3 (GPL-3); il-qalba FBNeo ippinjat mhix kummerċjali. It-titli tal-logħob u t-trademarks jappartjenu lis-sidien rispettivi tagħhom; l-ebda fajls tal-logħob ma huma miġbura hawn."
+    "game_neogeo_about_hint": "Neo Geo hija l-pjattaforma tal-arcade u tal-console tad-dar ta' SNK. Neo-Geo Web Port juża frontend GPL-3.0-or-later u EmulatorJS 4.2.3 (GPL-3); il-qalba FBNeo ippinjat mhix kummerċjali. It-titli tal-logħob u t-trademarks jappartjenu lis-sidien rispettivi tagħhom; l-ebda fajls tal-logħob ma huma miġbura hawn.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulatur GameCube",
+    "game_gamecube_demo_desc": "Mexxi logħob GameCube fil-browser tiegħek b'gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later, hot-linked mal-web app uffiċjali). Traduttur PowerPC-to-WASM u renderer WebGPU jimxu lokalment.",
+    "game_gamecube_demo_hint": "L-ebda ROMs, BIOS jew logħob kummerċjali ma huma miġbura. Tliet titoli homebrew b'xejn ġejjin minn upstream, jew iftaħ id-dehra tad-diska tiegħek lokalment; fajls jinqraw fil-browser tiegħek u qatt ma jittellgħu. Uża l-link \"Open in a new tab\" għall-app waħedha.",
+    "game_gamecube_loading": "Nibda gamecube-webgpu, jekk jogħġbok stenna...",
+    "game_gamecube_controls_hint1": "Agħżel logħba homebrew integrata jew iftaħ il-fajl tiegħek .iso, .rvz, .gcm jew .dol/.elf, imbagħad agħfas il-buttuna tal-qawwa biex tibbutja",
+    "game_gamecube_controls_hint2": "Ikklikkja l-iskrin tal-logħba għall-fokus tat-tastiera; Tastiera, gamepad u kontrolli touch fuq l-iskrin huma konfigurabbli ġewwa l-emulator",
+    "game_gamecube_about_hint": "GameCube: Il-console tad-dar ta' Nintendo (2001-2007). Emulazzjoni permezz gamecube-webgpu (Dolphin WebAssembly port, GPL-2.0-or-later), hot-linked. Jeħtieġ desktop Chrome/Edge b'ħjut WebGPU, WebAssembly u SharedArrayBuffer; Id-diski Wii mhumiex appoġġjati. Mhux affiljat ma' Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulator",
+    "game_x68000_demo_desc": "Mexxi l-kompjuter tad-dar 16-bit Sharp X68000 tal-1987 fil-browser tiegħek b'WebX68k (px68k-libretro WebAssembly, GPL-2.0), hot-linked mal-web app uffiċjali. Boots Human68k b'diska tas-sistema miġbura; tagħbija tiegħek stess .xdf, .d88 jew .img diski tas-softwer ġewwa l-emulator.",
+    "game_x68000_demo_hint": "Dan il-host ma jiġbor l-ebda ROMs jew immaġini tad-diska; WebX68k iservi l-fajls tas-sistema IPLROM/Human68k tiegħu stess upstream. Diski tas-softwer jinqraw fil-browser tiegħek u qatt ma jittellgħu. Uża l-link \"Open in a new tab\" għall-app waħedha.",
+    "game_x68000_loading": "Nibda WebX68k, jekk jogħġbok stenna...",
+    "game_x68000_controls_hint1": "Ikklikkja \"Ibda b'Disk tas-Sistema\" jew \"Ibda Mingħajr Disk\", imbagħad daħħal disk .xdf, .d88 jew .img mill-toolbar jew billi tkaxkar u qatra",
+    "game_x68000_controls_hint2": "Ikklikkja l-iskrin għall-fokus tat-tastiera; it-tastiera, il-maws, il-kuxxinett virtwali, il-gamepads, l-istati salvati u l-iskrin sħiħ huma konfigurabbli ġewwa WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: Kompjuter tad-dar Motorola 68000 16-bit rilaxxat fil-Ġappun fl-1987. Emulazzjoni minn WebX68k / px68k-libretro (GPL-2.0), hot-linked. L-app upstream tipprovdi s-sistema tagħha stess ROM/disk; l-ebda fajl proprjetarju ma huwa miġbur f'dan ir-repożitorju. Mhux affiljat ma' Sharp jew URARA-works."
 });

@@ -677,5 +677,12 @@ registerLocale("et", {
     mv_empty_tile: "Tühi",
     mv_channel: "Kanal",
     mv_layout: "Mitme vaatega paigutus",
-    mv_layout_high_load: "Mitme vaatega paigutus - suur koormus"
+    mv_layout_high_load: "Mitme vaatega paigutus - suur koormus",
+    source_import_opml_title: "Importige OPML",
+    source_import_opml_url: "OPML-i URL (valikuline)",
+    source_import_opml_paste: "Või kleepige OPML XML siia",
+    source_import_opml_file: "Laadige OPML-fail",
+    source_import_opml_invalid: "Vigane OPML või URL-i toomine ebaõnnestus",
+    source_import_opml_youtube_hint: "Impordib YouTube'i kanali RSS-kanalid OPML-ist; mitte-YouTube'i kanalid jäetakse vahele.",
+    source_import_opml_podcast_hint: "Impordib taskuhäälingusaate RSS-konspektid teie kohalikesse muusikatellimustesse."
 });

@@ -559,5 +559,21 @@ registerGameLocale("gd", {
     "game_neogeo_loading_tip": "Bidh an emuladair a’ luchdachadh bhon làrach aoigheachd aige; feumaidh a’ chiad fhoillseachadh an ROM ionadail agad agus BIOS ceangailte taobh a-staigh an emuladair",
     "game_neogeo_controls_hint1": "Ceangail am pasgan ROM agad agus neogeo.zip ann am Manaidsear an Leabharlainn Ionadail, an uairsin tagh geama bho chatalog tiotal 160",
     "game_neogeo_controls_hint2": "Cliog air scrion a’ gheama airson fòcas meur-chlàr; tha prìomh cheangalaichean, gamepad agus làn-sgrìn comasach air an rèiteachadh taobh a-staigh an emuladair",
-    "game_neogeo_about_hint": "Is e Neo Geo àrd-ùrlar arcade agus consol dachaigh SNK. Bidh Neo-Geo Web Port a’ cleachdadh aghaidh GPL-3.0-or-later agus EmulatorJS 4.2.3 (GPL-3); tha cridhe pinned FBNeo neo-mhalairteach. Buinidh tiotalan geama agus comharran-malairt don luchd-seilbh aca; chan eil faidhlichean geama air am pasgadh an seo."
+    "game_neogeo_about_hint": "Is e Neo Geo àrd-ùrlar arcade agus consol dachaigh SNK. Bidh Neo-Geo Web Port a’ cleachdadh aghaidh GPL-3.0-or-later agus EmulatorJS 4.2.3 (GPL-3); tha cridhe pinned FBNeo neo-mhalairteach. Buinidh tiotalan geama agus comharran-malairt don luchd-seilbh aca; chan eil faidhlichean geama air am pasgadh an seo.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulator GameCube",
+    "game_gamecube_demo_desc": "Ruith geamannan GameCube sa bhrobhsair agad le gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later, ceangailte gu teth ris an app lìn oifigeil). Bidh eadar-theangair PowerPC-gu-WASM agus neach-tairgse WebGPU a’ ruith gu h-ionadail.",
+    "game_gamecube_demo_hint": "Chan eil ROMs, BIOS no geamannan malairteach air an cruinneachadh. Thig trì tiotalan brew dachaigh an-asgaidh bho shuas an abhainn, no fosgail an ìomhaigh diosc agad fhèin gu h-ionadail; thèid faidhlichean a leughadh sa bhrobhsair agad agus cha tèid an luchdachadh suas gu bràth. Cleachd an ceangal “Fosgail ann an taba ùr” airson an aplacaid leis fhèin.",
+    "game_gamecube_loading": "A’ tòiseachadh gamecube-webgpu, feuch an fuirich thu...",
+    "game_gamecube_controls_hint1": "Tagh geama brew dachaigh togte no fosgail am faidhle .iso, .rvz, .gcm no .dol / .elf agad fhèin, agus an uairsin brùth air a’ phutan cumhachd gus bròg",
+    "game_gamecube_controls_hint2": "Cliog air scrion a’ gheama airson fòcas meur-chlàr; tha meur-chlàr, gamepad agus smachdan suathaidh air an sgrion comasach a rèiteachadh taobh a-staigh an emuladair",
+    "game_gamecube_about_hint": "GameCube: consol dachaigh Nintendo (2001-2007). Emulation tro gamecube-webgpu (port Dolphin WebAssembly, GPL-2.0-or-later), le ceangal teth. Feumaidh Chrome/Edge deasg le snàithleanan WebGPU, WebAssembly agus SharedArrayBuffer; Chan eil taic ri diosgan Wii. Gun a bhith ceangailte ri Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Emulator Sharp X68000",
+    "game_x68000_demo_desc": "Ruith an coimpiutair dachaigh 1987 Sharp X68000 16-bit sa bhrobhsair agad le WebX68k (px68k-libretro WebAssembly, GPL-2.0), ceangailte gu teth ris an app lìn oifigeil. Boots Human68k le diosg siostam cuachta; luchdaich na diosgan bathar-bog .xdf, .d88 no .img agad fhèin taobh a-staigh an emuladair.",
+    "game_x68000_demo_hint": "Chan eil an aoigh seo a’ pasgadh ROMs no ìomhaighean diosc; Bidh WebX68k a’ frithealadh na faidhlichean siostam IPLROM/Human68k aige fhèin shuas an abhainn. Bithear a’ leughadh diosgan bathar-bog sa bhrobhsair agad agus cha tèid an luchdachadh suas gu bràth. Cleachd an ceangal “Fosgail ann an taba ùr” airson an aplacaid leis fhèin.",
+    "game_x68000_loading": "A’ tòiseachadh WebX68k, feuch an fuirich thu...",
+    "game_x68000_controls_hint1": "Briog air “Tòisich le System Disk” no “Tòisich às aonais diosc”, an uairsin cuir a-steach diosc .xdf, .d88 no .img bhon bhàr-inneal no le bhith a’ slaodadh is a’ leigeil às.",
+    "game_x68000_controls_hint2": "Cliog air an sgrion airson fòcas meur-chlàr; meur-chlàr, luchag, pad mas-fhìor, gamepads, stàitean sàbhalaidh agus làn-sgrìn faodar an rèiteachadh taobh a-staigh WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: Coimpiutar dachaigh Motorola 68000 16-bit air a leigeil ma sgaoil ann an Iapan ann an 1987. Emulation le WebX68k / px68k-libretro (GPL-2.0), le ceangal teth. Tha an app shuas an abhainn a’ toirt seachad an siostam aige fhèin ROM/diosc; chan eil faidhlichean seilbhe air am pasgadh san ionad-tasgaidh seo. Gun a bhith ceangailte ri Sharp no URARA-works."
 });

@@ -677,5 +677,12 @@ registerLocale("he", {
     mv_empty_tile: "רֵיק",
     mv_channel: "עָרוּץ",
     mv_layout: "פריסה מרובת תצוגות",
-    mv_layout_high_load: "פריסת ריבוי תצוגה - עומס גבוה"
+    mv_layout_high_load: "פריסת ריבוי תצוגה - עומס גבוה",
+    source_import_opml_title: "ייבוא OPML",
+    source_import_opml_url: "כתובת URL של OPML (אופציונלי)",
+    source_import_opml_paste: "או הדבק כאן OPML XML",
+    source_import_opml_file: "טען קובץ OPML",
+    source_import_opml_invalid: "OPML לא חוקי או שליפת כתובת האתר נכשלה",
+    source_import_opml_youtube_hint: "מייבא עדכוני RSS של ערוץ YouTube מ-OPML; מדלגים על עדכונים שאינם של YouTube.",
+    source_import_opml_podcast_hint: "מייבא קווי מתאר RSS של פודקאסטים למנויי המוזיקה המקומיים שלך."
 });

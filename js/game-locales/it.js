@@ -559,5 +559,21 @@ registerGameLocale("it", {
     "game_neogeo_loading_tip": "L'emulatore viene caricato dal suo sito host; il primo avvio richiede i tuoi ROM e BIOS locali collegati all'interno dell'emulatore",
     "game_neogeo_controls_hint1": "Collega la tua cartella ROM e neogeo.zip nel Gestore della libreria locale, quindi scegli un gioco dal catalogo dei titoli 160",
     "game_neogeo_controls_hint2": "Fai clic sulla schermata di gioco per attivare la tastiera; associazioni di tasti, gamepad e schermo intero sono configurabili all'interno dell'emulatore",
-    "game_neogeo_about_hint": "Neo Geo è la piattaforma arcade e console domestica di SNK. Neo-Geo Web Port utilizza un frontend GPL-3.0-or-later e EmulatorJS 4.2.3 (GPL-3); il core FBNeo bloccato non è commerciale. I titoli dei giochi e i marchi appartengono ai rispettivi proprietari; nessun file di gioco è raggruppato qui."
+    "game_neogeo_about_hint": "Neo Geo è la piattaforma arcade e console domestica di SNK. Neo-Geo Web Port utilizza un frontend GPL-3.0-or-later e EmulatorJS 4.2.3 (GPL-3); il core FBNeo bloccato non è commerciale. I titoli dei giochi e i marchi appartengono ai rispettivi proprietari; nessun file di gioco è raggruppato qui.",
+    "game_gamecube_page_title": "GameCube",
+    "game_gamecube_demo_title": "Emulatore GameCube",
+    "game_gamecube_demo_desc": "Esegui i giochi GameCube nel tuo browser con gamecube-webgpu (una porta Dolphin WebAssembly, GPL-2.0-or-later, collegata all'app Web ufficiale). Un traduttore PowerPC-to-WASM e un renderer WebGPU vengono eseguiti localmente.",
+    "game_gamecube_demo_hint": "Non sono inclusi ROM, BIOS o giochi commerciali. Tre titoli homebrew gratuiti provengono da upstream o aprono la tua immagine disco localmente; i file vengono letti nel tuo browser e mai caricati. Utilizza il collegamento \"Apri in una nuova scheda\" per l'app autonoma.",
+    "game_gamecube_loading": "Avvio gamecube-webgpu, attendere...",
+    "game_gamecube_controls_hint1": "Scegli un gioco homebrew integrato o apri il tuo file .iso, .rvz, .gcm o .dol/.elf, quindi premi il pulsante di accensione per avviare",
+    "game_gamecube_controls_hint2": "Fai clic sulla schermata di gioco per attivare la tastiera; tastiera, gamepad e controlli touch su schermo sono configurabili all'interno dell'emulatore",
+    "game_gamecube_about_hint": "GameCube: console domestica di Nintendo (2001-2007). Emulazione tramite gamecube-webgpu (porta Dolphin WebAssembly, GPL-2.0-or-later), collegata a caldo. Richiede Chrome/Edge desktop con WebGPU, thread WebAssembly e SharedArrayBuffer; I dischi Wii non sono supportati. Non affiliato con Nintendo.",
+    "game_x68000_page_title": "Sharp X68000",
+    "game_x68000_demo_title": "Sharp X68000 Emulatore",
+    "game_x68000_demo_desc": "Esegui il computer di casa a 16 bit Sharp X68000 del 1987 nel tuo browser con WebX68k (px68k-libretro WebAssembly, GPL-2.0), collegato all'app Web ufficiale. Avvia Human68k con un disco di sistema in bundle; caricare i propri dischi software .xdf, .d88 o .img all'interno dell'emulatore.",
+    "game_x68000_demo_hint": "Questo host non raggruppa ROM o immagini disco; WebX68k fornisce i propri file di sistema IPLROM/Human68k a monte. I dischi del software vengono letti nel browser e mai caricati. Utilizza il collegamento \"Apri in una nuova scheda\" per l'app autonoma.",
+    "game_x68000_loading": "Avvio WebX68k, attendere prego...",
+    "game_x68000_controls_hint1": "Fare clic su \"Avvia con disco di sistema\" o \"Avvia senza disco\", quindi inserire un disco .xdf, .d88 o .img dalla barra degli strumenti o trascinando e rilasciando",
+    "game_x68000_controls_hint2": "Fare clic sullo schermo per attivare la tastiera; tastiera, mouse, pad virtuale, gamepad, stati di salvataggio e schermo intero sono configurabili all'interno di WebX68k",
+    "game_x68000_about_hint": "Sharp X68000: computer domestico Motorola 68000 a 16 bit rilasciato in Giappone nel 1987. Emulazione di WebX68k / px68k-libretro (GPL-2.0), collegato a caldo. L'app upstream fornisce il proprio sistema ROM/disco; nessun file proprietario è raggruppato in questo repository. Non affiliato con Sharp o URARA-works."
 });

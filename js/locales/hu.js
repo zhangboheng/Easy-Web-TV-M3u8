@@ -677,5 +677,12 @@ registerLocale("hu", {
     mv_empty_tile: "Üres",
     mv_channel: "Csatorna",
     mv_layout: "Több nézetű elrendezés",
-    mv_layout_high_load: "Több nézetű elrendezés - nagy terhelés"
+    mv_layout_high_load: "Több nézetű elrendezés - nagy terhelés",
+    source_import_opml_title: "OPML importálása",
+    source_import_opml_url: "OPML URL (opcionális)",
+    source_import_opml_paste: "Vagy illessze be ide az OPML XML-t",
+    source_import_opml_file: "OPML fájl betöltése",
+    source_import_opml_invalid: "Érvénytelen OPML, vagy nem sikerült lekérni az URL-t",
+    source_import_opml_youtube_hint: "Importálja a YouTube-csatorna RSS-hírcsatornáit az OPML-ből; a nem YouTube-hírcsatornák kimaradnak.",
+    source_import_opml_podcast_hint: "Importálja a podcast RSS-vázlatokat a helyi zenei előfizetéseibe."
 });
