@@ -395,6 +395,27 @@
             color: #fff;
         }
         
+        .toolbar-btn.tts-active {
+            background: linear-gradient(135deg, #a3001b 0%, #8a0016 100%);
+            border-color: #a3001b;
+        }
+
+        .toolbar-btn.tts-active i {
+            color: #fff;
+        }
+
+        .reader-content .tts-active {
+            background: rgba(163, 0, 27, 0.18);
+            border-radius: 4px;
+            box-shadow: 0 0 0 3px rgba(163, 0, 27, 0.18);
+        }
+
+        .reader-container[data-reader-theme="light"] .reader-content .tts-active,
+        .reader-container[data-reader-theme="sepia"] .reader-content .tts-active {
+            background: rgba(163, 0, 27, 0.14);
+            box-shadow: 0 0 0 3px rgba(163, 0, 27, 0.14);
+        }
+
         .toolbar-title {
             color: #fff;
             font-size: 16px;
@@ -1249,6 +1270,11 @@
             margin-bottom: 8px;
         }
         
+        .font-setting input[type="checkbox"] {
+            accent-color: #a3001b;
+            vertical-align: middle;
+        }
+
         .font-size-controls {
             display: flex;
             align-items: center;
@@ -1361,6 +1387,9 @@
                 </div>
                 
                 <div class="toolbar-right">
+                    <div class="toolbar-btn" id="ttsBtn" role="button" tabindex="0" aria-label="Read aloud" title="Read aloud">
+                        <i class="fas fa-volume-up"></i>
+                    </div>
                     <div class="toolbar-btn" id="fontBtn" title="Font Settings" data-i18n-title="play_font_settings">
                         <i class="fas fa-font"></i>
                     </div>
@@ -1414,6 +1443,25 @@
                                     <option value="1.5em">1.5</option>
                                     <option value="2em">2.0</option>
                                 </select>
+                            </div>
+                            <div class="font-setting">
+                                <label>Read aloud</label>
+                                <select id="ttsRate">
+                                    <option value="0.75">0.75x</option>
+                                    <option value="1" selected>1x</option>
+                                    <option value="1.25">1.25x</option>
+                                    <option value="1.5">1.5x</option>
+                                    <option value="2">2x</option>
+                                </select>
+                            </div>
+                            <div class="font-setting">
+                                <label>Voice</label>
+                                <select id="ttsVoice">
+                                    <option value="">Auto (follow text language)</option>
+                                </select>
+                            </div>
+                            <div class="font-setting">
+                                <label><input type="checkbox" id="ttsAutoNext"> Auto next chapter</label>
                             </div>
                         </div>
                     </div>
@@ -1531,6 +1579,7 @@
     <script src="../js/local-novel.js"></script>
     <script src="../js/media-history.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="../js/novel-tts.js"></script>
     <script src="../js/novel.js"></script>
     <script src="../js/return-nav.js"></script>
     <script src="../js/player-shell.js"></script>

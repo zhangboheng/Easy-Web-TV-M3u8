@@ -798,6 +798,10 @@ function chapterCacheKey(source, textUrl, index) {
 
 // Load chapter content from the public API source
 function loadChapter(url, chapterName) {
+    if (window.NovelTTS) window.NovelTTS.stop('chapter-change');
+    // Consume the auto-next handoff before any async work so a failed or later
+    // manual chapter load can never inherit a stale read-aloud request.
+    var autoRead = window.NovelTTS ? window.NovelTTS.shouldAutoStart() : false;
     showLoading(true);
     var seq = ++chapterRequestSeq;
     var source = readerSource;
@@ -922,6 +926,9 @@ function loadChapter(url, chapterName) {
         syncReadingProgress();
         saveNovelProgress();
         scrollActiveChapterIntoView();
+        if (autoRead && window.NovelTTS) {
+            window.NovelTTS.startFrom(document.getElementById('readerContent'), true);
+        }
         if (window.innerWidth <= 768) {
             document.getElementById('sidebar').classList.remove('show-mobile');
         }
@@ -1359,6 +1366,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Keyboard navigation
     document.addEventListener('keydown', function(e) {
+        var tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' ||
+            (e.target && e.target.isContentEditable)) return;
         if (e.key === 'ArrowLeft' && prevChapterUrl) {
             turnPage(prevChapterUrl);
         } else if (e.key === 'ArrowRight' && nextChapterUrl) {

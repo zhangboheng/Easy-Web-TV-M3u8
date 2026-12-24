@@ -43,6 +43,8 @@ jobs:
         run: node scripts/checks/check-fullscreen-fallback.js
       - name: Novel reading experience
         run: node scripts/checks/check-novel-reading.js
+      - name: Novel read-aloud
+        run: node scripts/checks/check-novel-tts.js
       - name: Hot-link player helper
         run: node scripts/checks/check-hotlink-player.js
       - name: ScummVM hot-link registry
