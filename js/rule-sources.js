@@ -747,6 +747,46 @@ const RuleSources = {
         },
         {
             version: 1,
+            id: '69story',
+            name: '69 成人小說網',
+            kind: 'novel',
+            baseUrl: 'https://69story.com/',
+            adult: true,
+            enabled: false,
+            pages: {
+                list: {
+                    url: 'https://69story.com/page/{page:1}',
+                    // Each story row links its article from a td.entry-content
+                    // cell; rel=bookmark is the stable marker (sponsored rows
+                    // in the same table have no bookmark link).
+                    item: 'a[rel="bookmark"]',
+                    fields: {
+                        id: { selector: 'this', function: 'attr', param: 'href', absoluteUrl: true },
+                        title: { selector: 'this', function: 'text', regex: '^\\s*([^/]+)', replacement: '$1', trim: true },
+                        url: { selector: 'this', function: 'attr', param: 'href', absoluteUrl: true }
+                    }
+                },
+                content: {
+                    // Every article page carries the whole story in a single
+                    // entry-content block: there is no chapter list, so this is
+                    // a content-only rule addressed by the absolute list href.
+                    url: '{idCodeRaw}',
+                    item: 'div.entry-content',
+                    fields: {
+                        payload: { selector: 'this', function: 'html' }
+                    }
+                }
+            },
+            categories: [
+                { id: 'wife', name: '人妻熟女', url: 'https://69story.com/wife/page/{page:1}' },
+                { id: 'school', name: '學生校園', url: 'https://69story.com/school/page/{page:1}' },
+                { id: 'family', name: '家庭亂倫', url: 'https://69story.com/family/page/{page:1}' },
+                { id: 'bdsm-abuse', name: '強暴虐待', url: 'https://69story.com/bdsm-abuse/page/{page:1}' },
+                { id: 'sex-in-the-city', name: '都市生活', url: 'https://69story.com/sex-in-the-city/page/{page:1}' }
+            ]
+        },
+        {
+            version: 1,
             id: 'yuetingba',
             name: '悦听吧有声小说',
             kind: 'music',
@@ -1079,6 +1119,208 @@ const RuleSources = {
                 { id: 'animation', name: 'Animation', url: 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype%3Avideo%20animation&gsrnamespace=6&gsrlimit=24&gsroffset={pageOffset:24}&prop=imageinfo%7Cvideoinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=480&viprop=url%7Cderivatives%7Cmime%7Csize&format=json&origin=*' },
                 { id: 'space', name: 'Space', url: 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype%3Avideo%20NASA&gsrnamespace=6&gsrlimit=24&gsroffset={pageOffset:24}&prop=imageinfo%7Cvideoinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=480&viprop=url%7Cderivatives%7Cmime%7Csize&format=json&origin=*' },
                 { id: 'music', name: 'Music', url: 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype%3Avideo%20music&gsrnamespace=6&gsrlimit=24&gsroffset={pageOffset:24}&prop=imageinfo%7Cvideoinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=480&viprop=url%7Cderivatives%7Cmime%7Csize&format=json&origin=*' }
+            ]
+        },
+
+        {
+            version: 1,
+            id: 'tmdb-trailers',
+            name: 'TMDB Trailers',
+            kind: 'video',
+            baseUrl: 'https://db.insidethisplaceiswarm.cc',
+            adult: false,
+            enabled: false,
+            // Trailers, teasers, featurettes and clips come from TMDB's videos
+            // list. The decoder keeps only YouTube entries and hands back
+            // `youtube:<key>`, so the player switches to the official YouTube
+            // embed (no stream URL exists for these). The mirror is a TMDB v3
+            // clone with Access-Control-Allow-Origin: *.
+            pages: {
+                list: {
+                    url: 'https://db.insidethisplaceiswarm.cc/3/movie/popular?language=en-US&page={page:1}',
+                    item: 'results',
+                    decode: 'json',
+                    fields: {
+                        id: 'id',
+                        title: 'title',
+                        cover: { path: 'poster_path', template: 'https://image.tmdb.org/t/p/w500{@poster_path}' }
+                    }
+                },
+                detail: {
+                    url: 'https://db.insidethisplaceiswarm.cc/3/movie/{idCode}?language=en-US&append_to_response=videos',
+                    item: 'videos.results',
+                    decode: 'tmdb-youtube-videos',
+                    request: { kind: 'json' },
+                    fields: {}
+                },
+                content: {
+                    url: 'https://db.insidethisplaceiswarm.cc/3/movie/{idCode}?language=en-US&append_to_response=videos',
+                    item: 'videos.results',
+                    decode: 'tmdb-youtube-videos',
+                    request: { kind: 'json' },
+                    fields: {}
+                },
+                search: {
+                    url: 'https://db.insidethisplaceiswarm.cc/3/search/movie?language=en-US&include_adult=false&query={keyword}&page={page:1}',
+                    item: 'results',
+                    decode: 'json',
+                    fields: {
+                        id: 'id',
+                        title: 'title',
+                        cover: { path: 'poster_path', template: 'https://image.tmdb.org/t/p/w500{@poster_path}' }
+                    }
+                }
+            },
+            categories: [
+                { id: 'popular', name: 'Popular', url: 'https://db.insidethisplaceiswarm.cc/3/movie/popular?language=en-US&page={page:1}' },
+                { id: 'top-rated', name: 'Top rated', url: 'https://db.insidethisplaceiswarm.cc/3/movie/top_rated?language=en-US&page={page:1}' },
+                { id: 'now-playing', name: 'Now playing', url: 'https://db.insidethisplaceiswarm.cc/3/movie/now_playing?language=en-US&page={page:1}' },
+                { id: 'upcoming', name: 'Upcoming', url: 'https://db.insidethisplaceiswarm.cc/3/movie/upcoming?language=en-US&page={page:1}' }
+            ]
+        },
+        {
+            version: 1,
+            id: 'pixiv',
+            name: 'Pixiv',
+            kind: 'comic',
+            baseUrl: 'https://www.pixiv.net',
+            adult: false,
+            enabled: false,
+            // Pixiv sends neither CORS headers nor a Referer-free image CDN.
+            // Add a JSON-capable proxy in Settings > Proxy Settings; the
+            // content page rewrites i.pximg.net to a Referer-free image host
+            // (change the replacement to your own relay if the default mirror
+            // stops working). Covers use Pixiv's official OGP endpoint.
+            // Keep kind unpinned at the rule level: the HTML ranking pages need
+            // the text-capable proxy pool (Jina), while decode:'json' pages
+            // automatically pin kind:'json' in RuleEngine.fetchPage.
+            request: {
+                headers: {
+                    'User-Agent': 'Mozilla/5.0',
+                    Referer: 'https://www.pixiv.net/'
+                }
+            },
+            pages: {
+                list: {
+                    url: 'https://www.pixiv.net/ranking.php?mode=daily&p={page:1}',
+                    item: 'body',
+                    decode: 'pixiv-ranking',
+                    fields: {}
+                },
+                search: {
+                    url: 'https://www.pixiv.net/ajax/search/artworks/{keyword}?p={page:1}',
+                    item: 'body.illustManga.data',
+                    decode: 'json',
+                    fields: {
+                        id: 'id',
+                        title: { path: 'title', trim: true },
+                        cover: { template: 'https://embed.pixiv.net/decorate.php?illust_id={@id}' },
+                        url: { template: 'https://www.pixiv.net/artworks/{@id}' }
+                    }
+                },
+                detail: {
+                    url: 'https://www.pixiv.net/ajax/illust/{idCode}',
+                    item: 'body',
+                    decode: 'json',
+                    asObject: true,
+                    fields: {
+                        id: { template: 'read' },
+                        title: { path: 'illustTitle', trim: true },
+                        url: { template: 'https://www.pixiv.net/artworks/{@illustId}' }
+                    }
+                },
+                content: {
+                    url: 'https://www.pixiv.net/ajax/illust/{idCode}/pages',
+                    item: 'body',
+                    decode: 'json',
+                    fields: {
+                        url: {
+                            path: 'urls.regular',
+                            regex: 'i\\.pximg\\.net\\/(.*)$',
+                            replacement: 'https://i.pixiv.re/$1'
+                        }
+                    }
+                }
+            },
+            categories: [
+                { id: 'daily', name: 'Daily Ranking', url: 'https://www.pixiv.net/ranking.php?mode=daily&p={page:1}' },
+                { id: 'weekly', name: 'Weekly Ranking', url: 'https://www.pixiv.net/ranking.php?mode=weekly&p={page:1}' },
+                { id: 'monthly', name: 'Monthly Ranking', url: 'https://www.pixiv.net/ranking.php?mode=monthly&p={page:1}' },
+                { id: 'daily-manga', name: 'Daily Manga', url: 'https://www.pixiv.net/ranking.php?mode=daily&content=manga&p={page:1}' }
+            ]
+        },
+        {
+            version: 1,
+            id: 'doramichi',
+            name: 'Doramichi (Short Drama)',
+            kind: 'video',
+            baseUrl: 'https://doramichi.com',
+            adult: false,
+            enabled: false,
+            // Experimental rule: Doramichi sends no CORS headers and hides signed
+            // HLS URLs behind an AES-GCM encrypted /api/episode-source response.
+            // Add a JSON-capable proxy in Settings > Proxy Settings. The
+            // client-side key may rotate (update pages.content.key if streams
+            // stop decrypting) and Cloudflare/anti-devtools checks can block
+            // playback, so this source is disabled by default.
+            // HTML pages go through the full proxy pool (both built-ins work);
+            // only the encrypted /api/episode-source JSON needs raw JSON; the
+            // decoder adds cacheBust to that API call directly (putting it on a
+            // page breaks HTML fetches through path-style proxies).
+            request: {
+                headers: {
+                    'User-Agent': 'Mozilla/5.0',
+                    Referer: 'https://doramichi.com/'
+                }
+            },
+            pages: {
+                list: {
+                    url: 'https://doramichi.com/',
+                    item: 'article',
+                    fields: {
+                        id: { selector: 'a[aria-label]', function: 'attr', param: 'href', regex: '/^\\/dorama\\/([^/?#]+)/', replacement: '$1' },
+                        title: { selector: 'h3 a', function: 'text', trim: true },
+                        cover: { selector: 'img', function: 'attr', param: 'src', regex: '^(.*)\\?w=\\d+(.*)$', replacement: '$1?w=640$2', replacements: [{ regex: '^(.*)w_\\d+(.*)$', replacement: '$1w_640$2' }] },
+                        url: { selector: 'a[aria-label]', function: 'attr', param: 'href', absoluteUrl: true }
+                    }
+                },
+                search: {
+                    url: 'https://doramichi.com/search?q={keyword}&page={page:1}',
+                    item: 'article',
+                    fields: {
+                        id: { selector: 'a[aria-label]', function: 'attr', param: 'href', regex: '/^\\/dorama\\/([^/?#]+)/', replacement: '$1' },
+                        title: { selector: 'h3 a', function: 'text', trim: true },
+                        cover: { selector: 'img', function: 'attr', param: 'src', regex: '^(.*)\\?w=\\d+(.*)$', replacement: '$1?w=640$2', replacements: [{ regex: '^(.*)w_\\d+(.*)$', replacement: '$1w_640$2' }] },
+                        url: { selector: 'a[aria-label]', function: 'attr', param: 'href', absoluteUrl: true }
+                    }
+                },
+                detail: {
+                    url: 'https://doramichi.com/dorama/{idCode}',
+                    item: 'body',
+                    decode: 'doramichi-episodes',
+                    fields: {}
+                },
+                content: {
+                    url: 'https://doramichi.com/dorama/{idCode}/ep-{cidCode}',
+                    item: 'body',
+                    decode: 'doramichi-stream',
+                    fields: {},
+                    // No kind:'json' here: the episode page is HTML and needs
+                    // the full proxy pool (including text-only Jina); the
+                    // decoder pins kind:'json' only for the API fallback.
+                    // Base64 AES-256-GCM key shipped in Doramichi's player bundle.
+                    key: 'QC6Ir2trghxRAyyyWZEOEFR4GgLhnfQ4A19I3QBlQkc='
+                }
+            },
+            categories: [
+                { id: 'popular', name: '人気ランキング', url: 'https://doramichi.com/janru/populer/page/{page:1}' },
+                { id: 'newly-added', name: '新着作品', url: 'https://doramichi.com/janru/newly-added/page/{page:1}' },
+                { id: 'hidden-identity', name: '隠された正体', url: 'https://doramichi.com/janru/gizli-kimlik/page/{page:1}' },
+                { id: 'revenge', name: '復讐', url: 'https://doramichi.com/janru/revenge/page/{page:1}' },
+                { id: 'romance', name: 'ロマンスと甘い恋', url: 'https://doramichi.com/janru/romantik/page/{page:1}' },
+                { id: 'second-chance', name: '二度目のチャンス', url: 'https://doramichi.com/janru/second-chance/page/{page:1}' },
+                { id: 'rich-ceo', name: '富豪一族とCEO', url: 'https://doramichi.com/janru/rich-ceo/page/{page:1}' },
+                { id: 'mafia', name: 'マフィア', url: 'https://doramichi.com/janru/mafya/page/{page:1}' }
             ]
         }
     ],

@@ -495,18 +495,39 @@ document.addEventListener('DOMContentLoaded', function () {
         hideConfirm();
     });
     
-    // Remove individual podcast (delegated)
-    $('#podcastGrid').addEventListener('click', function (e) {
-        if (e.target.closest('.podcast-remove')) {
-            e.stopPropagation();
-            e.preventDefault();
-            var feedUrl = e.target.closest('.podcast-remove').dataset.feed;
+    // Remove individual podcast (delegated for both touch/click and keyboard)
+    function removePodcastByFeed(feedUrl) {
+        if (!feedUrl) return;
+        // Prefer the shared helper so a removal reads the latest stored list
+        // (another tab may have imported feeds since this page loaded) instead
+        // of overwriting it with a stale in-memory copy.
+        if (typeof SourceConfig !== 'undefined' &&
+            typeof SourceConfig.removePodcastSubscription === 'function') {
+            SourceConfig.removePodcastSubscription(feedUrl);
+            loadPodcastSubscriptions();
+        } else {
+            var key = normalizeFeedUrl(feedUrl);
             podcastSubscriptions = podcastSubscriptions.filter(function (p) {
-                return p.feedUrl !== feedUrl;
+                return normalizeFeedUrl(p.feedUrl) !== key;
             });
             savePodcastSubscriptions();
-            renderPodcastList();
         }
+        renderPodcastList();
+    }
+    $('#podcastGrid').addEventListener('click', function (e) {
+        var removeBtn = e.target.closest('.podcast-remove');
+        if (!removeBtn) return;
+        e.stopPropagation();
+        e.preventDefault();
+        removePodcastByFeed(removeBtn.dataset.feed);
+    });
+    $('#podcastGrid').addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var removeBtn = e.target.closest('.podcast-remove');
+        if (!removeBtn) return;
+        e.stopPropagation();
+        e.preventDefault();
+        removePodcastByFeed(removeBtn.dataset.feed);
     });
     
     // ============ MUSIC EVENT HANDLERS ============
@@ -644,6 +665,14 @@ document.addEventListener('DOMContentLoaded', function () {
     // Load podcast subscriptions from localStorage
     loadPodcastSubscriptions();
     renderPodcastList();
+
+    // Keep the podcast page in sync when Source Control imports or removes
+    // feeds in another tab (both share the podcast_subscriptions key).
+    window.addEventListener('storage', function (e) {
+        if (e.key !== PODCAST_STORAGE_KEY) return;
+        loadPodcastSubscriptions();
+        renderPodcastList();
+    });
     
     // Show podcast search box, hide music search box (default tab is podcast)
     $('#podcastSearchBox').style.display = '';
@@ -768,10 +797,8 @@ function hideConfirm() {
 function loadPodcastSubscriptions() {
     try {
         var stored = localStorage.getItem(PODCAST_STORAGE_KEY);
-        if (stored) {
-            podcastSubscriptions = JSON.parse(stored);
-        } else {
-        }
+        var parsed = stored ? JSON.parse(stored) : [];
+        podcastSubscriptions = Array.isArray(parsed) ? parsed : [];
     } catch (e) {
         podcastSubscriptions = [];
     }
@@ -785,23 +812,72 @@ function savePodcastSubscriptions() {
     }
 }
 
+// Commit new subscriptions against the latest stored list so concurrent edits
+// in Source Control or another Music tab are preserved.
+function commitPodcastAdditions(newPodcasts) {
+    if (!newPodcasts || !newPodcasts.length) return [];
+    if (typeof SourceConfig !== 'undefined' &&
+        typeof SourceConfig.addPodcastSubscriptions === 'function') {
+        var added = SourceConfig.addPodcastSubscriptions(newPodcasts);
+        loadPodcastSubscriptions();
+        return added;
+    }
+    podcastSubscriptions = podcastSubscriptions.concat(newPodcasts);
+    savePodcastSubscriptions();
+    return newPodcasts;
+}
+
+// Patch metadata of one subscription from the latest stored list so a slow RSS
+// metadata fetch cannot overwrite feeds imported by another tab meanwhile.
+function applyPodcastInfo(feedUrl, patch) {
+    if (typeof SourceConfig !== 'undefined' &&
+        typeof SourceConfig.updatePodcastInfo === 'function') {
+        if (SourceConfig.updatePodcastInfo(feedUrl, patch)) {
+            loadPodcastSubscriptions();
+            renderPodcastList();
+        }
+        return;
+    }
+    var idx = podcastSubscriptions.findIndex(function (p) { return p.feedUrl === feedUrl; });
+    if (idx !== -1) {
+        Object.keys(patch).forEach(function (k) { podcastSubscriptions[idx][k] = patch[k]; });
+        savePodcastSubscriptions();
+        renderPodcastList();
+    }
+}
+
 function parseOpml(xmlContent) {
     try {
         var parser = new DOMParser();
         var doc = parser.parseFromString(xmlContent, 'text/xml');
-        var outlines = doc.querySelectorAll('outline[type="rss"], outline[type="link"]');
+        // OPML `type` is optional and XML attribute names are case-sensitive;
+        // accept any outline carrying a feed URL, matching Source Control's
+        // importer so untyped or lowercase variants are not silently dropped.
+        var outlines = [].filter.call(doc.querySelectorAll('outline'), function(outline) {
+            return outline.hasAttribute('xmlUrl') || outline.hasAttribute('xmlurl') ||
+                outline.hasAttribute('url') || outline.hasAttribute('htmlUrl') ||
+                outline.getAttribute('type') === 'rss' || outline.getAttribute('type') === 'link';
+        });
         
         var newPodcasts = [];
+        // Dedupe with the same normalized key used by Source Control / discovery
+        // so case or trailing-slash variants cannot create duplicate rows, and
+        // repeated outlines inside one OPML file are collapsed too.
+        var seen = {};
+        podcastSubscriptions.forEach(function (p) {
+            seen[normalizeFeedUrl(p.feedUrl)] = true;
+        });
         outlines.forEach(function (outline) {
             var text = outline.getAttribute('text') || outline.getAttribute('title') || '';
-            var xmlUrl = outline.getAttribute('xmlUrl') || outline.getAttribute('url') || '';
+            var xmlUrl = (outline.getAttribute('xmlUrl') || outline.getAttribute('xmlurl') ||
+                outline.getAttribute('url') || outline.getAttribute('htmlUrl') || '').trim();
             var category = outline.parentElement && outline.parentElement.getAttribute('text') 
                 ? outline.parentElement.getAttribute('text') : '';
             
             if (xmlUrl) {
-                // Check if already subscribed
-                var exists = podcastSubscriptions.some(function (p) { return p.feedUrl === xmlUrl; });
-                if (!exists) {
+                var key = normalizeFeedUrl(xmlUrl);
+                if (!seen[key]) {
+                    seen[key] = true;
                     newPodcasts.push({
                         name: text,
                         feedUrl: xmlUrl,
@@ -812,23 +888,21 @@ function parseOpml(xmlContent) {
             }
         });
         
-        if (newPodcasts.length > 0) {
-            podcastSubscriptions = podcastSubscriptions.concat(newPodcasts);
-            savePodcastSubscriptions();
+        var added = commitPodcastAdditions(newPodcasts);
+        if (added.length > 0) {
             renderPodcastList();
-            
             // Fetch podcast details (cover images) in background
-            newPodcasts.forEach(function (podcast) {
+            added.forEach(function (podcast) {
                 fetchPodcastInfo(podcast);
             });
         }
         
-        if (newPodcasts.length === 0 && outlines.length > 0) {
+        if (added.length === 0 && outlines.length > 0) {
             showToast(localT('music_opml_all_exists'), 'warning');
         } else if (outlines.length === 0) {
             showToast(localT('music_opml_no_feeds'), 'warning');
         } else {
-            showToast(localT('music_opml_imported').replace('{n}', String(newPodcasts.length)), 'success');
+            showToast(localT('music_opml_imported').replace('{n}', String(added.length)), 'success');
         }
     } catch (e) {
         console.error('Failed to parse OPML:', e);
@@ -866,8 +940,10 @@ function addRssFeed() {
         return;
     }
     
-    // Check if already subscribed
-    var exists = podcastSubscriptions.some(function (p) { return p.feedUrl === url; });
+    // Check if already subscribed (normalized, matching OPML and Source Control)
+    var exists = podcastSubscriptions.some(function (p) {
+        return normalizeFeedUrl(p.feedUrl) === normalizeFeedUrl(url);
+    });
     if (exists) {
         showToast(localT('music_podcast_exists'), 'warning');
         return;
@@ -880,15 +956,18 @@ function addRssFeed() {
         imageUrl: ''
     };
     
-    podcastSubscriptions.push(podcast);
-    savePodcastSubscriptions();
+    var added = commitPodcastAdditions([podcast]);
+    if (!added.length) {
+        showToast(localT('music_podcast_exists'), 'warning');
+        return;
+    }
     renderPodcastList();
     $('#rssUrlInput').value = '';
     
     showToast(localT('music_podcast_adding'), 'info');
     
     // Fetch podcast details
-    fetchPodcastInfo(podcast);
+    fetchPodcastInfo(added[0]);
 }
 
 function extractPodcastImage(channel, xmlText) {
@@ -952,32 +1031,27 @@ function fetchPodcastInfo(podcast) {
                 var title = channel.querySelector('title').textContent || podcast.name;
                 var image = extractPodcastImage(channel, xmlText);
 
-                // Update the podcast info
-                var idx = podcastSubscriptions.findIndex(function (p) { return p.feedUrl === podcast.feedUrl; });
-                if (idx !== -1) {
-                    podcastSubscriptions[idx].name = title;
-                    podcastSubscriptions[idx].imageUrl = image;
-                    savePodcastSubscriptions();
-                    renderPodcastList();
-                }
+                // Update the podcast info from the latest stored list
+                applyPodcastInfo(podcast.feedUrl, { name: title, imageUrl: image });
             } catch (e) {
                 console.error('Failed to parse podcast info:', e);
             }
         })
         .catch(function() {
             // Failed to fetch - update name to show it's unavailable
-            var idx = podcastSubscriptions.findIndex(function (p) { return p.feedUrl === podcast.feedUrl; });
+            var idx = podcastSubscriptions.findIndex(function (p) {
+                return normalizeFeedUrl(p.feedUrl) === normalizeFeedUrl(podcast.feedUrl);
+            });
             if (idx !== -1 && isLoadingPodcast(podcastSubscriptions[idx])) {
                 // Extract domain name as fallback display
+                var fallbackName;
                 try {
-                    var urlObj = new URL(podcast.feedUrl);
-                    podcastSubscriptions[idx].name = urlObj.hostname;
+                    fallbackName = new URL(podcast.feedUrl).hostname;
                 } catch (e) {
-                    podcastSubscriptions[idx].name = localT('play_unknown_podcast');
+                    fallbackName = localT('play_unknown_podcast');
                 }
-                savePodcastSubscriptions();
-                renderPodcastList();
-                showToast(localT('music_podcast_details_failed').replace('{n}', podcastSubscriptions[idx].name), 'error', 5000);
+                applyPodcastInfo(podcast.feedUrl, { name: fallbackName });
+                showToast(localT('music_podcast_details_failed').replace('{n}', fallbackName), 'error', 5000);
             }
             console.error('Failed to fetch podcast info for:', podcast.feedUrl);
         });
@@ -1217,18 +1291,24 @@ function addDiscoveredPodcast(btn) {
         category: btn.getAttribute('data-category') || '',
         imageUrl: btn.getAttribute('data-art') || ''
     };
-    podcastSubscriptions.push(podcast);
-    savePodcastSubscriptions();
+    var added = commitPodcastAdditions([podcast]);
+    if (!added.length) {
+        showToast(localT('music_podcast_exists'), 'warning');
+        btn.disabled = true;
+        btn.textContent = localT('music_discover_added');
+        return;
+    }
     renderPodcastList();
     showToast(localT('music_discover_added_toast'), 'success');
     btn.disabled = true;
     btn.textContent = localT('music_discover_added');
     // Refresh title/artwork from the real RSS feed when it is reachable.
-    fetchPodcastInfo(podcast);
+    fetchPodcastInfo(added[0]);
 }
 
 function renderPodcastList() {
     if (podcastSubscriptions.length === 0) {
+        $('#podcastGrid').innerHTML = '';
         $('#podcastEmpty').style.display = '';
         $('#podcastGrid').style.display = 'none';
         $('#podcastActions').style.display = 'none';
@@ -1254,7 +1334,7 @@ function renderPodcastList() {
         }
         html += '    <div class="card-title">' + (isLoading ? '<i class="fas fa-spinner fa-spin" style="margin-right:6px;color:#a3001b;"></i>' : '') + escapeHtml(displayName) + '</div>';
         html += '  </div>';
-        html += '  <div class="podcast-remove" data-feed="' + escapeHtml(podcast.feedUrl) + '"><i class="fas fa-times"></i></div>';
+        html += '  <div class="podcast-remove" role="button" tabindex="0" aria-label="' + escapeHtml(localT('settings_proxy_delete')) + '" data-feed="' + escapeHtml(podcast.feedUrl) + '"><i class="fas fa-times"></i></div>';
         html += '</a>';
     });
     
@@ -1298,7 +1378,7 @@ function performPodcastSearch() {
         }
         html += '    <div class="card-title">' + (isLoading ? '<i class="fas fa-spinner fa-spin" style="margin-right:6px;color:#a3001b;"></i>' : '') + escapeHtml(displayName) + '</div>';
         html += '  </div>';
-        html += '  <div class="podcast-remove" data-feed="' + escapeHtml(podcast.feedUrl) + '"><i class="fas fa-times"></i></div>';
+        html += '  <div class="podcast-remove" role="button" tabindex="0" aria-label="' + escapeHtml(localT('settings_proxy_delete')) + '" data-feed="' + escapeHtml(podcast.feedUrl) + '"><i class="fas fa-times"></i></div>';
         html += '</a>';
     });
     

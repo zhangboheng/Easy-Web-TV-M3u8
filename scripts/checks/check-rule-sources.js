@@ -300,6 +300,90 @@ const ptHls = RuleEngine.decoders['peertube-video'].call(RuleEngine, JSON.string
 check(ptHls.length === 1 && ptHls[0].url === 'https://tilvids.com/static/master.m3u8',
     'PeerTube decoder must fall back to the HLS master playlist when no video file exists');
 
+// TMDB Trailers: the content page must hand the player a `youtube:<key>`
+// marker (the player switches to the official YouTube embed for it), and the
+// detail ids must be the unique video keys so each episode resolves alone.
+const trRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'tmdb-trailers'; });
+check(trRule && trRule.kind === 'video' && trRule.adult === false && trRule.enabled === false,
+    'shipped TMDB Trailers rule must be a general video source that is disabled by default');
+const trValidated = RuleSources.validate(trRule);
+check(trValidated.ok, 'shipped TMDB Trailers rule must validate: ' + trValidated.errors.join('; '));
+const trVideos = JSON.stringify({ videos: { results: [
+    { id: 'v1', key: 'abc123', site: 'YouTube', type: 'Trailer', name: 'Official Trailer' },
+    { id: 'v2', key: 'def456', site: 'YouTube', type: 'Teaser', name: 'Teaser' },
+    { id: 'v3', key: 'vimeo1', site: 'Vimeo', type: 'Featurette', name: 'Vimeo Clip' },
+    { id: 'v4', key: 'abc123', site: 'YouTube', type: 'Clip', name: 'Duplicate' }
+] } });
+const trDetail = RuleEngine.decoders['tmdb-youtube-videos'].call(RuleEngine, trVideos, trRule.pages.detail, trRule);
+check(trDetail.length === 2 && trDetail[0].id === 'abc123' && trDetail[1].id === 'def456' &&
+      trDetail[0].title === 'Trailer: Official Trailer' &&
+      trDetail[0].cover === 'https://img.youtube.com/vi/abc123/mqdefault.jpg',
+    'TMDB Trailers detail must list unique YouTube video keys only: ' + JSON.stringify(trDetail));
+const trContent = RuleEngine.decoders['tmdb-youtube-videos'].call(RuleEngine, trVideos, trRule.pages.content, trRule);
+check(trContent.length === 2 && trContent[0].url === 'youtube:abc123' && trContent[1].url === 'youtube:def456',
+    'TMDB Trailers content must return youtube:<key> markers and skip non-YouTube sites: ' + JSON.stringify(trContent));
+const comprehensiveSrc = fs.readFileSync(path.join(root, 'js', 'comprehensive.js'), 'utf8');
+check(comprehensiveSrc.indexOf("'youtube:'") !== -1 &&
+      comprehensiveSrc.indexOf('youtubeMode = true;') !== -1 &&
+      comprehensiveSrc.indexOf("classList.add('youtube-mode')") !== -1,
+    'rule playback must switch to the YouTube embed for youtube:<key> streams');
+
+// Pixiv: ranking HTML is decoded from __NEXT_DATA__, covers use the official
+// OGP endpoint, and content pages rewrite i.pximg.net to a Referer-free host.
+const pxRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'pixiv'; });
+check(pxRule && pxRule.kind === 'comic' && pxRule.adult === false && pxRule.enabled === false,
+    'shipped Pixiv rule must be an all-ages comic source that is disabled by default');
+const pxValidated = RuleSources.validate(pxRule);
+check(pxValidated.ok, 'shipped Pixiv rule must validate: ' + pxValidated.errors.join('; '));
+check(['list', 'detail', 'content', 'search'].every(function(name) {
+        return pxRule.pages[name] && pxRule.pages[name].fields;
+    }) && pxRule.pages.list.decode === 'pixiv-ranking' &&
+      pxRule.pages.list.url.indexOf('{page:1}') !== -1 &&
+      pxRule.pages.search.url.indexOf('{keyword}') !== -1 &&
+      pxRule.pages.detail.url.indexOf('{idCode}') !== -1 &&
+      pxRule.pages.content.url.indexOf('{idCode}') !== -1 &&
+      !pxRule.request.kind &&
+      Array.isArray(pxRule.categories) && pxRule.categories.length >= 4,
+    'shipped Pixiv rule must define paginated ranking/search, detail, content and categories');
+const pxRankingHtml = '<script id="__NEXT_DATA__" type="application/json">' + JSON.stringify({
+    props: { pageProps: { assign: { contents: [
+        { illust_id: 111, title: 'Illust', illust_type: '0' },
+        { illust_id: 222, title: 'Manga', illust_type: '1' },
+        { illust_id: 333, title: 'Ugoira', illust_type: '2' },
+        { illust_id: 111, title: 'Duplicate', illust_type: '0' }
+    ] } } }
+}) + '</script>';
+const pxList = RuleEngine.decoders['pixiv-ranking'].call(RuleEngine, pxRankingHtml);
+check(pxList.length === 2 && pxList[0].id === '111' && pxList[0].title === 'Illust' &&
+      pxList[0].cover === 'https://embed.pixiv.net/decorate.php?illust_id=111' &&
+      pxList[0].url === 'https://www.pixiv.net/artworks/111' && pxList[1].id === '222',
+    'Pixiv ranking decoder must keep unique static illusts/manga and skip ugoira: ' + JSON.stringify(pxList));
+check(RuleEngine.decoders['pixiv-ranking'].call(RuleEngine, '<html>no data</html>').length === 0,
+    'Pixiv ranking decoder must return no items when __NEXT_DATA__ is missing');
+const pxSearch = RuleEngine.decoders['json'].call(RuleEngine, JSON.stringify({
+    body: { illustManga: { data: [{ id: '444', title: 'Sample', illustType: 0 }] } }
+}), pxRule.pages.search, pxRule);
+check(pxSearch.length === 1 && pxSearch[0].id === '444' && pxSearch[0].title === 'Sample' &&
+      pxSearch[0].cover === 'https://embed.pixiv.net/decorate.php?illust_id=444' &&
+      pxSearch[0].url === 'https://www.pixiv.net/artworks/444',
+    'Pixiv search must map ajax items with OGP covers: ' + JSON.stringify(pxSearch));
+const pxDetail = RuleEngine.decoders['json'].call(RuleEngine, JSON.stringify({
+    body: { illustId: '444', illustTitle: 'Sample Title', pageCount: 2 }
+}), pxRule.pages.detail, pxRule);
+check(pxDetail.length === 1 && pxDetail[0].id === 'read' && pxDetail[0].title === 'Sample Title' &&
+      pxDetail[0].url === 'https://www.pixiv.net/artworks/444',
+    'Pixiv detail must expose one readable chapter: ' + JSON.stringify(pxDetail));
+const pxContent = RuleEngine.decoders['json'].call(RuleEngine, JSON.stringify({
+    body: [
+        { urls: { regular: 'https://i.pximg.net/img-master/img/2024/10/18/23/24/01/444_p0_master1200.jpg' } },
+        { urls: { regular: 'https://i.pximg.net/img-master/img/2024/10/18/23/24/01/444_p1_master1200.jpg' } }
+    ]
+}), pxRule.pages.content, pxRule);
+check(pxContent.length === 2 &&
+      pxContent[0].url === 'https://i.pixiv.re/img-master/img/2024/10/18/23/24/01/444_p0_master1200.jpg' &&
+      pxContent[1].url === 'https://i.pixiv.re/img-master/img/2024/10/18/23/24/01/444_p1_master1200.jpg',
+    'Pixiv content must rewrite pximg page URLs to a Referer-free host: ' + JSON.stringify(pxContent));
+
 const wkRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'wikimedia-commons'; });
 check(wkRule && wkRule.kind === 'video' && wkRule.adult === false && wkRule.enabled === false,
     'shipped Wikimedia Commons rule must be a general video source that is disabled by default');
@@ -415,6 +499,25 @@ check(!RuleSources.validate(Object.assign({}, good, { baseUrl: '{idCodeRaw}' }))
 check(/options && options.method/.test(fs.readFileSync(path.join(root, 'js', 'apiproxy.js'), 'utf8')) &&
       /options && options.body/.test(fs.readFileSync(path.join(root, 'js', 'apiproxy.js'), 'utf8')),
     'the proxy pool must forward rule POST methods and bodies');
+
+const story69Rule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === '69story'; });
+check(story69Rule && story69Rule.kind === 'novel' && story69Rule.adult === true && story69Rule.enabled === false,
+    'shipped 69story rule must be an adult novel source that is disabled by default');
+const story69Validated = RuleSources.validate(story69Rule);
+check(story69Validated.ok, 'shipped 69story rule must validate: ' + story69Validated.errors.join('; '));
+check(story69Rule.pages.list.url.indexOf('{page:1}') !== -1 &&
+      story69Rule.pages.list.item === 'a[rel="bookmark"]' &&
+      story69Rule.pages.list.fields.url.absoluteUrl === true &&
+      story69Rule.pages.list.fields.id.absoluteUrl === true,
+    'shipped 69story rule must list paginated story rows with absolute bookmark links');
+check(story69Rule.pages.content && !story69Rule.pages.detail &&
+      story69Rule.pages.content.url === '{idCodeRaw}' &&
+      story69Rule.pages.content.item === 'div.entry-content' &&
+      story69Rule.pages.content.fields.payload.function === 'html',
+    'shipped 69story rule must be content-only: the article page carries the whole story');
+check(Array.isArray(story69Rule.categories) && story69Rule.categories.length >= 5 &&
+      story69Rule.categories.every(function(cat) { return cat.url.indexOf('{page:1}') !== -1; }),
+    'shipped 69story rule must define paginated categories');
 
 const ytbRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'yuetingba'; });
 check(ytbRule && ytbRule.enabled === false && ytbRule.adult === false && ytbRule.kind === 'music',
@@ -616,6 +719,8 @@ check(/currentRuleSource/.test(toManga) && /loadRuleList/.test(toManga),
     'manga page must consume enabled rule sources');
 check(/rule\.categories/.test(toManga) && /pages\.search/.test(toManga) && /sourceUrl/.test(toManga),
     'manga page must render rule categories and use rule search/category URLs');
+check(/RuleEngine\.search\(rule/.test(toManga) && /RuleEngine\.list\(rule/.test(toManga),
+    'manga rule search must call RuleEngine.search so its own decoder and fields apply');
 const ruleEngineSrc = fs.readFileSync(path.join(root, 'js', 'rule-engine.js'), 'utf8');
 check(/page:\s*function/.test(ruleEngineSrc) && /detail:\s*function/.test(ruleEngineSrc) &&
       /content:\s*function/.test(ruleEngineSrc) && /ctx\.sourceUrl/.test(ruleEngineSrc),
@@ -662,6 +767,8 @@ check(/novelRequestSeq/.test(toNovel) && /seq !== novelRequestSeq/.test(toNovel)
     'novel source switching must ignore stale list requests');
 check(/rule\.categories/.test(toNovel) && /category\.url/.test(toNovel),
     'novel rule sources must render and use configured categories');
+check(/RuleEngine\.search\(rule/.test(toNovel) && /RuleEngine\.list\(rule/.test(toNovel),
+    'novel rule search must call RuleEngine.search so its own decoder and fields apply');
 check(/loadRuleNovel/.test(novelReaderJs) && /RuleEngine\.content/.test(novelReaderJs) &&
       /RuleEngine\.detail/.test(novelReaderJs) && /decodeXbiqugePayload/.test(novelReaderJs) &&
       /source === 'rule'/.test(novelReaderJs) && /srcParam === 'rule' && bookIdParam/.test(novelReaderJs),
@@ -919,6 +1026,115 @@ check(/RuleSettingsUI\.refreshAdultVisibility/.test(fs.readFileSync(path.join(ro
 check(/adultVisible\(\)/.test(fs.readFileSync(path.join(root, 'js', 'rule-sources.js'), 'utf8')),
     'getEnabled must share the adultVisible gate');
 
+// Doramichi: experimental disabled-by-default short-drama video rule. Its list
+// and search pages use article selectors; detail reads the RSC bookId/serials;
+// content resolves an AES-GCM encrypted /api/episode-source descriptor into a
+// signed HLS URL via a JSON-capable proxy.
+const dmRule = RuleSources.BUILTIN_RULES.find(function(r) { return r.id === 'doramichi'; });
+check(dmRule && dmRule.kind === 'video' && dmRule.adult === false && dmRule.enabled === false,
+    'shipped Doramichi rule must be a general video source that is disabled by default');
+const dmValidated = RuleSources.validate(dmRule);
+check(dmValidated.ok, 'shipped Doramichi rule must validate: ' + dmValidated.errors.join('; '));
+check(['list', 'detail', 'content', 'search'].every(function(name) {
+        return dmRule.pages[name] && dmRule.pages[name].fields;
+    }) && dmRule.pages.list.item === 'article' &&
+      dmRule.pages.search.url.indexOf('{keyword}') !== -1 &&
+      dmRule.pages.search.url.indexOf('{page:1}') !== -1 &&
+      dmRule.pages.detail.url.indexOf('{idCode}') !== -1 &&
+      dmRule.pages.content.url.indexOf('{cidCode}') !== -1 &&
+      dmRule.pages.detail.decode === 'doramichi-episodes' &&
+      dmRule.pages.content.decode === 'doramichi-stream' &&
+      !dmRule.request.cacheBust && !dmRule.request.kind &&
+      !(dmRule.pages.content.request && dmRule.pages.content.request.kind) &&
+      Array.isArray(dmRule.categories) && dmRule.categories.length >= 4 &&
+      dmRule.categories.every(function(cat) { return cat.url.indexOf('{page:1}') !== -1; }),
+    'shipped Doramichi rule must define paginated list/search, RSC detail, encrypted content and categories');
+const dmCard = {
+    textContent: '黒のメイド', innerHTML: '',
+    getAttribute: function(name) {
+        const attrs = {
+            'href': '/dorama/黒のメイド',
+            'aria-label': '黒のメイド',
+            'src': 'https://acf.goodshort.com/videobook/202601/cover-2l8Dk0zR70.jpg?w=3840'
+        };
+        return attrs[name] || '';
+    },
+    querySelector: function(sel) { return sel === 'h3 a' ? { textContent: '黒のメイド' } : this; }
+};
+check(RuleEngine.extract(dmCard, dmRule.pages.list.fields.id, dmRule) === '黒のメイド' &&
+      RuleEngine.extract(dmCard, dmRule.pages.list.fields.title, dmRule) === '黒のメイド' &&
+      RuleEngine.extract(dmCard, dmRule.pages.list.fields.cover, dmRule) ===
+        'https://acf.goodshort.com/videobook/202601/cover-2l8Dk0zR70.jpg?w=640' &&
+      RuleEngine.extract(dmCard, dmRule.pages.list.fields.url, dmRule) ===
+        'https://doramichi.com/dorama/%E9%BB%92%E3%81%AE%E3%83%A1%E3%82%A4%E3%83%89',
+    'Doramichi card extractors must decode the series slug, title, downscaled cover and absolute link');
+const dmOssCard = Object.assign({}, dmCard, {
+    getAttribute: function(name) {
+        return name === 'src'
+            ? 'https://v-mps.crazymaplestudios.com/images/a.jpg?x-oss-process=image/resize,w_3840/format,webp'
+            : dmCard.getAttribute(name);
+    }
+});
+check(RuleEngine.extract(dmOssCard, dmRule.pages.search.fields.cover, dmRule) ===
+        'https://v-mps.crazymaplestudios.com/images/a.jpg?x-oss-process=image/resize,w_640/format,webp',
+    'Doramichi search cover extractor must also downscale OSS w_3840 parameters');
+const dmRsc = '<html><meta property="og:image" content="https://acf.goodshort.com/cover.jpg" />' +
+    '<script>self.__next_f.push([1,"{\\"bookId\\":\\"31001257893\\",\\"episodes\\":[' +
+    '{\\"serial_number\\":2},{\\"serial_number\\":1},{\\"serial_number\\":1}]}"])</script></html>';
+const dmEpisodes = RuleEngine.decoders['doramichi-episodes'].call(RuleEngine, dmRsc);
+check(dmEpisodes.length === 2 && dmEpisodes[0].id === '1' && dmEpisodes[1].id === '2' &&
+      dmEpisodes[0].title === 'Episode 1' && dmEpisodes[0].cover === 'https://acf.goodshort.com/cover.jpg',
+    'Doramichi detail decoder must return unique sorted episodes from the RSC stream: ' + JSON.stringify(dmEpisodes));
+const dmHls = 'https://v3.goodshort.com/mts/books/893/31001257893/639606/wjyjslzqsj.m3u8?expiredTime=1799075250&tul=abc';
+const dmCipher = require('crypto');
+const dmIv = dmCipher.randomBytes(12);
+const dmCtr = dmCipher.createCipheriv('aes-256-gcm', Buffer.from(dmRule.pages.content.key, 'base64'), dmIv);
+const dmEnc = Buffer.concat([dmIv, Buffer.concat([dmCtr.update(dmHls), dmCtr.final()]), dmCtr.getAuthTag()]).toString('base64');
+const dmApiBody = JSON.stringify({ descriptor: { source: 'GoodShort', chain: [
+    { type: 'goodshort', source: 'GoodShort', enc: dmEnc }
+] } });
+const dmFetches = [];
+global.fetchWithProxy = function(url, options) {
+    dmFetches.push({ url: url, options: options || {} });
+    if (url.indexOf('/api/episode-source/') !== -1) return Promise.resolve(dmApiBody);
+    return Promise.resolve(dmRsc);
+};
+const dmChecks = Promise.all([
+    RuleEngine.content(dmRule, { idCode: '黒のメイド', cidCode: '2', page: 1 }),
+    RuleEngine.detail(dmRule, { idCode: '黒のメイド', page: 1 })
+]).then(function(results) {
+    delete global.fetchWithProxy;
+    const streams = results[0], episodes = results[1];
+    const apiCall = dmFetches.filter(function(f) { return f.url.indexOf('/api/episode-source/') !== -1; })[0];
+    check(episodes.length === 2 && episodes[1].id === '2',
+        'Doramichi RuleEngine.detail must expose episode serials as chapter ids');
+    check(!!apiCall && apiCall.url.indexOf('/api/episode-source/31001257893/2?lang=ja') !== -1 &&
+          apiCall.options.kind === 'json' && apiCall.options.cacheBust,
+        'Doramichi content page must request the uncached JSON episode-source endpoint for the selected serial');
+    check(streams.length === 1 && streams[0].id === '2' && streams[0].url === dmHls,
+        'Doramichi content decoder must AES-GCM decrypt the signed HLS URL: ' + JSON.stringify(streams));
+}, function(error) {
+    delete global.fetchWithProxy;
+    check(false, 'Doramichi content/decrypt chain failed: ' + (error && error.message || error));
+});
+
+const dmEmbeddedChecks = dmChecks.then(function() {
+    const dmEmbeddedHtml = '<script>self.__next_f.push([1,"{\\"bookId\\":\\"31001257893\\",\\"sourceFirst\\":' +
+        '{\\"chain\\":[{\\"enc\\":\\"' + dmEnc + '\\"}]}}"])</script>';
+    let dmEmbeddedFetched = false;
+    global.fetchWithProxy = function() { dmEmbeddedFetched = true; return Promise.reject(new Error('unexpected API call')); };
+    return RuleEngine.decoders['doramichi-stream'].call(
+        RuleEngine, dmEmbeddedHtml, dmRule.pages.content, dmRule, { cidCode: '1' }
+    ).then(function(streams) {
+        delete global.fetchWithProxy;
+        check(!dmEmbeddedFetched && streams.length === 1 && streams[0].url === dmHls,
+            'Doramichi content decoder must prefer the encrypted chain embedded in the episode RSC: ' + JSON.stringify(streams));
+    }, function(error) {
+        delete global.fetchWithProxy;
+        check(false, 'Doramichi embedded-chain decode failed: ' + (error && error.message || error));
+    });
+});
+
 check(/check-rule-sources\.js/.test(workflow), 'CI must run check-rule-sources.js');
 
 // Exercise the music adapter with a stubbed rule engine: category URLs,
@@ -1037,7 +1253,7 @@ const musicChecks = [
         })
 ];
 
-Promise.all(musicChecks).then(function () {
+Promise.all(musicChecks.concat([dmChecks, dmEmbeddedChecks])).then(function () {
     customProxies = [
         { enabled: false, url: 'https://disabled.example/?url=' },
         { enabled: true, url: 'https://proxy.example/?url=' }

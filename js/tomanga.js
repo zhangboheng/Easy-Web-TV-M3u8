@@ -194,17 +194,20 @@ function loadRuleList(append) {
         return;
     }
     var page = append ? pnum : 1;
-    // Search overrides categories; categories override the plain list page.
-    var sourceUrl;
+    // Search is its own page rule: call RuleEngine.search so its decoder and
+    // fields apply. Overriding only the list URL would reuse pages.list.decode
+    // (e.g. Pixiv's HTML ranking decoder) on the JSON search response.
+    var request;
     if (searchKeyword && rule.pages.search) {
-        sourceUrl = rule.pages.search.url;
+        request = RuleEngine.search(rule, { page: page, keyword: searchKeyword });
     } else {
         var category = (Array.isArray(rule.categories) ? rule.categories : [])
             .find(function(item) { return item.id === currentCategory; });
-        sourceUrl = (category && category.url) || rule.pages.list.url;
+        var sourceUrl = (category && category.url) || rule.pages.list.url;
+        request = RuleEngine.list(rule, { page: page, sourceUrl: sourceUrl });
     }
     var seq = mangaRequestSeq;
-    RuleEngine.list(rule, { page: page, keyword: searchKeyword, sourceUrl: sourceUrl }).then(function(items) {
+    request.then(function(items) {
         if (seq !== mangaRequestSeq) return;
         renderMangas(items.map(function(item) { return ruleItemToCard(item, rule); }), append);
         hasMoreManga = items.length >= 20;

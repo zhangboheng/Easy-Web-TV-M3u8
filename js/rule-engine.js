@@ -72,19 +72,27 @@ const RuleEngine = {
     },
 
     applyRegex: function(value, field) {
-        if (!field.regex) return value;
-        try {
-            var parts = this.regexParts(field.regex);
-            var re = new RegExp(parts.pattern, parts.flags);
-            var match = re.exec(String(value));
-            if (!match) return String(value);
-            var replacement = field.replacement === undefined ? '$1' : String(field.replacement);
-            return replacement.replace(/\$(\d+)/g, function(_, index) {
-                return match[Number(index)] || '';
-            });
-        } catch (e) {
-            return value;
+        if (!field) return value;
+        var steps = [];
+        if (field.regex) steps.push({ regex: field.regex, replacement: field.replacement });
+        if (Array.isArray(field.replacements)) steps = steps.concat(field.replacements);
+        if (!steps.length) return value;
+        var out = String(value);
+        for (var i = 0; i < steps.length; i++) {
+            var step = steps[i];
+            if (!step || !step.regex) continue;
+            try {
+                var parts = this.regexParts(step.regex);
+                var re = new RegExp(parts.pattern, parts.flags);
+                var match = re.exec(out);
+                if (!match) continue;
+                var replacement = step.replacement === undefined ? '$1' : String(step.replacement);
+                out = replacement.replace(/\$(\d+)/g, function(_, index) {
+                    return match[Number(index)] || '';
+                });
+            } catch (e) { /* keep current value */ }
         }
+        return out;
     },
 
     extract: function(node, field, rule) {
@@ -233,6 +241,14 @@ const RuleEngine = {
                     });
                     return obj === pageRule.jsonCheck.equals;
                 } catch (e) { return false; }
+            };
+        }
+        if (!validator) {
+            // Next.js sites (including Doramichi) can return a soft 404 fallback
+            // page with HTTP 200 through some proxies; reject it so failover
+            // reaches a proxy that serves the real page.
+            validator = function(text) {
+                return !/NEXT_HTTP_ERROR_FALLBACK;404/.test(String(text || ''));
             };
         }
         if (typeof fetchWithProxy === 'function') return fetchWithProxy(url, options, validator);
@@ -604,6 +620,34 @@ RuleEngine.decoders['mangakakalot-list'] = function(text, pageRule, rule, ctx) {
     return this.parse(text, pageRule, rule, ctx);
 };
 
+// Pixiv's server-rendered ranking page ships its 50-item catalogue inside
+// __NEXT_DATA__ -> props.pageProps.assign.contents. Keep static illustrations
+// and manga (illust_type 0/1): ugoira animations (type 2) have no image-page
+// list, and R18 rankings require a logged-in session. The official OGP
+// endpoint is used for covers because i.pximg.net rejects no-referrer <img>.
+RuleEngine.decoders['pixiv-ranking'] = function(text) {
+    var match = /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/.exec(String(text || ''));
+    if (!match) return [];
+    var data;
+    try { data = JSON.parse(match[1]); }
+    catch (e) { throw new Error('invalid Pixiv ranking __NEXT_DATA__'); }
+    var contents = (data && data.props && data.props.pageProps &&
+        data.props.pageProps.assign && data.props.pageProps.assign.contents) || [];
+    var items = [];
+    contents.forEach(function(entry) {
+        if (!entry || (String(entry.illust_type) !== '0' && String(entry.illust_type) !== '1')) return;
+        var id = String(entry.illust_id || '');
+        if (!id || items.some(function(item) { return item.id === id; })) return;
+        items.push({
+            id: id,
+            title: String(entry.title || '').trim() || id,
+            cover: 'https://embed.pixiv.net/decorate.php?illust_id=' + id,
+            url: 'https://www.pixiv.net/artworks/' + id
+        });
+    });
+    return items;
+};
+
 // PeerTube's video detail response can expose progressive mp4 files and/or
 // an HLS master playlist. Prefer the highest-resolution video file, ignore
 // audio-only derivatives, and fall back to the master playlist when the
@@ -740,6 +784,168 @@ RuleEngine.decoders['wikimedia-video-content'] = function(text, pageRule, rule) 
             url: item.playableUrl
         };
     });
+};
+
+// TMDB's videos list can include Vimeo or other non-YouTube providers. Only
+// YouTube keys have a legal embed via youtube-nocookie.com, so filter them out
+// before the player ever sees a `youtube:<key>` marker.
+RuleEngine.decoders['tmdb-youtube-videos'] = function(text) {
+    var data;
+    try { data = JSON.parse(String(text || '')); }
+    catch (e) { throw new Error('invalid TMDB videos JSON response'); }
+    var results = (data && data.videos && Array.isArray(data.videos.results)) ? data.videos.results : [];
+    var seen = Object.create(null);
+    var items = [];
+    results.forEach(function(entry) {
+        if (!entry || entry.site !== 'YouTube') return;
+        var key = String(entry.key || '').trim();
+        if (!/^[A-Za-z0-9_-]{6,}$/.test(key) || seen[key]) return;
+        seen[key] = true;
+        items.push({
+            id: key,
+            title: String(entry.type || 'Video') + ': ' + String(entry.name || key),
+            cover: 'https://img.youtube.com/vi/' + key + '/mqdefault.jpg',
+            url: 'youtube:' + key
+        });
+    });
+    return items;
+};
+
+// Doramichi (vertical short-drama aggregator) keeps its episode metadata in a
+// Next.js RSC stream (`self.__next_f.push` chunks with escaped JSON) and hides
+// signed HLS URLs behind an AES-GCM encrypted `/api/episode-source` response.
+// `doramichiMeta` reads the book id and serial numbers from either the series
+// page or an episode page without relying on fragile Tailwind class names.
+RuleEngine.doramichiMeta = function(text) {
+    var source = String(text || '');
+    var book = /\\*"bookId\\*":\\*"(\d+)\\*"/.exec(source);
+    var serials = [];
+    var re = /\\*"serial_number\\*":(\d+)/g;
+    var m;
+    while ((m = re.exec(source)) !== null) {
+        var num = Number(m[1]);
+        if (num > 0 && serials.indexOf(num) === -1) serials.push(num);
+    }
+    serials.sort(function(a, b) { return a - b; });
+    if (!serials.length) {
+        // Fall back to episode links when the RSC payload is unavailable.
+        var epRe = /\/ep-(\d+)(?:["'\s?#]|$)/g;
+        while ((m = epRe.exec(source)) !== null) {
+            var ep = Number(m[1]);
+            if (ep > 0 && serials.indexOf(ep) === -1) serials.push(ep);
+        }
+        serials.sort(function(a, b) { return a - b; });
+    }
+    var cover = /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i.exec(source) ||
+        /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i.exec(source);
+    return {
+        bookId: book ? book[1] : '',
+        serials: serials,
+        cover: cover ? cover[1] : ''
+    };
+};
+
+// The response `enc` is base64(iv[12] || ciphertext || tag[16]); the key is
+// shipped in Doramichi's own player chunk and can be overridden in the rule so
+// a key rotation does not require a code change.
+RuleEngine.doramichiDecryptGcm = function(enc, keyB64) {
+    var subtle = (typeof crypto !== 'undefined' && crypto.subtle) ? crypto.subtle : null;
+    var decodeBase64 = function(value) {
+        var norm = String(value || '').replace(/-/g, '+').replace(/_/g, '/').trim();
+        while (norm.length % 4) norm += '=';
+        var raw = atob(norm);
+        var bytes = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        return bytes;
+    };
+    if (!subtle) return Promise.reject(new Error('WebCrypto AES-GCM is unavailable'));
+    return Promise.resolve().then(function() {
+        return subtle.importKey('raw', decodeBase64(keyB64), { name: 'AES-GCM' }, false, ['decrypt']);
+    }).then(function(key) {
+        var raw = decodeBase64(enc);
+        return subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, key, raw.slice(12));
+    }).then(function(buf) { return new TextDecoder().decode(buf); });
+};
+
+RuleEngine.decoders['doramichi-episodes'] = function(text) {
+    var meta = this.doramichiMeta(text);
+    return meta.serials.map(function(num) {
+        return {
+            id: String(num),
+            title: 'Episode ' + num,
+            url: 'https://doramichi.com/dorama/ep-' + num,
+            cover: meta.cover || ''
+        };
+    });
+};
+
+RuleEngine.decoders['doramichi-stream'] = function(text, pageRule, rule, ctx) {
+    var self = this;
+    var state = ctx || {};
+    var meta = this.doramichiMeta(text);
+    var serial = String(state.cidCode || '').replace(/^ep-/i, '') || (meta.serials[0] ? String(meta.serials[0]) : '');
+    if (!meta.bookId || !/^\d+$/.test(serial)) return Promise.resolve([]);
+    var key = String(pageRule && pageRule.key || 'QC6Ir2trghxRAyyyWZEOEFR4GgLhnfQ4A19I3QBlQkc=');
+    // The episode page's RSC payload often embeds the encrypted descriptor
+    // (sourceFirst / sources) for this serial already. Try that first so public
+    // proxies do not need access to /api/episode-source, which Cloudflare blocks
+    // for most shared proxy IPs.
+    var embedded = [];
+    var encRe = /enc\\+":\\+"([A-Za-z0-9+/=_-]{40,})/g;
+    var match;
+    while ((match = encRe.exec(String(text || ''))) !== null && embedded.length < 12) {
+        embedded.push(match[1]);
+    }
+    var resolveChain = function(chain) {
+        return Promise.all(chain.map(function(entry) {
+            var enc = typeof entry === 'string' ? entry : entry && entry.enc;
+            return enc ? self.doramichiDecryptGcm(enc, key).catch(function() { return ''; }) : Promise.resolve('');
+        })).then(function(plain) {
+            return plain.find(function(value) { return /^https?:\/\//i.test(value); }) || '';
+        });
+    };
+    if (embedded.length) {
+        return resolveChain(embedded).then(function(url) {
+            if (url) return [{ id: serial, title: 'Episode ' + serial, url: url }];
+            return fetchApi();
+        });
+    }
+    return fetchApi();
+    function fetchApi() {
+        var apiUrl = 'https://doramichi.com/api/episode-source/' + meta.bookId + '/' + serial + '?lang=ja';
+        var fetcher = (typeof fetchWithProxy === 'function')
+            ? function() {
+                return fetchWithProxy(apiUrl, {
+                    kind: 'json',
+                    cacheBust: Date.now(),
+                    headers: { 'User-Agent': 'Mozilla/5.0', Referer: 'https://doramichi.com/' }
+                });
+            }
+            : (typeof fetch === 'function' ? function() {
+                return fetch(apiUrl).then(function(response) {
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    return response.text();
+                });
+            } : null);
+        if (!fetcher) return Promise.reject(new Error('proxy fetch is unavailable'));
+        return Promise.resolve().then(fetcher).then(function(body) {
+            var data;
+            try { data = (typeof body === 'string') ? JSON.parse(body) : body; }
+            catch (e) {
+                throw new Error('Doramichi episode-source returned invalid JSON (proxy may be blocked)');
+            }
+            var chain = ((data && data.descriptor && data.descriptor.chain) || []).filter(function(entry) {
+                return entry && entry.enc;
+            });
+            if (!chain.length) throw new Error('Doramichi episode-source returned no encrypted stream');
+            return resolveChain(chain).then(function(url) {
+                if (!url) {
+                    throw new Error('Doramichi stream could not be decrypted (key may have rotated; update pages.content.key)');
+                }
+                return [{ id: serial, title: 'Episode ' + serial, url: url }];
+            });
+        });
+    }
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = RuleEngine;

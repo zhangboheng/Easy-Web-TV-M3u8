@@ -270,6 +270,84 @@ const SourceConfig = {
         return String(url === null || url === undefined ? '' : url)
             .trim().replace(/\/+$/, '').toLowerCase();
     },
+    // Read the exact subscription array shared with routes/music.html
+    // (tomusic.js) so Source Control can display and manage OPML/RSS imports
+    // made on the Music & Podcast page without duplicating storage keys.
+    getPodcastSubscriptions: function() {
+        try {
+            var raw = window.localStorage.getItem(this.PODCAST_KEY);
+            var list = raw ? JSON.parse(raw) : [];
+            return Array.isArray(list) ? list.filter(function(p) {
+                return p && typeof p.feedUrl === 'string' && p.feedUrl.trim();
+            }) : [];
+        } catch (e) { return []; }
+    },
+
+    // Remove one podcast subscription by feed URL (normalized the same way as
+    // importPodcasts), keeping tomusic.js's dataset.feed deletion compatible.
+    removePodcastSubscription: function(feedUrl) {
+        var key = this.normalizePodcastFeedUrl(feedUrl);
+        if (!key) return false;
+        var list = this.getPodcastSubscriptions();
+        var kept = list.filter(function(p) {
+            return this.normalizePodcastFeedUrl(p.feedUrl) !== key;
+        }, this);
+        if (kept.length === list.length) return false;
+        try { window.localStorage.setItem(this.PODCAST_KEY, JSON.stringify(kept)); }
+        catch (e) { return false; }
+        return true;
+    },
+
+    // Append podcast subscriptions using the latest stored list so concurrent
+    // imports from Source Control or another Music tab are not overwritten.
+    // Existing entries are preserved; normalized duplicate URLs are skipped.
+    addPodcastSubscriptions: function(candidates) {
+        var list = this.getPodcastSubscriptions();
+        var self = this;
+        var seen = Object.create(null);
+        list.forEach(function(p) { seen[self.normalizePodcastFeedUrl(p.feedUrl)] = true; });
+        var added = [];
+        (candidates || []).forEach(function(candidate) {
+            if (!candidate) return;
+            var feedUrl = String(candidate.feedUrl || '').trim();
+            var key = self.normalizePodcastFeedUrl(feedUrl);
+            if (!key || seen[key]) return;
+            seen[key] = true;
+            var item = {
+                name: candidate.name || feedUrl,
+                feedUrl: feedUrl,
+                category: candidate.category || '',
+                imageUrl: candidate.imageUrl || ''
+            };
+            list.push(item);
+            added.push(item);
+        });
+        if (added.length) {
+            try { window.localStorage.setItem(this.PODCAST_KEY, JSON.stringify(list)); }
+            catch (e) { return []; }
+        }
+        return added;
+    },
+
+    // Patch name/artwork of one subscription from the latest stored list so a
+    // background RSS metadata fetch cannot clobber concurrent tab edits.
+    updatePodcastInfo: function(feedUrl, patch) {
+        var key = this.normalizePodcastFeedUrl(feedUrl);
+        if (!key) return false;
+        var list = this.getPodcastSubscriptions();
+        var target = null;
+        list.forEach(function(p) {
+            if (this.normalizePodcastFeedUrl(p.feedUrl) === key) target = p;
+        }, this);
+        if (!target) return false;
+        if (patch && typeof patch === 'object') {
+            Object.keys(patch).forEach(function(k) { target[k] = patch[k]; });
+        }
+        try { window.localStorage.setItem(this.PODCAST_KEY, JSON.stringify(list)); }
+        catch (e) { return false; }
+        return true;
+    },
+
     importPodcasts: function(candidates) {
         var list = [];
         var self = this;

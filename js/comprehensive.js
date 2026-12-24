@@ -45,6 +45,9 @@ var currentEpisodeIndex = -1;  // Track current playing episode
 var currentVideoRule = null;
 var currentVideoRuleId = '';
 var videoRuleEpisodes = [];
+// Incremented on every episode switch so late resolutions of an earlier click
+// cannot overwrite the episode the user selected most recently.
+var videoResolveSeq = 0;
 var ruleHlsBlobs = [];
 
 function ruleProxyPrefix() {
@@ -536,6 +539,7 @@ function loadRuleVideo(ruleId, videoId) {
     }
     currentVideoRule = rule;
     currentVideoRuleId = videoId;
+    videoResolveSeq++;
     var params = new URLSearchParams(window.location.search);
     videoName = params.get('title') || videoId;
     videoDes = 'Loaded from a configured rule source.';
@@ -695,26 +699,141 @@ function renderEpisodeList() {
     });
 }
 
+function exitYoutubeMode() {
+    youtubeMode = false;
+    var wrapper = document.querySelector('.video-wrapper');
+    if (wrapper) wrapper.classList.remove('youtube-mode');
+    var frame = document.getElementById('youtubeFrame');
+    if (frame) frame.src = 'about:blank';
+    if (player && typeof player.pause === 'function') player.pause();
+}
+
+// Resolve one rule episode into a playable link, then re-enter playEpisode().
+// Shared by the normal playback path and the YouTube embed branch, because once
+// youtubeMode is on every later click goes through the embed branch first.
+function resolveRuleEpisode(index) {
+    var meta = videoRuleEpisodes[index];
+    if (!meta || meta.resolved) return;
+    // A loading episode whose generation was invalidated by a later selection
+    // can be restarted on re-click; an in-flight request for the current click
+    // is not duplicated.
+    if (meta.loading && !meta.loadingAbandoned) return;
+    meta.loading = true;
+    meta.loadingAbandoned = false;
+    var seq = videoResolveSeq;
+    var stale = function() { return seq !== videoResolveSeq; };
+    RuleEngine.content(currentVideoRule, {
+        idCode: currentVideoRuleId,
+        cidCode: meta.cid,
+        page: 1
+    }).then(function(items) {
+        if (stale()) return;
+        meta.loading = false;
+        var list = items || [];
+        // A content page may return every stream of the title (TMDB videos).
+        // Prefer the entry that belongs to this episode id so clicking a row
+        // plays that row, not always the first one.
+        var own = list.filter(function(item) {
+            return String(item.id || item.cid || '') === String(meta.cid);
+        });
+        var values = (own.length ? own : list).map(function(item) {
+            return item.url || item.href || item.link || '';
+        });
+        // Trailer rules hand back `youtube:<videoId>`: the official YouTube
+        // iframe is the only legal player for those videos, so switch the page
+        // into the existing YouTube embed mode.
+        var youtube = values.find(function(value) {
+            return /^youtube:[A-Za-z0-9_-]{6,}$/.test(value);
+        });
+        if (youtube) {
+            links[index] = youtube.slice('youtube:'.length);
+            meta.loading = false;
+            meta.resolved = true;
+            meta.type = 'youtube';
+            var wrapper = document.querySelector('.video-wrapper');
+            if (wrapper) wrapper.classList.add('youtube-mode');
+            if (player) player.pause();
+            youtubeMode = true;
+            playEpisode(index);
+            return;
+        }
+        var stream = values.find(function(value) {
+            return /\.(?:m3u8|mp4|mp3|webm|ogv|ogg|mov)(?:[?#]|$)/i.test(value);
+        });
+        if (!stream) throw new Error('No playable stream found');
+        // Switching from a YouTube trailer row to a normal stream row must
+        // leave the iframe embed and hand the URL back to the video player.
+        exitYoutubeMode();
+        // The rewritten playlist is a blob URL, so suffix sniffing can no
+        // longer tell HLS from a plain file. Remember the stream type here and
+        // reuse it on the recursive playEpisode().
+        var streamType = ruleStreamType(stream);
+        return resolveRuleStream(stream).then(function(playable) {
+            if (stale()) return;
+            links[index] = playable;
+            meta.type = streamType;
+            meta.resolved = true;
+            playEpisode(index);
+        });
+    }).catch(function(error) {
+        if (stale()) return;
+        if (meta) meta.loading = false;
+        showError('Failed to load episode: ' + (error && error.message ? error.message : 'rule error'));
+    });
+}
+
 // Play episode by index
 function playEpisode(index) {
     if (index < 0 || index >= links.length) return;
-    
+    videoResolveSeq++;
+    // Any other episode still resolving belongs to an older user selection.
+    // Mark it abandoned so returning to it starts a fresh resolution instead of
+    // waiting on a result that this generation will discard.
+    videoRuleEpisodes.forEach(function(item, i) {
+        if (i !== index && item && item.loading) item.loadingAbandoned = true;
+    });
     currentEpisodeIndex = index;  // Update current index
     var url = links[index];
     var name = episodes[index];
+    // A previously resolved YouTube trailer row must re-enter embed mode even
+    // after switching to a normal stream row (which turned youtubeMode off).
+    var ruleRow = (isRuleVideoSource() && currentVideoRule) ? videoRuleEpisodes[index] : null;
+    if (ruleRow && ruleRow.type === 'youtube' && links[index] && !youtubeMode) {
+        var ytWrapper = document.querySelector('.video-wrapper');
+        if (ytWrapper) ytWrapper.classList.add('youtube-mode');
+        if (player && typeof player.pause === 'function') player.pause();
+        youtubeMode = true;
+    }
 
     if (youtubeMode) {
-        var frame = document.getElementById('youtubeFrame');
-        if (!frame) {
-            showError(ytT('game_emulatorjs_load_failed'));
+        // An already-resolved stream row must leave the YouTube embed rather
+        // than being handed to the iframe as a bogus video id.
+        var rowMeta = isRuleVideoSource() ? videoRuleEpisodes[index] : null;
+        if ((rowMeta && rowMeta.type && rowMeta.type !== 'youtube') ||
+            (links[index] && !/^[A-Za-z0-9_-]{6,}$/.test(links[index]))) {
+            exitYoutubeMode();
+        } else {
+            var frame = document.getElementById('youtubeFrame');
+            if (!frame) {
+                showError(ytT('game_emulatorjs_load_failed'));
+                return;
+            }
+            // A rule row may not be resolved yet: playEpisode() re-enters here
+            // after resolution, so only touch the iframe when a video id exists.
+            if (!links[index]) {
+                var pending = videoRuleEpisodes[index];
+                if (pending && !pending.resolved && isRuleVideoSource() && currentVideoRule) {
+                    resolveRuleEpisode(index);
+                }
+                return;
+            }
+            frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(links[index]) + '?rel=0';
+            document.getElementById('currentEpisode').textContent = name;
+            document.querySelectorAll('.episode-item').forEach(function (item) { item.classList.remove('active'); });
+            var youtubeActive = document.querySelector('.episode-item[data-index="' + index + '"]');
+            if (youtubeActive) youtubeActive.classList.add('active');
             return;
         }
-        frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(links[index]) + '?rel=0';
-        document.getElementById('currentEpisode').textContent = name;
-        document.querySelectorAll('.episode-item').forEach(function (item) { item.classList.remove('active'); });
-        var youtubeActive = document.querySelector('.episode-item[data-index="' + index + '"]');
-        if (youtubeActive) youtubeActive.classList.add('active');
-        return;
     }
 
     if (window.PlayerImmersive) {
@@ -726,30 +845,7 @@ function playEpisode(index) {
     if (isRuleVideoSource() && currentVideoRule) {
         var meta = videoRuleEpisodes[index];
         if (meta && !meta.resolved) {
-            RuleEngine.content(currentVideoRule, {
-                idCode: currentVideoRuleId,
-                cidCode: meta.cid,
-                page: 1
-            }).then(function(items) {
-                var stream = (items || []).map(function(item) {
-                    return item.url || item.href || item.link || '';
-                }).find(function(value) {
-                    return /\.(?:m3u8|mp4|mp3|webm|ogv|ogg|mov)(?:[?#]|$)/i.test(value);
-                });
-                if (!stream) throw new Error('No playable stream found');
-                // The rewritten playlist is a blob URL, so the suffix sniffing
-                // below can no longer tell HLS from a plain file. Remember the
-                // stream type here and reuse it on the recursive playEpisode().
-                var streamType = ruleStreamType(stream);
-                return resolveRuleStream(stream).then(function(playable) {
-                    links[index] = playable;
-                    meta.type = streamType;
-                    meta.resolved = true;
-                    playEpisode(index);
-                });
-            }).catch(function(error) {
-                showError('Failed to load episode: ' + (error && error.message ? error.message : 'rule error'));
-            });
+            resolveRuleEpisode(index);
             return;
         }
     }

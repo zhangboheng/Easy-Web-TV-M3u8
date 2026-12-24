@@ -231,6 +231,20 @@ check(/podcast: \[/.test(srcConf) && /id: 'apple'/.test(srcConf),
     'source-config.js must declare the built-in Apple podcast search source');
 check((allTranslations.match(/source_type_podcast/g) || []).length >= 90,
     'source_type_podcast is missing from the translated languages');
+// Podcast OPML/RSS subscriptions are shared with routes/music.html through
+// podcast_subscriptions. Source Control must render that list, allow removing
+// entries, and refresh it when the other tab changes the shared key.
+const toMusic = fs.readFileSync(path.join(root, 'js', 'tomusic.js'), 'utf8');
+check(/getPodcastSubscriptions/.test(srcConf) && /removePodcastSubscription/.test(srcConf),
+    'source-config.js must expose shared podcast subscription read/remove helpers');
+check(/podcast-subscription-list-podcast/.test(js) &&
+      /renderPodcastSubscriptions/.test(js) &&
+      /data-act="podcast-delete"/.test(js),
+    'Source Control podcast tab must display and manage imported podcast subscriptions');
+check(/e\.key === SourceConfig\.PODCAST_KEY/.test(js) &&
+      /SourceSettings\.renderPodcastSubscriptions\(\)/.test(js) &&
+      /e\.key !== PODCAST_STORAGE_KEY/.test(toMusic),
+    'podcast subscriptions must stay in sync across Source Control and the Music page');
 
 // TV Source Control tab: built-in IPTV-org plus user-added M3U/M3U8 playlists.
 check((html.match(/<button class="source-type-btn[^"]*" data-source-type="tv"/g) || []).length === 1,

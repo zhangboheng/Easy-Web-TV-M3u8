@@ -364,15 +364,25 @@ function loadRuleList(append) {
     var page = append ? pnum : 1;
     var category = (rule.categories || []).find(function(item) { return item.id === currentCategory; });
     // Search overrides categories; categories override the plain list page.
-    var listUrl = (searchKeyword && rule.pages.search)
-        ? rule.pages.search.url
-        : ((category && category.url) || pageRule.url);
-    RuleEngine.list(rule, {
-        page: page,
-        keyword: searchKeyword,
-        sourceUrl: listUrl,
-        idCode: category ? category.id : '0'
-    }).then(function(items) {
+    // Keyword queries must go through RuleEngine.search so the search page's
+    // own decoder and fields are used instead of the list page's.
+    var request;
+    if (searchKeyword && rule.pages.search) {
+        request = RuleEngine.search(rule, {
+            page: page,
+            keyword: searchKeyword,
+            idCode: category ? category.id : '0'
+        });
+    } else {
+        request = RuleEngine.list(rule, {
+            page: page,
+            sourceUrl: (category && category.url) || pageRule.url,
+            keyword: searchKeyword,
+            idCode: category ? category.id : '0'
+        });
+    }
+    var seq = novelRequestSeq;
+    request.then(function(items) {
         if (seq !== novelRequestSeq) return;
         renderNovels(items.map(function(item) { return ruleItemToNovel(item, rule); }), append);
         hasMoreNovels = items.length >= 20;

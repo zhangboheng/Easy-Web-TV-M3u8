@@ -799,6 +799,21 @@
         .card-item:hover .podcast-remove {
             opacity: 1;
         }
+
+        /* Touch screens have no hover: keep the remove control visible with a
+           finger-sized tap target so podcast channels can be removed on mobile. */
+        @media (hover: none), (pointer: coarse), screen and (max-width: 768px) {
+            .card-item .podcast-remove {
+                top: 6px;
+                right: 6px;
+                width: 36px;
+                height: 36px;
+                opacity: 1;
+                background: rgba(0, 0, 0, 0.78);
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: transparent;
+            }
+        }
         
         .card-item .podcast-remove:hover {
             background: rgba(255,0,0,0.7);

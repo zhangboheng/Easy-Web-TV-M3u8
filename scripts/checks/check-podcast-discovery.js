@@ -84,6 +84,17 @@ check(toMusicJs.includes('class="card-title" title="') &&
 check(toMusicJs.includes("if (grid.querySelectorAll('.discovery-card').length) layoutDiscoveryMasonry();"),
     'discovery masonry must re-measure after the responsive column count changes');
 
+// Touch devices cannot hover to reveal the podcast remove control: show it
+// permanently with a larger tap target and support keyboard activation.
+check(/@media\s*\(hover:\s*none\),\s*\(pointer:\s*coarse\),\s*screen and \(max-width:\s*768px\)/.test(musicHtml) &&
+      /\.card-item \.podcast-remove\s*\{[^}]*opacity:\s*1[^}]*\}/.test(musicHtml) &&
+      /\.card-item \.podcast-remove\s*\{[^}]*width:\s*36px[^}]*\}/.test(musicHtml),
+    'podcast remove control must stay visible with a finger-sized target on touch/mobile screens');
+check(toMusicJs.includes('role="button" tabindex="0" aria-label="') &&
+      toMusicJs.includes('function removePodcastByFeed') &&
+      /#podcastGrid'\)\.addEventListener\('keydown'/.test(toMusicJs),
+    'podcast remove control must be keyboard accessible and share one removal handler');
+
 const settings = PD.getSettings();
 check(settings.enabled === true, 'enabled podcast discovery must be reported as enabled');
 check(settings.country === 'cn', 'saved country override must be reported');

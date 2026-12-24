@@ -1303,6 +1303,9 @@ const SourceSettings = {
                     '<div class="item-control"><select id="podcast-limit-select" class="settings-select podcast-select">' + limitOpts + '</select></div>' +
                 '</div>';
                 html += '</div>';
+
+                html += '<div class="proxy-section-title proxy-subtitle">' + self.escape(customTitle) + '</div>';
+                html += '<div class="proxy-list" id="podcast-subscription-list-' + type + '"></div>';
             }
 
             if (type === 'music') {
@@ -1423,7 +1426,35 @@ const SourceSettings = {
                 '</div>';
             }
             container.innerHTML = html;
+            if (type === 'podcast') self.renderPodcastSubscriptions();
         });
+    },
+
+    // Show the shared podcast_subscriptions list from routes/music.html so
+    // OPML/RSS imports made on either page stay visible in Source Control.
+    renderPodcastSubscriptions: function() {
+        var listEl = DOM.$('#podcast-subscription-list-podcast');
+        if (!listEl || typeof SourceConfig === 'undefined' ||
+            typeof SourceConfig.getPodcastSubscriptions !== 'function') return;
+        var self = this;
+        var list = SourceConfig.getPodcastSubscriptions();
+        if (!list.length) {
+            listEl.innerHTML = '<div class="proxy-empty">' +
+                self.escape(ProxySettings.t('source_custom_empty', 'No custom sources yet.')) + '</div>';
+            return;
+        }
+        var deleteTitle = self.escape(ProxySettings.t('settings_proxy_delete', 'Delete'));
+        listEl.innerHTML = list.map(function(p) {
+            return '<div class="proxy-item" data-id="' + self.escape(p.feedUrl) + '">' +
+                '<div class="proxy-item-body">' +
+                    '<div class="proxy-item-name">' + self.escape(p.name || p.feedUrl) + '</div>' +
+                    '<div class="proxy-item-url">' + self.escape(p.feedUrl) + '</div>' +
+                '</div>' +
+                '<div class="proxy-item-actions">' +
+                    '<button type="button" class="proxy-mini-btn danger" data-act="podcast-delete" title="' + deleteTitle + '">✕</button>' +
+                '</div>' +
+            '</div>';
+        }).join('');
     },
 
     importReason: function(reason, type) {
@@ -1456,13 +1487,7 @@ const SourceSettings = {
                 ? SourceConfig.get('youtube').map(function(s) {
                     return SourceConfig.normalizeYouTubeFeedUrl(s.url) || String(s.url || '').trim();
                 }).concat(SourceConfig.getBuiltins('youtube').map(function(s) { return s.url; }))
-                : (function() {
-                    try {
-                        var raw = window.localStorage.getItem(SourceConfig.PODCAST_KEY);
-                        var list = raw ? JSON.parse(raw) : [];
-                        return Array.isArray(list) ? list.map(function(p) { return p && p.feedUrl; }) : [];
-                    } catch (e) { return []; }
-                })();
+                : SourceConfig.getPodcastSubscriptions().map(function(p) { return p.feedUrl; });
             parsed = SourceImporter.parseOpml(text, type, { existingUrls: existingUrls });
         } else {
             parsed = type === 'tv'
@@ -1668,6 +1693,12 @@ const SourceSettings = {
                 var id = itemEl && itemEl.getAttribute('data-id');
                 var act = btn.getAttribute('data-act');
                 if (!id || !act) return;
+                if (type === 'podcast' && act === 'podcast-delete') {
+                    if (SourceConfig.removePodcastSubscription(id)) {
+                        self.renderPodcastSubscriptions();
+                    }
+                    return;
+                }
                 if (e.target.closest('.source-item-builtin')) {
                     // Buttons inside the <label> must not toggle the checkbox.
                     e.preventDefault();
@@ -1900,6 +1931,18 @@ const SettingsModal = {
             var backgroundKey = window.EwtvBackground && window.EwtvBackground.STORAGE_KEY;
             if (self.isOpen && e && (e.key === null || e.key === backgroundKey)) {
                 self.syncBackground(true);
+            }
+            // OPML/RSS subscriptions are shared with routes/music.html through
+            // podcast_subscriptions; refresh Source Control when the other tab
+            // imports or removes a feed.
+            if (e && typeof SourceConfig !== 'undefined') {
+                if (e.key === SourceConfig.PODCAST_KEY || e.key === null) {
+                    SourceSettings.renderPodcastSubscriptions();
+                }
+                if (e.key === SourceConfig.KEY || e.key === null) {
+                    SourceSettings.render();
+                    self.loadSavedSources();
+                }
             }
         });
     },
@@ -2183,6 +2226,9 @@ const SettingsModal = {
             // favorite changes what they report.
             this.showPage(this.lastPage());
             this.refreshStorageStats();
+            if (typeof SourceSettings !== 'undefined' && SourceSettings.renderPodcastSubscriptions) {
+                SourceSettings.renderPodcastSubscriptions();
+            }
             if (typeof ProxySettings !== 'undefined' && ProxySettings.render) {
                 ProxySettings.render();
             }
